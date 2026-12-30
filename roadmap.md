@@ -1,6 +1,6 @@
 # RobotClaude | Roadmap
 
-**Status** · 00–01 gereed. Het testpakket toont de status. RobotCode-proef volgt in 02.
+**Status** · 00–02 gereed. De hostproef ondersteunt beide routes en vereist een lokale index.
 
 ## Doel
 
@@ -38,7 +38,7 @@ De MVP wordt na 05 beoordeeld. Bij een blokkade blijft de betreffende stap open.
 | Nr. | Fase en voorstel | Vereist | Bewijs om verder te gaan |
 | --- | --- | --- | --- |
 | 01 | [Lokale tooling en skills](openspec/changes/archive/2026-12-30-bootstrap-development-environment/proposal.md) | 00 | Schone installatie, F5, tests en lokaal installeerbare VSIX |
-| 02 | [RobotCode-proef](openspec/changes/verify-robotcode-integration/proposal.md) | 01 | Metingen in een echte host voor diagnostics, symbolen, completion en herstel na import |
+| 02 | [RobotCode-proef](openspec/changes/archive/2026-12-30-verify-robotcode-integration/proposal.md) | 01 | Metingen in een echte host voor diagnostics, symbolen, completion en herstel na import |
 | 03 | [Lokale bronnen en importstatus](openspec/changes/index-keyword-sources/proposal.md) | 02, besluit over brongegevens | Gedeelde index voor resources en expliciet geconfigureerde libraries, met herkomst en conflicten |
 | 04 | [Importbewerking en Quick Fix](openspec/changes/add-keyword-import-fixes/proposal.md) | 03 | Gekopieerde aanroep werkt, bestaande opmaak blijft intact, één Undo herstelt het document |
 | 05 | [Aanvullen inclusief import](openspec/changes/complete-unimported-keywords/proposal.md) | 03 en de importbewerking uit 04 | Selecteren, annuleren en Undo werken naast RobotCode |

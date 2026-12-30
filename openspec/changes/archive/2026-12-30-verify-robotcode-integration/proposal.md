@@ -1,6 +1,6 @@
 # Proposal — RobotCode betrouwbaar herkennen en testen
 
-[Roadmap](../../../roadmap.md) · 02 · Voorwaarde voor MVP
+[Roadmap](../../../../roadmap.md) · 02 · Voorwaarde voor MVP
 
 ## Why
 
