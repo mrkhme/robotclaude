@@ -1,6 +1,6 @@
 # Proposal — Lokale ontwikkelomgeving en controleerbare installatie
 
-[Roadmap](../../../roadmap.md) · 01 · Voorwaarde voor MVP
+[Roadmap](../../../../roadmap.md) · 01 · Voorwaarde voor MVP
 
 ## Why
 
