@@ -1,6 +1,6 @@
 # Proposal — Gedeelde catalogus voor resources en libraries
 
-[Roadmap](../../../roadmap.md) · 03 · MVP
+[Roadmap](../../../../roadmap.md) · 03 · MVP
 
 ## Why
 
