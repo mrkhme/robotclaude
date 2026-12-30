@@ -2,12 +2,6 @@
 .env.*
 
 /node_modules/
-/.codex/.ponytail/
-/.agents/skills/.openspec-target
-/.agents/skills/openspec/
-/.agents/skills/openspec-*/
-/.agents/skills/ponytail/
-/.agents/skills/ponytail-*/
 
 /.work/
 /.tools/

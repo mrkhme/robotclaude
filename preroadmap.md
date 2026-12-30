@@ -1,0 +1,7 @@
+- Imports moeten ook weer verwijderd worden wanneer er in dat specifieke resource of robot files geen keywords meer gebruikt wordt uit die ene import (resource of library)
+- De sneltoets om de Quick Fix menu opties te tonen moet wijzigbaar zijn. Bij mij werkt bijv. ctrl+b anders.
+- Het zou misschien mooi zijn om ook keywords te identificeren van veel gebruikte robotframework libraries (bijv. browser of mq ) te kunnen opvragen. Het zou nog mooier zijn als de extensie dan automatisch de pyproject aanpast en je uv installatie update. Maar dat is misschien een nieuwe change. Of dat je dat kunt selecteren welke libs je wilt importen. Een soort connectie met PyPi ofzo.
+- Het zou ook mooi zijn als je via een sneltoetsen de gebruikelijk imperatief kunt selecteren. Wij hebben namelijk een conventie dat elk keyword met een imperatief moet beginnen, bijv. Open, Verifieer, Sluit, Start, Draai, etc. Dat je zo'n lijstje krijgt met te configureren imperatieven.
+- En misschien een controle inbouwen op keywords die niet voldoen aan het vorige punt. Dat daar één of ander kringeltje onder te zien is. 
+- Tegenwoordig ondersteunt Robot Framework ook Mark down files. Het zou handig zijn als Robot files geconverteerd kunnen worden naar mark down files (dus van *.robot naar *.robot.md en vice versa). Al dan niet met behoud van MD tekst als die er is.
+- 
