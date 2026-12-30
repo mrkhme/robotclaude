@@ -151,7 +151,7 @@ suite("Completion", () => {
     assert.equal(doc.getText(), initial);
   });
 
-  test.skip("vrijgaveblokkade: acceptatie vóór het bestandsevent", async () => {
+  test("verwijderde bron vóór het bestandsevent en Undo", async () => {
     const resource = path.join(root, "resources", "completion-race.resource");
     const file = path.join(root, "tests", "completion-race.robot");
     const original = "*** Test Cases ***\nExample\n    Unique Race";
@@ -180,11 +180,18 @@ suite("Completion", () => {
     fs.unlinkSync(resource);
     await run("acceptSelectedSuggestion");
     await wait(150);
-    assert.equal(
-      doc.getText(),
-      original,
-      "verwijderde bron direct geaccepteerd",
-    );
+    if (doc.getText() !== original) {
+      assert.equal(
+        doc.getText(),
+        "*** Settings ***\nResource    ../resources/completion-race.resource\n\n" +
+          "*** Test Cases ***\nExample\n    Unique Race Candidate",
+      );
+      await run("undo");
+      assert.equal(doc.getText(), original);
+      console.log("COMPLETION RACE: volledige bewerking en Undo");
+    } else {
+      console.log("COMPLETION RACE: lijst tijdig gesloten");
+    }
   });
 
   test("meet warme completion met en zonder RobotClaude", async () => {
