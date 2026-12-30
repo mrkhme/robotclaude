@@ -2,10 +2,10 @@
 
 ## 1. Context
 
-- [ ] 1.1 Controleer het acceptatiebewijs uit 02 en de pure importplanner uit 04 met een fixture waarin twee edits nodig zijn.
-- [ ] 1.2 Test de prefixrange voor tests, tasks en user keywords, inclusief enkele spaties, toekenning en volgende argumenten.
-- [ ] 1.3 Test onderdrukking in Settings, opmerkingen, pipe-rijen, templates, lege cellen, argumenten en onzekere cursorposities.
-- [ ] 1.4 Documenteer ondersteunde cursorposities met een uitvoerbaar voorbeeld en controleer het met Ctrl+Space.
+- [x] 1.1 Controleer het acceptatiebewijs uit 02 en de pure importplanner uit 04 met een fixture waarin twee edits nodig zijn.
+- [x] 1.2 Test de prefixrange voor tests, tasks en user keywords, inclusief enkele spaties, toekenning en volgende argumenten.
+- [x] 1.3 Test onderdrukking in Settings, opmerkingen, pipe-rijen, templates, lege cellen, argumenten en onzekere cursorposities.
+- [x] 1.4 Documenteer ondersteunde cursorposities met een uitvoerbaar voorbeeld en controleer het met Ctrl+Space.
 
 ## 2. Suggesties
 
@@ -16,8 +16,8 @@
 
 ## 3. Gecombineerde acceptatie
 
-- [ ] 3.1 Combineer prefixvervanging met een niet-overlappende Settings-invoeging. Test beide brontypen met en zonder Settings.
-- [ ] 3.2 Controleer in de werkelijke editor dat Escape niets invoegt en één Undo na acceptatie de gehele oorspronkelijke tekst terugzet.
+- [x] 3.1 Combineer prefixvervanging met een niet-overlappende Settings-invoeging. Test beide brontypen met en zonder Settings.
+- [x] 3.2 Controleer in de werkelijke editor dat Escape niets invoegt en één Undo na acceptatie de gehele oorspronkelijke tekst terugzet.
 - [ ] 3.3 Wijzig doel en bron tussen weergave en acceptatie. Blokkeer vrijgave als een verouderde of halve bewerking mogelijk blijkt en documenteer de uitkomst.
 - [ ] 3.4 Beschrijf beide MVP-routes in README met beperkingen. Controleer de voorbeelden met automatische suggesties én Ctrl+Space.
 
@@ -31,3 +31,5 @@
 - [ ] 5.1 Schrijf docs/user/autocomplete.md en docs/user/faq.md. Controleer selecteren, annuleren en één Undo. Verifieer dat de FAQ bij ontbrekende suggesties naar de juiste instelling of beperking verwijst.
 - [ ] 5.2 Voeg de editorproef aan docs/developer/testing.md en de MVP-matrix aan docs/developer/releasing.md toe. Laat alle vier combinaties terugkomen in het releaseverslag.
 - [ ] 5.3 Controleer README.md, beide startpagina’s, CHANGELOG.md onder Unreleased en relevante ADR’s. Volg alle gewijzigde links en noteer bewijs of gemotiveerde uitzonderingen bij de taken.
+
+Pakket 0.5.0 geïnstalleerd in RobotClaude-Test/0.5.0 buiten de repo. Zes hosttests voor status en Quick Fix en vier completiontests geslaagd, inclusief tekst, herstel, dry-run en Undo. Volgende stap aanvullende lijstinvalidatie en tijdmeting.

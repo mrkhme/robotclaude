@@ -8,7 +8,7 @@ const code = path.resolve(
   "../../Code.exe",
 );
 const python = path.resolve(".venv/Scripts/python.exe");
-const base = path.resolve(
+const base = process.env.RC_PROFILE || path.resolve(
   ".vscode-test",
   process.env.PACKAGED ? "package" : "dev",
 );

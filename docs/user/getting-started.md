@@ -1,8 +1,19 @@
-# Eerste stappen
-Het [testpakket](installation.md) toont de extensiestatus. Volgens de [roadmap](../../roadmap.md) kun je straks een geplakte aanroep herstellen via Ctrl+. of tijdens het typen met Ctrl+Space een keyword en de bijbehorende import kiezen. Beide routes vragen om een bronkeuze.
+# RobotClaude testen op Windows
 
-Zie [problemen oplossen](troubleshooting.md).
+Dubbelklik in de bewaarde testmap op Start.cmd. Dit start een eigen VS Code-profiel met RobotCode 2.9.0 en opent demo/tests/demo.robot. Voor een nieuwe installatie volg je [installatie](installation.md) en [configuratie](configuration.md).
 
-[Configureer Collections](configuration.md) voor het voorbeeld.
+Controleer via Ctrl+Shift+P → RobotClaude: Status dat beide extensies geladen zijn. Wacht op de RobotCode-analyse. Het profiel gebruikt de interpreter uit de projectmap, .venv/Scripts/python.exe (Python 3.13.17, Robot Framework 7.5.1). Onder demo/.vscode/settings.json staat al `"robotclaude.libraries": [{"name":"Collections","libdoc":"Collections.json"}]`.
 
-[Herstel een geplakte aanroep](auto-import.md).
+1. Plak onder Create List een regel met vier spaties en `Log In As Customer`. Zet de cursor op de onderstreepte naam en druk Ctrl+. Kies **Import Resource · ../resources/auth.resource**. De aanroep blijft staan en de onderstreping verdwijnt. Bovenaan verwacht je
+
+   ```robotframework
+   *** Settings ***
+   Resource    ../resources/session.resource
+   Resource    ../resources/auth.resource
+   ```
+
+2. Druk één keer Ctrl+Z. Alleen de nieuwe import verdwijnt. Kort de aanroep in tot `Log In As`. Zet de cursor direct achter As, druk Ctrl+Space en kies **Log In As Customer** met het pad naar auth.resource. Naam en import verschijnen samen. Ctrl+Z herstelt de korte naam én Settings.
+3. Vervang de regel door `    Append To List    ${items}    ok`. Kies via Ctrl+. **Import Library · Collections**. Verwacht `Library    Collections` onder de bestaande Resource-regel. Gebruik Ctrl+Z en verwijder alleen het stukje ` List`. Druk direct achter To op Ctrl+Space en kies Append To List uit Collections. De argumenten blijven staan.
+4. Sluit zonder opslaan om opnieuw te beginnen. Escape sluit een lijst zonder import.
+
+Zie [Quick Fix](auto-import.md), [aanvullen](autocomplete.md), [FAQ](faq.md) en [problemen oplossen](troubleshooting.md).

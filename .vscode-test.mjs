@@ -4,9 +4,11 @@ import path from "node:path";
 const workspace = fs.mkdtempSync(path.join(host.base, "run-"));
 fs.cpSync("examples/demo", workspace, { recursive: true });
 export default {
-  files: process.env.NO_RC
-    ? "test/host/status.cjs"
-    : "test/host/{status,probe,matrix,catalog,fixes}.cjs",
+  files: process.env.MATRIX
+    ? "test/host/{status,fixes,matrix}.cjs"
+    : process.env.NO_RC
+      ? "test/host/status.cjs"
+      : "test/host/{status,probe,matrix,catalog,fixes}.cjs",
   useInstallation: { fromPath: host.code },
   workspaceFolder: workspace,
   launchArgs: [

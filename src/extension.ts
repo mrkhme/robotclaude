@@ -1,10 +1,13 @@
+import { registerCompletion } from "./completion";
 import { registerFixes } from "./fixes";
 import { workspaceIndex } from "./workspace";
 import * as v from "vscode";
 import { status } from "./status";
 
 export function activate(context: v.ExtensionContext) {
-  registerFixes(context, workspaceIndex(context));
+  const lookup = workspaceIndex(context);
+  registerFixes(context, lookup);
+  registerCompletion(context, lookup);
   let observed = false;
   function refresh() {
     observed = v.languages
