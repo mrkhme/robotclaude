@@ -53,7 +53,40 @@
       {
         "command": "robotclaude.status",
         "title": "RobotClaude: Status"
+      },
+      {
+        "command": "robotclaude.catalog",
+        "title": "RobotClaude: Catalogus"
       }
-    ]
-  }
+    ],
+    "configuration": {
+      "title": "RobotClaude",
+      "properties": {
+        "robotclaude.libraries": {
+          "type": "array",
+          "scope": "resource",
+          "default": [],
+          "description": "Lokale Libdoc-bestanden per module.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "libdoc"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "libdoc": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "activationEvents": [
+    "onLanguage:robotframework"
+  ]
 }

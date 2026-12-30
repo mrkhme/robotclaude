@@ -6,3 +6,5 @@ Lokale hulp bij Robot Framework-imports naast RobotCode in VS Code Desktop. In o
 - [Roadmap](roadmap.md) en [wijzigingen](CHANGELOG.md)
 
 RobotClaude: Status meldt ontbrekende, inactieve, onbeproefde of waargenomen RobotCode-analyse.
+
+RobotClaude: Catalogus toont lokale resources, ingestelde libraries en uitsluitingsredenen.

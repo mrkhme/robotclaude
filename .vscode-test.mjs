@@ -6,7 +6,7 @@ fs.cpSync("examples/demo", workspace, { recursive: true });
 export default {
   files: process.env.NO_RC
     ? "test/host/status.cjs"
-    : "test/host/{status,probe,matrix}.cjs",
+    : "test/host/{status,probe,matrix,catalog}.cjs",
   useInstallation: { fromPath: host.code },
   workspaceFolder: workspace,
   launchArgs: [
