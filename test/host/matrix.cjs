@@ -151,6 +151,42 @@ suite("Completion", () => {
     assert.equal(doc.getText(), initial);
   });
 
+  test.skip("vrijgaveblokkade: acceptatie vóór het bestandsevent", async () => {
+    const resource = path.join(root, "resources", "completion-race.resource");
+    const file = path.join(root, "tests", "completion-race.robot");
+    const original = "*** Test Cases ***\nExample\n    Unique Race";
+    fs.writeFileSync(
+      resource,
+      "*** Keywords ***\nUnique Race Candidate\n    No Operation\n",
+      { flag: "wx" },
+    );
+    fs.writeFileSync(file, original, { flag: "wx" });
+    const doc = await v.workspace.openTextDocument(file);
+    const ed = await v.window.showTextDocument(doc);
+    const pos = doc.lineAt(2).range.end;
+    ed.selection = new v.Selection(pos, pos);
+    await waitFor(async () => {
+      const list = await run(
+        "vscode.executeCompletionItemProvider",
+        doc.uri,
+        pos,
+      );
+      return list.items.some(
+        (item) => item.label.label === "Unique Race Candidate",
+      );
+    });
+    await run("editor.action.triggerSuggest");
+    await wait(800);
+    fs.unlinkSync(resource);
+    await run("acceptSelectedSuggestion");
+    await wait(150);
+    assert.equal(
+      doc.getText(),
+      original,
+      "verwijderde bron direct geaccepteerd",
+    );
+  });
+
   test("meet warme completion met en zonder RobotClaude", async () => {
     const file = path.join(root, "tests", "completion-timing.robot");
     fs.writeFileSync(file, "*** Test Cases ***\nExample\n    Log", {
