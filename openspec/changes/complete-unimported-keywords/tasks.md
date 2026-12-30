@@ -9,8 +9,8 @@
 
 ## 2. Suggesties
 
-- [ ] 2.1 Registreer de aanvullende provider en test met een vertraagde diagnose dat de prefix al resultaten oplevert.
-- [ ] 2.2 Toon de bron bij elk label en controleer twee gelijke namen, reeds zichtbare bronnen en behoud van standaard RobotCode-completions.
+- [x] 2.1 Registreer de aanvullende provider en test met een vertraagde diagnose dat de prefix al resultaten oplevert.
+- [x] 2.2 Toon de bron bij elk label en controleer twee gelijke namen, reeds zichtbare bronnen en behoud van standaard RobotCode-completions.
 - [ ] 2.3 Verwerk annulering en generatieveranderingen. Test snelle toetsaanslagen en het verwijderen van een bron bij een geopende lijst.
 - [ ] 2.4 Vergelijk de warme p95 met de meting uit 03 en rapporteer het verschil met en zonder RobotClaude.
 
@@ -33,3 +33,5 @@
 - [ ] 5.3 Controleer README.md, beide startpagina’s, CHANGELOG.md onder Unreleased en relevante ADR’s. Volg alle gewijzigde links en noteer bewijs of gemotiveerde uitzonderingen bij de taken.
 
 Pakket 0.5.0 geïnstalleerd in RobotClaude-Test/0.5.0 buiten de repo. Zes hosttests voor status en Quick Fix en vier completiontests geslaagd, inclusief tekst, herstel, dry-run en Undo. Volgende stap aanvullende lijstinvalidatie en tijdmeting.
+
+2026-12-30: `$env:MATRIX='1'; npm run test:integration` met VS Code 1.151.1 en RobotCode 2.9.0: 12 geslaagd. De echte editor gaf `Log In As Customer` vóór een ontbrekend-keyworddiagnose, naast RobotCode-suggestie `Log`. Twee `Reset Account`-bronnen hadden afzonderlijke labels; na import van één bron verdwenen beide importsuggesties omdat de naam zichtbaar is.

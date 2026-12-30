@@ -18,6 +18,78 @@ suite("Completion", () => {
       v.ConfigurationTarget.Workspace,
     ),
   );
+  test("suggesties vóór diagnose en naast RobotCode", async () => {
+    const file = path.join(root, "tests", "complete-early.robot");
+    const initial = "*** Test Cases ***\nExample\n    ";
+    fs.writeFileSync(file, initial, { flag: "wx" });
+    const doc = await v.workspace.openTextDocument(file);
+    const ed = await v.window.showTextDocument(doc);
+    const pos = doc.lineAt(2).range.end;
+    ed.selection = new v.Selection(pos, pos);
+    await waitFor(async () => {
+      const list = await run(
+        "vscode.executeCompletionItemProvider",
+        doc.uri,
+        pos,
+      );
+      return list && !missing(doc);
+    });
+    await run("type", { text: "Log" });
+    const end = doc.lineAt(2).range.end;
+    const list = await run(
+      "vscode.executeCompletionItemProvider",
+      doc.uri,
+      end,
+    );
+    assert.ok(!missing(doc), "RobotCode gaf al een ontbrekend-keyworddiagnose");
+    assert.ok(
+      list.items.some(
+        (i) =>
+          i.label.label === "Log In As Customer" &&
+          i.label.description === "Resource · ../resources/auth.resource",
+      ),
+    );
+    assert.ok(
+      list.items.some((i) => (i.label.label ?? i.label) === "Log"),
+      "Standaardsuggestie Log van RobotCode ontbreekt",
+    );
+  });
+
+  test("gelijke namen tonen bronnen en verbergen zichtbare import", async () => {
+    const file = path.join(root, "tests", "complete-duplicate.robot");
+    fs.writeFileSync(file, "*** Test Cases ***\nExample\n    Reset", {
+      flag: "wx",
+    });
+    const doc = await v.workspace.openTextDocument(file);
+    const ed = await v.window.showTextDocument(doc);
+    const labels = async () => {
+      const pos = doc.lineAt(doc.lineCount - 1).range.end;
+      const list = await run(
+        "vscode.executeCompletionItemProvider",
+        doc.uri,
+        pos,
+      );
+      return list.items
+        .filter((i) => i.label.label === "Reset Account" && i.label.description)
+        .map((i) => i.label.description)
+        .filter((s) => s.startsWith("Resource · "))
+        .sort();
+    };
+    await waitFor(async () => (await labels()).length === 2);
+    assert.deepEqual(await labels(), [
+      "Resource · ../resources/admin.resource",
+      "Resource · ../resources/auth.resource",
+    ]);
+    await ed.edit((b) =>
+      b.insert(
+        new v.Position(0, 0),
+        "*** Settings ***\nResource    ../resources/auth.resource\n\n",
+      ),
+    );
+    await waitFor(async () => (await labels()).length === 0);
+    assert.deepEqual(await labels(), []);
+  });
+
   for (const lib of [false, true])
     for (const settings of [true, false]) {
       const file = "complete-" + lib + "-" + settings + ".robot";
