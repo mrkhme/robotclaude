@@ -4,6 +4,15 @@ const v = require("vscode"),
   path = require("node:path");
 const run = v.commands.executeCommand,
   wait = (ms) => new Promise((r) => setTimeout(r, ms));
+async function accept() {
+  assert.ok(v.window.state.focused, "Testvenster mist focus vóór acceptatie");
+  await run("acceptSelectedSuggestion");
+  await wait(150);
+  assert.ok(
+    v.window.state.focused,
+    "Testvenster verloor focus tijdens acceptatie",
+  );
+}
 const root = v.workspace.workspaceFolders[0].uri.fsPath;
 const { dryRun, missing, waitFor } = require("./fixes.cjs");
 suite("Completion", () => {
@@ -103,10 +112,12 @@ suite("Completion", () => {
             item.label.description === "Resource · ../resources/auth.resource",
         );
       });
+      assert.ok(v.window.state.focused, "Testvenster mist focus vóór typen");
       await run("type", { text: "s" });
       await wait(1500);
-      await run("acceptSelectedSuggestion");
-      await wait(150);
+      const focused = v.window.state.focused;
+      await accept();
+      console.log("AUTO FOCUS", focused, v.window.state.focused);
       if (doc.getText() === start + "s") {
         const end = doc.lineAt(2).range.end;
         const list = await run(
@@ -220,8 +231,7 @@ suite("Completion", () => {
     await waitFor(async () => (await candidates()).length === 1);
     await run("editor.action.triggerSuggest");
     await wait(800);
-    await run("acceptSelectedSuggestion");
-    await wait(150);
+    await accept();
     assert.match(
       doc.getText(),
       /Resource    \.\.\/resources\/completion-stale\.resource/,
@@ -233,9 +243,23 @@ suite("Completion", () => {
     await wait(800);
     await ed.edit((b) => b.insert(new v.Position(0, 0), "# gewijzigd\n"));
     const changed = doc.getText();
-    await run("acceptSelectedSuggestion");
-    await wait(150);
+    await accept();
     assert.equal(doc.getText(), changed);
+    await run("undo");
+    assert.equal(doc.getText(), initial);
+
+    ed.selection = new v.Selection(end(), end());
+    await run("editor.action.triggerSuggest");
+    await wait(800);
+    await ed.edit((b) =>
+      b.insert(
+        new v.Position(0, 0),
+        "*** Settings ***\nResource    ../resources/completion-stale.resource\n\n",
+      ),
+    );
+    const imported = doc.getText();
+    await accept();
+    assert.equal(doc.getText(), imported);
     await run("undo");
     assert.equal(doc.getText(), initial);
 
@@ -244,8 +268,48 @@ suite("Completion", () => {
     await wait(800);
     fs.unlinkSync(resource);
     await waitFor(async () => (await candidates()).length === 0);
-    await run("acceptSelectedSuggestion");
-    await wait(150);
+    await accept();
+    assert.equal(doc.getText(), initial);
+  });
+
+  test("onopgeslagen bronwijziging sluit een geopende suggestielijst", async () => {
+    const resource = path.join(
+      root,
+      "resources",
+      "completion-unsaved.resource",
+    );
+    const file = path.join(root, "tests", "completion-unsaved.robot");
+    const initial = "*** Test Cases ***\nExample\n    Unique Unsaved";
+    fs.writeFileSync(
+      resource,
+      "*** Keywords ***\nUnique Unsaved Candidate\n    No Operation\n",
+      { flag: "wx" },
+    );
+    fs.writeFileSync(file, initial, { flag: "wx" });
+    const doc = await v.workspace.openTextDocument(file);
+    const ed = await v.window.showTextDocument(doc);
+    const pos = doc.lineAt(2).range.end;
+    ed.selection = new v.Selection(pos, pos);
+    const candidates = async () => {
+      const list = await run(
+        "vscode.executeCompletionItemProvider",
+        doc.uri,
+        pos,
+      );
+      return list.items.filter(
+        (item) => item.label.label === "Unique Unsaved Candidate",
+      );
+    };
+    await waitFor(async () => (await candidates()).length === 1);
+    await run("editor.action.triggerSuggest");
+    await wait(800);
+    const source = await v.workspace.openTextDocument(resource);
+    const edit = new v.WorkspaceEdit();
+    edit.replace(source.uri, source.lineAt(1).range, "Renamed Candidate");
+    assert.ok(await v.workspace.applyEdit(edit));
+    assert.ok(source.isDirty);
+    await waitFor(async () => (await candidates()).length === 0);
+    await accept();
     assert.equal(doc.getText(), initial);
   });
 
@@ -276,8 +340,7 @@ suite("Completion", () => {
     await run("editor.action.triggerSuggest");
     await wait(800);
     fs.unlinkSync(resource);
-    await run("acceptSelectedSuggestion");
-    await wait(150);
+    await accept();
     if (doc.getText() !== original) {
       assert.equal(
         doc.getText(),
@@ -388,8 +451,7 @@ suite("Completion", () => {
         assert.equal(doc.getText(), original);
         await run("editor.action.triggerSuggest");
         await wait(800);
-        await run("acceptSelectedSuggestion");
-        await wait(150);
+        await accept();
         const row = source.replace(" · ", "    ");
         const expected =
           (settings ? head.trimEnd() : "*** Settings ***") +

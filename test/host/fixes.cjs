@@ -171,6 +171,7 @@ suite("Quick Fix", () => {
         active: v.window.activeTextEditor?.document.uri.toString(),
         target: doc.uri.toString(),
       };
+      assert.ok(before.focused, "Testvenster mist focus vóór Quick Fix-Undo");
       const changes = [];
       const subscription = v.workspace.onDidChangeTextDocument((event) => {
         if (event.document === doc)
@@ -181,6 +182,7 @@ suite("Quick Fix", () => {
           });
       });
       await run("undo");
+      console.log("UNDO FOCUS", file, before.focused, v.window.state.focused);
       if (doc.getText() !== original) {
         await new Promise((resolve) => setTimeout(resolve, 1000));
         console.log(
@@ -200,6 +202,10 @@ suite("Quick Fix", () => {
         assert.fail("Eerste Undo niet direct zichtbaar");
       }
       subscription.dispose();
+      assert.ok(
+        v.window.state.focused,
+        "Testvenster verloor focus tijdens Undo",
+      );
       assert.equal(doc.getText(), original);
       await waitFor(() => missing(doc));
     });

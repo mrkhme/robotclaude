@@ -1,5 +1,7 @@
 # RobotClaude testen op Windows
 
+De huidige testversie is een proefversie, geen MVP-vrijgave. De automatische suggestielijst verschijnt soms niet; gebruik voorlopig Ctrl+Space.
+
 Dubbelklik in de bewaarde testmap op Start.cmd. Dit start een eigen VS Code-profiel met RobotCode 2.9.0 en opent demo/tests/demo.robot. Voor een nieuwe installatie volg je [installatie](installation.md) en [configuratie](configuration.md).
 
 Controleer via Ctrl+Shift+P → RobotClaude: Status dat beide extensies geladen zijn. Wacht op de RobotCode-analyse. Het profiel gebruikt de interpreter uit de projectmap, .venv/Scripts/python.exe (Python 3.13.17, Robot Framework 7.5.1). Onder demo/.vscode/settings.json staat al `"robotclaude.libraries": [{"name":"Collections","libdoc":"Collections.json"}]`.

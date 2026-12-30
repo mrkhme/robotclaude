@@ -19,7 +19,7 @@
 - [x] 3.1 Combineer prefixvervanging met een niet-overlappende Settings-invoeging. Test beide brontypen met en zonder Settings.
 - [x] 3.2 Controleer in de werkelijke editor dat Escape niets invoegt en één Undo na acceptatie de gehele oorspronkelijke tekst terugzet.
 - [ ] 3.3 Wijzig doel en bron tussen weergave en acceptatie. Controleer het sluiten van de lijst na verwerking en één Undo bij de aanvaarde race met een verwijderde resource. Blokkeer vrijgave bij andere verouderde contexten of gedeeltelijke bewerkingen en documenteer de uitkomst.
-- [x] 3.4 Beschrijf beide MVP-routes in README met beperkingen. Controleer de voorbeelden met automatische suggesties én Ctrl+Space.
+- [ ] 3.4 Beschrijf beide MVP-routes in README met beperkingen. Controleer de voorbeelden met automatische suggesties én Ctrl+Space.
 
 ## 4. MVP-vrijgave
 
@@ -57,3 +57,13 @@ Een nieuwe Quick Fix-fout trad op zonder vensterfocus; de doel-editor was actief
 Na verzoek om het testvenster op de voorgrond te houden slaagde de aangepaste run met 16 tests, inclusief vier Quick Fix-Undo-controles en het README-voorbeeld via automatische aanvulling. De eerdere focusfout is daarmee niet bewezen opgelost; taak 3.3 blijft open tot voldoende bewijs voor vrijgave.
 
 De ontwikkelstartpagina en ADR 002 zijn bijgewerkt; README, CHANGELOG, gebruikersstartpagina en ADR 001 zijn gecontroleerd. De gewijzigde lokale bestandslinks bestaan en de gebruikte ankers zijn gecontroleerd. Taak 5.3 blijft open voor een eindcontrole na de nog ontbrekende releasewijzigingen. Hervat met focusregistratie óók bij geslaagde Undo-proeven en onderscheid daarmee omgevingsfouten van productgedrag; rond vervolgens de volledige MVP-matrix en pakketproef af. Taak 5.2 wacht nog op het daadwerkelijke releaseverslag.
+
+Een latere automatische-suggestieproef mislukte ondanks vensterfocus vóór en na acceptatie, ingeschakelde editorinstellingen en een beschikbare kandidaat; visuele inspectie bevestigde dat de lijst niet werd getoond. Taak 3.4 staat daarom opnieuw open. Een experimentele verwijdering van het sluiten bij doelwijzigingen slaagde eenmaal gericht en eenmaal met 16 hosttests, maar is onvoldoende bewijs voor veilige verwerking van verouderde invoegcontexten. Onderzoek dit vóór vrijgave.
+
+De oorspronkelijke invalidatie is behouden. Extra hostproeven voor een toegevoegde doelimport en een onopgeslagen bronwijziging slaagden; de bronproef faalde aantoonbaar toen de betrokken invalidatie tijdelijk werd uitgezet. `npm run verify` slaagde met 147 unittests en 19 hosttests, maar de volgende matrixrun faalde opnieuw op automatische aanvulling ondanks focus (16/17 geslaagd). Acht latere runs met tijdelijke providerlogging slaagden; dit bewijst geen oplossing.
+
+Een proef-VSIX is gebouwd, geïnspecteerd en in een nieuw geïsoleerd profiel geïnstalleerd. De pakketmatrix had 13 geslaagde tests en vier focusfouten; resultaten zonder blijvende focus zijn niet voldoende voor vrijgave. Exacte pakketgegevens en beperkingen staan in het [meetbewijs](../../../docs/research/robotcode-compatibility.md#aanvaard-risico-verwijderde-bron). Hervat met focusvaste pakketproeven en onderzoek de incidenteel ontbrekende automatische lijst; houd 3.3, 3.4 en de vrijgave open.
+
+De gebruiker kiest voorlopig Ctrl+Space en een proefversie, geen MVP. De gerichte pakketproef voor alle vier combinaties van bron en bestaande of nieuwe Settings slaagde met focuscontrole, RobotCode-heranalyse, dry-run en Undo. Dezelfde VSIX en een geïsoleerd profiel met demo zijn buiten Git bewaard. De volledige pakketmatrix en automatische suggesties blijven open.
+
+Een latere herhaling van tien gerichte pakketproeven strandde op ontbrekende vensterfocus; er is daardoor geen nieuwe conclusie over de werking. Herhaal deze proeven met blijvende focus.
