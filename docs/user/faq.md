@@ -9,7 +9,7 @@ Gebruik **Ctrl+.** bij een [onderstreepte volledige aanroep](auto-import.md). Ge
 - Controleer de [status van RobotCode](troubleshooting.md) en open een lokaal `.robot`- of `.resource`-bestand binnen de projectmap.
 - Typ in een ingesprongen aanroep onder een test, task of eigen keyword. Zet de cursor aan het einde van de gedeeltelijke naam. Eén spatie hoort bij de naam, twee of meer beginnen de volgende cel. Een eenvoudige toekenning zoals `${result}=    ` mag ervoor staan.
 - In een argument, commentaar, lege cel, declaratie of Settings verschijnt geen importkeuze. Templates, tabs, pipe-syntax en dynamische namen vallen buiten deze versie.
-- Controleer of `robotclaude.completion.enabled` aan staat. Gebruik **Ctrl+Space** als VS Code de lijst niet automatisch toont.
+- Controleer of `robotclaude.completion.enabled` aan staat. Gebruik **Ctrl+Space** als VS Code de lijst niet automatisch toont en controleer de VS Code-instelling `editor.quickSuggestions`.
 - Open via **Ctrl+Shift+P** het commando **RobotClaude: Catalogus**. Controleer [de libraryinstelling en het JSON-pad](configuration.md). Een onoplosbare import kan de keuze blokkeren. Als het keyword al bereikbaar is, ook via een andere resource, kan RobotCode het zelf aanvullen.
 
 ## Waarom staat dezelfde naam er twee keer?
@@ -19,3 +19,7 @@ Bij `Reset Account` leveren zowel `admin.resource` als `auth.resource` een imple
 ## Kan ik alleen de Quick Fix gebruiken?
 
 Ja. Zet `robotclaude.completion.enabled` in de werkruimte op `false`. De Quick Fix en de eigen suggesties van RobotCode blijven beschikbaar. Zet de instelling weer op `true` om importsuggesties te herstellen.
+
+## Wat gebeurt er als ik annuleer?
+
+Escape sluit de lijst zonder import. Na acceptatie herstelt één Ctrl+Z de naam en Settings samen. Bij een direct daarvoor verwijderde resource kan nog een import naar het ontbrekende bestand ontstaan; controleer de import en draai de bewerking zo nodig terug.

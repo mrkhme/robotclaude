@@ -17,6 +17,8 @@ Resource    ../resources/auth.resource
 
 Druk één keer op **Ctrl+Z**. De tweede import verdwijnt en de regel eindigt weer op `Log In As`. Verwijder die regel voor de volgende oefening.
 
+Wordt een resource direct vóór het kiezen verwijderd, dan kan de editor nog een import naar dat ontbrekende bestand invoegen voordat hij het bestandsevent verwerkt. Controleer de import en gebruik zo nodig Ctrl+Z.
+
 ## Een library kiezen
 
 [Configureer Collections](configuration.md). Typ onder `Create List` de volgende regel.
@@ -31,4 +33,4 @@ Zet de cursor direct achter `To`, vóór de vier spaties. Druk op **Ctrl+Space**
     Append To List    ${items}    ok
 ```
 
-Met **Ctrl+Z** herstel je de afgekorte naam en de oorspronkelijke Settings tegelijk. Verwijder de oefenregel. Zie de [veelgestelde vragen](faq.md) als de bron ontbreekt.
+Met **Ctrl+Z** herstel je de afgekorte naam en de oorspronkelijke Settings tegelijk. De library moet ook beschikbaar zijn in de interpreter van het project. Verwijder de oefenregel. Zie de [veelgestelde vragen](faq.md) als de bron ontbreekt.

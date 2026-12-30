@@ -19,7 +19,7 @@
 - [x] 3.1 Combineer prefixvervanging met een niet-overlappende Settings-invoeging. Test beide brontypen met en zonder Settings.
 - [x] 3.2 Controleer in de werkelijke editor dat Escape niets invoegt en één Undo na acceptatie de gehele oorspronkelijke tekst terugzet.
 - [ ] 3.3 Wijzig doel en bron tussen weergave en acceptatie. Controleer het sluiten van de lijst na verwerking en één Undo bij de aanvaarde race met een verwijderde resource. Blokkeer vrijgave bij andere verouderde contexten of gedeeltelijke bewerkingen en documenteer de uitkomst.
-- [ ] 3.4 Beschrijf beide MVP-routes in README met beperkingen. Controleer de voorbeelden met automatische suggesties én Ctrl+Space.
+- [x] 3.4 Beschrijf beide MVP-routes in README met beperkingen. Controleer de voorbeelden met automatische suggesties én Ctrl+Space.
 
 ## 4. MVP-vrijgave
 
@@ -28,7 +28,7 @@
 
 ## 5. Documentatie en oplevering
 
-- [ ] 5.1 Schrijf docs/user/autocomplete.md en docs/user/faq.md. Controleer selecteren, annuleren en één Undo. Verifieer dat de FAQ bij ontbrekende suggesties naar de juiste instelling of beperking verwijst.
+- [x] 5.1 Schrijf docs/user/autocomplete.md en docs/user/faq.md. Controleer selecteren, annuleren en één Undo. Verifieer dat de FAQ bij ontbrekende suggesties naar de juiste instelling of beperking verwijst.
 - [ ] 5.2 Voeg de editorproef aan docs/developer/testing.md en de MVP-matrix aan docs/developer/releasing.md toe. Laat alle vier combinaties terugkomen in het releaseverslag.
 - [ ] 5.3 Controleer README.md, beide startpagina’s, CHANGELOG.md onder Unreleased en relevante ADR’s. Volg alle gewijzigde links en noteer bewijs of gemotiveerde uitzonderingen bij de taken.
 
@@ -45,3 +45,13 @@ Pakket 0.5.0 geïnstalleerd in RobotClaude-Test/0.5.0 buiten de repo. Zes hostte
 2026-12-30: de raceproef is ingeschakeld en controleert exacte volledige tekst en één Undo, of een tijdig gesloten lijst zonder wijziging. In drie runs van `$env:MATRIX='1'; npm run test:integration` slaagden alle 15 tests; telkens trad de volledige bewerking op en herstelde Undo de oorspronkelijke tekst. Ook alle Quick Fix-Undo-controles slaagden driemaal. De eerdere fouten betroffen `fix-duplicate.robot` en `fix-child.resource`, waarbij de import na Undo bleef staan. Hun oorzaak is onbekend; onderzoek dit vóór vrijgave. Volgende stap: onderzoek de eerdere Undo-fouten en sluit 3.3 pas af met voldoende bewijs; werk daarna 3.4 en de MVP-matrix af.
 
 Aanvullende herhaling: `fix-login.robot` faalde eveneens doordat de import na Undo bleef staan (14 geslaagd, één gefaald). Vijf daaropvolgende runs met tijdelijke focusdiagnostiek slaagden alle 15 tests en gaven daardoor geen oorzaak. De diagnostiek is niet behouden. Hervat met gerichte registratie van actieve editor, vensterfocus en documentversie bij een volgende mislukking; onderscheid testaansturing van productgedrag vóór vrijgave.
+
+2026-12-30: acht herhaalde hostruns met Undo-diagnostiek slaagden; de oorzaak van de eerdere fout blijft onbekend. Een aanvullende run met automatische suggesties na typen slaagde met 16 tests. De gebruikershandleiding en FAQ beschrijven bronkeuze, annuleren, Undo, instellingen en het aanvaarde risico; de completion-hosttests controleren selectie, annuleren en Undo.
+
+2026-12-30: de README beschrijft beide routes en de beperkingen. De hosttest accepteerde het README-voorbeeld `Log In As` automatisch na typen, zonder handmatig openen van de lijst; de bestaande hosttest controleert hetzelfde voorbeeld met Ctrl+Space. Een eerdere herhaling miste incidenteel de kandidaat bij de eerste opvraag. De test vraagt nu opnieuw zolang geen diagnose is ontvangen en vereist nog steeds beide providers vóór de diagnose.
+
+Bij een herhaling bleef de tekst na automatisch typen en `acceptSelectedSuggestion` ongewijzigd, terwijl dezelfde proef eerder slaagde. Een experiment zonder het expliciete sluiten na doelwijziging vertoonde hetzelfde; die productwijziging is teruggedraaid.
+
+Een nieuwe Quick Fix-fout trad op zonder vensterfocus; de doel-editor was actief maar de documentversie bleef na Undo gelijk en er kwam geen documentevent binnen één seconde. Dit wijst op testfocus, maar verklaart eerdere runs niet met zekerheid. Een automatische proef mislukte ook zonder focus en een event voor gewijzigde testinstellingen viel samen met de suggestielijst. De proef wacht nu op het instellingsevent. Zie [meetbewijs](../../../docs/research/robotcode-compatibility.md#aanvaard-risico-verwijderde-bron).
+
+Na verzoek om het testvenster op de voorgrond te houden slaagde de aangepaste run met 16 tests, inclusief vier Quick Fix-Undo-controles en het README-voorbeeld via automatische aanvulling. De eerdere focusfout is daarmee niet bewezen opgelost; taak 3.3 blijft open tot voldoende bewijs voor vrijgave.
