@@ -1,6 +1,6 @@
 # RobotClaude | Roadmap
 
-**Status** · Voorstel voor de eerste desktopversie. Geen van de onderstaande functies is al opgeleverd. De nummers geven de uitvoeringsvolgorde aan. De gekoppelde OpenSpec-changes bevatten de acceptatiecriteria, het ontwerp en de taken.
+**Status** · 00 gereed. De ontwikkelomgeving volgt in 01.
 
 ## Doel
 
@@ -23,7 +23,7 @@ Beide routes ondersteunen ook een library uit een lokale catalogus, bijvoorbeeld
 
 | Stap | OpenSpec-naam | Startvoorwaarde |
 | --- | --- | --- |
-| 00 | [establish-project-documentation](openspec/changes/establish-project-documentation/proposal.md) | Eerst de documentatiestructuur, verantwoordelijkheden en controle inrichten |
+| 00 | [establish-project-documentation](openspec/changes/archive/2026-12-30-establish-project-documentation/proposal.md) | Eerst de documentatiestructuur, verantwoordelijkheden en controle inrichten |
 | 01 | `bootstrap-development-environment` | 00 afgerond |
 | 02 | `verify-robotcode-integration` | 01 afgerond |
 | 03 | `index-keyword-sources` | 02 afgerond met onderbouwde keuze voor brongegevens |

@@ -1,6 +1,6 @@
 # Proposal — Documentatie voor gebruikers en ontwikkelaars
 
-[Roadmap](../../../roadmap.md) · 00 · Start vóór de ontwikkelomgeving. Geen voorganger.
+[Roadmap](../../../../roadmap.md) · 00 · Start vóór de ontwikkelomgeving. Geen voorganger.
 
 ## Why
 
