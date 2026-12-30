@@ -89,9 +89,12 @@ Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde mee
 | --- | --- | --- |
 | 1 | Fix All Missing Imports voor geplakte suites | Kunnen we gezamenlijke imports dedupliceren, conflicten overslaan en de volledige diff vooraf tonen? |
 | 2 | Automatisch bij opslaan of na een typestop | Alleen opt-in. Eerst aantonen dat onvolledige invoer en conflicten nooit tot ongewenste imports leiden. |
-| 3 | Uitgebreidere Robot-syntax en librarydetectie | Kies per syntaxvorm fixtures en bepaal welke Python-omgeving en Workspace Trust nodig zijn. |
+| 3 | Uitgebreidere Robot-syntax en librarydetectie | Kies per syntaxvorm fixtures en bepaal welke Python-omgeving en Workspace Trust nodig zijn. Onderzoek het ontdekken en selecteren van veelgebruikte libraries zoals Browser en MQ, eventueel via PyPI. Beoordeel afzonderlijk toestemming, netwerkverkeer en het wijzigen van `pyproject.toml` en de uv-omgeving. |
 | 4 | Projectbrede Keyword Explorer en vergelijkbare namen | Vergelijk met RobotCode. Meet eerst lokale tekstmatching. Evalueer daarna voorstel 06. |
-| 5 | Importpaden herstellen, afhankelijkheden tonen en imports organiseren | Vereist betrouwbare afhankelijkheidsgraaf en preview. Bewaak indirect gebruik, initialisatie en importvolgorde. |
+| 5 | Importpaden herstellen, afhankelijkheden tonen en imports organiseren | Onderzoek ook het verwijderen van ongebruikte resource- en library-imports per bestand. Vereist betrouwbare afhankelijkheidsgraaf en preview; bewaak indirect gebruik, initialisatie en importvolgorde. |
+| 6 | Sneltoets voor Quick Fix | Onderzoek hoe de bestaande VS Code-sneltoets instelbaar blijft en hoe conflicterende toetscombinaties worden uitgelegd. |
+| 7 | Imperatieven voor keywordnamen | Onderzoek een configureerbare lijst met suggesties via een sneltoets en een afzonderlijk instelbare melding bij namen die niet aan de conventie voldoen. |
+| 8 | Robot en Markdown omzetten | Onderzoek conversie tussen `.robot` en `.robot.md` in beide richtingen, inclusief behoud van bestaande Markdown-tekst en detectie van verlies bij omzetting. |
 
 Deze volgorde is voorlopig. Alleen 06 heeft al een apart toekomstvoorstel omdat de grens tussen lokale importlogica en modeladvies nu invloed heeft op het ontwerp. Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
 
