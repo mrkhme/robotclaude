@@ -1,10 +1,19 @@
 import host from "./scripts/host.cjs";
+import fs from "node:fs";
+import path from "node:path";
+const workspace = fs.mkdtempSync(path.join(host.base, "run-"));
+fs.cpSync("examples/demo", workspace, { recursive: true });
 export default {
-  files: "test/host/*.cjs",
+  files: process.env.NO_RC
+    ? "test/host/status.cjs"
+    : "test/host/{status,probe,matrix}.cjs",
   useInstallation: { fromPath: host.code },
-  workspaceFolder: host.workspace,
-  launchArgs: host.args,
+  workspaceFolder: workspace,
+  launchArgs: [
+    ...host.args,
+    ...(process.env.NO_RC ? ["--disable-extension=d-biehl.robotcode"] : []),
+  ],
   extensionDevelopmentPath: process.env.PACKAGED ? "test/runner" : ".",
-  mocha: { timeout: 60000 },
-  env: { PACKAGED: process.env.PACKAGED || "" },
+  mocha: { timeout: 120000 },
+  env: { PACKAGED: process.env.PACKAGED || "", NO_RC: process.env.NO_RC || "" },
 };

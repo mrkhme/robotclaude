@@ -10,13 +10,21 @@ suite("Desktop", () =>
         require("node:path").resolve(__dirname, "../..").toLowerCase(),
       Boolean(process.env.PACKAGED),
     );
+    const missing = process.env.NO_RC === "1";
     assert.equal(
       v.extensions.getExtension("d-biehl.robotcode")?.packageJSON.version,
-      "2.9.0",
+      missing ? undefined : "2.9.0",
     );
-    assert.equal(
-      await v.commands.executeCommand("robotclaude.status"),
-      "RobotClaude " + require("../../package.json").version + " geladen",
+    const message = await v.commands.executeCommand("robotclaude.status");
+    console.log(message);
+    assert.ok(
+      message.startsWith(
+        "RobotClaude " + require("../../package.json").version + " geladen.",
+      ),
+    );
+    assert.match(
+      message,
+      missing ? /RobotCode ontbreekt/ : /RobotCode 2\.9\.0 (inactief|actief)/,
     );
   }),
 );

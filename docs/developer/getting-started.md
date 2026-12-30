@@ -9,3 +9,5 @@ npx --no-install openspec list --json
 ```
 
 Controleer de projectroot en actieve changes. Controleer bij installatiefouten de registryverbinding en de lockfile. Volg de [setup](development-environment.md). Lees [AGENTS](../../AGENTS.md), de [roadmap](../../roadmap.md) en de [werkstappen](openspec-workflow.md).
+
+Zie [RobotCode-proef](robotcode-integration.md).
