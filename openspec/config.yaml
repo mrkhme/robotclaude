@@ -20,10 +20,14 @@ operations:
       - Werk docs/user, docs/developer, README en CHANGELOG bij en controleer voorbeelden en links.
       - Leg relevante architectuurbesluiten met afwegingen vast in docs/decisions.
       - Vermeld bij de taken bewijs, blokkades en waarom een onderdeel eventueel niet van toepassing is.
+      - Commit samenhangende, gecontroleerde resultaten en push per afgeronde taakgroep volgens AGENTS.md. Controleer bij overdracht op uitgaande commits.
+      - Sluit een volledig geverifieerde change af via de archiefworkflow met synchronisatie van de specificaties.
   archive:
     guidance:
       - Controleer de Definition of Done en open taken. Meld ontbrekend bewijs vóór archivering.
+      - Synchroniseer de delta’s met de hoofdspecificaties en controleer de uitkomst voordat de change verhuist. Stop bij conflicten.
       - Werk na archivering de verwijzingen in roadmap.md en teruglinks bij en controleer de volgende stap.
+      - Valideer opnieuw en commit en push de hoofdspecificaties, archiefverplaatsing en links samen volgens AGENTS.md.
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.

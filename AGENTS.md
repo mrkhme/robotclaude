@@ -27,6 +27,28 @@ De gebruiker staat parallel werk met meerdere agents of subagents toe wanneer de
 - Geef iedere agent een concrete taak, eigen bestanden, grenzen en een toetsbaar resultaat. Deel geen gelijktijdige schrijfrechten op dezelfde bestanden. Wacht op gedeelde ontwerpbesluiten voordat afhankelijk werk begint.
 - Eén coördinator bewaakt de volgorde, beheert gedeelde bestanden zoals tasks.md en de lockfile, beoordeelt de bijdragen en voert de gezamenlijke controles uit. Hanteer voor iedere agent dezelfde projectafspraken en bevoegdheden.
 
+## Git en OpenSpec per mijlpaal
+
+De gebruiker wil dat de coördinator tijdens projectwerk zelfstandig samenhangende resultaten commit en pusht en afgeronde changes synchroniseert en archiveert. Dit geldt ook bij overdracht aan een nieuwe chat. Volg een afwijkende opdracht van de gebruiker. Alleen de coördinator schrijft naar Git en synchroniseert of archiveert OpenSpec.
+
+### Begin en hervatten
+
+Controleer `git status -sb`, de staged diff, de huidige branch en de upstream. Haal de actuele stand op met `git fetch` voor de gekoppelde remote. Is de branch alleen achter en de werkmap schoon, gebruik dan `git merge --ff-only "@{u}"`. Controleer bij hervatten ook of een afgeronde change nog op synchronisatie, archivering of push wacht. Laat andermans wijzigingen en eerder gestagede bestanden intact.
+
+### Commit en push
+
+1. Kies één zelfstandig te beoordelen resultaat per commit, bijvoorbeeld een werkende provider met tests en uitleg, een afzonderlijke bugfix of een afgerond voorstel. Groepeer samenhangende taken. Splits onafhankelijke wijzigingen. Gebruik geen tijdschema, lege commits of losse tussenstanden die de build breken.
+2. Werk de bijbehorende taken en bewijsvoering bij. Voer gerichte controles uit en valideer OpenSpec bij wijzigingen aan specs of plannen. Gebruik de volledige beschikbare verificatie vóór afronding van de change. Als een controle faalt, herstel het probleem of laat het betrokken werk open.
+3. Stage alleen eigen, bedoelde bestanden of hunks. Controleer `git diff --cached --check` en de volledige `git diff --cached`, inclusief eventuele geheimen of gegenereerde uitvoer. Volg [.github/commit-instructions.md](.github/commit-instructions.md). Beschrijf het effect in het Nederlands.
+4. Push na elke afgeronde, gecontroleerde taakgroep en bij sessieoverdracht als er nog gecontroleerde eigen commits klaarstaan. Controleer eerst met fetch en `git log --oneline "@{u}..HEAD"` wat meegaat. Push alleen de huidige branch naar de bijbehorende upstream. Controleer daarna via fetch en `git rev-list --left-right --count "HEAD...@{u}"` dat beide tellingen nul zijn.
+5. Bij ontbrekende upstream, onbekende uitgaande commits, uiteenlopende historie, branchbeveiliging of mislukte push, bewaar het werk lokaal en meld de precieze blokkade. Geen force-push, impliciete rebase of omzeiling van controles. Rapporteer commit-ID’s, pushstatus en open werk bij de overdracht.
+
+### Afsluiten van één OpenSpec-change
+
+1. Controleer na elke taakgroep de voortgang. Sluit alleen de betreffende change af zodra alle taken, acceptatiescenario’s en toepasselijke controles uit de Definition of Done gereed zijn. Laat plannen en gedeeltelijke implementaties actief.
+2. Gebruik de projectlokale archiefworkflow met de expliciete changenaam. De standaardkeuze van de gebruiker is synchroniseren en daarna archiveren. Vergelijk de delta’s met `openspec/specs/`, gebruik waar nodig `openspec-sync-specs` binnen de archiefworkflow en verifieer de uitkomst. Archiveer een reeds gesynchroniseerde change zonder dubbele toepassing. Bij conflicten of ontbrekend bewijs blijft de change open.
+3. Werk na verplaatsing de roadmaplinks en teruglinks bij. Controleer de gewijzigde hoofdstructuur, de archiefmap en alle verwijzingen. Voer `npx --no-install openspec validate --all --strict` opnieuw uit. Commit de bijgewerkte hoofdspecificaties, archiefverplaatsing en links samen als `chore(openspec): archiveer <naam>` en push volgens bovenstaande stappen. Meld de volgende stap in de roadmap.
+
 ## Definition of Done
 
 - [ ] De afgesproken wijziging werkt binnen de scope. Relevante tests en acceptatiescenario’s zijn uitgevoerd en het resultaat is vastgelegd.
