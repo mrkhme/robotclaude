@@ -86,3 +86,4 @@ test("herhaald activeren leest bestaande meldingen en luistert eenmaal per wijzi
   }
 });
 vi.mock("../../src/workspace", () => ({ workspaceIndex: vi.fn() }));
+vi.mock("../../src/fixes", () => ({ registerFixes: vi.fn() }));

@@ -4,3 +4,5 @@ Het [testpakket](installation.md) toont de extensiestatus. Volgens de [roadmap](
 Zie [problemen oplossen](troubleshooting.md).
 
 [Configureer Collections](configuration.md) voor het voorbeeld.
+
+[Herstel een geplakte aanroep](auto-import.md).

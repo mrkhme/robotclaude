@@ -13,3 +13,5 @@ Controleer de projectroot en actieve changes. Controleer bij installatiefouten d
 Zie [RobotCode-proef](robotcode-integration.md).
 
 Zie [architectuur](architecture.md).
+
+De [hosttests](testing.md) controleren het resultaat van Ctrl+.

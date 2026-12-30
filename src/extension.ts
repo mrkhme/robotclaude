@@ -1,9 +1,10 @@
+import { registerFixes } from "./fixes";
 import { workspaceIndex } from "./workspace";
 import * as v from "vscode";
 import { status } from "./status";
 
 export function activate(context: v.ExtensionContext) {
-  workspaceIndex(context);
+  registerFixes(context, workspaceIndex(context));
   let observed = false;
   function refresh() {
     observed = v.languages
