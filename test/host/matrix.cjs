@@ -151,6 +151,61 @@ suite("Completion", () => {
     assert.equal(doc.getText(), initial);
   });
 
+  test("meet warme completion met en zonder RobotClaude", async () => {
+    const file = path.join(root, "tests", "completion-timing.robot");
+    fs.writeFileSync(file, "*** Test Cases ***\nExample\n    Log", {
+      flag: "wx",
+    });
+    const doc = await v.workspace.openTextDocument(file);
+    await v.window.showTextDocument(doc);
+    const pos = doc.lineAt(2).range.end;
+    const previous = cfg.inspect("completion.enabled")?.workspaceValue;
+    const results = {};
+    try {
+      for (const enabled of [false, true]) {
+        await cfg.update(
+          "completion.enabled",
+          enabled,
+          v.ConfigurationTarget.Workspace,
+        );
+        const times = [];
+        for (let i = 0; i < 35; i++) {
+          const start = performance.now();
+          const list = await run(
+            "vscode.executeCompletionItemProvider",
+            doc.uri,
+            pos,
+          );
+          const elapsed = performance.now() - start;
+          if (i >= 5) times.push(elapsed);
+          if (i === 34) {
+            assert.equal(
+              list.items.some(
+                (item) => item.label.label === "Log In As Customer",
+              ),
+              enabled,
+            );
+            assert.ok(
+              list.items.some(
+                (item) => (item.label.label ?? item.label) === "Log",
+              ),
+            );
+          }
+        }
+        times.sort((a, b) => a - b);
+        results[enabled ? "aan" : "uit"] =
+          times[Math.ceil(times.length * 0.95) - 1];
+      }
+      console.log("COMPLETION P95 ms", JSON.stringify(results));
+    } finally {
+      await cfg.update(
+        "completion.enabled",
+        previous,
+        v.ConfigurationTarget.Workspace,
+      );
+    }
+  });
+
   for (const lib of [false, true])
     for (const settings of [true, false]) {
       const file = "complete-" + lib + "-" + settings + ".robot";
