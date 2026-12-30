@@ -40,9 +40,13 @@ Het accepteren MUST de gekozen spelling en bijbehorende import in één herstelb
 - **WHEN** de gebruiker de suggestielijst sluit
 - **THEN** de getypte prefix blijft staan zonder import
 
-#### Scenario: Verouderde suggestie
-- **WHEN** de bron of invoegcontext niet meer geldig is
-- **THEN** geen gedeeltelijke bewerking blijft achter
+#### Scenario: Verwerkte wijziging
+- **WHEN** een wijziging van de invoegcontext of bron is verwerkt terwijl de suggestielijst openstaat
+- **THEN** wordt de verouderde lijst gesloten zonder een gedeeltelijke bewerking
+
+#### Scenario: Resource verwijderd vóór verwerking van het bestandsevent
+- **WHEN** een resource na weergave van de suggestie wordt verwijderd en de gebruiker accepteert vóór verwerking van het bestandsevent
+- **THEN** kan de volledige bewerking nog een import naar de ontbrekende resource invoegen en is die met één Undo te herstellen
 
 #### Scenario: Eén Undo
 - **WHEN** de gecombineerde suggestie wordt teruggedraaid

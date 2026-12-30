@@ -18,7 +18,7 @@
 
 - [x] 3.1 Combineer prefixvervanging met een niet-overlappende Settings-invoeging. Test beide brontypen met en zonder Settings.
 - [x] 3.2 Controleer in de werkelijke editor dat Escape niets invoegt en één Undo na acceptatie de gehele oorspronkelijke tekst terugzet.
-- [ ] 3.3 Wijzig doel en bron tussen weergave en acceptatie. Blokkeer vrijgave als een verouderde of halve bewerking mogelijk blijkt en documenteer de uitkomst.
+- [ ] 3.3 Wijzig doel en bron tussen weergave en acceptatie. Controleer het sluiten van de lijst na verwerking en één Undo bij de aanvaarde race met een verwijderde resource. Blokkeer vrijgave bij andere verouderde contexten of gedeeltelijke bewerkingen en documenteer de uitkomst.
 - [ ] 3.4 Beschrijf beide MVP-routes in README met beperkingen. Controleer de voorbeelden met automatische suggesties én Ctrl+Space.
 
 ## 4. MVP-vrijgave
@@ -40,4 +40,4 @@ Pakket 0.5.0 geïnstalleerd in RobotClaude-Test/0.5.0 buiten de repo. Zes hostte
 
 2026-12-30: 14 hosttests geslaagd. Warme p95 in twee demoruns: 10,717 / 10,837 ms en 9,656 / 7,637 ms zonder / met RobotClaude-completion. De herhaalde pure catalogusmeting en beperkingen staan in [catalogusmeting](../../../docs/research/catalog.md#completion-in-de-editor).
 
-**Blokkade 3.3:** acceptatie direct na het verwijderen van een bron voegde tweemaal toch de naam en een import voor het ontbrekende bestand in. De reproduceerproef is tijdelijk overgeslagen en de vrijgave blijft geblokkeerd; zie [meetbewijs](../../../docs/research/robotcode-compatibility.md#vrijgaveblokkade-verwijderde-bron). In één run faalden daarnaast twee Quick Fix-Undo-asserties; onderzoek ook die alvorens vrij te geven. Eerstvolgende stap: beslissen hoe acceptatie opnieuw kan worden gevalideerd en het ontwerp zo nodig aanpassen; daarna de raceproef activeren en opnieuw testen.
+**Risico 3.3:** acceptatie direct na het verwijderen van een resource voegde tweemaal toch de naam en een import voor het ontbrekende bestand in. De gebruiker accepteert dit specifieke risico vóór verwerking van het bestandsevent; zie [meetbewijs](../../../docs/research/robotcode-compatibility.md#vrijgaveblokkade-verwijderde-bron). Werk de inmiddels verouderde conclusie in het meetbewijs bij. De reproduceerproef is nog overgeslagen: pas deze aan om ook één Undo te controleren en voer haar uit. In één run faalden daarnaast twee Quick Fix-Undo-asserties; onderzoek ook die alvorens vrij te geven.

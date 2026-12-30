@@ -20,7 +20,7 @@ Gebruik registerCompletionItemProvider met dezelfde documentselectie als 04. Tes
 
 ### Eén handeling
 
-Laat de planner uit 04 alleen de Settings-invoeging berekenen. Stel de hoofdvervanging en één niet-overlappende additionalTextEdit samen op dezelfde versie. Gebruik geen tweede opdracht achteraf. Controleer of de host bij gewijzigde invoer de lijst daadwerkelijk ververst of afbreekt. Resolutie van een suggestie is geen gegarandeerde laatste controle. Test expliciet de periode tussen weergave en acceptatie. Als de host verouderde edits toch accepteert, blijft dit een releaseblokkade voor deze route.
+Laat de planner uit 04 alleen de Settings-invoeging berekenen. Stel de hoofdvervanging en één niet-overlappende additionalTextEdit samen op dezelfde versie. Gebruik geen tweede opdracht achteraf. Controleer of de host bij gewijzigde invoer de lijst daadwerkelijk ververst of afbreekt. Resolutie van een suggestie is geen gegarandeerde laatste controle. Test expliciet de periode tussen weergave en acceptatie. Na verwerking van een bronwijziging sluit de lijst. Voor een resource die vlak vóór acceptatie is verwijderd maar waarvan het bestandsevent nog niet is verwerkt, accepteert de gebruiker het risico van een volledige bewerking met een ontbrekende import. Documenteer deze beperking en controleer dat één Undo de bewerking herstelt. Andere verouderde contexten of gedeeltelijke bewerkingen blijven een releaseblokkade.
 
 ### Releaseproef
 
@@ -28,7 +28,7 @@ Test beide brontypen met en zonder Settings. Leg voor iedere combinatie de begin
 
 ## Risks / Trade-offs
 
-Meerdere providers en caches → controleer gebruik in de echte lijst. Onvolledige prefix → geen imports vanuit alleen een tekstwijziging. Een traag resultaat → verwerp geannuleerde verzoeken.
+Meerdere providers en caches → controleer gebruik in de echte lijst. Onvolledige prefix → geen imports vanuit alleen een tekstwijziging. Een traag resultaat → verwerp geannuleerde verzoeken. Een verwijderd resourcebestand vóór verwerking van het bestandsevent → mogelijk een ontbrekende import; de frequentie is niet gemeten en de gebruiker heeft dit beperkte risico geaccepteerd.
 
 ## Migration Plan
 

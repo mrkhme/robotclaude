@@ -11,6 +11,7 @@ Tijdens typen is het zoekwerk al gedaan voordat RobotCode een onbekend keyword k
 - Herken ondersteunde aanroepposities zonder te wachten op diagnostiek.
 - Vul de bestaande suggestielijst aan met nog niet zichtbare bronnen. Behoud suggesties van RobotCode.
 - Accepteer keyword en import samen of laat beide achterwege. Bewijs dit met editorproeven.
+- Documenteer het aanvaarde risico dat een juist verwijderde resource nog kan worden geïmporteerd voordat de editor de bestandswijziging heeft verwerkt.
 
 ## Capabilities
 
