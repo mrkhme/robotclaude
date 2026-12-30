@@ -14,4 +14,4 @@ Zie [RobotCode-proef](robotcode-integration.md).
 
 Zie [architectuur](architecture.md).
 
-De [hosttests](testing.md) controleren het resultaat van Ctrl+.
+De [hosttests](testing.md) controleren Ctrl+. en aanvullen in de editor.
