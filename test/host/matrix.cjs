@@ -90,6 +90,67 @@ suite("Completion", () => {
     assert.deepEqual(await labels(), []);
   });
 
+  test("wijzigingen sluiten een geopende suggestielijst", async () => {
+    const resource = path.join(root, "resources", "completion-stale.resource");
+    const file = path.join(root, "tests", "completion-stale.robot");
+    const initial = "*** Test Cases ***\nExample\n    Unique Stale";
+    fs.writeFileSync(
+      resource,
+      "*** Keywords ***\nUnique Stale Candidate\n    No Operation\n",
+      { flag: "wx" },
+    );
+    fs.writeFileSync(file, "*** Test Cases ***\nExample\n    ", { flag: "wx" });
+    const doc = await v.workspace.openTextDocument(file);
+    const ed = await v.window.showTextDocument(doc);
+    const end = () => doc.lineAt(doc.lineCount - 1).range.end;
+    ed.selection = new v.Selection(end(), end());
+    const candidates = async () => {
+      const list = await run(
+        "vscode.executeCompletionItemProvider",
+        doc.uri,
+        end(),
+      );
+      return list.items.filter(
+        (item) => item.label.label === "Unique Stale Candidate",
+      );
+    };
+    await run("type", { text: "Uni" });
+    const previous = candidates();
+    await run("type", { text: "que Stale" });
+    await previous;
+    assert.equal(doc.getText(), initial);
+    await waitFor(async () => (await candidates()).length === 1);
+    await run("editor.action.triggerSuggest");
+    await wait(800);
+    await run("acceptSelectedSuggestion");
+    await wait(150);
+    assert.match(
+      doc.getText(),
+      /Resource    \.\.\/resources\/completion-stale\.resource/,
+    );
+    await run("undo");
+    assert.equal(doc.getText(), initial);
+
+    await run("editor.action.triggerSuggest");
+    await wait(800);
+    await ed.edit((b) => b.insert(new v.Position(0, 0), "# gewijzigd\n"));
+    const changed = doc.getText();
+    await run("acceptSelectedSuggestion");
+    await wait(150);
+    assert.equal(doc.getText(), changed);
+    await run("undo");
+    assert.equal(doc.getText(), initial);
+
+    ed.selection = new v.Selection(end(), end());
+    await run("editor.action.triggerSuggest");
+    await wait(800);
+    fs.unlinkSync(resource);
+    await waitFor(async () => (await candidates()).length === 0);
+    await run("acceptSelectedSuggestion");
+    await wait(150);
+    assert.equal(doc.getText(), initial);
+  });
+
   for (const lib of [false, true])
     for (const settings of [true, false]) {
       const file = "complete-" + lib + "-" + settings + ".robot";
