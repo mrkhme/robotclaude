@@ -1,0 +1,2 @@
+# ADR 001 · Geïsoleerde desktoptest
+Aanvaard op 2026-12-30. Hoe houden we de proef reproduceerbaar? Een gedeeld editorprofiel beïnvloedt de gebruiker en een gedownloade tweede editor kan afwijken. Gebruik de geïnstalleerde VS Code met aparte data en extensies, plus een eigen Python-runtime. Dat kost schijfruimte en beperkt de proef tot Windows x64. De hosttest mat VS Code 1.151.1 en Node 24.22.3. Zie [reproductie](../developer/testing.md).

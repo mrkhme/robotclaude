@@ -10,3 +10,12 @@
 /.agents/skills/ponytail-*/
 
 /.work/
+/.tools/
+/.venv/
+/.vscode-test/
+/dist/
+/coverage/
+*.vsix
+*.vsixmanifest
+/test-results/
+node_modules/

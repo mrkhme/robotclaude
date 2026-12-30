@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "RobotClaude",
+      "type": "extensionHost",
+      "request": "launch",
+      "preLaunchTask": "RobotClaude build",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}",
+        "--user-data-dir=${workspaceFolder}/.vscode-test/dev/data",
+        "--extensions-dir=${workspaceFolder}/.vscode-test/dev/extensions",
+        "${workspaceFolder}/.vscode-test/dev/demo"
+      ],
+      "outFiles": ["${workspaceFolder}/dist/*.js"]
+    }
+  ]
+}

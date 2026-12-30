@@ -1,0 +1,182 @@
+{
+  "specversion": 4,
+  "name": "Collections",
+  "version": "7.5.1",
+  "type": "LIBRARY",
+  "scope": "GLOBAL",
+  "inits": [],
+  "keywords": [
+    {
+      "name": "Append To List",
+      "tags": []
+    },
+    {
+      "name": "Combine Lists",
+      "tags": []
+    },
+    {
+      "name": "Convert To Dictionary",
+      "tags": []
+    },
+    {
+      "name": "Convert To List",
+      "tags": []
+    },
+    {
+      "name": "Copy Dictionary",
+      "tags": []
+    },
+    {
+      "name": "Copy List",
+      "tags": []
+    },
+    {
+      "name": "Count Values In List",
+      "tags": []
+    },
+    {
+      "name": "Dictionaries Should Be Equal",
+      "tags": []
+    },
+    {
+      "name": "Dictionary Should Contain Item",
+      "tags": []
+    },
+    {
+      "name": "Dictionary Should Contain Key",
+      "tags": []
+    },
+    {
+      "name": "Dictionary Should Contain Sub Dictionary",
+      "tags": []
+    },
+    {
+      "name": "Dictionary Should Contain Value",
+      "tags": []
+    },
+    {
+      "name": "Dictionary Should Not Contain Key",
+      "tags": []
+    },
+    {
+      "name": "Dictionary Should Not Contain Value",
+      "tags": []
+    },
+    {
+      "name": "Get Dictionary Items",
+      "tags": []
+    },
+    {
+      "name": "Get Dictionary Keys",
+      "tags": []
+    },
+    {
+      "name": "Get Dictionary Values",
+      "tags": []
+    },
+    {
+      "name": "Get From Dictionary",
+      "tags": []
+    },
+    {
+      "name": "Get From List",
+      "tags": []
+    },
+    {
+      "name": "Get Index From List",
+      "tags": []
+    },
+    {
+      "name": "Get Match Count",
+      "tags": []
+    },
+    {
+      "name": "Get Matches",
+      "tags": []
+    },
+    {
+      "name": "Get Slice From List",
+      "tags": []
+    },
+    {
+      "name": "Insert Into List",
+      "tags": []
+    },
+    {
+      "name": "Keep In Dictionary",
+      "tags": []
+    },
+    {
+      "name": "List Should Contain Sub List",
+      "tags": []
+    },
+    {
+      "name": "List Should Contain Value",
+      "tags": []
+    },
+    {
+      "name": "List Should Not Contain Duplicates",
+      "tags": []
+    },
+    {
+      "name": "List Should Not Contain Value",
+      "tags": []
+    },
+    {
+      "name": "Lists Should Be Equal",
+      "tags": []
+    },
+    {
+      "name": "Log Dictionary",
+      "tags": []
+    },
+    {
+      "name": "Log List",
+      "tags": []
+    },
+    {
+      "name": "Pop From Dictionary",
+      "tags": []
+    },
+    {
+      "name": "Remove Duplicates",
+      "tags": []
+    },
+    {
+      "name": "Remove From Dictionary",
+      "tags": []
+    },
+    {
+      "name": "Remove From List",
+      "tags": []
+    },
+    {
+      "name": "Remove Values From List",
+      "tags": []
+    },
+    {
+      "name": "Reverse List",
+      "tags": []
+    },
+    {
+      "name": "Set List Value",
+      "tags": []
+    },
+    {
+      "name": "Set To Dictionary",
+      "tags": []
+    },
+    {
+      "name": "Should Contain Match",
+      "tags": []
+    },
+    {
+      "name": "Should Not Contain Match",
+      "tags": []
+    },
+    {
+      "name": "Sort List",
+      "tags": []
+    }
+  ]
+}

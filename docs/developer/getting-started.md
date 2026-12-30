@@ -8,4 +8,4 @@ npm ci
 npx --no-install openspec list --json
 ```
 
-Controleer de projectroot en actieve changes. Controleer bij installatiefouten de registryverbinding en de lockfile. De extensiebuild volgt in 01. Lees [AGENTS](../../AGENTS.md), de [roadmap](../../roadmap.md) en de [werkstappen](openspec-workflow.md).
+Controleer de projectroot en actieve changes. Controleer bij installatiefouten de registryverbinding en de lockfile. Volg de [setup](development-environment.md). Lees [AGENTS](../../AGENTS.md), de [roadmap](../../roadmap.md) en de [werkstappen](openspec-workflow.md).

@@ -68,3 +68,9 @@ Controleer `git status -sb`, de staged diff, de huidige branch en de upstream. H
 - [ ] Blijvende architectuurbesluiten staan met alternatieven en gevolgen in `docs/decisions/`. Onderzoeksbewijs staat in `docs/research/`.
 - [ ] De OpenSpec-taken weerspiegelen de werkelijke status. Motiveer wat niet van toepassing is. Laat niet-uitgevoerde controles zichtbaar open. Voer `npx --no-install openspec validate --all --strict` uit.
 - [ ] Controleer bij archivering de koppelingen in roadmap.md en de teruglinks vanuit de gearchiveerde change.
+
+## Lokale ontwikkelcommando’s
+
+Voer vanuit de projectroot `npm ci`, `npm run setup` en `npm run doctor` uit. Gebruik `npm run verify` voor controles en `npm run package` voor de lokale VSIX. Gebruik bij een nieuwe sessie `npx --no-install openspec list --json`, daarna de bijbehorende lokale apply-, sync- en archiefskills volgens de roadmap. Alleen de coordinator synchroniseert en archiveert.
+
+Herstel ontbrekende projectskills na npm ci met `node scripts/skills.cjs`. Houd de acht OpenSpec-skills, zeven Ponytail-skills en RTK lokaal. Gebruik voor fixtures de vergrendelde Python-omgeving en voor extensietests de geïsoleerde host. De overige onderzochte skills zijn overgeslagen. Zie [inventaris en herstel](docs/developer/ai-skills.md).

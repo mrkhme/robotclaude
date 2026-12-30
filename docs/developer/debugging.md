@@ -1,0 +1,2 @@
+# F5
+Sluit een bestaande testhost. Start na setup met F5 de configuratie RobotClaude. De build maakt sourcemaps. Open het opdrachtpalet in het nieuwe venster en kies RobotClaude: Status. Verwacht de versie en ‘geladen’. Zet een breakpoint in src/extension.ts en herhaal. Controleer bij problemen de buildtaak, de map .vscode-test/dev en Output → Log (Extension Host). Gebruik npm run watch voor incrementele builds en herlaad de host na wijzigingen.

@@ -1,0 +1,2 @@
+# Controles
+Draai na setup `npm run verify`. Verwacht typecheck, lint, formatcontrole, build, Vitest, [Robot-proeven](fixtures.md) en Mocha in een aparte Extension Host. Herhaal een fout met `npm run test:unit`, `npm run test:robot` of `npm run test:integration`. De laatste gebruikt dist/extension.js. Controleer bij versieverschillen het getoonde extensiepad en voer doctor uit. Gebruik npm run format voor opmaak. De tests vereisen na setup geen downloads.

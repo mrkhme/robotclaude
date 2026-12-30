@@ -1,16 +1,59 @@
 {
   "name": "robotclaude",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "version": "0.1.0",
+  "description": "Lokale hulp voor Robot Framework naast RobotCode",
+  "main": "./dist/extension.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "setup": "node scripts/python.cjs setup && node scripts/skills.cjs && node scripts/host.cjs setup && npm run build",
+    "doctor": "node scripts/host.cjs doctor && node scripts/python.cjs doctor",
+    "build": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --sourcemap",
+    "watch": "npm run build -- --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "format": "prettier --write src test",
+    "format:check": "prettier --check src test",
+    "test:unit": "vitest run --root test/unit",
+    "test:integration": "vscode-test",
+    "test:robot": "node scripts/robot.cjs",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm run build && npm run test:unit && npm run test:robot && npm run test:integration",
+    "package": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --minify && vsce package --no-dependencies --skip-license --out dist/robotclaude.vsix && pwsh -NoProfile -File scripts/check.ps1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "@fission-ai/openspec": "^2.5.0"
+    "@eslint/js": "^9.39.5",
+    "@fission-ai/openspec": "^2.5.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^24.19.5",
+    "@types/vscode": "1.150.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vscode/test-cli": "^0.0.16",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2"
+  },
+  "publisher": "robotclaude",
+  "displayName": "RobotClaude",
+  "repository": "https://github.com/mrkhme/robotclaude.git",
+  "engines": {
+    "vscode": "^1.150.0"
+  },
+  "files": [
+    "dist/extension.js"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "robotclaude.status",
+        "title": "RobotClaude: Status"
+      }
+    ]
   }
 }
