@@ -15,6 +15,10 @@ Beide routes ondersteunen ook een library uit een lokale catalogus, bijvoorbeeld
 
 ## Uitvoeringsvolgorde
 
+**Startopdracht voor één doorlopende sessie**
+
+> Voer alle changes 00 t/m 06 in deze roadmap in volgorde uit volgens AGENTS.md. Hervat bij de eerste open stap. Implementeer, test, documenteer, commit en push per mijlpaal. Synchroniseer en archiveer elke voltooide change en ga direct verder. Lever na 05 een lokaal geteste VSIX met testproject en korte testinstructie op. Bewaar die versie tijdens 06 en respecteer het afzonderlijke besluit over echte modelaanvragen.
+
 **Startpunt voor een nieuwe chat.** Lees eerst [AGENTS.md](AGENTS.md). Volg de nummers hieronder, ook als OpenSpec de changes op wijzigingsdatum toont. Begin bij 00 of hervat de eerste onafgeronde change. Controleer `tasks.md`, bewijs en eventuele blokkades. Een volledig voorstel betekent alleen dat de planning klaar is.
 
 | Stap | OpenSpec-naam | Startvoorwaarde |

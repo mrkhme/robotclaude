@@ -8,6 +8,17 @@
 4. Gebruik de projectlokale OpenSpec-skill die past bij verkennen, voorstellen, bijstellen, uitvoeren of archiveren. Start uitvoering alleen bij een uitvoeringsopdracht. Houd 06 buiten de MVP.
 5. Laat voor een volgende chat in de change de actuele taken, testresultaten, open risico’s en eerstvolgende stap achter. Noteer alleen uitgevoerd werk als afgerond.
 
+## Doorlopende uitvoering van de roadmap
+
+Als de gebruiker alle changes in één opdracht wil uitvoeren, geldt de opdracht voor de hele reeks 00 t/m 06. Gebruik deze werkwijze ook bij hervatten na contextcompressie of een onderbreking.
+
+1. Bepaal de eerste onvoltooide stap uit de roadmap, actieve taken, archief en Git. Werk de changes na elkaar af. Geef per stap kort de resultaten door en ga binnen dezelfde opdracht verder zodra de voorwaarden voor de volgende stap zijn vervuld. Een commit of afgeronde change is geen eindpunt van de reeks.
+2. Voer per change de toepasselijke OpenSpec-workflows, tests, documentatie, commits, synchronisatie, archivering en pushes uit zoals hieronder beschreven. Werk de actuele status in de roadmap bij. Bij een herstelbare fout onderzoek je de oorzaak en test je opnieuw. Respecteer de beslispunten van 02. Laat bij een echte blokkade afhankelijke taken open en rond onafhankelijk werk af. Noteer de precieze hervatstap.
+3. **Stel na 05 de testversie veilig vóór 06.** Bouw de VSIX, test exact dat pakket met RobotCode in een schoon geïsoleerd profiel en controleer de vier combinaties uit de MVP-matrix. Bewaar de geteste VSIX lokaal buiten Git op een versiegebonden pad dat volgende builds en opschoningen ongemoeid laten. Noteer broncommit, SHA-256 en testresultaten. Wijzig het persoonlijke VS Code-profiel niet en publiceer geen release.
+4. Lever in docs/user/getting-started.md een korte handmatige test met het concrete testproject, interpreter, catalogusinstelling, Ctrl+., Ctrl+Space, verwachte Settings en Undo. Controleer dat de gebruiker deze stappen na de sessie kan herhalen. Geef bij overdracht het volledige lokale pad naar de VSIX en de startinstructie voor het testprofiel.
+5. Voer daarna ook de lokale onderdelen van 06 uit, inclusief de lokale vergelijking en tests met een testdubbel. Houd de geteste MVP beschikbaar. Een opdracht voor alle changes geeft op zichzelf geen toestemming voor echte modelaanvragen, kosten of gegevensoverdracht. Laat taken waarvoor het afzonderlijke providerbesluit of goedgekeurde testdata ontbreken open en meld dit. Archiveer 06 alleen bij volledige afronding.
+6. Controleer aan het einde de Git- en OpenSpec-status. Rapporteer welke changes gereed zijn, welke tests daadwerkelijk zijn uitgevoerd, welk pakket getest kan worden en wat nog openstaat. Noem een onvolledig geteste build expliciet een proefversie.
+
 ## Projectgrenzen
 
 - Werk bij voorkeur in het Nederlands. RobotClaude is een VS Code-desktopextensie voor Robot Framework die naast RobotCode werkt. Beide MVP-routes gebruiken dezelfde lokale bronnen en importregels.
