@@ -1,0 +1,33 @@
+# Tasks
+
+## 1. Context
+
+- [ ] 1.1 Controleer het acceptatiebewijs uit 02 en de pure importplanner uit 04 met een fixture waarin twee edits nodig zijn.
+- [ ] 1.2 Test de prefixrange voor tests, tasks en user keywords, inclusief enkele spaties, toekenning en volgende argumenten.
+- [ ] 1.3 Test onderdrukking in Settings, opmerkingen, pipe-rijen, templates, lege cellen, argumenten en onzekere cursorposities.
+- [ ] 1.4 Documenteer ondersteunde cursorposities met een uitvoerbaar voorbeeld en controleer het met Ctrl+Space.
+
+## 2. Suggesties
+
+- [ ] 2.1 Registreer de aanvullende provider en test met een vertraagde diagnose dat de prefix al resultaten oplevert.
+- [ ] 2.2 Toon de bron bij elk label en controleer twee gelijke namen, reeds zichtbare bronnen en behoud van standaard RobotCode-completions.
+- [ ] 2.3 Verwerk annulering en generatieveranderingen. Test snelle toetsaanslagen en het verwijderen van een bron bij een geopende lijst.
+- [ ] 2.4 Vergelijk de warme p95 met de meting uit 03 en rapporteer het verschil met en zonder RobotClaude.
+
+## 3. Gecombineerde acceptatie
+
+- [ ] 3.1 Combineer prefixvervanging met een niet-overlappende Settings-invoeging. Test beide brontypen met en zonder Settings.
+- [ ] 3.2 Controleer in de werkelijke editor dat Escape niets invoegt en één Undo na acceptatie de gehele oorspronkelijke tekst terugzet.
+- [ ] 3.3 Wijzig doel en bron tussen weergave en acceptatie. Blokkeer vrijgave als een verouderde of halve bewerking mogelijk blijkt en documenteer de uitkomst.
+- [ ] 3.4 Beschrijf beide MVP-routes in README met beperkingen. Controleer de voorbeelden met automatische suggesties én Ctrl+Space.
+
+## 4. MVP-vrijgave
+
+- [ ] 4.1 Voer de volledige matrix uit roadmap.md uit met RobotCode, inclusief alle vier combinaties van bron en route. Rapporteer diagnose, exacte tekst en Robot-dry-run per geval.
+- [ ] 4.2 Draai verify en package offline na setup. Inspecteer de VSIX en herhaal de kernroutes in een schoon profiel zonder ontwikkelmap, credentials of modelprovider.
+
+## 5. Documentatie en oplevering
+
+- [ ] 5.1 Schrijf docs/user/autocomplete.md en docs/user/faq.md. Controleer selecteren, annuleren en één Undo. Verifieer dat de FAQ bij ontbrekende suggesties naar de juiste instelling of beperking verwijst.
+- [ ] 5.2 Voeg de editorproef aan docs/developer/testing.md en de MVP-matrix aan docs/developer/releasing.md toe. Laat alle vier combinaties terugkomen in het releaseverslag.
+- [ ] 5.3 Controleer README.md, beide startpagina’s, CHANGELOG.md onder Unreleased en relevante ADR’s. Volg alle gewijzigde links en noteer bewijs of gemotiveerde uitzonderingen bij de taken.

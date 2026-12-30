@@ -1,0 +1,96 @@
+# RobotClaude | Roadmap
+
+**Status** · Voorstel voor de eerste desktopversie. Geen van de onderstaande functies is al opgeleverd. De nummers geven de uitvoeringsvolgorde aan. De gekoppelde OpenSpec-changes bevatten de acceptatiecriteria, het ontwerp en de taken.
+
+## Doel
+
+Een Robot Framework-ontwikkelaar kan een bestaand keyword gebruiken zonder eerst uit te zoeken welk bestand of welke library het levert. RobotClaude vult RobotCode aan. Het laat de ontwikkelaar kiezen welke bron wordt geïmporteerd en wijzigt alleen het actieve document. Alle kernfuncties werken lokaal, zonder model, API-sleutel of account.
+
+### Twee gelijkwaardige routes in de MVP
+
+1. **Na typen of plakken.** Na het kopiëren van een testcase onderstreept RobotCode bijvoorbeeld `Log In As Customer`. Met Ctrl+. kiest de gebruiker `Import Resource · ../resources/auth.resource`. De bestaande aanroep blijft staan. Bij meerdere treffers is elke bron een aparte keuze.
+2. **Tijdens typen.** De gebruiker typt `Log In As` in een keywordcel en kiest een suggestie met zichtbaar bronpad. In één bewerking verschijnen de volledige naam en de import. Afbreken verandert niets. Deze route wacht niet op een foutmelding.
+
+Beide routes ondersteunen ook een library uit een lokale catalogus, bijvoorbeeld `Append To List` uit `Collections`. Automatisch betekent voor de MVP dat het accepteren van één actie ook de import regelt. Alleen typen, plakken, opslaan of een diagnose ontvangen verandert de Settings nooit.
+
+## Uitvoeringsvolgorde
+
+**Startpunt voor een nieuwe chat.** Lees eerst [AGENTS.md](AGENTS.md). Volg de nummers hieronder, ook als OpenSpec de changes op wijzigingsdatum toont. Begin bij 00 of hervat de eerste onafgeronde change. Controleer `tasks.md`, bewijs en eventuele blokkades. Een volledig voorstel betekent alleen dat de planning klaar is.
+
+| Stap | OpenSpec-naam | Startvoorwaarde |
+| --- | --- | --- |
+| 00 | [establish-project-documentation](openspec/changes/establish-project-documentation/proposal.md) | Eerst de documentatiestructuur, verantwoordelijkheden en controle inrichten |
+| 01 | `bootstrap-development-environment` | 00 afgerond |
+| 02 | `verify-robotcode-integration` | 01 afgerond |
+| 03 | `index-keyword-sources` | 02 afgerond met onderbouwde keuze voor brongegevens |
+| 04 | `add-keyword-import-fixes` | 03 afgerond en betrouwbare diagnose bevestigd |
+| 05 | `complete-unimported-keywords` | 04 afgerond en gecombineerde bewerking bewezen |
+| 06 | `suggest-keywords-with-ai` | Optioneel na de MVP. Eerst lokale vergelijking en apart besluit vóór een echte modelaanvraag |
+
+De MVP wordt na 05 beoordeeld. Bij een blokkade blijft de betreffende stap open. Leg vast welke proef of beslissing nog nodig is. Parallel werk binnen een stap mag als de deeltaken onafhankelijk zijn.
+
+### Bewijs per technische stap
+
+| Nr. | Fase en voorstel | Vereist | Bewijs om verder te gaan |
+| --- | --- | --- | --- |
+| 01 | [Lokale tooling en skills](openspec/changes/bootstrap-development-environment/proposal.md) | 00 | Schone installatie, F5, tests en lokaal installeerbare VSIX |
+| 02 | [RobotCode-proef](openspec/changes/verify-robotcode-integration/proposal.md) | 01 | Metingen in een echte host voor diagnostics, symbolen, completion en herstel na import |
+| 03 | [Lokale bronnen en importstatus](openspec/changes/index-keyword-sources/proposal.md) | 02, besluit over brongegevens | Gedeelde index voor resources en expliciet geconfigureerde libraries, met herkomst en conflicten |
+| 04 | [Importbewerking en Quick Fix](openspec/changes/add-keyword-import-fixes/proposal.md) | 03 | Gekopieerde aanroep werkt, bestaande opmaak blijft intact, één Undo herstelt het document |
+| 05 | [Aanvullen inclusief import](openspec/changes/complete-unimported-keywords/proposal.md) | 03 en de importbewerking uit 04 | Selecteren, annuleren en Undo werken naast RobotCode |
+| 06 | [Optionele AI-suggesties](openspec/changes/suggest-keywords-with-ai/proposal.md) | Na vrijgave MVP en aparte keuze van model en gegevensbeleid | Alleen op verzoek, aantoonbare meerwaarde boven lokale zoekresultaten, geen autonome edits |
+
+00–02 zijn randvoorwaarden. 03–05 vormen samen de werkende MVP. 06 is een afzonderlijk toekomstvoorstel. Bij archivering verhuist een change naar `openspec/changes/archive/`. Werk daarbij de betreffende koppelingen bij en controleer ook de teruglinks.
+
+## Documentatie bij oplevering
+
+00 legt de basis in Markdown. Iedere volgende change levert de bijbehorende gebruikersstappen in `docs/user/`, ontwikkelinformatie in `docs/developer/` en een gecontroleerd voorbeeld. Bewaar metingen in `docs/research/` en blijvende ontwerpbesluiten met afwegingen in `docs/decisions/`. Houd README en CHANGELOG actueel. Controleer de Definition of Done in AGENTS.md vóór afronding.
+
+## Afbakening van de eerste release
+
+| Gebied | In de MVP | Later of alleen na onderzoek |
+| --- | --- | --- |
+| Platform | Lokale VS Code Desktop, Windows als eerste testomgeving, samen met RobotCode | Web, SSH, containers en certificering op andere platforms |
+| Robot-syntax | Engelstalige secties, spatiegescheiden cellen, gewone statische aanroepen in tests, tasks en user keywords | Pipes, vertaalde secties, templates, BDD-prefixen, embedded arguments, dynamische namen, geneste Run Keyword-aanroepen |
+| Bronnen | Lokale `.resource`-bestanden binnen dezelfde workspacefolder, library zonder verplichte constructorargumenten via vooraf gemaakte Libdoc-JSON en expliciete importnaam | Willekeurige Python-omgevingen doorzoeken, dynamische libraries, aliasgeneratie, variabele paden, gedeelde externe mappen |
+| Doel | Eén geopend `.robot`- of `.resource`-bestand. Relatief Resource-pad of Library-naam. Settings zo nodig toevoegen | Meerdere bestanden, imports herordenen, verwijderen of bij verplaatsen herschrijven |
+| Beslissing | Expliciete bronkeuze, ook bij één treffer. Onzekere importstatus blokkeert onveilige voorstellen | Automatisch bij opslaan of tijdens typen, bulkherstel met preview |
+| AI | Projectlokale ontwikkelskills en herbruikbare kandidaatgegevens | AI voor eindgebruikers, providerkeuze, kosten en toestemming |
+
+De librarycatalogus begrenst de eerste versie bewust. Een aanwezige JSON-beschrijving bewijst niet dat de library geïnstalleerd is. Controleer dit in het testproject met de echte interpreter. De extensie installeert zelf geen libraries.
+
+## Besluit na de technische proef
+
+RobotCode 2.9.0 bevat in de lokaal bekeken broncode de diagnose `robotcode / KeywordNotFound`. Welke gegevens VS Code werkelijk doorgeeft en of Workspace Symbols ongeïmporteerde definities bevat, moet nog blijken. Gebruik publieke interfaces. Geef de voorkeur aan hergebruik als dekking, actualiteit en bronpad aantoonbaar voldoende zijn. Val anders terug op een lokale index. Blokkeer afhankelijke oplevering als de diagnose of de combinatie van twee edits onbetrouwbaar blijkt. Leg dan eerst een alternatief ter beoordeling voor.
+
+## Acceptatie van de MVP
+
+Gebruik een geïsoleerde fixture met één suite, twee resources met een gedeelde naam, een indirect geïmporteerde resource en Collections. Voer de matrix uit met de vastgelegde versies en zonder netwerk na installatie.
+
+| Proef | Verwacht resultaat |
+| --- | --- |
+| Resource en library × plakken en aanvullen | Alle vier combinaties geven de gekozen import precies één keer. RobotCode meldt voor die aanroep geen ontbrekend keyword meer. Robot Framework dry-run slaagt. |
+| Twee gelijknamige bronnen | Bronpad of library is vooraf zichtbaar. Alleen de geselecteerde bron wordt toegevoegd. |
+| Bestaand, indirect, onbekend of ongeldig | Geen dubbel importvoorstel, geen verzonnen match, geen beschadiging bij ongeldige syntax |
+| Annuleren, verouderde selectie en Undo | Geen gedeeltelijke wijziging. Eén Undo herstelt de oorspronkelijke tekst na acceptatie. |
+| Nieuwe Settings, bestaande commentaren en CRLF | Alleen de noodzakelijke tekst verandert. Vergelijk het hele bestand met een verwachte versie. |
+| RobotCode ontbreekt of wordt uitgeschakeld | Geen crash, geen automatische wijzigingen, duidelijke uitleg bij expliciet opvragen van de status |
+| Privacy en distributie | Geen modelverkeer, geen Python-uitvoering door de productie-extensie, geen ontwikkelskills of testprojecten in de VSIX |
+
+Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde meetresultaten en bekende beperkingen in de README. Test ook de geïnstalleerde VSIX buiten de ontwikkelmap.
+
+## Na de MVP
+
+| Volgorde | Mogelijkheid | Beslispunt voor een eigen change |
+| --- | --- | --- |
+| 1 | Fix All Missing Imports voor geplakte suites | Kunnen we gezamenlijke imports dedupliceren, conflicten overslaan en de volledige diff vooraf tonen? |
+| 2 | Automatisch bij opslaan of na een typestop | Alleen opt-in. Eerst aantonen dat onvolledige invoer en conflicten nooit tot ongewenste imports leiden. |
+| 3 | Uitgebreidere Robot-syntax en librarydetectie | Kies per syntaxvorm fixtures en bepaal welke Python-omgeving en Workspace Trust nodig zijn. |
+| 4 | Projectbrede Keyword Explorer en vergelijkbare namen | Vergelijk met RobotCode. Meet eerst lokale tekstmatching. Evalueer daarna voorstel 06. |
+| 5 | Importpaden herstellen, afhankelijkheden tonen en imports organiseren | Vereist betrouwbare afhankelijkheidsgraaf en preview. Bewaak indirect gebruik, initialisatie en importvolgorde. |
+
+Deze volgorde is voorlopig. Alleen 06 heeft al een apart toekomstvoorstel omdat de grens tussen lokale importlogica en modeladvies nu invloed heeft op het ontwerp. Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
+
+## Projectafspraken
+
+Gebruik de projectlokale OpenSpec-CLI via `npx --no-install openspec`. Houd ontwikkelskills in `.agents/skills/` en houd runtime-AI daarvan gescheiden. Leg beslissingen en bewijs bij de betreffende change vast. Vink taken alleen af na uitvoering. Wijzig bestaande hoofdscenario's uitsluitend via de OpenSpec-workflow.

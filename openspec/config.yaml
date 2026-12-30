@@ -1,0 +1,57 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Volg de genummerde uitvoeringsvolgorde in roadmap.md en de projectafspraken in AGENTS.md.
+  Houd tooling en AI-skills projectlokaal. Scheid ontwikkelskills van optionele AI voor eindgebruikers.
+  Maak onderscheid tussen de werkende MVP en latere uitbreidingen.
+
+rules:
+  proposal:
+    - Benoem de voorgangers en de gevolgen voor gebruikers- en ontwikkelaarsdocumentatie.
+  tasks:
+    - Neem per relevant onderdeel afvinkbare taken op voor beide doelgroepen met bestandspad en controleerbaar voorbeeld.
+    - Neem de controle van README, CHANGELOG, relevante ontwerpbesluiten en interne verwijzingen op.
+
+operations:
+  apply:
+    guidance:
+      - Volg de Definition of Done uit AGENTS.md. Rond de afgesproken wijziging af en verifieer toepasselijke tests en acceptatiescenario's.
+      - Werk docs/user, docs/developer, README en CHANGELOG bij en controleer voorbeelden en links.
+      - Leg relevante architectuurbesluiten met afwegingen vast in docs/decisions.
+      - Vermeld bij de taken bewijs, blokkades en waarom een onderdeel eventueel niet van toepassing is.
+  archive:
+    guidance:
+      - Controleer de Definition of Done en open taken. Meld ontbrekend bewijs vóór archivering.
+      - Werk na archivering de verwijzingen in roadmap.md en teruglinks bij en controleer de volgende stap.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

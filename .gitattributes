@@ -1,0 +1,2 @@
+*.sh text eol=lf
+internal/resume/schema.json -text
