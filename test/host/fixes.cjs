@@ -165,7 +165,41 @@ suite("Quick Fix", () => {
       await apply(action);
       assert.equal(doc.getText(), expected);
       dryRun(file, expected);
+      const before = {
+        version: doc.version,
+        focused: v.window.state.focused,
+        active: v.window.activeTextEditor?.document.uri.toString(),
+        target: doc.uri.toString(),
+      };
+      const changes = [];
+      const subscription = v.workspace.onDidChangeTextDocument((event) => {
+        if (event.document === doc)
+          changes.push({
+            version: doc.version,
+            reason: event.reason,
+            matchesOriginal: doc.getText() === original,
+          });
+      });
       await run("undo");
+      if (doc.getText() !== original) {
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        console.log(
+          "UNDO DIAGNOSTIEK",
+          JSON.stringify({
+            before,
+            after: {
+              version: doc.version,
+              focused: v.window.state.focused,
+              active: v.window.activeTextEditor?.document.uri.toString(),
+              matchesOriginal: doc.getText() === original,
+            },
+            changes,
+          }),
+        );
+        subscription.dispose();
+        assert.fail("Eerste Undo niet direct zichtbaar");
+      }
+      subscription.dispose();
       assert.equal(doc.getText(), original);
       await waitFor(() => missing(doc));
     });

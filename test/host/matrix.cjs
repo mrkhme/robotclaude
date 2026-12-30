@@ -36,23 +36,121 @@ suite("Completion", () => {
     });
     await run("type", { text: "Log" });
     const end = doc.lineAt(2).range.end;
-    const list = await run(
-      "vscode.executeCompletionItemProvider",
-      doc.uri,
-      end,
-    );
-    assert.ok(!missing(doc), "RobotCode gaf al een ontbrekend-keyworddiagnose");
-    assert.ok(
-      list.items.some(
-        (i) =>
-          i.label.label === "Log In As Customer" &&
-          i.label.description === "Resource · ../resources/auth.resource",
+    await waitFor(async () => {
+      assert.ok(
+        !missing(doc),
+        "RobotCode gaf al een ontbrekend-keyworddiagnose",
+      );
+      const list = await run(
+        "vscode.executeCompletionItemProvider",
+        doc.uri,
+        end,
+      );
+      assert.ok(
+        !missing(doc),
+        "RobotCode gaf al een ontbrekend-keyworddiagnose",
+      );
+      return (
+        list.items.some(
+          (i) =>
+            i.label.label === "Log In As Customer" &&
+            i.label.description === "Resource · ../resources/auth.resource",
+        ) && list.items.some((i) => (i.label.label ?? i.label) === "Log")
+      );
+    });
+  });
+
+  test("automatische suggestie na typen", async () => {
+    const file = path.join(root, "tests", "completion-auto.robot");
+    const start = "*** Test Cases ***\nExample\n    Log In A";
+    fs.writeFileSync(file, start, { flag: "wx" });
+    const doc = await v.workspace.openTextDocument(file);
+    const editorConfig = v.workspace.getConfiguration("editor", doc);
+    const previous = editorConfig.inspect("quickSuggestions")?.workspaceValue;
+    const watcher = v.workspace.createFileSystemWatcher(
+      new v.RelativePattern(
+        v.workspace.workspaceFolders[0],
+        ".vscode/settings.json",
       ),
     );
-    assert.ok(
-      list.items.some((i) => (i.label.label ?? i.label) === "Log"),
-      "Standaardsuggestie Log van RobotCode ontbreekt",
-    );
+    let settingsChanged = false;
+    watcher.onDidChange(() => (settingsChanged = true));
+    watcher.onDidCreate(() => (settingsChanged = true));
+    try {
+      await editorConfig.update(
+        "quickSuggestions",
+        { other: "on", comments: "off", strings: "off" },
+        v.ConfigurationTarget.Workspace,
+      );
+      await waitFor(
+        () =>
+          settingsChanged &&
+          v.workspace.getConfiguration("editor", doc).get("quickSuggestions")
+            .other === "on",
+      );
+      const ed = await v.window.showTextDocument(doc);
+      const pos = doc.lineAt(2).range.end;
+      ed.selection = new v.Selection(pos, pos);
+      await waitFor(async () => {
+        const list = await run(
+          "vscode.executeCompletionItemProvider",
+          doc.uri,
+          pos,
+        );
+        return list.items.some(
+          (item) =>
+            item.label.label === "Log In As Customer" &&
+            item.label.description === "Resource · ../resources/auth.resource",
+        );
+      });
+      await run("type", { text: "s" });
+      await wait(1500);
+      await run("acceptSelectedSuggestion");
+      await wait(150);
+      if (doc.getText() === start + "s") {
+        const end = doc.lineAt(2).range.end;
+        const list = await run(
+          "vscode.executeCompletionItemProvider",
+          doc.uri,
+          end,
+        );
+        console.log(
+          "AUTO DIAGNOSTIEK",
+          JSON.stringify({
+            focused: v.window.state.focused,
+            active: v.window.activeTextEditor?.document.uri.toString(),
+            target: doc.uri.toString(),
+            version: doc.version,
+            quickSuggestions: v.workspace
+              .getConfiguration("editor", doc)
+              .get("quickSuggestions"),
+            delay: v.workspace
+              .getConfiguration("editor", doc)
+              .get("quickSuggestionsDelay"),
+            candidate: list.items.some(
+              (item) =>
+                item.label.label === "Log In As Customer" &&
+                item.label.description ===
+                  "Resource · ../resources/auth.resource",
+            ),
+          }),
+        );
+      }
+      assert.equal(
+        doc.getText(),
+        "*** Settings ***\nResource    ../resources/auth.resource\n\n" +
+          "*** Test Cases ***\nExample\n    Log In As Customer",
+      );
+      await run("undo");
+      assert.equal(doc.getText(), start + "s");
+    } finally {
+      watcher.dispose();
+      await editorConfig.update(
+        "quickSuggestions",
+        previous,
+        v.ConfigurationTarget.Workspace,
+      );
+    }
   });
 
   test("gelijke namen tonen bronnen en verbergen zichtbare import", async () => {
