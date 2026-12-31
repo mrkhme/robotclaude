@@ -90,7 +90,7 @@ export async function selectImports(
         canPickMany: true,
         title: "Fix All Missing Imports",
         placeHolder:
-          "Spatie om te kiezen · Enter voor de diff · Esc om te annuleren",
+          "Spatie om te kiezen · Enter om toe te passen · Esc om te annuleren",
       },
     );
     if (!picked) return;

@@ -17,7 +17,7 @@ suite("Diepe import", () => {
     write(source, "*** Keywords ***\nDeep Login\n    No Operation\n");
   });
   for (const [file, section, prefix] of [
-    ["tests/login.robot", "Test Cases", "../"],
+    ["tests/deep-login.robot", "Test Cases", "../"],
     ["other/sub/caller.resource", "Keywords", "../../"],
   ]) {
     for (const bad of [
@@ -82,14 +82,7 @@ suite("Diepe import", () => {
           await waitFor(() => missing(doc));
           if (route === "fix") await apply(fix);
           if (route === "batch") {
-            const result = run("robotclaude.fixAll");
-            await waitFor(async () =>
-              (await v.commands.getCommands()).includes(
-                "robotclaude.confirmImports",
-              ),
-            );
-            await run("robotclaude.confirmImports");
-            assert.equal(await result, true);
+            assert.equal(await run("robotclaude.fixAll"), true);
           }
           if (route === "completion") {
             ed.selection = new v.Selection(end, end);

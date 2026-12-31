@@ -1,7 +1,6 @@
 import * as v from "vscode";
 import type { Lookup } from "./bridge";
 import { selector, writable } from "./fixes";
-import { preview } from "./preview";
 import { keywordMissing } from "./status";
 
 export function missingResource(d: v.Diagnostic) {
@@ -164,9 +163,8 @@ export async function repairAll(doc: v.TextDocument, lookup: Lookup) {
     return false;
   if (!proposal.after)
     return stop(proposal.reasons.join(" · ") || "Geen vervanging gekozen");
-  if (!(await preview(doc, proposal.after)) || !current(doc, state))
-    return false;
-  const editor = await v.window.showTextDocument(doc);
+  const editor = v.window.activeTextEditor;
+  if (!editor || editor.document !== doc || !current(doc, state)) return false;
   if (!(await writable(doc))) return false;
   const latest = await request(doc, lookup, selected);
   if (

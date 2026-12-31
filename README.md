@@ -37,7 +37,7 @@ Druk op **Ctrl+Z** om de import terug te draaien. Kort het keyword in tot `Log I
 
 | Je wilt… | Probeer dit |
 | --- | --- |
-| Meerdere imports tegelijk herstellen | Bekijk de diff van [Fix All Missing Imports](docs/user/auto-import.md#fix-all-missing-imports) en bevestig de wijzigingen in het actieve bestand. |
+| Meerdere imports tegelijk herstellen | Kies [Fix All Missing Imports](docs/user/auto-import.md#fix-all-missing-imports). Eenduidige imports verschijnen direct. Eén Ctrl+Z herstelt alle wijzigingen. |
 | Mogelijk ongebruikte imports vinden | Zet de [optionele importcontrole](docs/user/configuration.md#importcontrole-vanaf-060) aan en kies **RobotClaude: Imports controleren**. |
 | Zien welke suites een resource gebruiken | Open [Suiteafhankelijkheden](docs/user/dependencies.md) en exporteer het diagram naar Markdown. |
 | Een suite als Markdown bekijken | [Wissel tussen Robot en Markdown](docs/user/robot-markdown.md) in de editor of gebruik `robotclaude convert`. |
@@ -82,5 +82,6 @@ Met de omgeving op je PATH voer je in je eigen projectmap `robotclaude check imp
 - Lokale ontwikkeling vanaf 0.10.0 ondersteunt [imports uit diepe mappen en geldige .robot-resources](docs/user/getting-started.md#projectbrede-imports).
 - Vanaf de lokale versie 0.11.0 werkt [Collections zonder configuratie](docs/user/getting-started.md#automatische-catalogus).
 - Vanaf de lokale versie 0.12.0 kun je [ontbrekende resourcepaden herstellen](docs/user/getting-started.md#een-verdwenen-resource-herstellen).
+- In 0.15.0 verschijnen externe keywords tijdens typen. Ook bij een ontbrekende library voegt de keuze de import toe zonder het pakket te installeren.
 - In 0.14.0 kun je [automatisch opruimen](docs/user/getting-started.md#automatisch-opruimen) na de laatste aanroep of bij opslaan. Dit staat standaard uit.
 - Vanaf de lokale versie 0.13.0 vind je [externe keywords](docs/user/getting-started.md#externe-keywords) vóór installatie.

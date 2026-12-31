@@ -32,23 +32,7 @@ async function open(file, body, n) {
   assert.equal(doc.getText(), body);
   return doc;
 }
-async function checkDiff(expected) {
-  await waitFor(async () =>
-    (await v.commands.getCommands()).includes("robotclaude.confirmImports"),
-  );
-  const diff = v.window.tabGroups.activeTabGroup.activeTab.input;
-  assert.ok(diff instanceof v.TabInputTextDiff);
-  assert.equal(
-    (await v.workspace.openTextDocument(diff.modified)).getText(),
-    expected,
-  );
-}
-async function confirm(pending, doc, expected, left) {
-  await Promise.race([
-    checkDiff(expected),
-    pending.then(() => assert.fail("Geen preview voor " + doc.fileName)),
-  ]);
-  await run("robotclaude.confirmImports");
+async function applied(pending, doc, expected, left) {
   assert.equal(await pending, true);
   assert.equal(doc.getText(), expected);
   await waitFor(() => missing(doc).length === left);
@@ -71,7 +55,7 @@ suite("Fix All", () => {
     await run("workbench.action.closeQuickOpen");
     await config.update("libraries", previous, v.ConfigurationTarget.Workspace);
   });
-  test("Ctrl+. en opdrachtenpalet, volledige suite, annuleren en Undo", async () => {
+  test("Ctrl+. en opdrachtenpalet, volledige suite, direct toepassen en Undo", async () => {
     const text = start + calls;
     const doc = await open("all.robot", text, 2);
     const expected = head + auth + lib + "\n" + text;
@@ -82,16 +66,13 @@ suite("Fix All", () => {
     );
     const action = actions.find((a) => a.command?.command === id).command;
     const pending = run(action.command, ...action.arguments);
-    await checkDiff(expected);
-    await run("robotclaude.cancelImports");
-    assert.equal(await pending, false);
-    assert.equal(doc.getText(), text);
+    await applied(pending, doc, expected, 0);
     await waitFor(
       () =>
         v.window.activeTextEditor?.document === doc &&
         missing(doc).length === 2,
     );
-    await confirm(run(id), doc, expected, 0);
+    await applied(run(id), doc, expected, 0);
   });
   test("gedeeltelijk herstel en Escape", async () => {
     const text = start + calls + "    Unknown One\n    Unknown Two\n";
@@ -103,7 +84,7 @@ suite("Fix All", () => {
     const pending = run(id);
     await pause();
     await run("workbench.action.acceptSelectedQuickOpenItem");
-    await confirm(pending, doc, head + auth + lib + "\n" + text, 2);
+    await applied(pending, doc, head + auth + lib + "\n" + text, 2);
   });
   test("bronkeuze, submenu en resource", async () => {
     const text = "*** Keywords ***\nChild Action\n    Reset Account\n";
@@ -129,7 +110,7 @@ suite("Fix All", () => {
     await run("workbench.action.acceptSelectedQuickOpenItem");
     await pause();
     await run("workbench.action.acceptSelectedQuickOpenItem");
-    await confirm(pending, doc, head + auth + "\n" + text, 0);
+    await applied(pending, doc, head + auth + "\n" + text, 0);
   });
   test("ongewijzigde demo bij opslaan en herstel met importcontrole aan", async () => {
     const setting = "unusedImports.enabled";
@@ -154,29 +135,27 @@ suite("Fix All", () => {
         eol + eol,
         eol + (auth + lib).replaceAll("\n", eol) + eol,
       );
-      await confirm(run(id, doc.uri), doc, expected, 0);
+      await applied(run(id, doc.uri), doc, expected, 0);
     } finally {
       await config.update(setting, previous, v.ConfigurationTarget.Workspace);
       fs.writeFileSync(file, original);
     }
   });
-  test("bron verdwijnt tijdens preview", async () => {
+  test("bron verdwijnt tijdens selectie", async () => {
     const source = path.join(root, "resources/disappear.resource");
     fs.writeFileSync(
       source,
       "*** Keywords ***\nTemporary Action\n    No Operation\n",
       { flag: "wx" },
     );
-    const text = start + "    Temporary Action\n";
-    const doc = await open("stale-all.robot", text, 1);
+    const text = start + "    Temporary Action\n    Unknown Example\n";
+    const doc = await open("stale-all.robot", text, 2);
     await pause();
     const pending = run(id);
-    await checkDiff(
-      head + "Resource    ../resources/disappear.resource\n\n" + text,
-    );
+    await pause();
     fs.unlinkSync(source);
     await pause();
-    await run("robotclaude.confirmImports");
+    await run("workbench.action.acceptSelectedQuickOpenItem");
     assert.equal(await pending, false);
     assert.equal(doc.getText(), text);
   });

@@ -7,7 +7,7 @@ from .edits import cells, insertion, plan
 from .sources import normalize
 
 
-def actions(catalog, path, text, req):
+def actions(catalog, path, text, req, external=None):
     method = req["method"]
     target = parse(path, text)
     if method == "catalog":
@@ -26,7 +26,8 @@ def actions(catalog, path, text, req):
     if not call or (method == "completion" and call["end"] != req["character"]):
         return {"items": [], "reasons": []}
     query = "" if method == "trial" else call["name"]
-    items, reasons = catalog.search(target, query, method != "fix")
+    refs = external(query) if external and method == "completion" else ()
+    items, reasons = catalog.search(target, query, method != "fix", references=refs)
     safe = [dict(item, edit=edit) for item in items if (edit := plan(target, position, [item]))]
     return {"items": safe, "call": call, "reasons": reasons}
 

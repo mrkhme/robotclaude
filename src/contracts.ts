@@ -2,6 +2,12 @@ export type Candidate = {
   path: string;
   kind: "Library" | "Resource";
   revision: number;
+  reference?: {
+    status: string;
+    package: string;
+    version: string;
+    source: string;
+  };
   name: string;
   line: number;
   id: string;

@@ -1,6 +1,6 @@
 # Gezamenlijk herstel testen
 
-Voer na `npm ci`, `npm run setup` en `npm run doctor` vanuit de projectmap `npm run test:preview` uit. Laat het geïsoleerde VS Code-venster op de voorgrond. De proef bundelt alleen de preview voor de testhost. De tijdelijke suite staat in een nieuwe kopie van de demo.
+Voer na `npm ci`, `npm run setup` en `npm run doctor` vanuit de projectmap `npm run test:preview` uit. Laat het geïsoleerde VS Code-venster op de voorgrond. De proef bundelt alleen de resterende conversiepreview voor de testhost. Fix All past de selectie sinds 0.15.0 direct toe. De tijdelijke suite staat in een nieuwe kopie van de demo.
 
 Controleer de ene geslaagde Preview-test tegen de [verwachte tekst en uitkomsten](../research/fix-all.md). De test bedient de statusbalkopdrachten rechtstreeks en controleert beide kanten van de diff.
 
@@ -18,6 +18,6 @@ Vergelijk Reset Account met Log In As Customer. De analyse groepeert exacte cell
 
 ## Editor en pakket
 
-Voer `npm run build` en `npm run test:integration -- --grep "Fix All"` uit. De tests gebruiken de geregistreerde codeactie, opdracht en menugegevens uit het geladen manifest. Controleer de zichtbare ingangen handmatig met de [demostappen](../user/auto-import.md#fix-all-missing-imports). Verwacht dezelfde twee extra regels en herstel met één Undo, ook met de importcontrole aan. De gedeeltelijke proef houdt twee onbekende namen over. De resourceproef selecteert auth.resource via de tweede Quick Pick-optie. Na verwijdering van een bron en verwerking van het bestandsevent moet bevestigen mislukken.
+Voer `npm run build` en `npm run test:integration -- --grep "Fix All"` uit. De tests gebruiken de geregistreerde codeactie, opdracht en menugegevens uit het geladen manifest. Controleer de zichtbare ingangen handmatig met de [demostappen](../user/auto-import.md#fix-all-missing-imports). Verwacht dezelfde twee extra regels en herstel met één Undo, ook met de importcontrole aan. De gedeeltelijke proef houdt twee onbekende namen over. De resourceproef selecteert auth.resource via de tweede Quick Pick-optie. Na verwijdering van een bron en verwerking van het bestandsevent moet de selectie vervallen.
 
 Volg de [pakketprocedure](releasing.md) met een nieuw profiel, de VSIX en de bijpassende beheerde runtime. Vergelijk met het [bewaarde resultaat van 0.7.0](../research/fix-all.md). Controleer de [beslissing over de preview](../decisions/ADR-004-fix-all.md).

@@ -123,15 +123,6 @@ suite("Padherstel", () => {
       }
       await run("workbench.action.acceptSelectedQuickOpenItem");
       await pause();
-      await run("workbench.action.acceptSelectedQuickOpenItem");
-      await Promise.race([
-        waitFor(async () =>
-          (await v.commands.getCommands()).includes(
-            "robotclaude.confirmImports",
-          ),
-        ),
-        pending.then(() => assert.fail("geen diff")),
-      ]);
       return { pending };
     };
     const expired = await select();
@@ -141,12 +132,12 @@ suite("Padherstel", () => {
     const change = new v.WorkspaceEdit();
     change.insert(source.uri, new v.Position(0, 0), "# wijziging\r\n");
     assert.ok(await v.workspace.applyEdit(change));
-    await run("robotclaude.confirmImports");
+    await run("workbench.action.acceptSelectedQuickOpenItem");
     assert.equal(await expired.pending, false);
     assert.equal(doc.getText(), original);
     await pause();
     const { pending } = await select();
-    await run("robotclaude.confirmImports");
+    await run("workbench.action.acceptSelectedQuickOpenItem");
     assert.equal(await pending, true);
     assert.equal(
       doc.getText(),

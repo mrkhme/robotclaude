@@ -48,6 +48,33 @@ class Removal(TestCase):
         self.assertFalse(self.project.check()["complete"])
         self.assertFalse(self.project.check()["findings"])
 
+    def test_moved_and_broken(self):
+        folder = self.root / "n1"
+        folder.mkdir()
+        entry = folder / "session.resource"
+        text = HEAD+"Resource    ../a.resource\n*** Keywords ***\nStart Session\n    First\n"
+        entry.write_text(text)
+        self.suite.write_text(HEAD+"Resource    session.resource\n"+BODY)
+        for child in ("", HEAD+"Resource    missing.resource\n"):
+            self.source.write_text(child+"*** Keywords ***\nFirst\n    No Operation\n")
+            report = self.project.check()
+            self.assertFalse(report["complete"])
+            self.assertEqual({i["path"] for i in report["findings"]},
+                             {"suite.robot","a.resource"} if child else {"suite.robot"})
+            graph = self.project.request(dict(method="graph",usage=True))
+            edge = next(e for e in graph["edges"] if e["from"] == "n1/session.resource")
+            self.assertNotIn("usage",edge)
+        entry.write_text(text.replace("    First","    Log    First"))
+        self.assertTrue(any(f["kind"] == "unknown" and f["path"] == "n1/session.resource"
+                            for f in self.project.check()["findings"]))
+
+    def test_ambiguous_broken_branch(self):
+        (self.root/"b.resource").write_text(self.source.read_text())
+        self.suite.write_text(HEAD+IMPORT+"Resource    b.resource\nResource    absent.resource\n"+BODY+"    First\n")
+        findings = self.project.check()["findings"]
+        self.assertEqual(len(findings),3)
+        self.assertTrue(all(i["kind"]=="unknown" for i in findings))
+
     def test_proof(self):
         self.suite.write_text(HEAD+IMPORT+BODY)
         def read(tail):

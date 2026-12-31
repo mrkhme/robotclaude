@@ -1,6 +1,6 @@
 {
   "name": "robotclaude",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Lokale hulp voor Robot Framework naast RobotCode",
   "main": "./dist/extension.js",
   "scripts": {
@@ -133,10 +133,6 @@
         "title": "RobotClaude: Catalogus vernieuwen"
       },
       {
-        "command": "robotclaude.searchExternal",
-        "title": "RobotClaude: Externe keywords zoeken"
-      },
-      {
         "command": "robotclaude.catalog",
         "title": "RobotClaude: Catalogus"
       },
@@ -172,14 +168,14 @@
           "type": "boolean",
           "default": false,
           "scope": "resource",
-          "description": "Controleer mogelijk ongebruikte imports in deze projectmap. Toon meldingen en bied een handmatige actie met bevestiging aan."
+          "description": "Controleer mogelijk ongebruikte imports in deze projectmap. Toon meldingen en bied direct verwijderen via Quick Fix aan."
         },
         "robotclaude.unusedImports.autoRemove": {
           "type": "string",
           "scope": "resource",
           "default": "off",
           "enum": ["off", "immediate", "onAutoSave", "onManualSave"],
-          "enumDescriptions": ["Alleen handmatig met bevestiging.", "Na het laatste gebruik en een korte typestop.", "Bij automatisch opslaan na vertraging of focusverlies.", "Bij handmatig opslaan."],
+          "enumDescriptions": ["Alleen handmatig via Quick Fix.", "Na het laatste gebruik en een korte typestop.", "Bij automatisch opslaan na vertraging of focusverlies.", "Bij handmatig opslaan."],
           "description": "Vereist importcontrole. Automatisch verwijderen gebeurt zonder bevestiging. Initialisatie of gebruik buiten de werkmap kan nodig zijn."
         },
         "robotclaude.libraries": {

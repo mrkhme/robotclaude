@@ -26,7 +26,9 @@ exports.run = async () => {
   const editor = await v.window.showTextDocument(doc);
   const status = await run("robotclaude.status");
   console.log(status);
-  assert.match(status, /Kern actief · libraries via pyproject.toml/);
+  assert.match(status, /Kern actief · libraries via standaard/);
+  for (const name of ["Collections.json", "pyproject.toml"])
+    assert.ok(!fs.existsSync(path.join(root, name)));
   const start = doc.getText();
   const eol = doc.eol === v.EndOfLine.CRLF ? "\r\n" : "\n";
   const base = start.trimEnd() + eol + "    ";

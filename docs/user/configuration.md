@@ -3,7 +3,7 @@ Vanaf 0.11.0 is voor de standaardlibraries geen configuratie nodig. RobotClaude 
 
 ## Expliciete bron
 
-Een expliciete vermelding heeft voor die naam voorrang, ook als het opgegeven bestand onleesbaar is. Een instelling in VS Code vervangt de expliciete lijst uit pyproject.toml. Andere namen blijven automatisch beschikbaar. Open examples/demo als projectmap of gebruik de geïsoleerde kopie uit [installatie](installation.md). Voeg in de werkruimte-instellingen (JSON) deze eigenschap toe.
+Een expliciete vermelding heeft voor die naam voorrang, ook als het opgegeven bestand onleesbaar is. Een instelling in VS Code vervangt de expliciete lijst uit pyproject.toml. Andere namen blijven automatisch beschikbaar. Gebruik voor deze optionele proef examples/demo uit de repository met de gegenereerde Collections.json. Laat de geïsoleerde demo op de ingebouwde catalogus staan. Voeg in de werkruimte-instellingen (JSON) deze eigenschap toe.
 
 ```json
 {
@@ -23,12 +23,12 @@ Standaard staat de controle uit. Open de demo in het afzonderlijke testprofiel m
 
 1. Open tests/demo.robot. Voeg in Settings onder de bestaande import de regel `Resource    ../resources/auth.resource` toe. Laat de testcase ongewijzigd.
 2. Wacht op **Geen gebruik gevonden** van RobotClaude. Open met Ctrl+Shift+P **RobotClaude: Imports controleren**. Kies een melding om naar de regel te gaan. Openen wijzigt niets.
-3. Druk op de toegevoegde regel Ctrl+. en kies **RobotClaude · Import verwijderen…**. Controleer de regel in de preview. Annuleren is de standaardkeuze. Kies alleen na controle **Verwijderen**. De session.resource-import blijft staan. Eén Ctrl+Z herstelt de toegevoegde regel.
+3. Druk op de toegevoegde regel Ctrl+. en kies **RobotClaude · Import verwijderen**. De regel verdwijnt direct. De session.resource-import blijft staan. Eén Ctrl+Z herstelt de toegevoegde regel.
 4. Zet de instelling uit. De meldingen en verwijderactie verdwijnen zonder herstart. Ctrl+. voor ontbrekende imports en Ctrl+Space blijven werken.
 
-De controle telt ook indirecte aanroepen in lokale Engelstalige suites en resources. Voor libraries is de bovenstaande catalogus nodig. Bij **Gebruik niet vast te stellen** zie je de reden en ontbreekt de verwijderactie. Dat kan gebeuren bij dynamische aanroepen, variabelensecties, aliassen of onbekende bronnen. Ook een tekst in een argument kan een melding onderdrukken.
+De controle telt ook indirecte aanroepen in lokale Engelstalige suites en resources. Voor libraries geldt de ingebouwde of expliciete catalogus. Bij **Gebruik niet vast te stellen** zie je de reden en ontbreekt de verwijderactie. Dat kan gebeuren bij dynamische aanroepen, variabelensecties, aliassen of onbekende bronnen. Ook een tekst in een argument kan een melding onderdrukken.
 
-Geen gevonden gebruik garandeert geen veilige verwijdering. Controleer initialisatie en gebruikers buiten de onderzochte map, inclusief uitgesloten bouw- en omgevingsmappen. Bij wijzigingen tijdens de preview kan de actie vervallen. Controleer dan opnieuw.
+Geen gevonden gebruik garandeert geen veilige verwijdering. Controleer initialisatie en gebruikers buiten de onderzochte map, inclusief uitgesloten bouw- en omgevingsmappen. Bij wijzigingen na het openen van Quick Fix kan de actie vervallen. Controleer dan opnieuw.
 
 Vanaf 0.7.0 staat **Imports controleren** ook in het submenu RobotClaude van de editor. De schakelaar geldt alleen voor die controle. [Fix All Missing Imports](auto-import.md#fix-all-missing-imports) werkt ook wanneer deze uitstaat.
 
@@ -77,11 +77,11 @@ Vanaf 0.14.0 kies je per vertrouwde werkmap met RobotCode een waarde voor `robot
 
 | Waarde | Effect |
 | --- | --- |
-| `off` (standaard) | Alleen handmatig met preview en bevestiging. |
+| `off` (standaard) | Alleen handmatig via Quick Fix. |
 | `immediate` | Na 650 ms rust verdwijnt een eerder gebruikte import als de laatste aantoonbare aanroep weg is. Een nieuwe import blijft staan. |
 | `onManualSave` | Ctrl+S verwijdert alle geschikte imports in het opgeslagen bestand. |
 | `onAutoSave` | Alleen bij automatische opslag door VS Code, bijvoorbeeld na vertraging of focusverlies. |
 
-Automatisch verwijderen gebeurt zonder preview. Eén Ctrl+Z herstelt de hele verwijdering. Bij twijfel over de analyse of als de opslagcontrole een seconde kost, blijven de regels staan. Controleer vooral initialisatie en gebruik buiten de map.
+Automatisch verwijderen gebeurt zonder preview. Eén Ctrl+Z herstelt de verwijderde imports. Bij `immediate` herstelt de tweede Ctrl+Z de apart gewiste aanroep. Bij twijfel over de analyse of als de opslagcontrole een seconde kost, blijven de regels staan. Controleer vooral initialisatie en gebruik buiten de map.
 
 Zet `# robotclaude.unusedImports.autoRemove: off` direct boven één import om die uit te zonderen van de gebruikscontrole, ook bij handmatig controleren, in de CLI en in het diagram. Witruimte rond de markering mag. Een lege regel of ander commentaar ertussen verbreekt de uitzondering. De verbinding in het diagram blijft bestaan. Zie de [proef](getting-started.md#automatisch-opruimen).

@@ -1,4 +1,4 @@
-"""Offline information only. Never produce import candidates from this index."""
+"""Pinned offline names for explicit completion and catalog information."""
 import hashlib
 from importlib.resources import files
 import json

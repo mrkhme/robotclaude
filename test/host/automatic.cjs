@@ -105,6 +105,10 @@ suite("Automatisch opruimen", () => {
     assert.equal(doc.getText(), start);
     await time();
     assert.equal(doc.getText(), start);
+    await run("undo");
+    assert.equal(doc.getText(), start + call);
+    await run("redo");
+    assert.equal(doc.getText(), start);
     await run("redo");
     await time();
     assert.equal(doc.getText(), head + body);
@@ -151,6 +155,33 @@ suite("Automatisch opruimen", () => {
     );
     await run("undo");
     assert.equal(doc.getText(), marker + original);
+    await set(setting, "off");
+  });
+  test("uitzonderingen volgen de actuele regel bij herhaald opslaan", async () => {
+    await set("unusedImports.enabled", true);
+    await set(setting, "onManualSave");
+    const other = "Resource    ../resources/admin.resource\r\n";
+    const ed = await open("repeated", head + body),
+      doc = ed.document;
+    await run("robotclaude.catalog");
+    await time();
+    for (const [first, second] of [
+      [auth, other],
+      [other, auth],
+      [auth, other],
+    ]) {
+      const input = head + keep + first + second + keep + lib + body;
+      await ed.edit((b) =>
+        b.replace(
+          new v.Range(doc.positionAt(0), doc.positionAt(doc.getText().length)),
+          input,
+        ),
+      );
+      assert.ok(await doc.save());
+      assert.equal(doc.getText(), input.replace(second, ""));
+      await run("undo");
+      assert.equal(doc.getText(), input);
+    }
     await set(setting, "off");
   });
   test("vertraging, handmatig overslaan en Auto Save na Undo", async () => {

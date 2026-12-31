@@ -5,30 +5,18 @@ import { randomUUID } from "node:crypto";
 export async function preview(
   doc: v.TextDocument,
   after: string,
-  conversion?: { target: v.Uri; note: string },
+  conversion: { target: v.Uri; note: string },
 ) {
   const scheme = "robotclaude-preview";
   const root = v.Uri.from({ scheme, path: "/" + randomUUID() });
   const left = root.with({
-      path:
-        root.path +
-        "/" +
-        (conversion ? v.workspace.asRelativePath(doc.uri) : "voor.robot"),
+      path: root.path + "/" + v.workspace.asRelativePath(doc.uri),
     }),
     right = root.with({
-      path:
-        root.path +
-        "/" +
-        (conversion
-          ? v.workspace.asRelativePath(conversion.target)
-          : "na.robot"),
+      path: root.path + "/" + v.workspace.asRelativePath(conversion.target),
     });
-  const confirm = conversion
-    ? "robotclaude.confirmConversion"
-    : "robotclaude.confirmImports";
-  const cancel = conversion
-    ? "robotclaude.cancelConversion"
-    : "robotclaude.cancelImports";
+  const confirm = "robotclaude.confirmConversion";
+  const cancel = "robotclaude.cancelConversion";
   const before = doc.getText();
   const disposables: v.Disposable[] = [];
   const tabs = v.window.tabGroups;
@@ -48,15 +36,11 @@ export async function preview(
       "vscode.diff",
       left,
       right,
-      conversion
-        ? v.workspace.asRelativePath(doc.uri) +
-            " → " +
-            v.workspace.asRelativePath(conversion.target) +
-            " · Verwijzingen kunnen breken" +
-            conversion.note
-        : "Fix All Missing Imports · " +
-            v.workspace.asRelativePath(doc.uri) +
-            " · Kies onderaan Toepassen of Annuleren",
+      v.workspace.asRelativePath(doc.uri) +
+        " → " +
+        v.workspace.asRelativePath(conversion.target) +
+        " · Verwijzingen kunnen breken" +
+        conversion.note,
       { preview: false },
     );
     if (!active()) return false;
@@ -69,13 +53,7 @@ export async function preview(
         tabs.onDidChangeTabGroups(check),
       );
       for (const [command, text, priority] of [
-        [
-          confirm,
-          conversion
-            ? "$(check) Bestand wisselen"
-            : "$(check) Imports toepassen",
-          10001,
-        ],
+        [confirm, "$(check) Bestand wisselen", 10001],
         [cancel, "$(close) Annuleren", 10000],
       ] as const) {
         const button = v.window.createStatusBarItem(

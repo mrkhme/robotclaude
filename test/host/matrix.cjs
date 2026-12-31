@@ -112,6 +112,9 @@ suite("Completion", () => {
             item.label.description === "Resource · ../resources/auth.resource",
         );
       });
+      // Let the newly created settings file and the suite reach both watchers
+      // before exercising an actual keystroke in an otherwise stable project.
+      await wait(750);
       assert.ok(v.window.state.focused, "Testvenster mist focus vóór typen");
       await run("type", { text: "s" });
       await wait(1500);

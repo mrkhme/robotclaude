@@ -1,7 +1,6 @@
 import * as v from "vscode";
 import { selector, writable } from "./fixes";
 import { repairAll, missingResource } from "./repair";
-import { preview } from "./preview";
 import { selectImports } from "./selectImports";
 import { keywordMissing } from "./status";
 import type { Lookup } from "./bridge";
@@ -21,8 +20,7 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
     (requested && requested.toString() !== doc.uri.toString())
   )
     return stop("Open een lokaal Robot Framework-bestand.");
-  const version = doc.version,
-    text = doc.getText();
+  const version = doc.version;
   if (expected !== undefined && expected !== version) return stale();
   if (!(await writable(doc)))
     return stop("Controleer RobotCode en de schrijfrechten van het bestand.");
@@ -74,12 +72,8 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
     );
   }
   const { offset, text: insert } = selection.edit;
-  if (
-    !(await preview(doc, text.slice(0, offset) + insert + text.slice(offset)))
-  )
-    return false;
-  if (doc.isClosed || doc.version !== version) return stale();
-  const editor = await v.window.showTextDocument(doc);
+  const editor = v.window.activeTextEditor;
+  if (!editor || !valid()) return stale();
   const latest = await fetchPlan();
   if (
     !latest ||

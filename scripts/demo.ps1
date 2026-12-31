@@ -54,12 +54,6 @@ $config = Get-Content $settings -Raw | ConvertFrom-Json
 $config.'python.defaultInterpreterPath' = $python
 $config.'robotcode.python' = $python
 $config | ConvertTo-Json | Set-Content $settings -Encoding utf8NoBOM
-if (-not (Test-Path "$base/demo/pyproject.toml")) {
-    @'
-[tool.robotclaude]
-libraries = [{ name = "Collections", libdoc = "Collections.json" }]
-'@ | Set-Content "$base/demo/pyproject.toml" -Encoding utf8NoBOM
-}
 $profileArgs = @("--user-data-dir=$base/data", "--extensions-dir=$base/extensions")
 code.cmd @profileArgs --install-extension "$base/$vsix" --do-not-include-pack-dependencies
 $installed = code.cmd @profileArgs --list-extensions --show-versions

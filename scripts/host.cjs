@@ -8,10 +8,9 @@ const code = path.resolve(
   "../../Code.exe",
 );
 const python = path.resolve(".venv/Scripts/python.exe");
-const base = process.env.RC_PROFILE || path.resolve(
-  ".vscode-test",
-  process.env.PACKAGED ? "package" : "dev",
-);
+const base =
+  process.env.RC_PROFILE ||
+  path.resolve(".vscode-test", process.env.PACKAGED ? "package" : "dev");
 const data = path.join(base, "data"),
   ext = path.join(base, "extensions"),
   workspace = path.join(base, "demo");
@@ -78,7 +77,10 @@ if (require.main === module) {
         );
     }
     if (!fs.existsSync(workspace))
-      fs.cpSync("examples/demo", workspace, { recursive: true });
+      fs.cpSync("examples/demo", workspace, {
+        recursive: true,
+        filter: (file) => path.basename(file) !== "Collections.json",
+      });
   }
   for (const f of [
     code,

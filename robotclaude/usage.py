@@ -1,4 +1,5 @@
 """Conservative usage checks over every import scope a source belongs to."""
+from collections import Counter
 from dataclasses import dataclass, field
 import posixpath
 import re
@@ -94,9 +95,15 @@ def inspect(file, text):
 def review(files, libs, incomplete, error, *, units=None, target=None, proof=None):
     if units is None:
         units = {file: inspect(file, text) for file, text in files.items()}
+    from .edits import cells
+
+    # A case mismatch on Windows can still name an existing file.
+    known = {path.casefold() for path in files}
     hidden = ""
     for file, unit in units.items():
-        if unit.hidden or any(not e.source.startswith("lib:") and e.source not in files for e in unit.imports):
+        if unit.hidden or any(e.identity == "Resource ?" or
+                              (e.source not in files and e.source.casefold() in known)
+                              for e in unit.imports):
             hidden = hidden or "Mogelijke onbekende gebruiker in " + file
         if unit.reason and not unit.imports:
             error("unsupported", file, unit.reason)
@@ -137,7 +144,7 @@ def review(files, libs, incomplete, error, *, units=None, target=None, proof=Non
         for source in sorted(contexts[file]):
             if source not in units:
                 # Never echo unresolved absolute paths or library parameters.
-                reason = reason or "Onbekende bron"
+                reason = reason or "Onbekende bron in importketen"
             else:
                 other = units[source]
                 if other.reason:
@@ -145,7 +152,22 @@ def review(files, libs, incomplete, error, *, units=None, target=None, proof=Non
                 calls.update(other.calls)
         if proof is not None and file == target and not reason:
             evidence(file, files[file], units, closure, proof)
+        # A known call still needs its import when another branch is broken.
+        # Use actual call cells, never arguments or a test name, as positive evidence.
+        direct = set()
+        if reason and not units[file].reason:
+            from .standard import STANDARD
+            count = Counter(units[file].names)
+            count.update(normalize(name) for name in STANDARD["BuiltIn"])
+            for edge in units[file].imports:
+                for dep in closure(edge.source):
+                    if dep in units:
+                        count.update(units[dep].names)
+            direct = {name for c in cells(files[file]).values()
+                      if count[name := normalize(c["name"])] == 1}
         for edge in units[file].imports:
+            if direct and any(dep in units and units[dep].names & direct for dep in closure(edge.source)):
+                continue
             if edge.exempt:
                 if reason:
                     error("incomplete", file, "Onvolledige analyse van de importketen")
@@ -160,7 +182,6 @@ def review(files, libs, incomplete, error, *, units=None, target=None, proof=Non
 def evidence(file, text, units, closure, proof):
     """Only complete, unambiguous, direct calls can trigger automatic removal."""
     import ast
-    from collections import Counter
     from io import StringIO
     from robot.api.parsing import Error, KeywordCall, get_model, get_resource_model
     from .standard import STANDARD

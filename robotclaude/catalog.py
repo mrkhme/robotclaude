@@ -123,7 +123,7 @@ class Catalog:
                 if not keyword.private and name:
                     self.public.append((name, identity, keyword))
 
-    def search(self, target, query="", prefix=False, requested=None, validated=None):
+    def search(self, target, query="", prefix=False, requested=None, validated=None, references=()):
         current = key("Resource", target.path)
         term = normalize(query)
         visible = {normalize(name) for name in STANDARD['BuiltIn']}
@@ -188,5 +188,13 @@ class Catalog:
                                        ensure_ascii=False, separators=(",", ":"))
                 items.append({"name": keyword.name, "normalized": name, "line": keyword.line,
                               "path": source.path, "kind": source.kind, "revision": source.revision, "id": candidate})
+            for hit in references:
+                module = hit["module"]
+                name = normalize(hit["name"])
+                if name in visible or key("Library", module) in self.index:
+                    continue
+                items.append({"name": hit["name"], "normalized": name, "line": -1,
+                              "path": module, "kind": "Library", "revision": 0,
+                              "id": "reference:" + module + ":" + name, "reference": hit})
         items.sort(key=lambda i: (i["normalized"] != term, i["normalized"], i["kind"], i["path"], i["line"]))
         return items, list(reasons)

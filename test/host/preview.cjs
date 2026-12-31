@@ -23,15 +23,20 @@ suite("Preview", () =>
       after = imports + before;
     await waitFor(() => missing(doc));
     for (const cmd of [
-      "robotclaude.cancelImports",
+      "robotclaude.cancelConversion",
       "workbench.action.closeActiveEditor",
       "switch",
-      "robotclaude.confirmImports",
+      "robotclaude.confirmConversion",
     ]) {
       await v.window.showTextDocument(doc);
-      const pending = preview(doc, after);
+      const pending = preview(doc, after, {
+        target: v.Uri.file(file + ".md"),
+        note: "",
+      });
       await waitFor(async () =>
-        (await v.commands.getCommands()).includes("robotclaude.confirmImports"),
+        (await v.commands.getCommands()).includes(
+          "robotclaude.confirmConversion",
+        ),
       );
       const diff = v.window.tabGroups.activeTabGroup.activeTab.input;
       assert.ok(diff instanceof v.TabInputTextDiff);
@@ -45,7 +50,7 @@ suite("Preview", () =>
       );
       if (cmd === "switch") await v.window.showTextDocument(doc);
       else await run(cmd);
-      assert.equal(await pending, cmd === "robotclaude.confirmImports");
+      assert.equal(await pending, cmd === "robotclaude.confirmConversion");
       assert.equal(doc.getText(), before);
     }
     const target = await v.window.showTextDocument(doc);

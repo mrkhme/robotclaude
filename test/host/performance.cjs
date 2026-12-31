@@ -86,16 +86,14 @@ exports.run = async () => {
       assert.ok((await fixes(line)).some((a) => a.title === "Import " + label));
     });
   await measure("batch", async () => {
-    const pending = run("robotclaude.fixAll");
-    await until(
-      async () =>
-        v.window.tabGroups.activeTabGroup.activeTab?.input instanceof
-          v.TabInputTextDiff &&
-        (await v.commands.getCommands()).includes("robotclaude.cancelImports"),
-    );
+    const original = doc.getText();
+    assert.equal(await run("robotclaude.fixAll"), true);
+    assert.match(doc.getText(), /Library    Collections/);
+    assert.match(doc.getText(), /Resource    .*auth.resource/);
     return async () => {
-      await run("robotclaude.cancelImports");
-      assert.equal(await pending, false);
+      await until(() => missing().length === 0);
+      await run("undo");
+      assert.equal(doc.getText(), original);
       await until(
         () =>
           v.window.activeTextEditor?.document === doc && missing().length === 2,

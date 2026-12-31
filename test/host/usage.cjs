@@ -8,7 +8,7 @@ const { waitFor, dryRun } = require("./fixes.cjs");
 const run = v.commands.executeCommand;
 const pause = () => new Promise((r) => setTimeout(r, 650));
 suite("Importcontrole", () =>
-  test("schakelaar, overzicht, preview, onzekerheid en Undo", async () => {
+  test("schakelaar, overzicht, direct verwijderen, onzekerheid en Undo", async () => {
     const folder = v.workspace.workspaceFolders[0];
     const config = v.workspace.getConfiguration("robotclaude", folder.uri);
     const setting = "unusedImports.enabled";
@@ -44,13 +44,6 @@ suite("Importcontrole", () =>
         )
       ).find((a) => a.command?.command === "robotclaude.removeImport")?.command;
     const apply = (c) => run(c.command, ...c.arguments);
-    const select = async (promise, confirm) => {
-      await pause();
-      assert.ok(v.window.state.focused);
-      if (confirm) await run("workbench.action.quickOpenSelectNext");
-      await run("workbench.action.acceptSelectedQuickOpenItem");
-      return promise;
-    };
     assert.equal(config.get(setting), false);
     assert.deepEqual(diagnostics(), []);
     try {
@@ -65,8 +58,6 @@ suite("Importcontrole", () =>
       await pause();
       await run("workbench.action.closeQuickOpen");
       await overview;
-      assert.equal(doc.getText(), original);
-      assert.equal(await select(apply(old), false), false);
       assert.equal(doc.getText(), original);
       await toggle(false);
       await waitFor(() => !diagnostics().length);
@@ -84,15 +75,18 @@ suite("Importcontrole", () =>
       await run("undo");
       assert.equal(doc.getText(), original);
       const stale = await waitFor(action);
-      const pending = apply(stale);
-      await pause();
       const source = path.join(folder.uri.fsPath, "resources/auth.resource");
       const before = fs.readFileSync(source, "utf8");
       fs.appendFileSync(source, "\n# gewijzigd\n");
-      assert.equal(await select(pending, true), false);
+      assert.equal(await apply(stale), false);
       assert.equal(doc.getText(), original);
-      const current = await waitFor(action);
-      assert.equal(await select(apply(current), true), true);
+      const current = await waitFor(async () => {
+        const command = await action();
+        return (
+          command && command.arguments[3] !== stale.arguments[3] && command
+        );
+      });
+      assert.equal(await apply(current), true);
       assert.equal(doc.getText(), original.replace(row + "\r\n", ""));
       assert.equal(fs.readFileSync(file, "utf8"), original);
       assert.equal(fs.readFileSync(source, "utf8"), before + "\n# gewijzigd\n");
@@ -110,7 +104,7 @@ suite("Importcontrole", () =>
       const library = "Library    Collections";
       await editor.edit((b) => b.replace(doc.lineAt(2).range, library));
       const libraryAction = await waitFor(action);
-      assert.equal(await select(apply(libraryAction), true), true);
+      assert.equal(await apply(libraryAction), true);
       assert.equal(doc.getText(), original.replace(row + "\r\n", ""));
       await run("undo");
       assert.equal(doc.getText(), original.replace(row, library));

@@ -4,12 +4,7 @@ Open in Verkenner `%USERPROFILE%\RobotClaude-Test`. Gebruik de map `0.14.0-0b075
 
 Dubbelklik op **Start.cmd**. Dit opent de map `demo` en het bestand `tests/demo.robot` in VS Code Desktop met eigen profiel en extensies. Verschijnt **Restricted Mode**, kies dan in de blauwe balk **Manage** en vertrouw alleen de bekende map `C:\Users\Mark Henneman\RobotClaude-Test\0.14.0-0b075a2\demo` via **Trust**. Laat de bovenliggende map buiten de keuze. Zonder mapvertrouwen start de kern niet. Wacht op RobotCode 2.9.0. Controleer met Ctrl+Shift+P → **RobotClaude: Status** of RobotClaude 0.14.0 en de beheerde kern beschikbaar zijn.
 
-Voor RobotCode en de terminal staat in de testmap `python\python.exe` met Python 3.13.17 en Robot Framework 7.5.1. De extensie gebruikt haar eigen kopie van de kern in de profielopslag. In `demo\pyproject.toml` delen editor en CLI deze [catalogus](configuration.md).
-
-```toml
-[tool.robotclaude]
-libraries = [{ name = "Collections", libdoc = "Collections.json" }]
-```
+Voor RobotCode en de terminal staat in de testmap `python\python.exe` met Python 3.13.17 en Robot Framework 7.5.1. De extensie gebruikt haar eigen kopie van de kern in de profielopslag. Voor Collections gebruiken de editor en de CLI de [standaardcatalogus](configuration.md). De demo heeft geen Collections.json of pyproject.toml nodig.
 
 ## Vier imports uitproberen
 
@@ -65,7 +60,7 @@ De vorige gedeelde kern staat in `%USERPROFILE%\RobotClaude-Test\0.8.0-d81b776`.
 De MVP staat in `%USERPROFILE%\RobotClaude-Test\0.5.1-ade27e9`. Bewaar de proefversies 0.5.0 apart.
 
 ## Importcontrole in 0.6.0
-Dubbelklik op `%USERPROFILE%\RobotClaude-Test\0.6.0-c6374bf\Start.cmd` voor de [optionele controle en verwijderproef](configuration.md#importcontrole-vanaf-060). De bewaarde MVP 0.5.1 heeft deze instelling nog niet.
+Volg in de huidige demo de [proef met twee ontbrekende imports](auto-import.md#fix-all-missing-imports). Eén Ctrl+Z herstelt beide regels.
 
 ## Fix All in 0.7.0
 
@@ -89,7 +84,7 @@ Example
     Deep Login
 ~~~
 
-Kies Ctrl+. op Deep Login. Verwacht onder Settings de regel `Resource    ../resource/n1/s1/login.resource` vanuit de suite en `Resource    ../../resource/n1/s1/login.resource` vanuit de resource. Herstel met Ctrl+Z. Probeer ook Ctrl+Space achter Deep Log en daarna Fix All op de volledige naam. Controleer de diff en herstel steeds met één Undo. Een .robot met alleen geldige resource-inhoud mag eveneens als bron dienen. Suites met tests of taken blijven uitgesloten als bron.
+Kies Ctrl+. op Deep Login. Verwacht onder Settings de regel `Resource    ../resource/n1/s1/login.resource` vanuit de suite en `Resource    ../../resource/n1/s1/login.resource` vanuit de resource. Herstel met Ctrl+Z. Probeer ook Ctrl+Space achter Deep Log en daarna Fix All op de volledige naam. Controleer de imports en herstel steeds met één Undo. Een .robot met alleen geldige resource-inhoud mag eveneens als bron dienen. Suites met tests of taken blijven uitgesloten als bron.
 
 ## Zichtbare keywords
 
@@ -127,15 +122,15 @@ Example
 
 Maak resources/authentication.resource met een Keywords-sectie. Zet elk van de vier namen hierboven op een eigen regel zonder inspringing en zet onder elke naam vier spaties en No Operation. Sla beide bestanden op. Kies Ctrl+. op oud.resource en controleer dat de keuze voor ../resources/authentication.resource alle vier namen toont. Na keuze blijft het commentaar staan. Ctrl+Z herstelt het oude pad.
 
-Verplaats de eerste twee definities naar resources/first.resource en de laatste twee naar resources/last.resource, elk met een eigen Keywords-sectie. Voeg in de test een stap `Convert To Upper Case    value` toe. Kies Fix All Missing Imports. Vink met Spatie beide resources en String aan en bevestig met Enter. Controleer in de diff de twee Resource-regels en één Library-regel. Bevestig en herstel met één Ctrl+Z. Bij meerdere onbekende paden krijg je een keuze per regel. Laat de selectie leeg om die regel over te slaan. Escape breekt alles af.
+Verplaats de eerste twee definities naar resources/first.resource en de laatste twee naar resources/last.resource, elk met een eigen Keywords-sectie. Voeg in de test een stap `Convert To Upper Case    value` toe. Kies Fix All Missing Imports. Vink met Spatie beide resources en String aan en bevestig met Enter. Controleer de twee Resource-regels en één Library-regel. Herstel met één Ctrl+Z. Bij meerdere onbekende paden krijg je een keuze per regel. Laat de selectie leeg om die regel over te slaan. Escape breekt alles af.
 
 De controle is conservatief. Bij variabelen in het doel of in de nieuwe bronketen, dynamische aanroepen of een naamconflict kan herstel vervallen. Controleer ook zelf of de gekozen bron dezelfde bedoeling heeft.
 
 ## Externe keywords
 
-Typ in de testmap op een ingesprongen regel New Browser. Kies **RobotClaude: Catalogus** en daarna **Externe keywords zoeken**, of start **RobotClaude: Externe keywords zoeken** direct. Typ New Brow. In de geïsoleerde demo zie je New Browser, Browser, robotframework-browser 19.3.1, de bron op PyPI en afwezig. Probeer Open Browser om twee afzonderlijke bronnen te zien.
+Typ in tests/demo.robot op een nieuwe ingesprongen regel `New Brow`. Druk zo nodig Ctrl+Space. Kies **New Browser** uit Browser. De lijst toont dat de library nog niet is geïmporteerd en in deze demo afwezig is. Je krijgt de volledige naam én `Library    Browser`. RobotCode kan de ontbrekende installatie melden. Ctrl+Z herstelt de prefix en Settings.
 
-Ontbreekt een controleerbare interpreter, dan staat er onbekend. Een lokale versie kan andere keywords hebben. De lijst geeft informatie en verandert geen bestanden. Een externe treffer leidt niet tot een import via Ctrl+., Ctrl+Space of Fix All. Escape sluit de lijst.
+Met **RobotClaude: Catalogus** controleer je de pakketnaam, referentieversie, herkomst en lokale status. Bij een onbekende interpreter blijft de installatie onbekend. Lokale gegevens gaan voor. Probeer ook Open Browser voor gelijknamige treffers. Quick Fix en Fix All gebruiken alleen bevestigde bronnen. RobotClaude installeert niets.
 
 ## Automatisch opruimen
 
@@ -155,7 +150,7 @@ Idle
 
 Begin elke proef met deze tekst, kies de stand in de werkruimte, ga terug naar de suite en wacht twee seconden. Verwijder de hele regel met Log In As Customer.
 
-1. Bij `off` blijft de Resource ook na Ctrl+S staan. Controleer met Ctrl+. de preview en annuleer.
+1. Bij `off` blijft de Resource ook na Ctrl+S staan. Kies met Ctrl+. **RobotClaude · Import verwijderen** en herstel met Ctrl+Z.
 2. Bij `immediate` verdwijnt de Resource na een korte typestop.
 3. Bij `onManualSave` verdwijnt de Resource pas met Ctrl+S.
 4. Bij `onAutoSave` zet je vooraf Auto Save op afterDelay of onFocusChange. Wacht op de opslag of ga naar een ander tabblad.

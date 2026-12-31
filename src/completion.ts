@@ -89,16 +89,27 @@ export function registerCompletion(
         const items = result.items.flatMap((source) => {
           const edit = source.edit;
           if (!edit) return [];
+          const ref = source.reference;
           const item = new v.CompletionItem(
             {
               label: source.name,
-              description: source.kind + " · " + edit.label,
+              detail:
+                source.kind === "Library" ? " · niet geïmporteerd" : undefined,
+              description: ref
+                ? edit.label + " · " + ref.status
+                : source.kind + " · " + edit.label,
             },
             v.CompletionItemKind.Function,
           );
           // Give explicit project sources precedence over standard suggestions.
           if (source.kind === "Library" && source.revision === 0)
             item.sortText = "zz_" + source.name;
+          if (ref) {
+            item.sortText = "zzz_" + source.name;
+            item.detail = ref.package + " " + ref.version + " · " + ref.status;
+            item.documentation =
+              ref.source + "\nVoegt de Library-regel toe zonder installatie.";
+          }
           item.insertText = source.name;
           item.range = new v.Range(pos.line, call.start, pos.line, call.end);
           item.filterText = call.name + source.name;

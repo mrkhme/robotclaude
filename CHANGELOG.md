@@ -1,5 +1,11 @@
 # Wijzigingen
 
+## 0.15.0 · lokaal
+
+- Quick Fix voor verwijderen en Fix All passen de keuze direct toe. Behoud twee keer Undo bij automatisch opruimen na een handmatige verwijdering.
+- Een oud pad elders verstoort de controle op gebruikte bronnen niet meer. Uitzonderingen worden vlak voor verwijderen opnieuw getoetst.
+- De demo gebruikt de standaardcatalogus. Externe keywords staan in IntelliSense met importstatus. Expliciet kiezen voegt naam en import toe, ook als installatie ontbreekt.
+
 ## 0.14.0 · lokaal
 
 - Optioneel ongebruikte imports verwijderen na de laatste aanroep, bij handmatig opslaan of bij Auto Save. Eén Undo herstelt de bewerking. De uitzondering per import geldt ook voor CLI en diagram.

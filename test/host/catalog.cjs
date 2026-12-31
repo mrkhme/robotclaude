@@ -105,7 +105,7 @@ suite("Standaardcatalogus", () =>
 );
 
 suite("Referenties", () =>
-  test("offline zonder import", async () => {
+  test("offline aanvullen zonder installatie", async () => {
     const run = v.commands.executeCommand;
     const { actions } = require("./fixes.cjs");
     const file = path.join(
@@ -119,25 +119,44 @@ suite("Referenties", () =>
     await v.window.showTextDocument(doc);
     const fixes = await actions(doc);
     assert.ok(!fixes.some((a) => a.title.startsWith("Import Library")));
-    const hits = await run("robotclaude.searchExternal", "New Brow");
     assert.ok(
-      hits.some(
-        (h) =>
-          h.label === "New Browser" &&
-          h.description.includes("robotframework-browser 19.3.1") &&
-          h.detail.includes("afwezig"),
-      ),
-      JSON.stringify(hits),
+      !(await v.commands.getCommands()).includes("robotclaude.searchExternal"),
+    );
+    assert.match(
+      await run("robotclaude.catalog"),
+      /robotframework-browser 19\.3\.1/,
     );
     const list = await run(
       "vscode.executeCompletionItemProvider",
       doc.uri,
       doc.lineAt(2).range.end,
     );
-    assert.ok(
-      !list.items.some((i) => i.label.description === "Library · Browser"),
+    const suggestion = list.items.find(
+      (i) =>
+        i.label.label === "New Browser" &&
+        i.label.description?.includes("Browser"),
     );
+    assert.ok(suggestion);
+    assert.match(suggestion.label.detail, /niet geïmporteerd/);
+    assert.match(suggestion.label.description, /afwezig/);
+    assert.match(suggestion.detail, /robotframework-browser 19\.3\.1/);
     assert.equal(await run("robotclaude.fixAll"), false);
+    assert.equal(doc.getText(), text);
+    const editor = v.window.activeTextEditor;
+    await editor.edit((b) => b.delete(new v.Range(2, 12, 2, 15)));
+    const pos = doc.lineAt(2).range.end;
+    editor.selection = new v.Selection(pos, pos);
+    await run("editor.action.triggerSuggest");
+    await wait(1100);
+    await run("acceptSelectedSuggestion");
+    await wait(300);
+    assert.equal(
+      doc.getText(),
+      "*** Settings ***\nLibrary    Browser\n\n" + text,
+    );
+    await run("undo");
+    assert.equal(doc.getText(), text.slice(0, -3));
+    await run("undo");
     assert.equal(doc.getText(), text);
     assert.equal(fs.readFileSync(file, "utf8"), text);
   }),

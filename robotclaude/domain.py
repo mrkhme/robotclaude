@@ -141,7 +141,11 @@ class Project:
             self.catalog = Catalog([source for _, source in resources.values()] + self.libs)
         if target not in self.files:
             raise ValueError("Doel niet beschikbaar")
-        result = actions(self.catalog, target, self.files[target][0], req)
+        def external(prefix):
+            from .references import references
+            return references(prefix, self.environment, self.libs)["hits"]
+
+        result = actions(self.catalog, target, self.files[target][0], req, external)
         if "reasons" in result:
             result["reasons"][:0] = [e["message"] for e in self.errors]
         return result
@@ -211,6 +215,13 @@ class Project:
             result["notes"] = self.notes + missing + ["Robot Framework 7.5.1 · BuiltIn via RobotCode · Remote dynamisch"]
         if method in ("review", "graph"):
             files = {p: text for p, (text, _) in self.files.items() if p.lower().endswith((".resource", ".robot"))}
+        if method == "catalog":
+            from .references import references
+            data = references("", self.environment, self.libs)
+            result["notes"].extend(data["issues"])
+            result["notes"].extend(dict.fromkeys(
+                f'{h["module"]} · {h["package"]} {h["version"]} · {h["status"]} · {h["source"]}'
+                for h in data["hits"]))
         if method == "references":
             from .references import references
 

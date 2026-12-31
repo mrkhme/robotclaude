@@ -23,3 +23,7 @@ Zie de [previewproef](../research/fix-all.md) en [bronkeuze](ADR-002-bronnen.md)
 ## Padherstel vanaf 0.12.0
 
 Gebruik de exacte ResourceNotFound-cel en tel unieke, actuele KeywordNotFound-namen. Beoordeel de importgraaf tijdelijk zonder de ontbrekende regels en valideer de gekozen bronketens samen. Gelijkende bestandsnamen bewijzen geen dekking. Ook de hoogste score legt geen toewijzing vast. De gebruiker kiest per regel en mag overslaan. De eerste resource vervangt het pad, aanvullende regels volgen er direct onder. Dit behoudt de plaats van commentaar. Weiger onzekere variabelen, cycli en botsingen. Controleer diagnoses, inhoud en bronversies na de diff opnieuw.
+
+## Wijziging in 0.15.0
+
+De expliciete opdracht of laatste bronselectie geeft toestemming tot toepassen. Een tweede dialoog en een aparte diff vervallen voor imports, ook bij padherstel. Controle van document, diagnoses en bronnen blijft verplicht. Voor Markdown-conversie blijft een preview nodig omdat ook de bestandsnaam verandert.

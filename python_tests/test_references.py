@@ -26,6 +26,24 @@ class References(TestCase):
             self.assertEqual(ref.references("New Browser", env, [source])["hits"][0]["status"],
                              "in lokale catalogus · versie 1.0")
 
+    def test_completion_only(self):
+        with TemporaryDirectory() as temp:
+            p = Project(temp)
+            suite = Path(temp)/"a.robot"
+            body = "*** Tasks ***\nExample\n    New Browser"
+            suite.write_text(body)
+            def complete(text):
+                return p.request(dict(method="completion", target="a.robot", line=len(text.splitlines())-1,
+                                      character=len(text.splitlines()[-1]), buffers={"a.robot":text}))["items"]
+            item, = complete(body[:-3])
+            self.assertEqual(item["reference"]["module"], "Browser")
+            self.assertIn("Library    Browser",item["edit"]["text"])
+            self.assertFalse(complete("*** Settings ***\nLibrary    Browser\n"+body))
+            self.assertFalse(complete(body+"    New Brow"))
+            self.assertFalse(complete(body+"\n*** Keywords ***\nNew Browser\n    New Brow"))
+            self.assertFalse(p.request(dict(method="fix", target="a.robot", line=2, buffers={"a.robot":body}))["items"])
+            self.assertEqual(suite.read_text(),body)
+
     def test_independent(self):
         read = ref.read
         invalid = json.loads(read("Browser"))

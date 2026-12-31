@@ -122,7 +122,7 @@ export function registerReview(context: v.ExtensionContext, core: Bridge) {
             );
           if (!item || item.text !== doc.lineAt(item.line).text) return [];
           const action = new v.CodeAction(
-            "RobotClaude · Import verwijderen…",
+            "RobotClaude · Import verwijderen",
             v.CodeActionKind.QuickFix,
           );
           action.command = {
@@ -161,26 +161,7 @@ export function registerReview(context: v.ExtensionContext, core: Bridge) {
           doc.lineAt(line).text !== item.text
         )
           return false;
-        const answer = await v.window.showQuickPick(
-          [
-            { label: "Annuleren", detail: risk },
-            {
-              label: "Verwijderen",
-              description: "− " + item.text,
-              detail: risk,
-            },
-          ],
-          {
-            title: "RobotClaude · " + file + " · regel " + (line + 1),
-            placeHolder: "Verwijder deze regel? " + item.text,
-          },
-        );
-        if (
-          answer?.label !== "Verwijderen" ||
-          !valid() ||
-          !(await writable(doc))
-        )
-          return false;
+        if (!(await writable(doc))) return false;
         const fresh = await analyze(folder);
         if (
           !valid() ||
@@ -256,6 +237,7 @@ export function registerAutomatic(context: v.ExtensionContext, core: Bridge) {
       !valid() ||
       !fresh?.proof ||
       fresh.stamp !== snapshot.stamp ||
+      fresh.proof.context !== proof.context ||
       fresh.catalog.generation !== fresh.generation
     )
       return;
@@ -263,7 +245,17 @@ export function registerAutomatic(context: v.ExtensionContext, core: Bridge) {
     for (const item of candidates) {
       if (item.line >= doc.lineCount) return;
       const line = doc.lineAt(item.line);
-      if (line.text !== item.text) return;
+      if (
+        line.text !== item.text ||
+        !fresh.items.some(
+          (i) =>
+            i.file === file &&
+            i.line === item.line &&
+            i.text === item.text &&
+            !i.reason,
+        )
+      )
+        return;
       changes.push(v.TextEdit.delete(line.rangeIncludingLineBreak));
     }
     return { proof, changes };

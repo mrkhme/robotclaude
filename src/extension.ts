@@ -14,50 +14,6 @@ export function activate(context: v.ExtensionContext) {
   registerDependencies(context, core);
   const { lookup } = core;
   context.subscriptions.push(
-    v.commands.registerCommand(
-      "robotclaude.searchExternal",
-      async (prefix?: string) => {
-        const doc = v.window.activeTextEditor?.document;
-        const folder =
-          (doc && v.workspace.getWorkspaceFolder(doc.uri)) ??
-          v.workspace.workspaceFolders?.[0];
-        if (!folder || !v.workspace.isTrusted) return;
-        const query =
-          prefix ??
-          (await v.window.showInputBox({
-            title: "Externe keywords · offline",
-            prompt:
-              "Typ een naam of het begin ervan. Laat leeg voor alle referenties.",
-          }));
-        if (query === undefined) return;
-        const result = await core
-          .query(folder, { method: "references", prefix: query })
-          .catch(() => undefined);
-        if (!result) {
-          void v.window.showWarningMessage(
-            "Catalogus niet beschikbaar. Controleer RobotClaude: Status.",
-          );
-          return;
-        }
-        if (result.issues.length)
-          void v.window.showWarningMessage(result.issues.join(" · "));
-        const rows = result.hits.map((h) => ({
-          label: h.name,
-          description: h.module + " · " + h.package + " " + h.version,
-          detail: h.status + " · " + h.source,
-        }));
-        if (prefix === undefined) {
-          if (rows.length)
-            await v.window.showQuickPick(rows, {
-              title: "Externe referenties · alleen informatie",
-              matchOnDescription: true,
-              matchOnDetail: true,
-            });
-          else void v.window.showInformationMessage("Geen externe treffers.");
-        }
-        return rows;
-      },
-    ),
     v.commands.registerCommand("robotclaude.catalog", async () => {
       const doc = v.window.activeTextEditor?.document;
       const r = doc && (await lookup(doc, { method: "catalog" }));
@@ -70,11 +26,7 @@ export function activate(context: v.ExtensionContext) {
             ]),
           ].join(" · ") || "Geen importeerbare bronnen"
         : await core.status();
-      const search = "Externe keywords zoeken";
-      void v.window.showInformationMessage(message, search).then((choice) => {
-        if (choice === search)
-          void v.commands.executeCommand("robotclaude.searchExternal");
-      });
+      void v.window.showInformationMessage(message);
       return message;
     }),
   );

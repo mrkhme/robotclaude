@@ -3,7 +3,6 @@ import type * as v from "vscode";
 import { registerFixAll } from "../../src/fixAll";
 const m = vi.hoisted(() => ({
   register: vi.fn(),
-  preview: vi.fn(),
   stat: vi.fn(),
   getDiagnostics: vi.fn(),
   getExtension: vi.fn(),
@@ -15,7 +14,6 @@ const m = vi.hoisted(() => ({
     positionAt: () => 0,
   },
 }));
-vi.mock("../../src/preview", () => ({ preview: m.preview }));
 vi.mock("vscode", () => ({
   languages: {
     match: () => 1,
@@ -28,20 +26,21 @@ vi.mock("vscode", () => ({
   workspace: { fs: { stat: m.stat, isWritableFileSystem: () => true } },
   commands: { registerCommand: m.register },
   window: {
-    activeTextEditor: { document: m.doc },
+    activeTextEditor: { document: m.doc, edit: m.edit },
     showTextDocument: async () => ({ edit: m.edit }),
     showInformationMessage: vi.fn(),
   },
 }));
 test("blokkeer gewijzigde diagnose, doel, alleen-lezen en ontbrekende RobotCode", async () => {
   const catalog = { generation: 1 };
-  const lookup = vi.fn().mockResolvedValue({
+  const response = {
     catalog,
     generation: 1,
     groups: [],
     skipped: [],
     edit: { offset: 0, text: "Resource    m.resource\n" },
-  });
+  };
+  const lookup = vi.fn().mockResolvedValue(response);
   registerFixAll(
     { subscriptions: [] } as unknown as v.ExtensionContext,
     lookup,
@@ -65,12 +64,12 @@ test("blokkeer gewijzigde diagnose, doel, alleen-lezen en ontbrekende RobotCode"
     () => m.stat.mockResolvedValueOnce({ permissions: 1 }),
     () => m.getExtension.mockReturnValueOnce(undefined),
   ]) {
-    m.preview.mockImplementationOnce(async () => {
+    lookup.mockResolvedValueOnce(response).mockImplementationOnce(async () => {
       change();
-      return true;
+      return response;
     });
     expect(await invoke()).toBe(false);
   }
-  expect(m.preview).toHaveBeenCalledTimes(4);
+  expect(lookup).toHaveBeenCalledTimes(8);
   expect(m.edit).not.toHaveBeenCalled();
 });
