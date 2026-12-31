@@ -11,7 +11,7 @@ RobotClaude MUST na een geldige opdracht dependency-graph.md opslaan en dit docu
 
 #### Scenario: Standaardpad
 - **WHEN** geen uitvoermap is ingesteld
-- **THEN** staat het bestand in de projectroot met één Mermaid-blok, legenda, relatieve paden en analysebeperkingen
+- **THEN** staat het bestand in de projectroot met uitsluitend een Mermaid-blok met relatieve paden en een onzichtbare integriteitsmarkering
 
 #### Scenario: Eigen map
 - **WHEN** robotclaude.dependencyGraph.outputDirectory een geldige relatieve projectmap aanwijst

@@ -28,10 +28,10 @@ RobotClaude MUST Resource- en Library-imports analyseren met inachtneming van re
 
 ### Requirement: Meldingen en overzicht
 
-RobotClaude MUST de niet-uitgezonderde uitkomsten bij de betreffende importregels tonen en op verzoek een overzicht van de bevindingen geven.
+RobotClaude MUST alleen ongebruikte, niet-uitgezonderde imports bij de betreffende importregels tonen en op verzoek een overzicht van de bevindingen geven.
 
 #### Scenario: Waarschuwing in de editor
-- **WHEN** voor een niet-uitgezonderde import in een geopend bestand geen gebruik is gevonden of gebruik niet kan worden vastgesteld
+- **WHEN** voor een niet-uitgezonderde import in een geopend bestand geen gebruik is gevonden
 - **THEN** verschijnt bij de import een melding met de betreffende uitkomst
 
 #### Scenario: Overzicht op verzoek
@@ -43,7 +43,7 @@ RobotClaude MUST de niet-uitgezonderde uitkomsten bij de betreffende importregel
 - **THEN** vermeldt RobotClaude dat initialisatie of gebruik buiten de workspace nog relevant kan zijn en dat de uitkomst geen bewijs van veilige verwijdering is
 
 #### Scenario: Precies één uitzondering
-- **WHEN** de regel direct boven een Resource of Library na weglaten van omringende witruimte exact `# robotclaude.unusedImports.autoRemove: off` bevat
+- **WHEN** de commentaarcel op of de regel direct boven een Resource of Library na weglaten van omringende witruimte exact `# robotclaude.unusedImports.autoRemove: off` bevat
 - **THEN** ontbreekt voor die import elke RobotClaude-importmelding, overzichtsvermelding en verwijderactie, ook bij onzeker gebruik of uitgeschakelde automatisering
 - **AND** de volgende import wordt weer normaal beoordeeld
 
@@ -57,7 +57,7 @@ RobotClaude MUST de niet-uitgezonderde uitkomsten bij de betreffende importregel
 
 ### Requirement: Bewuste verwijderactie
 
-RobotClaude MUST de handmatige verwijderactie beperken tot een actuele, niet-uitgezonderde import waarvoor geen gebruik is gevonden.
+RobotClaude MUST de handmatige verwijderactie beperken tot een actuele, niet-uitgezonderde import zonder aangetoond gebruik.
 
 #### Scenario: Preview en bevestiging
 - **WHEN** de gebruiker handmatig de verwijderactie voor een import kiest
@@ -65,7 +65,7 @@ RobotClaude MUST de handmatige verwijderactie beperken tot een actuele, niet-uit
 
 #### Scenario: Onzekere analyse
 - **WHEN** het gebruik van een import niet kan worden vastgesteld
-- **THEN** is de verwijderactie voor die import niet beschikbaar en blijft de import ongewijzigd
+- **THEN** kan de gebruiker de enkelregelige import via Ctrl+. verwijderen en blijft automatisch verwijderen geblokkeerd
 
 #### Scenario: Verouderde analyse
 - **WHEN** relevante context na de analyse verandert en de uitkomst niet meer actueel is
@@ -139,4 +139,4 @@ RobotClaude MUST zonder bevestiging uitsluitend actuele niet-uitgezonderde Resou
 
 #### Scenario: Twee bewerkingen
 - **WHEN** de gebruiker de laatste aanroep verwijdert en immediate de import opruimt
-- **THEN** de eerste Undo herstelt de import en de tweede Undo de aanroep
+- **THEN** sluit de verwijdering waar mogelijk aan bij de open Undo-groep van die invoer
