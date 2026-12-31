@@ -9,6 +9,7 @@ export function registerCompletion(
   lookup: Lookup,
 ) {
   let offered: v.TextDocument | undefined;
+  let cursor: v.Position | undefined;
   function dismiss() {
     if (offered && v.window.activeTextEditor?.document === offered)
       void v.commands.executeCommand("hideSuggestWidget");
@@ -30,6 +31,20 @@ export function registerCompletion(
     }),
     v.workspace.onDidChangeTextDocument((e) => {
       if (!offered || !e.contentChanges.length) return;
+      // VS Code refreshes an incomplete list when the prefix grows. Hiding
+      // it here can close the replacement list after the next keystroke.
+      const [change] = e.contentChanges;
+      if (
+        e.document === offered &&
+        cursor &&
+        e.contentChanges.length === 1 &&
+        change.rangeLength === 0 &&
+        change.range.start.isEqual(cursor) &&
+        /^[\p{L}\p{N}_]+$/u.test(change.text)
+      ) {
+        cursor = cursor.translate(0, change.text.length);
+        return;
+      }
       if (
         e.document === offered ||
         /\.(resource|json)$/i.test(e.document.fileName)
@@ -75,7 +90,10 @@ export function registerCompletion(
           ];
           return [item];
         });
-        if (items.length) offered = doc;
+        if (items.length) {
+          offered = doc;
+          cursor = pos;
+        }
         return new v.CompletionList(items, true);
       },
     }),

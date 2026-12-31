@@ -1,5 +1,5 @@
 # RobotClaude
-Lokale hulp bij Robot Framework-imports naast RobotCode in VS Code Desktop. In ontwikkeling; de MVP is nog niet vrijgegeven. Na npm ci en npm run setup bouw je een lokaal proefpakket met npm run package. Zie de [ontwikkelomgeving](docs/developer/development-environment.md) voor netwerk en herstel.
+Lokale hulp bij Robot Framework-imports naast RobotCode in VS Code Desktop. Lokale testversie 0.5.1 voor Windows x64. Na npm ci en npm run setup bouw je het pakket met npm run package. Zie de [ontwikkelomgeving](docs/developer/development-environment.md) voor netwerk en herstel.
 
 - [Gebruiken](docs/user/getting-started.md)
 - [Ontwikkelen](docs/developer/getting-started.md)

@@ -18,8 +18,8 @@
 
 - [x] 3.1 Combineer prefixvervanging met een niet-overlappende Settings-invoeging. Test beide brontypen met en zonder Settings.
 - [x] 3.2 Controleer in de werkelijke editor dat Escape niets invoegt en één Undo na acceptatie de gehele oorspronkelijke tekst terugzet.
-- [ ] 3.3 Wijzig doel en bron tussen weergave en acceptatie. Controleer het sluiten van de lijst na verwerking en één Undo bij de aanvaarde race met een verwijderde resource. Blokkeer vrijgave bij andere verouderde contexten of gedeeltelijke bewerkingen en documenteer de uitkomst.
-- [ ] 3.4 Beschrijf beide MVP-routes in README met beperkingen. Controleer de voorbeelden met automatische suggesties én Ctrl+Space.
+- [x] 3.3 Wijzig doel en bron tussen weergave en acceptatie. Controleer het sluiten van de lijst na verwerking en één Undo bij de aanvaarde race met een verwijderde resource. Blokkeer vrijgave bij andere verouderde contexten of gedeeltelijke bewerkingen en documenteer de uitkomst.
+- [x] 3.4 Beschrijf beide MVP-routes in README met beperkingen. Controleer de voorbeelden met automatische suggesties én Ctrl+Space.
 
 ## 4. MVP-vrijgave
 
@@ -67,3 +67,5 @@ Een proef-VSIX is gebouwd, geïnspecteerd en in een nieuw geïsoleerd profiel ge
 De gebruiker kiest voorlopig Ctrl+Space en een proefversie, geen MVP. De gerichte pakketproef voor alle vier combinaties van bron en bestaande of nieuwe Settings slaagde met focuscontrole, RobotCode-heranalyse, dry-run en Undo. Dezelfde VSIX en een geïsoleerd profiel met demo zijn buiten Git bewaard. De volledige pakketmatrix en automatische suggesties blijven open.
 
 Een latere herhaling van tien gerichte pakketproeven strandde op ontbrekende vensterfocus; er is daardoor geen nieuwe conclusie over de werking. Herhaal deze proeven met blijvende focus.
+
+2026-12-31 · 0.5.1 laat de onvolledige lijst bij verder typen van letters, cijfers en underscores op de oorspronkelijke cursorpositie door VS Code vernieuwen. Daardoor kan een laat sluitcommando deze nieuwe lijst niet meer raken. Bij wijzigingen aan bron, Settings of andere posities blijft de expliciete sluiting behouden. Nieuwe regressietest en alle 17 hostproeven in MATRIX geslaagd. Focus vóór en na alle vier Quick Fix-Undo’s en automatische acceptatie bevestigd. Verwerkte bronverwijdering, onopgeslagen wijziging en toegevoegde doelimport blokkeerden acceptatie. Bij onmiddellijke verwijdering was de volledige bewerking met één Undo teruggedraaid. Resterend bewijs voor 4 en 5 betreft de nieuwe pakketbuild.

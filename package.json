@@ -1,6 +1,6 @@
 {
   "name": "robotclaude",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Lokale hulp voor Robot Framework naast RobotCode",
   "main": "./dist/extension.js",
   "scripts": {
