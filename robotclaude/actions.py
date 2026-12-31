@@ -15,6 +15,9 @@ def actions(catalog, path, text, req):
         return {"items": items, "reasons": reasons}
     calls = cells(text)
     position = insertion(text, target)
+    if method == "repair":
+        from .repair import repair
+        return repair(catalog, target, text, calls, req)
     if method == "batch":
         return batch(catalog, target, position, calls, req["ranges"], req.get("choices", {}))
     if method not in ("fix", "completion", "trial"):

@@ -108,3 +108,25 @@ Example
 ~~~
 
 Kies **RobotClaude: Catalogus vernieuwen** via Ctrl+Shift+P. Controleer de vermelding van Robot Framework 7.5.1. Ctrl+. op Append To List biedt Collections. Na keuze staat onder Settings precies `Library    Collections`. Ctrl+Z herstelt het document. Probeer ook Ctrl+Space achter Append To. Bij Log blijft BuiltIn impliciet.
+
+## Een verdwenen resource herstellen
+
+Maak vanaf 0.12.0 in een kopie van de demo tests/repair.robot met de volgende inhoud.
+
+~~~robotframework
+*** Settings ***
+Resource    oud.resource    # bewaar
+
+*** Test Cases ***
+Example
+    Repair Alpha
+    Repair Beta
+    Repair Gamma
+    Repair Delta
+~~~
+
+Maak resources/authentication.resource met een Keywords-sectie. Zet elk van de vier namen hierboven op een eigen regel zonder inspringing en zet onder elke naam vier spaties en No Operation. Sla beide bestanden op. Kies Ctrl+. op oud.resource en controleer dat de keuze voor ../resources/authentication.resource alle vier namen toont. Na keuze blijft het commentaar staan. Ctrl+Z herstelt het oude pad.
+
+Verplaats de eerste twee definities naar resources/first.resource en de laatste twee naar resources/last.resource, elk met een eigen Keywords-sectie. Voeg in de test een stap `Convert To Upper Case    value` toe. Kies Fix All Missing Imports. Vink met Spatie beide resources en String aan en bevestig met Enter. Controleer in de diff de twee Resource-regels en één Library-regel. Bevestig en herstel met één Ctrl+Z. Bij meerdere onbekende paden krijg je een keuze per regel. Laat de selectie leeg om die regel over te slaan. Escape breekt alles af.
+
+De controle is conservatief. Bij variabelen in het doel of in de nieuwe bronketen, dynamische aanroepen of een naamconflict kan herstel vervallen. Controleer ook zelf of de gekozen bron dezelfde bedoeling heeft.

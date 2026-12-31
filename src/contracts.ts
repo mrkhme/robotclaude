@@ -27,6 +27,7 @@ export type Request = {
     | "catalog"
     | "completion"
     | "fix"
+    | "repair"
     | "batch"
     | "review"
     | "status"
@@ -38,6 +39,8 @@ export type Request = {
   options?: Record<string, unknown>;
   line?: number;
   character?: number;
+  broken?: number[][];
+  selected?: Record<string, string[]>;
   ranges?: number[][];
   choices?: Record<string, string | null>;
 };
@@ -66,16 +69,23 @@ type Common = {
   errors: { message: string; path: string }[];
 };
 export type Reply<R extends Request> = Common &
-  (R["method"] extends "graph"
-    ? Graph
-    : R["method"] extends "convert"
-      ? { data: string; sourceHash: string }
-      : R["method"] extends "review"
-        ? { items: Finding[] }
-        : R["method"] extends "batch"
-          ? Batch
-          : {
-              items: (Candidate & { edit: Edit })[];
-              call?: { start: number; end: number; name: string };
-              reasons: string[];
-            });
+  (R["method"] extends "repair"
+    ? {
+        rows: { line: number; old: string }[];
+        options: { id: string; path: string; kind: string; detail: string }[];
+        reasons: string[];
+        after?: string;
+      }
+    : R["method"] extends "graph"
+      ? Graph
+      : R["method"] extends "convert"
+        ? { data: string; sourceHash: string }
+        : R["method"] extends "review"
+          ? { items: Finding[] }
+          : R["method"] extends "batch"
+            ? Batch
+            : {
+                items: (Candidate & { edit: Edit })[];
+                call?: { start: number; end: number; name: string };
+                reasons: string[];
+              });

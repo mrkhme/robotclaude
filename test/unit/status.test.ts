@@ -91,6 +91,7 @@ vi.mock("../../src/bridge", () => ({
   bridge: () => ({ status: async () => "Kern" }),
 }));
 vi.mock("../../src/fixes", () => ({ registerFixes: vi.fn() }));
+vi.mock("../../src/repair", () => ({ registerRepair: vi.fn() }));
 vi.mock("../../src/fixAll", () => ({ registerFixAll: vi.fn() }));
 vi.mock("../../src/completion", () => ({ registerCompletion: vi.fn() }));
 vi.mock("../../src/review", () => ({ registerReview: vi.fn() }));

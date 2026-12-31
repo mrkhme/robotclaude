@@ -29,6 +29,7 @@ class Source:
     resources: list[str] = field(default_factory=list)
     libraries: list[str] = field(default_factory=list)
     unsafe: str = ""
+    repair_risk: bool = False
 
 
 def libdoc(text, module):

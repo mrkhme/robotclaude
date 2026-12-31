@@ -68,7 +68,8 @@ suite("Diepe import", () => {
             await run("robotclaude.catalog"),
             /oud.resource|missingdeeplibrary/i,
           );
-          assert.equal(await run("robotclaude.fixAll"), false);
+          if (bad.startsWith("Library"))
+            assert.equal(await run("robotclaude.fixAll"), false);
           return;
         }
         const expected =

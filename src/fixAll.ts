@@ -1,5 +1,6 @@
 import * as v from "vscode";
 import { selector, writable } from "./fixes";
+import { repairAll, missingResource } from "./repair";
 import { preview } from "./preview";
 import { selectImports } from "./selectImports";
 import { keywordMissing } from "./status";
@@ -25,6 +26,8 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
   if (expected !== undefined && expected !== version) return stale();
   if (!(await writable(doc)))
     return stop("Controleer RobotCode en de schrijfrechten van het bestand.");
+  if (v.languages.getDiagnostics(doc.uri).some(missingResource))
+    return repairAll(doc, lookup);
   const read = () =>
     v.languages
       .getDiagnostics(doc.uri)
@@ -104,7 +107,9 @@ export function registerFixAll(context: v.ExtensionContext, lookup: Lookup) {
       selector,
       {
         provideCodeActions(doc, range, ctx) {
-          const diagnostics = ctx.diagnostics.filter(keywordMissing);
+          const diagnostics = ctx.diagnostics.filter(
+            (d) => keywordMissing(d) || missingResource(d),
+          );
           if (!diagnostics.length) return [];
           const action = new v.CodeAction(
             "Fix All Missing Imports",

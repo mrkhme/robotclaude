@@ -2,6 +2,7 @@ import { registerMarkdown } from "./markdown";
 import { registerDependencies } from "./dependencies";
 import { bridge } from "./bridge";
 import { registerCompletion } from "./completion";
+import { registerRepair } from "./repair";
 import { registerFixes } from "./fixes";
 import * as v from "vscode";
 import { status } from "./status";
@@ -31,6 +32,7 @@ export function activate(context: v.ExtensionContext) {
   );
   registerMarkdown(context, core);
   registerFixes(context, lookup);
+  registerRepair(context, lookup);
   registerFixAll(context, lookup);
   registerCompletion(context, lookup);
   registerReview(context, core);

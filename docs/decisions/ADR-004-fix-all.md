@@ -19,3 +19,7 @@ Zie de [previewproef](../research/fix-all.md) en [bronkeuze](ADR-002-bronnen.md)
 ## Vervolg vanaf 0.8.0
 
 [ADR 005](shared-core.md) legt de beoordeling van de gehele selectie en de berekening van de importregels bij de gedeelde kern. De editor beheert Quick Pick, de controle van de actuele meldingen, de diff en Undo. Herhaal de [gezamenlijke herstelproef](../developer/fix-all.md) bij wijzigingen aan deze grens.
+
+## Padherstel vanaf 0.12.0
+
+Gebruik de exacte ResourceNotFound-cel en tel unieke, actuele KeywordNotFound-namen. Beoordeel de importgraaf tijdelijk zonder de ontbrekende regels en valideer de gekozen bronketens samen. Gelijkende bestandsnamen bewijzen geen dekking. Ook de hoogste score legt geen toewijzing vast. De gebruiker kiest per regel en mag overslaan. De eerste resource vervangt het pad, aanvullende regels volgen er direct onder. Dit behoudt de plaats van commentaar. Weiger onzekere variabelen, cycli en botsingen. Controleer diagnoses, inhoud en bronversies na de diff opnieuw.

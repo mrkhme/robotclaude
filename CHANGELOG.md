@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.12.0 · lokaal
+
+- Ctrl+. en Fix All herstellen ontbrekende Resource-paden op basis van nog onbekende aanroepen. Meerdere gekozen bronnen verschijnen samen in de diff.
+
 ## 0.11.0 · lokaal
 
 - De catalogus herkent de standaardkeywords van Robot Framework 7.5.1 zonder JSON. Kies RobotClaude: Catalogus vernieuwen na een omgevingswijziging.

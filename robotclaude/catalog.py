@@ -52,6 +52,8 @@ def private(tags):
 
 def parse(path, text, revision=0):
     source = Source(path, revision=revision)
+    source.repair_risk = bool(VARIABLE.search(text) or re.search(
+        r"(?im)^(?:\*+\s*variables?\b|variables\s)|^\s+(?:run keyword|evaluate|import resource|import library)", text))
     aliases = {}
     section = ""
     current = None
@@ -121,7 +123,7 @@ class Catalog:
                 if not keyword.private and name:
                     self.public.append((name, identity, keyword))
 
-    def search(self, target, query="", prefix=False, requested=None):
+    def search(self, target, query="", prefix=False, requested=None, validated=None):
         current = key("Resource", target.path)
         term = normalize(query)
         visible = {normalize(name) for name in STANDARD['BuiltIn']}
@@ -166,6 +168,8 @@ class Catalog:
 
         items = []
         if valid(target, True) and all(visit(dep, True, 0) for dep in dependencies(target)):
+            if validated is not None:
+                validated.update(i for i in self.index if i != current and visit(i, False, 0))
             for name, identity, keyword in self.public:
                 if identity == current:
                     continue
