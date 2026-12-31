@@ -1,6 +1,6 @@
 # Ongebruikte imports automatisch verwijderen
 
-[Roadmap · 5a](../../../roadmap.md#uitzonderingen-en-verwijderen-bij-importcontrole)
+[Roadmap · 5a](../../../../roadmap.md#uitzonderingen-en-verwijderen-bij-importcontrole)
 
 ## Why
 
@@ -26,6 +26,6 @@ Geen.
 
 ## Impact
 
-Bouw voort op [importcontrole](../../../docs/research/import-usage.md), [gedeelde kern](../../../docs/research/shared-core.md) en [diagrammen](../../../docs/research/dependencies.md). De [proef met RobotCode 2.9.0](../../../docs/research/robotcode-overlap.md) vond in de editor en optionele analyse meldingen op definities. Ook de optionele lintproef gaf geen melding op de ongebruikte imports in idle.robot. Toets de opslaacties afzonderlijk vóór implementatie.
+Bouw voort op [importcontrole](../../../../docs/research/import-usage.md), [gedeelde kern](../../../../docs/research/shared-core.md) en [diagrammen](../../../../docs/research/dependencies.md). De [proef met RobotCode 2.9.0](../../../../docs/research/robotcode-overlap.md) vond in de editor en optionele analyse meldingen op definities. Ook de optionele lintproef gaf geen melding op de ongebruikte imports in idle.robot. Toets de opslaacties afzonderlijk vóór implementatie.
 
 Wijzig de analyse in het wheel, instellingen en gebeurtenissen in VS Code. Beschrijf uitzonderingen, risico’s en herstel in de gebruikershandleiding en de controles in de ontwikkelaarshandleiding. Geen verwijdering van bestanden, projectbrede schrijfactie of wijziging van RobotCode-diagnoses.

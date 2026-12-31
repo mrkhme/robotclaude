@@ -25,4 +25,4 @@
 
 ## Pakket en overdracht
 
-[Resultaten en beperkingen](../../../docs/research/auto-remove.md). Alle scenario’s gecontroleerd. Alle gevraagde changes zijn gereed. De AI-change blijft buiten de opdracht.
+[Resultaten en beperkingen](../../../../docs/research/auto-remove.md). Alle scenario’s gecontroleerd. Alle gevraagde changes zijn gereed. De AI-change blijft buiten de opdracht.

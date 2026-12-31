@@ -7,14 +7,14 @@ Gebruikers herkennen mogelijke opruimkandidaten en zien waar de beschikbare gege
 ## Requirements
 
 ### Requirement: Gebruik per import
-RobotClaude MUST bevindingen van de ingeschakelde importcontrole per pijl herkenbaar tonen met kleur en tekst of lijnstijl.
+RobotClaude MUST niet-uitgezonderde bevindingen van de ingeschakelde importcontrole per pijl herkenbaar tonen met kleur en tekst of lijnstijl.
 
 #### Scenario: Geen gebruik gevonden
-- **WHEN** de controle geen gebruik vindt voor een Library-regel
+- **WHEN** de controle geen gebruik vindt voor een niet-uitgezonderde Library-regel
 - **THEN** krijgt alleen die import de bijbehorende markering met uitleg over mogelijke initialisatie
 
 #### Scenario: Onzeker gebruik
-- **WHEN** dynamische aanroepen een betrouwbare conclusie verhinderen
+- **WHEN** bij een niet-uitgezonderde import dynamische aanroepen een betrouwbare conclusie verhinderen
 - **THEN** blijft onzekerheid herkenbaar met reden en ontbreekt de markering voor geen gebruik
 
 #### Scenario: Controle uit
@@ -24,6 +24,10 @@ RobotClaude MUST bevindingen van de ingeschakelde importcontrole per pijl herken
 #### Scenario: Andere revisie
 - **WHEN** de gebruiker een bron of de catalogus wijzigt terwijl de analyse loopt
 - **THEN** de oude markeringen vervallen en alleen bevindingen voor de nieuwe graaf en instellingen mogen verschijnen
+
+#### Scenario: Beschermde import
+- **WHEN** een import de uitzondering uit de importcontrole heeft
+- **THEN** blijft de pijl zonder gebruikswaarschuwing zichtbaar en telt het pad mee voor bereikbaarheid
 
 ### Requirement: Bereikbaarheid per resource
 RobotClaude MUST bereikbaarheid vanaf alle gevonden suites in de workspacefolder beoordelen ongeacht de zichtbare selectie.

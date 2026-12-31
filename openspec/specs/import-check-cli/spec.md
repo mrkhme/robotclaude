@@ -14,8 +14,13 @@ Het pakket `robotframework-robotclaude` MUST `robotclaude check imports <map>` a
 - **THEN** de controle houdt rekening met dat indirecte gebruik en noemt de benodigde import niet ongebruikt
 
 #### Scenario: Leesbare bevinding
-- **WHEN** geen gebruik is gevonden
+- **WHEN** voor een niet-uitgezonderde import geen gebruik is gevonden
 - **THEN** de standaarduitvoer toont relatief pad, regelnummer vanaf één, import en de beperking dat verwijdering gevolgen kan hebben
+
+#### Scenario: Bewust behouden import
+- **WHEN** de enige ongebruikte import met de uitzondering uit de importcontrole is gemarkeerd en de analyse volledig is
+- **THEN** ontbreekt die bevinding in tekst en JSON en is de exitcode 0
+- **AND** de controle blijft indirect gebruik en eventuele dekkingsproblemen beoordelen
 
 ### Requirement: Verwerkbare uitvoer
 De opdracht MUST met `--format json` één versieerbaar JSON-document op standaarduitvoer geven met stabiele volgorde, dekking en afzonderlijke bevindingen. Procesmeldingen gaan naar standaardfout.

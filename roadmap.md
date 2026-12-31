@@ -15,9 +15,9 @@ Beide routes ondersteunen ook een library uit een lokale catalogus, bijvoorbeeld
 
 ## Uitvoeringsvolgorde
 
-**Eerstvolgende stap** · Stappen 1–5 zijn gereed, inclusief de [offline catalogus in 0.13.0](docs/research/external-keywords.md). Ga door met stap 5a.
+**Eerstvolgende stap** · De vijf importstappen en [automatisch verwijderen in 0.14.0](docs/research/auto-remove.md) zijn gereed. De providerproef van 06 blijft buiten de opdracht.
 
-Deze reeks gaat vóór de overige open uitbreidingen, inclusief het voorstel voor automatisch verwijderen (5a). Het stopbesluit voor 06 blijft gelden en blokkeert de importreeks niet. Controleer bij hervatten [AGENTS.md](AGENTS.md), de actieve taken, het archief en het bewijs per stap.
+Het stopbesluit voor 06 blijft gelden. Controleer bij hervatten [AGENTS.md](AGENTS.md), de actieve taken, het archief en het bewijs per stap.
 
 ### Importreeks na 0.9.0
 
@@ -129,7 +129,7 @@ De nummers hieronder blijven staan voor bestaande verwijzingen. De [importreeks 
 | 3 | Uitgebreidere Robot-syntax en librarydetectie | Librarydetectie valt onder stap 2, 3 en 5 van de importreeks. Overweeg later ook MQ. Kies voor uitbreiding van de syntax per vorm eigen fixtures. |
 | 4 | Projectbrede Keyword Explorer en vergelijkbare namen | Vergelijk met RobotCode. Meet eerst lokale tekstmatching. Evalueer daarna voorstel 06. |
 | 5 | Importpaden herstellen, afhankelijkheden tonen en imports organiseren | Padherstel valt onder stap 4 van de importreeks. Zie 11a–d voor afhankelijkheden en 5a voor automatisch verwijderen. Bewaak indirect gebruik, initialisatie en importvolgorde. |
-| 5a | [Ongebruikte imports automatisch verwijderen](openspec/changes/auto-remove-unused-imports/proposal.md) | Voorstel na de importcontrole en item 12. Kies het moment per werkmap en bescherm afzonderlijke imports. |
+| 5a | [Ongebruikte imports automatisch verwijderen](openspec/changes/archive/2026-12-31-auto-remove-unused-imports/proposal.md) | Getest in 0.14.0. Kies het moment per werkmap en bescherm afzonderlijke imports. |
 | 6 | Sneltoets voor Quick Fix | Onderzoek hoe de bestaande VS Code-sneltoets instelbaar blijft en hoe conflicterende toetscombinaties worden uitgelegd. |
 | 7 | Imperatieven voor keywordnamen | Onderzoek een configureerbare lijst met suggesties via een sneltoets en een afzonderlijk instelbare melding bij namen die niet aan de conventie voldoen. |
 | 8a | [Robot en Markdown wisselen](openspec/changes/archive/2026-12-31-convert-robot-markdown/proposal.md) | Samen met 8b. Eén opdracht voor `.robot` en `.robot.md` met diff, bevestiging en exact herstel. Bewaar handgeschreven Markdown en blokkeer verlies. |
@@ -148,9 +148,9 @@ Voor mogelijkheid 5 is de [importcontrole](openspec/changes/archive/2026-12-31-i
 
 ### Uitzonderingen en verwijderen bij importcontrole
 
-**5a · Voorgesteld, nog niet geïmplementeerd.** Met de importcontrole aan bepaalt `robotclaude.unusedImports.autoRemove` wanneer ongebruikte Resource- en Library-regels verdwijnen. Kies `off` (standaard), `immediate` na de laatste aanroep, `onAutoSave` of `onManualSave`. Indirect en onzeker gebruik blijven beschermd.
+**5a · Getest in 0.14.0.** Met de importcontrole aan bepaalt `robotclaude.unusedImports.autoRemove` wanneer ongebruikte Resource- en Library-regels verdwijnen. Kies `off` (standaard), `immediate` na de laatste aanroep, `onAutoSave` of `onManualSave`. Indirect en onzeker gebruik blijven beschermd.
 
-De commentaarregel `# robotclaude.unusedImports.autoRemove: off` voorkomt verwijdering en meldingen voor uitsluitend de import direct eronder. Automatische bewerkingen vereisen geen bevestiging en zijn samen met één Undo te herstellen. De handmatige actie behoudt de preview. Zie [ontwerp](openspec/changes/auto-remove-unused-imports/design.md) en [taken](openspec/changes/auto-remove-unused-imports/tasks.md).
+De commentaarregel `# robotclaude.unusedImports.autoRemove: off` voorkomt verwijdering en meldingen voor uitsluitend de import direct eronder. Automatische bewerkingen vereisen geen bevestiging en zijn samen met één Undo te herstellen. De handmatige actie behoudt de preview. Zie [ontwerp](openspec/changes/archive/2026-12-31-auto-remove-unused-imports/design.md) en [taken](openspec/changes/archive/2026-12-31-auto-remove-unused-imports/tasks.md).
 
 ### Dynamische named arguments
 
