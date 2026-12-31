@@ -1,6 +1,6 @@
 # Proposal — Niet-geïmporteerde keywords aanvullen
 
-[Roadmap](../../../roadmap.md) · 05 · MVP
+[Roadmap](../../../../roadmap.md) · 05 · MVP
 
 ## Why
 

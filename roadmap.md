@@ -1,6 +1,6 @@
 # RobotClaude | Roadmap
 
-**Status** · 00–04 gereed. Ctrl+. getest. Aanvullen en pakketproef volgen in 05.
+**Status** · 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 blijft apart.
 
 ## Doel
 
@@ -41,7 +41,7 @@ De MVP wordt na 05 beoordeeld. Bij een blokkade blijft de betreffende stap open.
 | 02 | [RobotCode-proef](openspec/changes/archive/2026-12-30-verify-robotcode-integration/proposal.md) | 01 | Metingen in een echte host voor diagnostics, symbolen, completion en herstel na import |
 | 03 | [Lokale bronnen en importstatus](openspec/changes/archive/2026-12-30-index-keyword-sources/proposal.md) | 02, besluit over brongegevens | Gedeelde index voor resources en expliciet geconfigureerde libraries, met herkomst en conflicten |
 | 04 | [Importbewerking en Quick Fix](openspec/changes/archive/2026-12-30-add-keyword-import-fixes/proposal.md) | 03 | Gekopieerde aanroep werkt, bestaande opmaak blijft intact, één Undo herstelt het document |
-| 05 | [Aanvullen inclusief import](openspec/changes/complete-unimported-keywords/proposal.md) | 03 en de importbewerking uit 04 | Selecteren, annuleren en Undo werken naast RobotCode |
+| 05 | [Aanvullen inclusief import](openspec/changes/archive/2026-12-31-complete-unimported-keywords/proposal.md) | 03 en de importbewerking uit 04 | Selecteren, annuleren en Undo werken naast RobotCode |
 | 06 | [Optionele AI-suggesties](openspec/changes/suggest-keywords-with-ai/proposal.md) | Na vrijgave MVP en aparte keuze van model en gegevensbeleid | Alleen op verzoek, aantoonbare meerwaarde boven lokale zoekresultaten, geen autonome edits |
 
 00–02 zijn randvoorwaarden. 03–05 vormen samen de werkende MVP. 06 is een afzonderlijk toekomstvoorstel. Bij archivering verhuist een change naar `openspec/changes/archive/`. Werk daarbij de betreffende koppelingen bij en controleer ook de teruglinks.
@@ -65,7 +65,7 @@ De librarycatalogus begrenst de eerste versie bewust. Een aanwezige JSON-beschri
 
 ## Besluit na de technische proef
 
-RobotCode 2.9.0 bevat in de lokaal bekeken broncode de diagnose `robotcode / KeywordNotFound`. Welke gegevens VS Code werkelijk doorgeeft en of Workspace Symbols ongeïmporteerde definities bevat, moet nog blijken. Gebruik publieke interfaces. Geef de voorkeur aan hergebruik als dekking, actualiteit en bronpad aantoonbaar voldoende zijn. Val anders terug op een lokale index. Blokkeer afhankelijke oplevering als de diagnose of de combinatie van twee edits onbetrouwbaar blijkt. Leg dan eerst een alternatief ter beoordeling voor.
+RobotCode 2.9.0 bevat in de lokaal bekeken broncode de diagnose `robotcode / KeywordNotFound`. De [hostproef](docs/research/robotcode-compatibility.md) bevestigde de diagnose. Workspace Symbols miste gesloten definities en verwees na hernoemen nog naar oude paden. Daarom gebruikt de MVP de lokale index. Gebruik publieke interfaces. Geef de voorkeur aan hergebruik als dekking, actualiteit en bronpad aantoonbaar voldoende zijn. Val anders terug op een lokale index. Blokkeer afhankelijke oplevering als de diagnose of de combinatie van twee edits onbetrouwbaar blijkt. Leg dan eerst een alternatief ter beoordeling voor.
 
 ## Acceptatie van de MVP
 
@@ -96,7 +96,7 @@ Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde mee
 | 7 | Imperatieven voor keywordnamen | Onderzoek een configureerbare lijst met suggesties via een sneltoets en een afzonderlijk instelbare melding bij namen die niet aan de conventie voldoen. |
 | 8 | Robot en Markdown omzetten | Onderzoek conversie tussen `.robot` en `.robot.md` in beide richtingen, inclusief behoud van bestaande Markdown-tekst en detectie van verlies bij omzetting. |
 
-Deze volgorde is voorlopig. Alleen 06 heeft al een apart toekomstvoorstel omdat de grens tussen lokale importlogica en modeladvies nu invloed heeft op het ontwerp. Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
+Deze volgorde is voorlopig. Naast 06 is er een [voorstel voor importcontrole](openspec/changes/inspect-unused-imports/proposal.md) bij mogelijkheid 5. Dit voorstel heeft nog geen ontwerp of taken en valt buiten de uitvoeringsreeks 00–06. Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
 
 ## Projectafspraken
 

@@ -38,9 +38,9 @@ Pakket 0.5.0 geïnstalleerd in RobotClaude-Test/0.5.0 buiten de repo. Zes hostte
 
 2026-12-30: 13 hosttests geslaagd, inclusief snel typen, wijziging van het doel en verwijdering van een bron bij een open lijst, na verwerking van het bestandsevent. `npm run test:unit -- completion-provider.test.ts` bevestigt afwijzing van geannuleerde en door documentversie of catalogusgeneratie verouderde resultaten. Het interval vóór ontvangst van een bestandsevent blijft onderdeel van 3.3.
 
-2026-12-30: 14 hosttests geslaagd. Warme p95 in twee demoruns: 10,717 / 10,837 ms en 9,656 / 7,637 ms zonder / met RobotClaude-completion. De herhaalde pure catalogusmeting en beperkingen staan in [catalogusmeting](../../../docs/research/catalog.md#completion-in-de-editor).
+2026-12-30: 14 hosttests geslaagd. Warme p95 in twee demoruns: 10,717 / 10,837 ms en 9,656 / 7,637 ms zonder / met RobotClaude-completion. De herhaalde pure catalogusmeting en beperkingen staan in [catalogusmeting](../../../../docs/research/catalog.md#completion-in-de-editor).
 
-**Risico 3.3:** acceptatie direct na het verwijderen van een resource voegde tweemaal toch de naam en een import voor het ontbrekende bestand in. De gebruiker accepteert dit specifieke risico vóór verwerking van het bestandsevent; zie [meetbewijs](../../../docs/research/robotcode-compatibility.md#aanvaard-risico-verwijderde-bron).
+**Risico 3.3:** acceptatie direct na het verwijderen van een resource voegde tweemaal toch de naam en een import voor het ontbrekende bestand in. De gebruiker accepteert dit specifieke risico vóór verwerking van het bestandsevent; zie [meetbewijs](../../../../docs/research/robotcode-compatibility.md#aanvaard-risico-verwijderde-bron).
 
 2026-12-30: de raceproef is ingeschakeld en controleert exacte volledige tekst en één Undo, of een tijdig gesloten lijst zonder wijziging. In drie runs van `$env:MATRIX='1'; npm run test:integration` slaagden alle 15 tests; telkens trad de volledige bewerking op en herstelde Undo de oorspronkelijke tekst. Ook alle Quick Fix-Undo-controles slaagden driemaal. De eerdere fouten betroffen `fix-duplicate.robot` en `fix-child.resource`, waarbij de import na Undo bleef staan. Hun oorzaak is onbekend; onderzoek dit vóór vrijgave. Volgende stap: onderzoek de eerdere Undo-fouten en sluit 3.3 pas af met voldoende bewijs; werk daarna 3.4 en de MVP-matrix af.
 
@@ -52,7 +52,7 @@ Aanvullende herhaling: `fix-login.robot` faalde eveneens doordat de import na Un
 
 Bij een herhaling bleef de tekst na automatisch typen en `acceptSelectedSuggestion` ongewijzigd, terwijl dezelfde proef eerder slaagde. Een experiment zonder het expliciete sluiten na doelwijziging vertoonde hetzelfde; die productwijziging is teruggedraaid.
 
-Een nieuwe Quick Fix-fout trad op zonder vensterfocus; de doel-editor was actief maar de documentversie bleef na Undo gelijk en er kwam geen documentevent binnen één seconde. Dit wijst op testfocus, maar verklaart eerdere runs niet met zekerheid. Een automatische proef mislukte ook zonder focus en een event voor gewijzigde testinstellingen viel samen met de suggestielijst. De proef wacht nu op het instellingsevent. Zie [meetbewijs](../../../docs/research/robotcode-compatibility.md#aanvaard-risico-verwijderde-bron).
+Een nieuwe Quick Fix-fout trad op zonder vensterfocus; de doel-editor was actief maar de documentversie bleef na Undo gelijk en er kwam geen documentevent binnen één seconde. Dit wijst op testfocus, maar verklaart eerdere runs niet met zekerheid. Een automatische proef mislukte ook zonder focus en een event voor gewijzigde testinstellingen viel samen met de suggestielijst. De proef wacht nu op het instellingsevent. Zie [meetbewijs](../../../../docs/research/robotcode-compatibility.md#aanvaard-risico-verwijderde-bron).
 
 Na verzoek om het testvenster op de voorgrond te houden slaagde de aangepaste run met 16 tests, inclusief vier Quick Fix-Undo-controles en het README-voorbeeld via automatische aanvulling. De eerdere focusfout is daarmee niet bewezen opgelost; taak 3.3 blijft open tot voldoende bewijs voor vrijgave.
 
@@ -62,7 +62,7 @@ Een latere automatische-suggestieproef mislukte ondanks vensterfocus vóór en n
 
 De oorspronkelijke invalidatie is behouden. Extra hostproeven voor een toegevoegde doelimport en een onopgeslagen bronwijziging slaagden; de bronproef faalde aantoonbaar toen de betrokken invalidatie tijdelijk werd uitgezet. `npm run verify` slaagde met 147 unittests en 19 hosttests, maar de volgende matrixrun faalde opnieuw op automatische aanvulling ondanks focus (16/17 geslaagd). Acht latere runs met tijdelijke providerlogging slaagden; dit bewijst geen oplossing.
 
-Een proef-VSIX is gebouwd, geïnspecteerd en in een nieuw geïsoleerd profiel geïnstalleerd. De pakketmatrix had 13 geslaagde tests en vier focusfouten; resultaten zonder blijvende focus zijn niet voldoende voor vrijgave. Exacte pakketgegevens en beperkingen staan in het [meetbewijs](../../../docs/research/robotcode-compatibility.md#aanvaard-risico-verwijderde-bron). Hervat met focusvaste pakketproeven en onderzoek de incidenteel ontbrekende automatische lijst; houd 3.3, 3.4 en de vrijgave open.
+Een proef-VSIX is gebouwd, geïnspecteerd en in een nieuw geïsoleerd profiel geïnstalleerd. De pakketmatrix had 13 geslaagde tests en vier focusfouten; resultaten zonder blijvende focus zijn niet voldoende voor vrijgave. Exacte pakketgegevens en beperkingen staan in het [meetbewijs](../../../../docs/research/robotcode-compatibility.md#aanvaard-risico-verwijderde-bron). Hervat met focusvaste pakketproeven en onderzoek de incidenteel ontbrekende automatische lijst; houd 3.3, 3.4 en de vrijgave open.
 
 De gebruiker kiest voorlopig Ctrl+Space en een proefversie, geen MVP. De gerichte pakketproef voor alle vier combinaties van bron en bestaande of nieuwe Settings slaagde met focuscontrole, RobotCode-heranalyse, dry-run en Undo. Dezelfde VSIX en een geïsoleerd profiel met demo zijn buiten Git bewaard. De volledige pakketmatrix en automatische suggesties blijven open.
 
@@ -72,4 +72,4 @@ Een latere herhaling van tien gerichte pakketproeven strandde op ontbrekende ven
 
 ## Bewijs
 
-2026-12-31 · 17/17 taken afgerond voor de lokale MVP. Zie [pakketverslag](../../../docs/research/mvp-0.5.1.md). Verify groen met 148 unitproeven, negen dry-runs en 19 hostproeven. Pakketmatrix tweemaal 17/17 en status zonder RobotCode 1/1. Profiel en Start.cmd buiten Git, eerdere proefversies behouden. Hercontrole links, beide startgidsen, ADR 001/002, README, CHANGELOG en voorbeeld geslaagd. Geen publieke release. Volgende stap uitsluitend lokale vergelijking en testdubbel van 06.
+2026-12-31 · 17/17 taken afgerond voor de lokale MVP. Zie [pakketverslag](../../../../docs/research/mvp-0.5.1.md). Verify groen met 148 unitproeven, negen dry-runs en 19 hostproeven. Pakketmatrix tweemaal 17/17 en status zonder RobotCode 1/1. Profiel en Start.cmd buiten Git, eerdere proefversies behouden. Hercontrole links, beide startgidsen, ADR 001/002, README, CHANGELOG en voorbeeld geslaagd. Geen publieke release. Volgende stap uitsluitend lokale vergelijking en testdubbel van 06.
