@@ -1,9 +1,9 @@
 # Imports controleren in de terminal
 
-Gebruik Windows x64 met Python 3.13. In de [testomgeving](getting-started.md) staat de CLI al klaar. Voor een andere installatie open je PowerShell in de map met het gecontroleerde wheel en maak je een eigen lege omgeving buiten je project.
+Gebruik Windows x64 met Python 3.13. In de [testomgeving](getting-started.md) staat de CLI al klaar. Voor een afzonderlijke installatie open je PowerShell naast Start.cmd en maak je een nieuwe omgeving buiten de demo. Gebruik elders je eigen Python 3.13 in de eerste opdracht.
 
 ```powershell
-py -3.13 -m venv .cli
+.\python\python.exe -I -m venv .cli
 .cli\Scripts\python.exe -I -m pip --isolated install --no-index --no-deps .\robotframework_robotclaude-0.8.0-py3-none-any.whl
 .cli\Scripts\robotclaude.exe --help
 .cli\Scripts\robotclaude.exe check imports .\demo --format json

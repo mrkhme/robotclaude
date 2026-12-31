@@ -10,7 +10,7 @@ Onderzoek potentiële impact binnen één workspacefolder. Een selectie beperkt 
 
 ## Decisions
 
-Maak bij de projectscan ook een omgekeerde index. Loop voor impact naar importeurs en voor afhankelijkheden naar doelen. Bewaar de oorspronkelijke pijlrichting in beide weergaven. Laat de gebruiker een library kiezen uit de gevonden importnamen.
+Maak in Python een omgekeerde index op de volledige graaf van 11a. Laat VS Code uitsluitend start-ID’s, richting, map en revisie doorgeven via de bestaande procesverbinding. Controleer in de kern dat ieder startpunt bij de actuele graaf hoort en verwerp een selectie over verschillende mappen. Loop voor impact naar importeurs en voor afhankelijkheden naar doelen. Bewaar de oorspronkelijke pijlrichting in beide weergaven. Laat de gebruiker een library kiezen uit de gevonden importnamen.
 
 Gebruik één verzameling bezochte knopen per richting voor alle startpunten en verzamel alle betrokken pijlen. Zo blijven parallelle routes zichtbaar zonder ieder mogelijk pad uit te schrijven. Tel unieke suitepaden.
 

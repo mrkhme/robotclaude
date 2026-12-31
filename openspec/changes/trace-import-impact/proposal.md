@@ -19,6 +19,8 @@ Een ontwikkelaar wil vóór een wijziging weten welke suites en tussenliggende r
 
 ## Impact
 
-Deze uitbreiding uit de [roadmap](../../../roadmap.md#na-de-mvp) bouwt voort op 11a. Opdrachten in de editor en Explorer gebruiken dezelfde projectgegevens en Mermaid-uitvoer als 11a.
+Vereist [11a](../map-suite-dependencies/proposal.md) op de gedeelde kern. De editor en Explorer geven startpunten door. De kern berekent de [impact](../../../roadmap.md#na-de-mvp) over dezelfde volledige projectgraaf.
+
+Vergelijk vóór uitvoering impact in beide richtingen met de [RobotCode-proef](../../../docs/research/plannen.md). Gebruik aanwezige functies via publieke interfaces of verwijs ernaar.
 
 Beschrijf de bediening in `docs/user/dependencies.md` en de reproduceerbare proef in `docs/developer/dependencies.md`.

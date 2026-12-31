@@ -19,6 +19,8 @@ In een groot project wil een tester een importpad kunnen volgen en de relevante 
 
 ## Impact
 
-Deze uitbreiding uit de [roadmap](../../../roadmap.md#na-de-mvp) bouwt voort op 11a tot en met 11c. De VSIX krijgt een lokale diagramweergave en een expliciete opslagactie. Controleer bundelgrootte en offline werking.
+Vereist de projectgraaf van [11a](../map-suite-dependencies/proposal.md), de impactanalyse van [11b](../trace-import-impact/proposal.md) en de markeringen van [11c](../highlight-unused-dependencies/proposal.md). De VSIX krijgt een [lokale diagramweergave](../../../roadmap.md#na-de-mvp) en een expliciete opslagactie. Controleer bundelgrootte en offline werking.
+
+Vergelijk vóór uitvoering diagraminteractie en export met de [RobotCode-proef](../../../docs/research/plannen.md). Gebruik aanwezige functies via publieke interfaces of verwijs ernaar.
 
 Beschrijf de bediening in `docs/user/dependencies.md` en de reproduceerbare proef in `docs/developer/dependencies.md`.

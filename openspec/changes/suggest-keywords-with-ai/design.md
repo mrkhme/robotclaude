@@ -4,6 +4,8 @@
 
 Dit is een afzonderlijk toekomstontwerp. In de MVP zijn alleen deterministische kandidaten en een herbruikbare importplanner nodig. De naam RobotClaude legt geen modelleverancier vast.
 
+De lokale testdubbel blijft buiten de VSIX. Gebruik bij hervatten de kandidaten van de actuele kernrevisie per vertrouwde map. Laat de Python-kern de keywordcel, zichtbaarheid en het importplan opnieuw beoordelen via dezelfde aanvraagroute als bij handmatige import. Alleen de editor beheert de toestemmingsdialoog, tijdelijke ID’s, controle van de documentversie en eventuele bewerking. Een procesherstart of configuratiewijziging maakt eerdere koppelingen ongeldig. Bij ontbrekende runtime blijft de status met hersteladvies beschikbaar en vervalt de aanvraag.
+
 ## Goals / Non-Goals
 
 Meet of beschrijvingen tot betere keuzes leiden. Voorkom dat een model de bron van waarheid wordt of bestanden kan aanpassen.

@@ -1,6 +1,19 @@
 # Van plan naar overdracht
-Volg de tabel in de [roadmap](../../roadmap.md). Vergelijk Git, archief en actieve lijst. Controleer met `npx --no-install openspec status --change NAAM --json` de plannen en lees voorstel, ontwerp, scenario’s en taken. Controleer voorgangerbewijs en blokkades. Zo volgt 01 op de getoetste documentatie van 00, ongeacht wijzigingsdatum.
 
-Gebruik de lokale apply-skill bij uitvoering. Publiceer uitleg in dezelfde commit als de functie. 01 beheert installatie en tooling, 02 compatibiliteit, 03 configuratie en architectuur, 04 herstel, 05 aanvullen en FAQ, 06 uitsluitend goedgekeurde AI of onderzoeksresultaten. Vermeld voor gebruikers vereisten, begintekst, handeling, resultaat en herstel. Geef ontwikkelaars fixturepad, opdracht, uitkomst en diagnose. Bewaar metingen met versies in docs/research en [besluiten](../decisions/README.md) apart.
+Volg de genummerde volgorde in de [roadmap](../../roadmap.md) en controleer de actuele Git-status, upstream, het archief en de actieve plannen. Gebruik de projectlokale CLI. Onderstaand voorbeeld inspecteert het eerste diagramvoorstel zonder implementatie te starten.
 
-Controleer links en de Definition of Done in [AGENTS](../../AGENTS.md). Noteer tests, risico’s en eerstvolgende taak in tasks.md. Synchroniseer en archiveer alleen volledig getoetste changes via de archiefskill. Herstel links, draai `npx --no-install openspec validate --all --strict` en commit en push volgens AGENTS.
+```powershell
+npx --no-install openspec list --json
+npx --no-install openspec status --change map-suite-dependencies --json
+```
+
+Lees voorstel, ontwerp, scenario’s en taken. Vergelijk de voorgangers met het bewijs uit `docs/research/`. Zo vereisen de [plannen voor 8 en 11](../research/plannen.md) de geteste combinatie van item 12. De lokale proef van 06 heeft een afzonderlijk [stopbesluit](../research/ai-evaluation.md).
+
+## Bij uitvoering
+
+1. Gebruik de lokale apply-skill voor de gekozen change. Vergelijk de ondersteunde [RobotCode-versies](robotcode-integration.md) inclusief optionele CLI-onderdelen. Leg de resterende behoefte vast.
+2. Houd aanvullende analyseregels in de [gedeelde kern](architecture.md). Beschrijf de procesgrens, configuratie en eventuele gevolgen voor het CLI-contract. Werk gewijzigde hoofdvereisten bij via een delta.
+3. Lever uitleg in dezelfde commit als de functie. Geef gebruikers vereisten, begintekst, handeling, resultaat en herstel. Geef ontwikkelaars fixturepad, opdracht, uitkomst en diagnose. Bewaar metingen met versies en verwijs naar de [besluiten](../decisions/README.md).
+4. Noteer in `tasks.md` alleen bewezen taken als voltooid. Vermeld tests, risico’s en hervatstap. Controleer de [Definition of Done](../../AGENTS.md#definition-of-done), inclusief bij functionele wijzigingen de herstart via `Start.cmd` en de CLI op de demo.
+
+Synchroniseer en archiveer alleen volledig getoetste changes via de lokale archiefworkflow. Herstel de links in beide richtingen. Draai `npx --no-install openspec validate --all --strict` en controleer na commit en push de upstream volgens AGENTS.

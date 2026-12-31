@@ -4,6 +4,11 @@ skillsScope: project
 context: |
   Volg de genummerde uitvoeringsvolgorde in roadmap.md en de projectafspraken in AGENTS.md.
   Houd tooling en AI-skills projectlokaal. Scheid ontwikkelskills van optionele AI voor eindgebruikers.
+  Item 12 is de voorwaarde voor 8 en 11. Controleer docs/research/shared-core.md en docs/research/plannen.md.
+  Vanaf 0.8.0 delen editor en robotclaude check imports het wheel robotframework-robotclaude.
+  Gebruik één beheerd proces per vertrouwde map, zonder projectcode of dynamische library-import.
+  De historische MVP draaide zonder eigen Python. Test nu op Windows x64 met VS Code 1.151.1, RobotCode 2.9.0, Python 3.13.17 en Robot Framework 7.5.1.
+  Volg npm ci, npm run setup, npm run doctor, npm run verify, npm run package en scripts/demo.ps1 voor de geïsoleerde testomgeving.
   Maak onderscheid tussen de werkende MVP en latere uitbreidingen.
   Dupliceer nooit RobotCode-functionaliteit in de extensie, de CLI of de gedeelde kern. Hergebruik RobotCode of verwijs ernaar.
 

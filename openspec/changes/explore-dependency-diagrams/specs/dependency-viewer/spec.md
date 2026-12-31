@@ -26,6 +26,10 @@ RobotClaude MUST alleen bekende lokale bronlocaties binnen het project openen.
 - **WHEN** een label Mermaid- of HTML-instructies bevat of het doel ontbreekt
 - **THEN** blijft de naam gewone tekst en volgt geen externe of onbekende actie
 
+#### Scenario: Verouderde weergave
+- **WHEN** de projectrevisie wijzigt of de kern opnieuw start terwijl een diagram openstaat
+- **THEN** de editor vraagt om verversen vóór navigatie of export en schrijft niets op basis van de oude weergave
+
 ### Requirement: Markdown bewaren
 RobotClaude MUST op expliciet verzoek de gekozen weergave lokaal als Markdown met Mermaid-blok opslaan.
 

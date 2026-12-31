@@ -28,4 +28,6 @@ De onderzoeksuitkomst blijft vindbaar. Bij vrijgave krijgen gebruikers gegevensb
 
 Na 05, apart vrij te geven. De MVP krijgt geen modelafhankelijkheid. Provider, kosten, beschikbaarheid en gegevensverwerking zijn nog te besluiten. Geen chatagent, eigen codegeneratie of automatische verzending.
 
+Het [stopbesluit](../../../docs/research/ai-evaluation.md) blijft gelden na [item 12](../../../roadmap.md#gedeelde-kern-en-testomgeving). Gebruik bij een vervolg de lokale catalogus en importplannen van de gedeelde kern. De CLI voor importcontrole en de beheerde runtime krijgen geen modelkoppeling. Vergelijk vooraf de [zoekfuncties van RobotCode](../../../docs/research/plannen.md) en laat bestaande navigatie en suggesties aan RobotCode.
+
 Zie [ontwerp](design.md), [scenario’s](specs/assisted-keyword-search/spec.md) en [uitvoering](tasks.md).

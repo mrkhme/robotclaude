@@ -19,6 +19,8 @@ Bij een wijziging aan een gedeelde resource is uit één suite lastig af te leid
 
 ## Impact
 
-Deze uitbreiding uit de [roadmap](../../../roadmap.md#na-de-mvp) bouwt voort op 03 en de importcontrole uit punt 5. De scan uit `src/review.ts` en importgegevens uit `src/usage.ts` vormen de basis voor een lokale Mermaid-weergave.
+Vereist [item 12](../../../roadmap.md#gedeelde-kern-en-testomgeving), de lokale catalogus en de importcontrole. Gebruik de gedeelde projectinventaris en importregels in Python voor het [projectoverzicht](../../../roadmap.md#na-de-mvp).
+
+Vergelijk vóór uitvoering projectoverzicht en cycli met de [RobotCode-proef](../../../docs/research/plannen.md). Gebruik aanwezige functies via publieke interfaces of verwijs ernaar.
 
 Beschrijf de bediening in `docs/user/dependencies.md` en de reproduceerbare proef in `docs/developer/dependencies.md`.

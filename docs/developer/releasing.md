@@ -1,7 +1,48 @@
 # Lokaal pakket
-Kies een nieuwe semantische versie met `npm version patch --no-git-tag-version` voor een reparatie of minor voor functies. Controleer CHANGELOG en draai npm run verify en npm run package. De ZIP-controle accepteert alleen twee VSIX-metadatabestanden, manifest, README en dist/extension.js. Bewaar dist/robotclaude.vsix per versie buiten de buildmap met commit en Get-FileHash.
 
-Volg de [installatie](../user/installation.md). Sluit de host en draai met PACKAGED=1 npm run test:integration. Controleer het geïnstalleerde pad en versienummer. Installeer voor herstel de bewaarde vorige VSIX met --force in hetzelfde testprofiel. Publiceer niets.
+Werk vanuit een schone broncommit op Windows x64. Houd de versie in package.json, package-lock.json, pyproject.toml en robotclaude/__init__.py gelijk. Controleer CHANGELOG. Publiceer niets.
+
+## Bouw en installatie
+
+Voer vanuit de projectroot de volgende stappen uit in PowerShell 7.3 of hoger. Stop bij een mislukte controle.
+
+```powershell
+npm ci
+npm run setup
+npm run doctor
+npm run verify
+npm run package
+npx --no-install openspec validate --all --strict
+$commit = git rev-parse --short HEAD
+$version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+$p = "$env:USERPROFILE\RobotClaude-Test\$version-$commit"
+pwsh -NoProfile -File scripts/demo.ps1 -Commit $commit
+```
+
+De VSIX-controle accepteert alleen twee metadatabestanden, manifest, README en dist/extension.js. De bundel bevat de SHA-256-waarden uit `dist/runtime.json`. De [runtimebouw](../../scripts/runtime.cjs) controleert het [Windows x64-archief van CPython 3.13.17](https://www.python.org/downloads/release/python-31317/). De map bevat de meegeleverde LICENSE.txt, het ISC-wheel uit dezelfde build en een aangepast `python313._pth` met alleen python313.zip, wheel en eigen map. Controleer de wheel-inhoud met `tar.exe -tf (Get-Item dist/robotframework_robotclaude-*.whl).FullName` bij één wheel. Verwacht de kern en pakketmetadata. Houd testbestanden, skills en ontwikkelpakketten buiten de distributie.
+
+[demo.ps1](../../scripts/demo.ps1) weigert een bestaande doelmap. Zonder argument gebruikt het de korte hash van HEAD. Bij de eerste bouw kan pip het Robot Framework-wheel voor de lokale cache ophalen met de hash uit requirements.lock. De installatie zelf gebruikt alleen lokale wheels. De RobotCode-interpreter in `python` komt uit het vastgezette NuGet-archief. Het script richt de gecontroleerde extensieruntime apart in onder `data/User/globalStorage`. Het installeert de exacte VSIX, vergelijkt de bundel, test CLI en dry-run en schrijft Start.cmd. De [handmatige installatie](../user/installation.md) test de expliciete toestemming in een ander profiel.
+
+Bewaar de map `$p` buiten Git. Vergelijk `source.txt` en `SHA256SUMS.txt` met de gecontroleerde commit en pakketten. Noteer die gegevens samen met de resultaten in [het pakketverslag](../research/shared-core.md). Een mislukte build blijft een proefversie. Laat eerdere combinaties intact.
+
+## Test van de geïnstalleerde 0.8.0
+
+Sluit het testvenster en gebruik dezelfde PowerShell-sessie. Houd het testvenster tijdens de hostproeven op de voorgrond. De testhost opent een eigen kopie van de fixture naast de blijvende demo.
+
+```powershell
+$env:RC_PROFILE = $p
+$env:PACKAGED = '1'
+$env:MATRIX = '1'
+npm run test:integration
+Remove-Item Env:MATRIX
+$env:NO_RC = '1'
+npm run test:integration
+Remove-Item Env:NO_RC, Env:PACKAGED, Env:RC_PROFILE
+node scripts/benchmark.cjs "$p"
+& "$p\CLI.cmd" --format json
+```
+
+Herhaal de [prestatieproef](testing.md#prestatieproef-met-geïnstalleerde-extensies). Start vervolgens via Start.cmd buiten de ontwikkelmap, sluit het venster en herhaal de [gebruikersproef](../user/getting-started.md). Controleer dat de CLI dezelfde demo leest en de status bij ontbrekende runtime hersteladvies geeft in een apart profiel. Controleer als terugweg `%USERPROFILE%\RobotClaude-Test\0.7.0-dcf4f9c\Start.cmd` met de eigen extensiemap en demo.
 
 ## MVP-matrix
 

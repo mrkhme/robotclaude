@@ -1,10 +1,17 @@
 # RobotClaude testen op Windows
 
-Gebruik voor versie 0.5.1 de map `%USERPROFILE%\RobotClaude-Test\0.5.1-ade27e9`. De proefversies van 0.5.0 blijven apart staan. Open de lijst met Ctrl+Space als deze niet vanzelf verschijnt.
+Open in Verkenner `%USERPROFILE%\RobotClaude-Test`. Gebruik de map `0.8.0-<broncommit>` uit [het pakketverslag](../research/shared-core.md). Laat de map op die plek staan. De instellingen verwijzen naar de eigen interpreter. Voor een losse VSIX volg je [installatie](installation.md).
 
-Dubbelklik in de bewaarde testmap op Start.cmd. Dit start een eigen VS Code-profiel met RobotCode 2.9.0 en opent demo/tests/demo.robot. Voor een nieuwe installatie volg je [installatie](installation.md) en [configuratie](configuration.md).
+Dubbelklik op **Start.cmd**. Dit opent de map `demo` en het bestand `tests/demo.robot` in VS Code Desktop met eigen profiel en extensies. Bevestig bij de eerste start alleen het vertrouwen in deze bekende demo. Wacht op RobotCode 2.9.0. Controleer met Ctrl+Shift+P → **RobotClaude: Status** of RobotClaude 0.8.0 en de beheerde kern beschikbaar zijn.
 
-Controleer via Ctrl+Shift+P → RobotClaude: Status dat beide extensies geladen zijn. Wacht op de RobotCode-analyse. Het profiel gebruikt de interpreter uit de projectmap, `%USERPROFILE%\Workspace\robotclaude\.venv\Scripts\python.exe` (Python 3.13.17, Robot Framework 7.5.1). Onder demo/.vscode/settings.json staat al `"robotclaude.libraries": [{"name":"Collections","libdoc":"Collections.json"}]`.
+Voor RobotCode en de terminal staat in de testmap `python\python.exe` met Python 3.13.17 en Robot Framework 7.5.1. De extensie gebruikt haar eigen kopie van de kern in de profielopslag. In `demo\pyproject.toml` delen editor en CLI deze [catalogus](configuration.md).
+
+```toml
+[tool.robotclaude]
+libraries = [{ name = "Collections", libdoc = "Collections.json" }]
+```
+
+## Vier imports uitproberen
 
 1. Plak onder Create List een regel met vier spaties en `Log In As Customer`. Zet de cursor op de onderstreepte naam en druk Ctrl+. Kies **Import Resource · ../resources/auth.resource**. De aanroep blijft staan en de onderstreping verdwijnt. Bovenaan verwacht je
 
@@ -18,14 +25,32 @@ Controleer via Ctrl+Shift+P → RobotClaude: Status dat beide extensies geladen 
 3. Vervang de regel door `    Append To List    ${items}    ok`. Kies via Ctrl+. **Import Library · Collections**. Verwacht `Library    Collections` onder de bestaande Resource-regel. Gebruik Ctrl+Z en verwijder alleen het stukje ` List`. Druk direct achter To op Ctrl+Space en kies Append To List uit Collections. De argumenten blijven staan.
 4. Sluit zonder opslaan om opnieuw te beginnen. Escape sluit een lijst zonder import.
 
-Zie [Quick Fix](auto-import.md), [aanvullen](autocomplete.md), [FAQ](faq.md) en [problemen oplossen](troubleshooting.md).
+## Dezelfde demo in de terminal
+
+Open PowerShell in de testmap naast Start.cmd en voer uit.
+
+```powershell
+.\CLI.cmd
+.\CLI.cmd --format json
+$LASTEXITCODE
+```
+
+Verwacht **Geen importmeldingen gevonden.**, daarna `{"complete":true,"errors":[],"findings":[],"schemaVersion":1}` en code 0. De opdracht voert `robotclaude check imports` uit op de opgeslagen demo.
+
+Voor een zichtbare bevinding voeg je direct onder de bestaande Resource-regel `Resource    ../resources/auth.resource` toe. Laat de testcase ongewijzigd. Zet de [importcontrole](configuration.md) aan. De editor meldt na verwerking dat geen gebruik is gevonden. Vóór opslaan blijft de CLI stil over die regel. Sla op met Ctrl+S en herhaal de JSON-opdracht. Verwacht `no_usage_found` op regel 3 van `tests/demo.robot` en code 1. Verwijder alleen de toegevoegde regel, sla op en controleer opnieuw op code 0. Zet de optionele controle weer uit.
+
+Sluit het testvenster en dubbelklik opnieuw op **Start.cmd**. Herhaal de eerste Quick Fix, Ctrl+Z en de terminalcontrole. Zie ook [Fix All](auto-import.md#fix-all-missing-imports), [aanvullen](autocomplete.md), [CLI](cli.md), [FAQ](faq.md) en [problemen oplossen](troubleshooting.md).
 
 ## Gegevens en modellen
 Deze versie zoekt lokaal en heeft geen AI-instelling of modelprovider nodig. Er wordt geen vraag of code naar een model gestuurd. De afzonderlijke ontwikkelproef werkt met gesimuleerde keuzes en een lokale testdubbel. De proef staat standaard uit, is alleen via het testsysteem bereikbaar en schakelt de testoptie na afloop uit. Zie de [onderzoeksuitkomst](../research/ai-evaluation.md).
+
+## Eerdere testversies
+
+De MVP staat in `%USERPROFILE%\RobotClaude-Test\0.5.1-ade27e9`. Bewaar de proefversies 0.5.0 apart.
 
 ## Importcontrole in 0.6.0
 Dubbelklik op `%USERPROFILE%\RobotClaude-Test\0.6.0-c6374bf\Start.cmd` voor de [optionele controle en verwijderproef](configuration.md#importcontrole-vanaf-060). De bewaarde MVP 0.5.1 heeft deze instelling nog niet.
 
 ## Fix All in 0.7.0
 
-Dubbelklik op `%USERPROFILE%\RobotClaude-Test\0.7.0-dcf4f9c\Start.cmd` om de geïsoleerde demo met RobotCode en Collections te openen. Gebruik bij een nieuwe installatie de [pakketinstallatie](installation.md). Volg de [proef met twee ontbrekende imports](auto-import.md#fix-all-missing-imports). Laat de statusbalk zichtbaar voor bevestigen en annuleren.
+Dubbelklik op `%USERPROFILE%\RobotClaude-Test\0.7.0-dcf4f9c\Start.cmd` om de geïsoleerde demo met RobotCode en Collections te openen. Volg de [proef met twee ontbrekende imports](auto-import.md#fix-all-missing-imports). Laat de statusbalk zichtbaar voor bevestigen en annuleren.

@@ -19,6 +19,10 @@ RobotClaude MUST bevindingen van de ingeschakelde importcontrole per pijl herken
 - **WHEN** robotclaude.unusedImports.enabled uit staat
 - **THEN** start het diagram geen gebruikscontrole en blijven gewone importpaden zichtbaar
 
+#### Scenario: Andere revisie
+- **WHEN** de gebruiker een bron of de catalogus wijzigt terwijl de analyse loopt
+- **THEN** de oude markeringen vervallen en alleen bevindingen voor de nieuwe graaf en instellingen mogen verschijnen
+
 ### Requirement: Bereikbaarheid per resource
 RobotClaude MUST bereikbaarheid vanaf alle gevonden suites in de workspacefolder beoordelen ongeacht de zichtbare selectie.
 

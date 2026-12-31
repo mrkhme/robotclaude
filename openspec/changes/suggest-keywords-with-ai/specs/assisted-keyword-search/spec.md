@@ -17,8 +17,12 @@ Modelgebruik MUST standaard uitstaan en apart bevestigd worden voor iedere gegev
 - **THEN** de gebruiker ziet aanbieder, model, invoertekst en kandidaatnamen voor verzending zonder automatische toevoeging van paden, bestanden, argumentwaarden of documentatie
 
 #### Scenario: Weigering
-- **WHEN** de gebruiker annuleert of de workspace niet vertrouwd is
+- **WHEN** de gebruiker annuleert in een vertrouwde workspace met beschikbare lokale kandidaten
 - **THEN** geen gegevens gaan naar een model en de lokale resultaten blijven beschikbaar
+
+#### Scenario: Geen lokale analyse
+- **WHEN** de workspace niet vertrouwd is of de beheerde kern niet beschikbaar is
+- **THEN** de editor verklaart de beperking en start geen modelverzoek of bewerking
 
 ### Requirement: Begrensd advies
 
@@ -33,7 +37,7 @@ Modeladvies MUST uitsluitend uit opnieuw gecontroleerde bestaande kandidaten bes
 - **THEN** de bron wordt lokaal getoond en de editor verandert pas na een aparte keuze en bevestigde preview
 
 #### Scenario: Verouderd antwoord
-- **WHEN** de kandidaat intussen verwijderd of het doel gewijzigd is
+- **WHEN** de kandidaat intussen verwijderd is, het doel of de catalogus is gewijzigd of het kernproces is herstart
 - **THEN** de voorgestelde wijziging kan niet worden toegepast
 
 ### Requirement: Beschikbaarheid en privacy

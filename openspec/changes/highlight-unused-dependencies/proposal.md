@@ -19,6 +19,8 @@ Een resource kan alleen door andere onbereikbare resources worden geïmporteerd.
 
 ## Impact
 
-Deze uitbreiding uit de [roadmap](../../../roadmap.md#na-de-mvp) bouwt voort op 11a, 11b en de importcontrole uit punt 5. Hergebruik de bevindingen uit `src/usage.ts` binnen de bestaande instelling voor importcontrole.
+Vereist [11a](../map-suite-dependencies/proposal.md), [11b](../trace-import-impact/proposal.md) en de gedeelde importcontrole van item 12. Koppel de [markeringen](../../../roadmap.md#na-de-mvp) aan bestaande bevindingen van `robotclaude/usage.py` binnen de instelling voor importcontrole.
+
+Vergelijk vóór uitvoering gebruik per import en bereikbaarheid met de [RobotCode-proef](../../../docs/research/plannen.md). Gebruik aanwezige functies via publieke interfaces of verwijs ernaar.
 
 Beschrijf de bediening in `docs/user/dependencies.md` en de reproduceerbare proef in `docs/developer/dependencies.md`.

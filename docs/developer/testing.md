@@ -1,5 +1,5 @@
 # Controles
-Draai na setup `npm run verify`. Verwacht typecheck, lint, formatcontrole, build, Vitest, [Robot-proeven](fixtures.md) en Mocha in een aparte Extension Host. Herhaal een fout met `npm run test:unit`, `npm run test:robot` of `npm run test:integration`. De laatste gebruikt dist/extension.js. Controleer bij versieverschillen het getoonde extensiepad en voer doctor uit. Gebruik npm run format voor opmaak. De tests vereisen na setup geen downloads.
+Draai na setup `npm run verify`. Verwacht wheelbouw, tests van het geïnstalleerde Python-pakket, inrichting van de ontwikkelruntime, typecheck, lint, formatcontrole, build, Vitest, [Robot-proeven](fixtures.md) en Mocha in een aparte Extension Host. Herhaal een fout met `npm run test:unit`, `npm run test:robot` of `npm run test:integration`. De laatste gebruikt dist/extension.js. Controleer bij versieverschillen het getoonde extensiepad en voer doctor uit. Gebruik npm run format voor opmaak. De tests vereisen na setup geen downloads.
 
 ## Ctrl+.
 Draai npm run test:unit -- fixes voor een vervallen diagnose, alleen-lezen en afwijzing. Controleer na de build met npm run test:integration de Quick Fix-suite. Deze gebruikt de publieke actielijst en voert de gekozen opdracht uit. Vergelijk de hele tekst na acceptatie en Undo, controleer de schijfversie en draai de uitkomst in een tijdelijke Robot-kopie. De resourceproef gebruikt een bovenliggende suite. Een gewijzigde aanroep moet ongewijzigd blijven bij uitvoering van de oude actie.
@@ -14,9 +14,9 @@ Gebruik na 0.5.0 ook de regressietest met npm run test:unit -- completion-provid
 
 ## Importcontrole
 
-Voer `npm run test:unit -- usage` uit voor het bereik van gedeelde resources, libraries en onzekere syntax. Na de build draait `npm run test:integration -- -g Importcontrole` de proef uit test/host/usage.cjs in een tijdelijke demokopie. Houd focus op de host. Controleer het verschil tussen de eigen ImportUnused en ImportUnknown, het overzicht, intrekken van de instelling, gewijzigde bron tijdens de preview, de volledige CRLF-tekst, dry-run en één Undo. Dezelfde proef zit in de pakketmatrix.
+Voer `npm run test:python` uit voor het bereik van gedeelde resources, libraries en onzekere syntax. Na de build draait `npm run test:integration -- -g Importcontrole` de proef uit test/host/usage.cjs in een tijdelijke demokopie. Houd focus op de host. Controleer het verschil tussen de eigen ImportUnused en ImportUnknown, het overzicht, intrekken van de instelling, gewijzigde bron tijdens de preview, de volledige CRLF-tekst, dry-run en één Undo. Dezelfde proef zit in de pakketmatrix.
 
-De scan volgt de uitsluitingen uit src/workspace.ts, combineert onopgeslagen buffers met lokale bestanden en leest de geconfigureerde Libdoc opnieuw vóór toepassing. Bij wijzigingen vervalt de vorige generatie. Een bestandssysteemwijziging tussen laatste controle en editorbewerking is niet atomair uit te sluiten. Zie [besluit](../decisions/ADR-003-importcontrole.md) en [proef](../research/import-usage.md).
+De scan volgt de uitsluitingen uit robotclaude/domain.py, combineert onopgeslagen buffers met lokale bestanden en leest de geconfigureerde Libdoc opnieuw vóór toepassing. Bij wijzigingen vervalt de vorige generatie. Een bestandssysteemwijziging tussen laatste controle en editorbewerking is niet atomair uit te sluiten. Zie [besluit](../decisions/ADR-003-importcontrole.md) en [proef](../research/import-usage.md).
 
 ## Prestatieproef met geïnstalleerde extensies
 
@@ -35,3 +35,7 @@ Vergelijk met de [nulmeting en grenzen](../research/performance.md). Draai bij e
 ## CLI in CI
 
 Gebruik na setup `.venv\Scripts\robotclaude.exe check imports examples/demo --format json`. Lees eerst $LASTEXITCODE en stop bij 2 wegens onvolledige controle of bij 1 wegens een bevinding. Een geslaagde proef geeft `{"complete":true,"errors":[],"findings":[],"schemaVersion":1}`. Lees bij schema 1 per finding path (relatief met /), line (vanaf 1), import, kind (no_usage_found of unknown) en bij unknown reason. Errors bevatten code, path en message. Sorteervolgorde is pad en regel. Parse alleen stdout. Zie [CLI-proeven](../../python_tests/test_cli.py) voor bytevergelijking, Unicode, exitcodes en onveranderde bestanden.
+
+### Vergelijking met de editor
+
+Draai na verify in PowerShell `$env:PARITY='1'`, `npm run test:integration` en `Remove-Item Env:PARITY`. De [hostproef](../../test/host/parity.cjs) zet de gedeelde catalogus in een verse demokopie, overschrijft die in VS Code met een lege lijst en herstelt de projectwaarde. Bij een onopgeslagen ongebruikte import is alleen de editorwaarschuwing zichtbaar. Na opslaan geeft de CLI exit 1 op dezelfde regel. Undo en opslaan herstellen de originele bytes en exit 0. Herhaal met RC_PROFILE en PACKAGED uit de [pakketprocedure](releasing.md).

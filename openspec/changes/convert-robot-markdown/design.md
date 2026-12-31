@@ -2,7 +2,7 @@
 
 ## Context
 
-Zie [voorstel](proposal.md) en [scenario’s](specs/robot-markdown-conversion/spec.md). De diff in `src/preview.ts` gebruikt nu Robot-paden en een vaste titel. `src/review.ts` herkent Markdown als onvolledige dekking. Behoud die waarschuwing.
+Zie [voorstel](proposal.md) en [scenario’s](specs/robot-markdown-conversion/spec.md). De diff in `src/preview.ts` gebruikt nu Robot-paden en een vaste titel. De gedeelde scan in `robotclaude/domain.py` herkent Markdown als onvolledige dekking. Behoud die waarschuwing.
 
 Een verkennende parserproef met Robot Framework 7.5.1 en markdown-it-py 4.4.0 liet een import binnen HTML-commentaar in het Robot-model staan. Een ontbrekende afsluiting maakte uitleg tot testnaam. Een ingebedde `-->` brak de weergave. Dit bewijst nog geen correcte uitvoering in VS Code.
 
@@ -18,6 +18,10 @@ Een verkennende parserproef met Robot Framework 7.5.1 en markdown-it-py 4.4.0 li
 
 Lees opgeslagen UTF-8 als bytes en vergelijk met de editor. Bewaar BOM, regeleinden, inspringing en laatste regel. Vermijd opnieuw formatteren vanuit een syntaxisboom. Gebruik voor CLI en extensie dezelfde Python-functie die bronbytes, pad, richting en opties ontvangt en resultaat of een fout met locatie teruggeeft. De extensie gebruikt haar eigen beheerde Python-omgeving. Als die ontbreekt, blijft de bron intact en krijgt de gebruiker hersteladvies. Een tweede converter in TypeScript zou twee implementaties vereisen.
 
+Voeg pas binnen 8a een conversieaanvraag toe aan het versiegebonden JSONL-protocol. Gebruik de projectgrenzen van `Project` en lees de opgeslagen bron afzonderlijk als bytes, ook voor een .robot.md die de importcontrole overslaat. Geef het resultaat verliesvrij door, bijvoorbeeld als base64 binnen de berichtlimiet. Weiger een te groot antwoord vóór de diff. Voer geen projectcode uit. Laat de adapter bij ontbrekend vertrouwen, uitval of een verouderde revisie de bewerking blokkeren.
+
+Laat `robotclaude convert <bestand>` vanaf de gekozen projectroot met een relatief pad dezelfde functie rechtstreeks aanroepen. Leid de richting af uit de extensie. Schrijf uitsluitend de exacte doelbytes naar de binaire standaarduitvoer met exitcode 0. Geef bij een fout exitcode 2, lege stdout en uitleg op stderr. Dit blijft een aparte opdracht. Behoud het schema en de exitcodes van `robotclaude check imports`.
+
 - **Robot als origineel.** Omhul intacte code met `robotframework`-blokken. Gebruik een langere afsluiting dan mogelijke conflicterende regels. Markeer toegevoegde witruimte, koppen en omhulsels met versiegebonden HTML-commentaar. Verwijder bij terugkeer alleen aantoonbaar ongewijzigde toevoegingen. Bewaar gewijzigde presentatie als eigen Markdown op dezelfde positie.
 - **Markdown als origineel.** Herken gesloten `robot`- en `robotframework`-blokken met backticks of tildes. Bewaar overige tekst, originele blokgrenzen en verwijderde inspringing in begrensde Robot-commentaarregels. Geef elke tekstregel een commentaarprefix, ook bij sectiekoppen. Herstel bij terugkeer de bestaande indeling vóór toepassing van nieuwe voorkeuren. Genereer geen tweede kop waar al een bewaarde kop staat.
 - **Beide richtingen.** Leg vast welk formaat de oorspronkelijke indeling levert. Gebruik expliciete begin- en eindmarkeringen met versie en identificatie per deel. Bewaar de oorspronkelijke gegenereerde kop ter vergelijking. Behandel bestaande markerachtige tekst ondubbelzinnig als tekst of stop. Weiger onbekende versies, ontbrekende paren en onduidelijke toewijzing na edits. Gebruik altijd de actuele Robot-code. Een volledige verborgen reservekopie zou wijzigingen kunnen terugdraaien en een externe database reist niet mee via Git.
@@ -25,7 +29,7 @@ Lees opgeslagen UTF-8 als bytes en vergelijk met de editor. Bewaar BOM, regelein
 
 ### 2. Genereer alleen bij nieuwe opmaak
 
-Voorgestelde booleans onder `robotclaude.markdown` met VS Code-scope `resource`. Elke naam is een eigen schakelaar. De diff blijft onderdeel van de bevestiging.
+Voorgestelde booleans onder `robotclaude.markdown` met VS Code-scope `resource`. Elke naam is een eigen schakelaar. De diff blijft onderdeel van de bevestiging. Voeg voor 8b dezelfde sleutels toe onder `[tool.robotclaude.markdown]` in `pyproject.toml`. Laat de kern per optie eerst de standaard uit de tabel, dan de projectwaarde en alleen in de editor een expliciete VS Code-waarde toepassen. Behoud expliciet `false`. Meld afwijkingen en blokkeer ongeldige opties. Wijzig geen instellingen tijdens conversie.
 
 | Optie | Standaard | Effect |
 | --- | --- | --- |

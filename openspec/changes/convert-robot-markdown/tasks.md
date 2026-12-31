@@ -12,21 +12,21 @@ Alleen het voorstel is uitgewerkt. De parserverkenning in [het ontwerp](design.m
 
 ## 2. Bouw de lokale conversie
 
-- [ ] 2.1 Implementeer tekstbehoud en inverse controle in de gedeelde Python-kern. Test bytegelijkheid vanuit beide formaten inclusief BOM, CRLF, LF, Unicode, tabs, lege regels en ontbrekende laatste newline. Leg de testopdracht vast in `docs/developer/robot-markdown.md`.
+- [ ] 2.1 Implementeer tekstbehoud en inverse controle in de gedeelde Python-kern. Test bytegelijkheid vanuit beide formaten inclusief BOM, CRLF, LF, Unicode, tabs, lege regels en ontbrekende laatste newline. Leg de testopdracht vast in `docs/developer/robot-markdown.md`. Test `robotclaude convert tests/login.robot` vanuit de projectroot via het geïnstalleerde wheel. Controleer binaire stdout, fouten op stderr, exitcodes, een pad buiten de map en ongewijzigde bestanden.
 - [ ] 2.2 Test herstel zonder externe staat met meerdere blokken, beide soorten begrenzers, tabellen, Python, afbeeldingen, commentaar en gewijzigde koppen. Controleer na drie wisselingen dat bewerkte tekst en testercode elk eenmaal aanwezig zijn.
 - [ ] 2.3 Blokkeer beschadigde markeringen, ongesloten blokken, onzekere syntax en verlies. Controleer per negatieve fixture de reden en locatie. Documenteer markeringen en grenzen in `docs/developer/robot-markdown.md` met een herstelvoorbeeld.
 
 ## 3. Maak de presentatie instelbaar
 
-- [ ] 3.1 Registreer alle twaalf opties uit het ontwerp in `package.json`. Test elke schakelaar apart, standaardwaarden, mapvoorrang en combinaties van verborgen secties en koppen.
+- [ ] 3.1 Registreer alle twaalf opties uit het ontwerp in `package.json`. Test elke schakelaar apart, standaardwaarden, mapvoorrang en combinaties van verborgen secties en koppen. Vergelijk de configuratie uit `[tool.robotclaude.markdown]` per optie met een expliciete editorwaarde, inclusief `false` en ongeldige typen.
 - [ ] 3.2 Test in de Markdown-preview zichtbare stappen, verborgen technische regels, inhoudsopgave en speciale tekens. Bewijs dat `-->` in verborgen code blokkeert en dat `[Documentation]` uitsluitend Robot-code blijft. Herhaal de modelvergelijking uit 1.2 met gegenereerde bestanden.
 - [ ] 3.3 Beschrijf in `docs/user/configuration.md` elke optie, voorrang en zichtbaarheid van broncode. Controleer het voorbeeld met alleen `hideSettings` gewijzigd. Voeg de testmatrix toe aan `docs/developer/robot-markdown.md`.
 
 ## 4. Koppel de opdracht aan VS Code
 
-- [ ] 4.1 Test palet, submenu en zelf toegewezen sneltoets met beide extensies. Controleer diff, annuleren en sluiten. Voer de bestaande Fix All-previewtests opnieuw uit.
+- [ ] 4.1 Test palet, submenu en zelf toegewezen sneltoets met beide extensies. Controleer diff, annuleren en sluiten. Voer de bestaande Fix All-previewtests opnieuw uit. Toets de nieuwe JSONL-aanvraag met de CLI-bytes uit 2.1. Test onbetrouwbare mappen, overschrijding van de berichtlimiet, annulering en herstart tussen preview en bevestiging.
 - [ ] 4.2 Pas de bewezen bestandsbewerking toe. Test gewijzigde bron, onopgeslagen editor, gewijzigde opties, laat doelconflict, fout, herstel en Undo via `npm run test:integration`. Controleer dat andere bestanden intact blijven.
-- [ ] 4.3 Laat `docs/user/robot-markdown.md` de wisseling van `login.robot` met eigen uitleg en terug demonstreren. Herhaal de stappen inclusief Undo. Beschrijf padwijziging en beperkingen van importhulp. Controleer README, CHANGELOG, voorbeelden en interne links.
+- [ ] 4.3 Laat `docs/user/robot-markdown.md` de wisseling van `login.robot` met eigen uitleg en terug demonstreren. Herhaal de stappen inclusief Undo. Beschrijf padwijziging en beperkingen van importhulp. Controleer README, CHANGELOG, voorbeelden en interne links. Neem het alleen-lezen CLI-voorbeeld op in `docs/user/cli.md`.
 
 ## 5. Verifieer het geheel
 

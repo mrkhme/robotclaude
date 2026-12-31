@@ -23,3 +23,7 @@ Ja. Zet `robotclaude.completion.enabled` in de werkruimte op `false`. De Quick F
 ## Wat gebeurt er als ik annuleer?
 
 Escape sluit de lijst zonder import. Na acceptatie herstelt één Ctrl+Z de naam en Settings samen. Bij een direct daarvoor verwijderde resource kan nog een import naar het ontbrekende bestand ontstaan; controleer de import en draai de bewerking zo nodig terug.
+
+## Waarom verschilt de CLI van de editor?
+
+De [CLI](cli.md) leest opgeslagen bestanden in de opgegeven map. Sla wijzigingen op, controleer de projectroot en vergelijk `robotclaude --version` met **RobotClaude: Status**. Staat daar VS Code als bron van libraries, verwijder dan de expliciete instelling als je de projectwaarde wilt gebruiken. Een lege lijst schakelt de catalogus voor libraries uit. De editor toont importmeldingen pas na het aanzetten van de [controle](configuration.md).

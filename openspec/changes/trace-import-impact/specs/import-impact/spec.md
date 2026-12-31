@@ -15,6 +15,10 @@ RobotClaude MUST het actieve bestand, een of meer Explorer-bestanden, een map me
 - **WHEN** de gebruiker twee bestanden kiest
 - **THEN** omvat de uitkomst de gezamenlijke impact van beide bestanden
 
+#### Scenario: Gewijzigde selectie
+- **WHEN** een bestand tijdens de aanvraag verdwijnt of de selectie meerdere workspacefolders omvat
+- **THEN** de editor vraagt om een actuele selectie in één map en presenteert geen verouderde impact
+
 ### Requirement: Importpaden
 RobotClaude MUST zowel onderliggende imports als bovenliggende gebruikers met tussenliggende stappen opvraagbaar maken.
 

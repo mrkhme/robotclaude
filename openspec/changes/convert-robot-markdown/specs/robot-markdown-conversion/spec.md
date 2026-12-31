@@ -11,11 +11,15 @@ RobotClaude MUST met dezelfde bron, richting en opties in de CLI en de extensie 
 
 #### Scenario: Geldige suite
 - **WHEN** de gebruiker dezelfde suite in beide interfaces laat converteren
-- **THEN** de uitvoerbytes van de CLI zijn gelijk aan de voorgestelde doelinhoud van de editor
+- **THEN** de uitvoerbytes van de CLI zijn gelijk aan de voorgestelde doelinhoud van de editor en beide laten de bron vóór bevestiging intact
+
+#### Scenario: Onbeschikbare kern
+- **WHEN** de workspace niet vertrouwd is, de runtime ontbreekt of het antwoord niet meer actueel is
+- **THEN** er volgt geen toepasbare diff of wijziging en de editor meldt de oorzaak
 
 #### Scenario: Onveilige suite
 - **WHEN** een Robot-blok in Markdown geen afsluiting heeft
-- **THEN** beide interfaces weigeren de conversie om dezelfde reden en laten de bron intact
+- **THEN** beide interfaces weigeren de conversie om dezelfde reden en laten de bron intact. De CLI geeft exitcode 2 met uitleg op stderr en lege stdout
 
 ### Requirement: Eén opdracht voor beide richtingen
 RobotClaude MUST via het opdrachtenpalet, het submenu RobotClaude en een door de gebruiker instelbare sneltoets dezelfde lokale conversie aanbieden.
@@ -68,6 +72,10 @@ RobotClaude MUST tekst buiten Robot-blokken als niet-uitvoerbare informatie bewa
 
 ### Requirement: Afzonderlijke presentatieopties
 RobotClaude MUST voor nieuwe Markdown elke optie afzonderlijk per gebruiker en workspacefolder laten instellen zonder profielen of gegenereerde stappenlijsten.
+
+#### Scenario: Gedeelde presentatie
+- **WHEN** `hideSettings` in de projectconfiguratie aan staat en in de editor expliciet uit staat
+- **THEN** alleen de editor toont Settings en verklaart de afwijking. Zonder die overschrijving geven beide interfaces dezelfde bytes
 
 #### Scenario: Alleen de gewenste onderdelen
 - **WHEN** de tester titel, sectiekoppen, testcasekoppen, keywordkoppen of inhoudsopgave afzonderlijk in- of uitschakelt

@@ -5,7 +5,11 @@ Ontwikkelaars zien hoe suites, resources en libraries binnen een project via imp
 ## ADDED Requirements
 
 ### Requirement: Volledig project
-RobotClaude MUST op verzoek standaard één workspacefolder lokaal als Mermaid-diagram tonen zonder bronwijzigingen, netwerk of Python-uitvoering.
+RobotClaude MUST op verzoek standaard één vertrouwde workspacefolder lokaal via de beheerde Python-kern als Mermaid-diagram tonen zonder bronwijzigingen, netwerk, uitvoering van projectcode of laden van onderzochte libraries.
+
+#### Scenario: Geen veilige analyse
+- **WHEN** de workspace niet vertrouwd is of de passende runtime ontbreekt
+- **THEN** er start geen projectanalyse en de status verklaart welke voorwaarde ontbreekt
 
 #### Scenario: Gedeelde bron
 - **WHEN** twee suites via verschillende resources dezelfde Common.resource importeren die Collections importeert

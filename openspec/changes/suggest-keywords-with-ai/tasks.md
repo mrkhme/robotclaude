@@ -22,7 +22,7 @@
 
 ## 4. Vrijgavebesluit
 
-- [ ] 4.1 Test uitsluitend de afzonderlijk gekozen en toegestane provider met goedgekeurde testdata. Leg latency, kosten en aantallen correcte en foutieve suggesties naast de lokale basis.
+- [ ] 4.1 Test uitsluitend de afzonderlijk gekozen en toegestane provider met goedgekeurde testdata. Leg latency, kosten en aantallen correcte en foutieve suggesties naast de lokale basis. Herhaal vóór een eventuele proef de [RobotCode-vergelijking](../../../docs/research/plannen.md), lokale meting en testdubbel met de actuele kern. Controleer ook gewijzigde projectinstellingen, procesuitval en verlopen kandidaat-ID’s. Leg de uitkomst vast in `docs/research/ai-evaluation.md` en volg bij functionele oplevering de [oplevereisen](../../../AGENTS.md#definition-of-done).
 - [x] 4.2 Controleer de vrijgavecriteria uit het ontwerp, rapporteer de beslissing en bewijs dat uitschakelen geen effect op beide MVP-routes heeft.
 
 ## 5. Documentatie en oplevering

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 0.8.0 deelt de lokale Python-kern tussen editor en `robotclaude check imports`. Het wheel robotframework-robotclaude biedt tekst, JSON en exitcodes voor CI. Gebruik [pyproject.toml](docs/user/configuration.md) voor een gezamenlijke catalogus.
+- **Migratie vereist**. Installeer naast de VSIX de [bijpassende runtime](docs/user/installation.md) in het testprofiel. De extensie start alleen een kern in een vertrouwde map. De combinatie voor 0.7.0 blijft apart beschikbaar.
+
 - 0.7.0 voegt Fix All Missing Imports toe met bronkeuze, volledige diff en één Undo. Het nieuwe submenu RobotClaude bevat ook Imports controleren.
 
 - 0.6.0 voegt optionele importcontrole toe met meldingen, overzicht, preview en Undo. De instelling robotclaude.unusedImports.enabled staat standaard uit.

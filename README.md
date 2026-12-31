@@ -1,11 +1,13 @@
 # RobotClaude
-Lokale hulp bij Robot Framework-imports naast RobotCode in VS Code Desktop. Lokale testversie 0.7.0 voor Windows x64. Na npm ci en npm run setup bouw je het pakket met npm run package. Zie de [ontwikkelomgeving](docs/developer/development-environment.md) voor netwerk en herstel.
+Lokale hulp bij Robot Framework-imports naast RobotCode in VS Code Desktop. Lokale testversie 0.8.0 voor Windows x64. Gebruik een vertrouwde map met RobotCode 2.9.0 en de [afzonderlijke runtime van dezelfde build](docs/user/installation.md). Na npm ci en npm run setup bouw je het pakket met npm run package. Zie de [ontwikkelomgeving](docs/developer/development-environment.md) voor netwerk en herstel.
 
 - [Gebruiken](docs/user/getting-started.md)
 - [Ontwikkelen](docs/developer/getting-started.md)
 - [Roadmap](roadmap.md) en [wijzigingen](CHANGELOG.md)
 
-RobotClaude: Status meldt ontbrekende, inactieve, onbeproefde of waargenomen RobotCode-analyse.
+Met [robotclaude check imports .](docs/user/cli.md) controleer je opgeslagen bestanden zonder editor. De CLI en de extensie gebruiken één lokaal Python-wheel met gedeelde instellingen uit pyproject.toml. De editor verwerkt ook onopgeslagen tekst. De beheerde interpreter staat los van je eigen Robot Framework-omgeving.
+
+RobotClaude: Status toont de kern en de herkomst van libraries en meldt ontbrekende, inactieve, onbeproefde of waargenomen RobotCode-analyse.
 
 RobotClaude: Catalogus toont lokale resources, ingestelde libraries en uitsluitingsredenen.
 

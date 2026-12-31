@@ -23,6 +23,6 @@ Geen. De bestaande importcontrole blijft `.robot.md` als onzeker behandelen.
 
 ## Impact
 
-Na [de refactor uit item 12](../../../roadmap.md#gedeelde-kern-en-testomgeving) delen CLI en extensie de conversie. Controleer eerst welke conversiestappen RobotCode al levert en vul alleen ontbrekend gedrag aan. De extensie verzorgt instellingen, herstel en de alleen-lezen diff uit [Fix All](../../../docs/research/fix-all.md). Geen modelverkeer.
+Dit voorstel vereist [item 12](../../../roadmap.md#gedeelde-kern-en-testomgeving). Vergelijk eerst de beoogde conversie met de [RobotCode-proef](../../../docs/research/plannen.md) en vul alleen ontbrekend gedrag aan. De kern leest de projectopties en berekent doelbytes. De voorgestelde CLI-opdracht `robotclaude convert <bestand>` schrijft die bytes alleen naar stdout. De extensie verzorgt expliciete editorvoorkeuren, bevestiging, herstel en de alleen-lezen diff uit [Fix All](../../../docs/research/fix-all.md). Geen modelverkeer.
 
 `docs/user/` legt wisselen, zichtbaarheid en herstel uit. `docs/developer/` beschrijft het bestandsformaat, fixtures en verificatie met Robot Framework en Markdown-preview.

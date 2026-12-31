@@ -1,6 +1,6 @@
 # RobotClaude | Roadmap
 
-**Status** · 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
+**Status** · [Item 12](docs/research/shared-core.md) verbindt editor en CLI in 0.8.0. De pakketproef bepaalt de vrijgave voor 8 en 11. 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
 
 ## Doel
 
@@ -79,7 +79,7 @@ Gebruik een geïsoleerde fixture met één suite, twee resources met een gedeeld
 | Annuleren, verouderde selectie en Undo | Geen gedeeltelijke wijziging. Eén Undo herstelt de oorspronkelijke tekst na acceptatie. |
 | Nieuwe Settings, bestaande commentaren en CRLF | Alleen de noodzakelijke tekst verandert. Vergelijk het hele bestand met een verwachte versie. |
 | RobotCode ontbreekt of wordt uitgeschakeld | Geen crash, geen automatische wijzigingen, duidelijke uitleg bij expliciet opvragen van de status |
-| Privacy en distributie | Geen modelverkeer, geen Python-uitvoering door de productie-extensie, geen ontwikkelskills of testprojecten in de VSIX |
+| Privacy en distributie | Geen modelverkeer, geen Python-uitvoering door de toenmalige MVP-extensie, geen ontwikkelskills of testprojecten in de VSIX |
 
 Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde meetresultaten en bekende beperkingen in de README. Test ook de geïnstalleerde VSIX buiten de ontwikkelmap.
 
@@ -105,7 +105,7 @@ Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde mee
 | 11b | [Impactanalyse](openspec/changes/trace-import-impact/proposal.md) | Volg imports in beide richtingen vanuit het actieve bestand, een selectie, een map met submappen of een library. Tel iedere betrokken suite één keer. |
 | 11c | [Mogelijk ongebruikte imports en resources](openspec/changes/highlight-unused-dependencies/proposal.md) | Markeer imports zonder gevonden gebruik en resources zonder bekend pad vanaf een suite afzonderlijk. Maak onzekerheid zichtbaar. |
 | 11d | [Interactief diagram en Markdown-export](openspec/changes/explore-dependency-diagrams/proposal.md) | Open een lokaal VS Code-tabblad met zoom, verschuiven, filters, in- en uitklappen, padmarkering en bronnavigatie. Exporteer de gekozen weergave als Mermaid-Markdown. |
-| 12 | [Gedeelde Python-kern voor extensie en CLI](openspec/changes/share-python-core/proposal.md) | Voorstel gereed. Voer de migratie in één refactorrun uit vóór 8 en 11. Begin met importcontrole. Vergelijk editor en terminal op dezelfde demo en test CI/CD met JSON, voorspelbare exitcodes en ongewijzigde bronbestanden. |
+| 12 | [Gedeelde Python-kern voor extensie en CLI](openspec/changes/share-python-core/proposal.md) | [Implementatie en vergelijking](docs/research/shared-core.md) vóór 8 en 11. [CLI en CI](docs/user/cli.md) gebruiken dezelfde kern als de editor. |
 
 Deze volgorde is voorlopig. Voor mogelijkheid 5 is de [importcontrole](openspec/changes/archive/2026-12-31-inspect-unused-imports/proposal.md) afgerond en [getest](docs/research/import-usage.md). Deze uitbreiding valt buiten de uitvoeringsreeks 00–06. De importcontrole in 0.6.0 staat standaard uit. Zie [configuratie](docs/user/configuration.md#importcontrole-vanaf-060). Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
 
@@ -129,13 +129,13 @@ Onderzoek ook dictionary-operaties zoals `Get From Dictionary`, dictionary unpac
 
 ### Gedeelde kern en testomgeving
 
-**Eerstvolgende refactorrun** · Volg [de zeven fasen van share-python-core](openspec/changes/share-python-core/tasks.md) vanaf 1.1. De oplevering omvat ook de migratie van deze roadmap, alle actieve changeplannen en de bestaande documentatie. Controleer bij 11a expliciet de oude beperking op Python-uitvoering vóór implementatie van de diagrammen.
+**Item 12** · Zie [de zeven fasen van share-python-core](openspec/changes/share-python-core/tasks.md) en [de plancontrole](docs/research/plannen.md). Na een geslaagde pakketproef kan een afzonderlijke opdracht 8a/8b of 11a starten. Daarna volgen voor diagrammen 11b, 11c en 11d. Voor 06 blijft het stopbesluit gelden.
 
 Controleer eerst per bestaande en geplande functie wat RobotCode al biedt, inclusief optionele CLI-pakketten. Dupliceer dat gedrag nooit. Leg de vergelijking vast en implementeer alleen wat ontbreekt.
 
-Laat de extensie en de CLI dezelfde Python-kern gebruiken. De beoogde pakketnaam is `robotframework-robotclaude` en het beoogde terminalcommando is `robotclaude`. De extensie beheert een eigen geïsoleerde Python-omgeving buiten het project. Laat de projectomgeving en globale installatie intact. De eerdere beperking op Python-uitvoering geldt voor de MVP. Toets bij de migratie ook responstijd, foutafhandeling en behoud van de bestaande editorfuncties.
+Laat de extensie en de CLI dezelfde Python-kern gebruiken. De pakketnaam is `robotframework-robotclaude` en het terminalcommando is `robotclaude`. De extensie beheert een eigen geïsoleerde Python-omgeving buiten het project. Laat de projectomgeving en globale installatie intact. De eerdere beperking op Python-uitvoering geldt voor de MVP. Toets bij de migratie ook responstijd, foutafhandeling en behoud van de bestaande editorfuncties.
 
-Lever een geteste, versiegebonden omgeving met `Start.cmd` op volgens [de oplevereisen](AGENTS.md#definition-of-done). De gebruiker moet na afloop de editor en CLI op dezelfde demo kunnen vergelijken zonder opnieuw te bouwen. Bewaar de bestaande testversies.
+Gebruik Windows x64 met VS Code 1.151.1, RobotCode 2.9.0, Python 3.13.17 en Robot Framework 7.5.1. Volg de [bouwcommando’s](docs/developer/releasing.md). Lever een geteste, versiegebonden omgeving met `Start.cmd` op volgens [de oplevereisen](AGENTS.md#definition-of-done). De gebruiker moet na afloop de editor en CLI op dezelfde demo kunnen vergelijken zonder opnieuw te bouwen. Bewaar de bestaande testversies.
 
 ## Projectafspraken
 

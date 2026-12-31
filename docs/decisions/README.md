@@ -1,11 +1,13 @@
 # Besluiten
-Gebruik ADR-001-onderwerp.md met een oplopend nummer. Verwijs bij herziening in beide richtingen naar de opvolger en voorganger.
 
-Voorbeeld van een open vraag
+De bestaande editorafspraken uit 001–004 blijven van kracht. Besluit 005 beschrijft waar de analyse vanaf 0.8.0 draait en hoe extensie en CLI dezelfde kern gebruiken.
 
-- Status en datum — concept, 2026-12-30
-- Vraag — waar vinden we ongeïmporteerde keywords?
-- Opties — Workspace Symbols of lokale index
-- Keuze — open tot de hostproef
-- Gevolgen — bij lokale index zelf wijzigingen volgen
-- Bewijs — nog te meten in 02
+| Besluit | Reikwijdte |
+| --- | --- |
+| [001 · Geïsoleerde desktoptest](ADR-001-desktop.md) | Eigen profiel en testextensies op Windows x64 |
+| [002 · Bronkeuze en editorcontract](ADR-002-bronnen.md) | Lokale index, publieke diagnoses en afhandeling van late bestandsevents |
+| [003 · Optionele importcontrole](ADR-003-importcontrole.md) | Indirect gebruik, onzekerheid en bevestiging vóór verwijderen |
+| [004 · Eén gezamenlijk importvoorstel](ADR-004-fix-all.md) | Bronconflicten, alleen-lezen diff en herstel met één Undo |
+| [005 · Gedeelde lokale analyse](shared-core.md) | Wheel, beheerde runtime, proces per vertrouwde map en terugweg |
+
+Geef een volgend besluit een oplopend nummer, bijvoorbeeld `ADR-006-onderwerp.md`. Beschrijf status, datum, vraag, alternatieven, keuze en gevolgen. Verwijs naar meetbewijs en leg bij herziening de koppeling tussen voorganger en opvolger in beide richtingen.

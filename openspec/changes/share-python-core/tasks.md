@@ -39,12 +39,12 @@ Volg de eerste open taak en het [meetverslag](../../../docs/research/shared-core
 
 ## 6. Migreer roadmap, changes en bestaande documentatie
 
-- [ ] 6.1 Actualiseer `roadmap.md`, `AGENTS.md` en `openspec/config.yaml` met werkelijke status, ondersteunde versies, volgorde, testomgeving en bouwcommando’s. Controleer dat de oude MVP-beperking op Python herkenbaar historisch blijft en item 12 naar het juiste bewijs verwijst.
-- [ ] 6.2 Inventariseer opnieuw alle actieve changes en hoofdspecificaties. Controleer per change voorstel, ontwerp, scenario’s en taken. Noteer per onderdeel aangepast of gemotiveerd ongewijzigd in `docs/research/shared-core.md`. Verwerk gewijzigde hoofdvereisten via OpenSpec-delta’s en laat toekomstige taken open.
-- [ ] 6.3 Werk 11a bij op de gedeelde scan en vervang het verbod op alle Python-uitvoering door uitsluiting van projectcode. Vervang ook in 11c verwijzingen naar `src/usage.ts`. Controleer 11b en 11d op impactanalyse, procesgrens, tests en afhankelijkheden. Valideer de vier changes afzonderlijk.
-- [ ] 6.4 Stem 8a/8b af op de opgeleverde kern, instellingen en CLI. Controleer 06 op vervallen interfaces en behoud het stopbesluit. Actualiseer ook tussentijds toegevoegde plannen. Verifieer voorgangers, links en openstaande taken per change.
-- [ ] 6.5 Werk README, CHANGELOG onder Unreleased en bestaande `docs/user/` bij inclusief FAQ, installatie, instellingen, migratie, herstel en voorbeelden. Controleer de complete gebruikersroute in een schoon profiel en vanuit een terminal.
-- [ ] 6.6 Werk bestaande `docs/developer/` bij inclusief architectuur, installatie, debugging, RobotCode-integratie, testen, verpakking en OpenSpec-werkwijze. Actualiseer besluiten met verwijzingen naar opvolgers. Behoud historische resultaten en archiefinhoud. Zoek op verouderde paden en runtimeclaims en verifieer links en voorbeelden vanuit een schone ontwikkelomgeving.
+- [x] 6.1 Actualiseer `roadmap.md`, `AGENTS.md` en `openspec/config.yaml` met werkelijke status, ondersteunde versies, volgorde, testomgeving en bouwcommando’s. Controleer dat de oude MVP-beperking op Python herkenbaar historisch blijft en item 12 naar het juiste bewijs verwijst.
+- [x] 6.2 Inventariseer opnieuw alle actieve changes en hoofdspecificaties. Controleer per change voorstel, ontwerp, scenario’s en taken. Noteer per onderdeel aangepast of gemotiveerd ongewijzigd in `docs/research/shared-core.md`. Verwerk gewijzigde hoofdvereisten via OpenSpec-delta’s en laat toekomstige taken open.
+- [x] 6.3 Werk 11a bij op de gedeelde scan en vervang het verbod op alle Python-uitvoering door uitsluiting van projectcode. Vervang ook in 11c verwijzingen naar `src/usage.ts`. Controleer 11b en 11d op impactanalyse, procesgrens, tests en afhankelijkheden. Valideer de vier changes afzonderlijk.
+- [x] 6.4 Stem 8a/8b af op de opgeleverde kern, instellingen en CLI. Controleer 06 op vervallen interfaces en behoud het stopbesluit. Actualiseer ook tussentijds toegevoegde plannen. Verifieer voorgangers, links en openstaande taken per change.
+- [x] 6.5 Werk README, CHANGELOG onder Unreleased en bestaande `docs/user/` bij inclusief FAQ, installatie, instellingen, migratie, herstel en voorbeelden. Controleer de complete gebruikersroute in een schoon profiel en vanuit een terminal.
+- [x] 6.6 Werk bestaande `docs/developer/` bij inclusief architectuur, installatie, debugging, RobotCode-integratie, testen, verpakking en OpenSpec-werkwijze. Actualiseer besluiten met verwijzingen naar opvolgers. Behoud historische resultaten en archiefinhoud. Zoek op verouderde paden en runtimeclaims en verifieer links en voorbeelden vanuit een schone ontwikkelomgeving.
 
 ## 7. Bewijs de oplevering
 

@@ -19,6 +19,14 @@ Als de gebruiker alle changes in één opdracht wil uitvoeren, geldt de opdracht
 5. Voer daarna ook de lokale onderdelen van 06 uit, inclusief de lokale vergelijking en tests met een testdubbel. Houd de geteste MVP beschikbaar. Een opdracht voor alle changes geeft op zichzelf geen toestemming voor echte modelaanvragen, kosten of gegevensoverdracht. Laat taken waarvoor het afzonderlijke providerbesluit of goedgekeurde testdata ontbreken open en meld dit. Archiveer 06 alleen bij volledige afronding.
 6. Controleer aan het einde de Git- en OpenSpec-status. Rapporteer welke changes gereed zijn, welke tests daadwerkelijk zijn uitgevoerd, welk pakket getest kan worden en wat nog openstaat. Noem een onvolledig geteste build expliciet een proefversie.
 
+## Architectuur vanaf 0.8.0
+
+Item 12 gaat vooraf aan 8 en 11. Controleer [het bewijs](docs/research/shared-core.md) en [de actieve voorstellen](docs/research/plannen.md). De beperking op Python gold voor de historische MVP. Ondersteund zijn Windows x64, VS Code 1.151.1, RobotCode 2.9.0, Python 3.13.17 en Robot Framework 7.5.1. Wijzig de versie tegelijk in package.json, lockfile, pyproject.toml en robotclaude/__init__.py.
+
+Houd aanvullende analyse in het wheel robotframework-robotclaude. Gebruik Project.check voor de alleen-lezen CLI en Project.request voor het lokale proces per vertrouwde map. Laat de editor alleen buffers, diagnoses, gebruikerskeuzes, diff, bewerkingen en Undo beheren. Start geen projectcode, laad geen onderzochte libraries en installeer niets in de projectomgeving van de gebruiker. Bewaar de testversie 0.7.0 als geheel.
+
+Na kernwijzigingen bouw je met `npm run wheel`, `npm run runtime` en `npm run build`. Draai `npm run test:python` en `npm run verify`. Volg na `npm run package` de [pakketprocedure](docs/developer/releasing.md) inclusief `pwsh -NoProfile -File scripts/demo.ps1`, de CLI op dezelfde demo, Stop en herstart via Start.cmd. Leg de hashes vast voor VSIX, wheel en runtime. Controleer de [prestatiegrenzen](docs/research/performance.md).
+
 ## Projectgrenzen
 
 - Dupliceer nooit functionaliteit van RobotCode. Controleer bij voorstellen, refactors en vóór implementatie de ondersteunde RobotCode-versies, inclusief optionele CLI-onderdelen en editorfuncties. Leg met bron of proef vast wat RobotCode al doet. Hergebruik publieke interfaces of verwijs naar RobotCode. Bouw bij gedeeltelijke overlap uitsluitend het ontbrekende gedrag. Een lokaal ontbrekend pakket of een ontbrekende publieke API rechtvaardigt geen kopie.

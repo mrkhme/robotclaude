@@ -1,20 +1,24 @@
-# Ontwikkelen
-Gebruik Git, Node.js en npm (getest met Node 26.13.1 en npm 11.20.0). Voer uit in PowerShell.
+# Ontwikkelen op Windows x64
 
-```
+Gebruik PowerShell 7, Git, VS Code met `code.cmd` op PATH, Node.js en npm. Zie [ontwikkelomgeving](development-environment.md) voor de geteste versies. Begin in een nieuwe werkmap.
+
+```powershell
 git clone https://github.com/mrkhme/robotclaude.git
-cd robotclaude
+Set-Location robotclaude
 npm ci
 npx --no-install openspec list --json
+npm run setup
+npm run doctor
+.venv/Scripts/robotclaude.exe check imports examples/demo --format json
 ```
 
-Controleer de projectroot en actieve changes. Controleer bij installatiefouten de registryverbinding en de lockfile. Volg de [setup](development-environment.md). Lees [AGENTS](../../AGENTS.md), de [roadmap](../../roadmap.md) en de [werkstappen](openspec-workflow.md).
+Controleer de projectroot en actieve changes. Verwacht bij doctor de testextensies, de vastgelegde Python-versie en de kernversie. De CLI meldt een volledige scan zonder bevindingen. Controleer bij een installatiefout eerst de verbinding met de pakketbron en de lockfile. Installeer geen globale pakketten.
 
-Zie [RobotCode-proef](robotcode-integration.md).
+## Eerste wijziging
 
-Zie [architectuur](architecture.md).
+- Lees [AGENTS](../../AGENTS.md), de [roadmap](../../roadmap.md) en de [OpenSpec-werkstappen](openspec-workflow.md). Vergelijk de beoogde functie met [RobotCode](robotcode-integration.md).
+- Volg de [architectuur](architecture.md) en [Python-build](python.md). De CLI in `.venv` en de geïsoleerde runtime van de ontwikkelhost gebruiken hetzelfde wheel. Start de host met [F5](debugging.md).
+- Voer `npm run verify` uit. De opdracht bouwt het wheel, test Python, bereidt de beheerde ontwikkelruntime voor en controleert TypeScript, opmaak, bundel, unitproeven, [Robot-fixtures](fixtures.md) en [hosttests](testing.md). Houd het testvenster op de voorgrond.
+- Herhaal bij wijzigingen aan [Fix All](fix-all.md) de previewproef. Volg daarna de [pakketprocedure](releasing.md) en bewaar het gecontroleerde profiel buiten Git.
 
-De [hosttests](testing.md) controleren Ctrl+. en aanvullen in de editor.
-Voor het optionele onderzoek buiten het pakket staan de [metingen en proefopdracht](../research/ai-evaluation.md) apart.
-
-Volg voor [Fix All Missing Imports](fix-all.md) de previewproef en het gezamenlijke herstel in de host.
+De [lokale AI-proef](../research/ai-evaluation.md) blijft buiten het pakket. Het stopbesluit voor echte modelaanvragen blijft gelden.

@@ -15,3 +15,7 @@ Bereken alle kandidaten tegen dezelfde documentversie en catalogus. Controleer d
 Losse Quick Fixes veranderen de uitgangssituatie na elke import en vragen meerdere keren Undo. Een eigen selectietabblad biedt meer ruimte voor grote suites maar vraagt een tweede interface. De huidige selectie blijft in VS Code. De bevestigingsknoppen vereisen een zichtbare statusbalk. Bij een gewijzigde catalogus moet de gebruiker opnieuw beginnen, ook als een andere bron wijzigde.
 
 Zie de [previewproef](../research/fix-all.md) en [bronkeuze](ADR-002-bronnen.md).
+
+## Vervolg vanaf 0.8.0
+
+[ADR 005](shared-core.md) legt de beoordeling van de gehele selectie en de berekening van de importregels bij de gedeelde kern. De editor beheert Quick Pick, de controle van de actuele meldingen, de diff en Undo. Herhaal de [gezamenlijke herstelproef](../developer/fix-all.md) bij wijzigingen aan deze grens.
