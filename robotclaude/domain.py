@@ -221,8 +221,19 @@ class Project:
             result.update(graph(files, self.libs, errors, req))
         elif method == "review":
             incomplete = errors[0]["message"] if errors else ""
-            result["items"] = list(review(files, self.libs, incomplete, lambda code, path, message:
-                                          errors.append({"code": code, "path": path, "message": message})))
+            target = req.get("target")
+
+            def report(code, path, message):
+                errors.append({"code": code, "path": path, "message": message})
+
+            proof = {} if req.get("automatic") else None
+            result["items"] = list(review(files, self.libs, incomplete, report,
+                                          proof=proof, target=target))
+            if proof is not None and not errors and proof.get("ready"):
+                dependencies = sorted((p, digest) for p, (_, digest) in self.files.items() if p != target)
+                context = [self.config, self.environment, [(s.path, s.revision) for s in self.libs], dependencies]
+                proof["context"] = hashlib.sha256(json.dumps(context, sort_keys=True).encode()).hexdigest()
+                result["proof"] = proof
         elif method != "status":
             result.update(self._editor(req))
         evidence = [self.config, self.environment, [(s.path, s.revision) for s in self.installed], errors, sorted((p, digest) for p, (_, digest) in self.files.items())]

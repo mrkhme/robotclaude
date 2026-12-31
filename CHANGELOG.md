@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.14.0 · lokaal
+
+- Optioneel ongebruikte imports verwijderen na de laatste aanroep, bij handmatig opslaan of bij Auto Save. Eén Undo herstelt de bewerking. De uitzondering per import geldt ook voor CLI en diagram.
+
 ## 0.13.0 · lokaal
 
 - Zoek offline naar externe keywords van Browser, SeleniumLibrary en RequestsLibrary. De catalogus toont herkomst en lokale beschikbaarheid.

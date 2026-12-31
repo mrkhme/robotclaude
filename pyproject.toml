@@ -4,7 +4,7 @@ build-backend = "flit_core.buildapi"
 
 [project]
 name = "robotframework-robotclaude"
-version = "0.13.0"
+version = "0.14.0"
 description = "Lokale importcontrole voor Robot Framework naast RobotCode"
 requires-python = ">=3.13"
 license = "ISC"

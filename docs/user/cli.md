@@ -25,3 +25,7 @@ De controle volgt lokale statische resources en geconfigureerde libraries. Dynam
 Voer in de map van het [voorbeeld](robot-markdown.md) met de geïnstalleerde CLI op PATH `robotclaude convert tests/login.robot` uit. Na wisselen in de editor werkt `robotclaude convert tests/login.robot.md` voor de omgekeerde richting. Gebruik een relatief pad in de projectmap. De opdracht leest de opgeslagen suite en [projectvoorkeuren](configuration.md#markdown-vanaf-090). Expliciete editorvoorkeuren gelden alleen in VS Code.
 
 Bij succes verschijnen de exacte doelbytes op stdout en is de exitcode 0. Bij een fout blijft stdout leeg, verschijnt de reden op stderr en is de exitcode 2. Beide opdrachten laten de bestanden intact. Vermijd omleiding naar de bron of een tweede uitvoerbare suite in het project.
+
+## Uitzondering per import
+
+De CLI leest alleen. De opslagkeuze van de editor heeft geen invloed op de CLI. Met `# robotclaude.unusedImports.autoRemove: off` direct boven een import vervalt de gebruiksmelding voor die regel in tekst en JSON. Als dit de enige bevinding was en de analyse volledig is, wordt de exitcode 0. Een ontbrekende bron blijft de analyse onvolledig maken.

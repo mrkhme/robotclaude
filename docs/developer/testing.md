@@ -39,3 +39,7 @@ Gebruik na setup `.venv\Scripts\robotclaude.exe check imports examples/demo --fo
 ### Vergelijking met de editor
 
 Draai na verify in PowerShell `$env:PARITY='1'`, `npm run test:integration` en `Remove-Item Env:PARITY`. De [hostproef](../../test/host/parity.cjs) zet de gedeelde catalogus in een verse demokopie, overschrijft die in VS Code met een lege lijst en herstelt de projectwaarde. Bij een onopgeslagen ongebruikte import is alleen de editorwaarschuwing zichtbaar. Na opslaan geeft de CLI exit 1 op dezelfde regel. Undo en opslaan herstellen de originele bytes en exit 0. Herhaal met RC_PROFILE en PACKAGED uit de [pakketprocedure](releasing.md).
+
+## Opslagproef
+
+Draai na de build `npm run test:integration -- --grep "Automatisch opruimen"`. De suite in test/host/automatic.cjs draait via usage.cjs vóór de fixtures met onvolledige importgrafen. Ze vergelijkt buffer en schijf bij handmatige opslag, vertraging en focusverlies, controleert CRLF, uitzondering en Undo en herstelt de werkruimte-instellingen. De unittests simuleren mapwissels en trage antwoorden. De Python-tests vergelijken CLI, diagram en editorbewijs.

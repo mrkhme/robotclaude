@@ -12,6 +12,7 @@ class Edge:
     text: str
     source: str
     identity: str
+    exempt: bool = False
 
 
 @dataclass
@@ -27,7 +28,8 @@ def inspect(file, text):
     unit = Unit()
     section = ""
     settings = False
-    for line, raw in enumerate(text.removeprefix("\ufeff").split("\n")):
+    lines = text.removeprefix("\ufeff").split("\n")
+    for line, raw in enumerate(lines):
         raw = raw.removesuffix("\r")
         row = raw.strip()
         if not row or row.startswith("#"):
@@ -56,7 +58,8 @@ def inspect(file, text):
                     or any(edge.source == source for edge in unit.imports)):
                 unit.reason = "Onzeker pad, argument, alias, commentaar of dubbele import"
             identity = key.title() + " " + ("?" if unsafe else target)
-            unit.imports.append(Edge(line, raw, source, identity))
+            exempt = line > 0 and lines[line-1].strip() == "# robotclaude.unusedImports.autoRemove: off"
+            unit.imports.append(Edge(line, raw, source, identity, exempt))
             continue
         if section == "keyword" and not raw[0].isspace():
             if len(cells) != 1 or VARIABLE.search(row):
@@ -88,7 +91,7 @@ def inspect(file, text):
     return unit
 
 
-def review(files, libs, incomplete, error, *, units=None):
+def review(files, libs, incomplete, error, *, units=None, target=None, proof=None):
     if units is None:
         units = {file: inspect(file, text) for file, text in files.items()}
     hidden = ""
@@ -140,9 +143,51 @@ def review(files, libs, incomplete, error, *, units=None):
                 if other.reason:
                     reason = reason or source + " · " + other.reason
                 calls.update(other.calls)
+        if proof is not None and file == target and not reason:
+            evidence(file, files[file], units, closure, proof)
         for edge in units[file].imports:
+            if edge.exempt:
+                if reason:
+                    error("incomplete", file, "Onvolledige analyse van de importketen")
+                continue
             if reason or not any(dep in units and units[dep].names & calls for dep in closure(edge.source)):
                 item = {"file": file, "line": edge.line, "text": edge.text, "import": edge.identity}
                 if reason:
                     item["reason"] = reason
                 yield item
+
+
+def evidence(file, text, units, closure, proof):
+    """Only complete, unambiguous, direct calls can trigger automatic removal."""
+    import ast
+    from collections import Counter
+    from io import StringIO
+    from robot.api.parsing import Error, KeywordCall, get_model, get_resource_model
+    from .standard import STANDARD
+
+    parser = get_resource_model if file.lower().endswith(".resource") else get_model
+    try:
+        model = parser(StringIO(text.removeprefix("\ufeff")))
+        calls = set()
+        for node in ast.walk(model):
+            if node.errors or isinstance(node, Error):
+                return
+            if isinstance(node, KeywordCall):
+                calls.add(normalize(node.keyword or ""))
+    except (ValueError, RecursionError):
+        return
+    imports = units[file].imports
+    namespaces = []
+    counts = Counter(units[file].names)
+    for edge in imports:
+        names = Counter()
+        for source in closure(edge.source):
+            names.update(units[source].names)
+        counts.update(names)
+        namespaces.append(names)
+    builtins = {normalize(name) for name in STANDARD["BuiltIn"]}
+    if any(counts[name] != 1 for name in calls - builtins) or calls & builtins & counts.keys():
+        return
+    proof["ready"] = True
+    proof["used"] = [edge.text for edge, names in zip(imports, namespaces)
+                     if not edge.exempt and calls & names.keys()]

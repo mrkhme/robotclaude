@@ -35,3 +35,9 @@ De VS Code-extensie levert zelf de taalserver. De optionele CLI in de aparte ven
 | Ontbrekende import en gezamenlijk herstel | CodeActionProvider bood Create Keyword. code_action_quick_fixes.py en code_action_refactor.py bieden onder meer aanmaken en extraheren, geen keuze van bestaande gesloten bron met gecombineerde imports. Workspace Symbols miste gesloten bronnen en hield verouderde locaties vast. | Behoud de aanvullende bronkeuze, completion met import en Fix All met diff. Gebruik de lokale catalogus voor gesloten bronnen en laat de bestaande acties staan. |
 
 De help van analyze code vermeldt laden van libraries en variabelebestanden. Roep deze CLI daarom uitsluitend voor vertrouwde proeven aan. De alleen-lezen importcontrole leest bronbestanden en lokale Libdoc-JSON en voert geen projectcode uit. Deze vergelijking geeft geen vrijgave voor nieuwe functies uit items 8 of 11.
+
+## Opslaan en ongebruikte imports in 0.14.0
+
+Met VS Code 1.151.1 en RobotCode 2.9.0 gaf `vscode.executeCodeActionProvider` voor Source op de Resource-regel van een geïsoleerde suite geen acties. Na handmatig opslaan bleven de ongebruikte Resource en Collections staan. Zie de hosttest in [automatic.cjs](../../test/host/automatic.cjs).
+
+In de geïsoleerde CLI-proef met alleen No Operation gaf `robotcode --root . analyze code --collect-unused tests/idle.robot` nul fouten, waarschuwingen en informatieberichten (exit 0). `robocop check --skip-gitignore tests/idle.robot` meldde alleen DOC03, SPC03 en DOC02 (exit 1). De basis-CLI bood alleen config en profiles in deze proef. Voor deze combinatie vonden we geen publieke opruimactie. RobotClaude hergebruikt de bestaande importcontrole en de opslagreden van VS Code. RobotCode blijft verantwoordelijk voor de eigen diagnoses.

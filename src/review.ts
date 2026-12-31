@@ -204,5 +204,159 @@ export function registerReview(context: v.ExtensionContext, core: Bridge) {
       },
     ),
   );
+  registerAutomatic(context, core);
   invalidate();
+}
+
+export function registerAutomatic(context: v.ExtensionContext, core: Bridge) {
+  const mode = (folder: v.WorkspaceFolder) =>
+    v.workspace.isTrusted && enabled(folder)
+      ? config(folder).get<string>("unusedImports.autoRemove", "off")
+      : "off";
+  const folderFor = (doc: v.TextDocument) =>
+    doc.uri.scheme === "file" && v.languages.match(selector, doc)
+      ? v.workspace.getWorkspaceFolder(doc.uri)
+      : undefined;
+  const protectedDocs = new WeakSet<v.TextDocument>();
+  type Evidence = { context: string; used: string[] };
+  let previous: Evidence | undefined;
+  let timer: NodeJS.Timeout | undefined;
+  let serial = 0;
+
+  async function plan(
+    doc: v.TextDocument,
+    folder: v.WorkspaceFolder,
+    expected: string,
+    prior?: Evidence,
+  ) {
+    const version = doc.version;
+    const valid = () =>
+      !doc.isClosed &&
+      mode(folder) === expected &&
+      folderFor(doc) === folder &&
+      doc.version === version;
+    if (!valid() || !(await writable(doc))) return;
+    const read = () =>
+      core.query(folder, { method: "review", automatic: true }, doc);
+    const snapshot = await read();
+    const proof = snapshot?.proof;
+    if (!valid() || !proof || !snapshot || snapshot.errors.length) return;
+    const file = relativeName(folder, doc.uri);
+
+    const candidates = snapshot.items.filter(
+      (i) =>
+        i.file === file &&
+        !i.reason &&
+        (expected !== "immediate" ||
+          (prior?.context === proof.context && prior.used.includes(i.text))),
+    );
+    if (!candidates.length) return { proof, changes: [] };
+    const fresh = await read();
+    if (
+      !valid() ||
+      !fresh?.proof ||
+      fresh.stamp !== snapshot.stamp ||
+      fresh.catalog.generation !== fresh.generation
+    )
+      return;
+    const changes: v.TextEdit[] = [];
+    for (const item of candidates) {
+      if (item.line >= doc.lineCount) return;
+      const line = doc.lineAt(item.line);
+      if (line.text !== item.text) return;
+      changes.push(v.TextEdit.delete(line.rangeIncludingLineBreak));
+    }
+    return { proof, changes };
+  }
+  function schedule(changed: boolean) {
+    const id = ++serial;
+    clearTimeout(timer);
+    if (!changed) previous = undefined;
+    const editor = v.window.activeTextEditor;
+    if (!editor) return;
+    const doc = editor.document,
+      folder = folderFor(doc);
+    if (!folder || mode(folder) !== "immediate") return;
+    const version = doc.version;
+    const inspect = async () => {
+      const result = await plan(
+        doc,
+        folder,
+        "immediate",
+        changed ? previous : undefined,
+      );
+      if (
+        id !== serial ||
+        editor !== v.window.activeTextEditor ||
+        version !== doc.version ||
+        mode(folder) !== "immediate"
+      )
+        return;
+      previous = result?.proof;
+      if (!result?.changes.length || protectedDocs.has(doc)) return;
+      previous = undefined;
+      await editor.edit((b) => {
+        for (const edit of result.changes) b.delete(edit.range);
+      });
+    };
+    timer = setTimeout(
+      () =>
+        void inspect().catch(() => {
+          if (id === serial) previous = undefined;
+        }),
+      changed ? 650 : 0,
+    );
+  }
+  async function save(
+    doc: v.TextDocument,
+    folder: v.WorkspaceFolder,
+    expected: string,
+  ) {
+    const started = Date.now();
+    const version = doc.version;
+    const result = await plan(doc, folder, expected);
+    if (
+      Date.now() - started >= 1000 ||
+      protectedDocs.has(doc) ||
+      version !== doc.version ||
+      mode(folder) !== expected
+    )
+      return [];
+    return result?.changes ?? [];
+  }
+  context.subscriptions.push(
+    new v.Disposable(() => {
+      serial++;
+      clearTimeout(timer);
+    }),
+    v.window.onDidChangeActiveTextEditor(() => schedule(false)),
+    v.workspace.onDidChangeConfiguration(() => schedule(false)),
+    v.workspace.onDidChangeWorkspaceFolders(() => schedule(false)),
+    v.workspace.onDidChangeTextDocument((e) => {
+      if (!e.contentChanges.length) return;
+      if (e.reason) protectedDocs.add(e.document);
+      else protectedDocs.delete(e.document);
+      if (e.document === v.window.activeTextEditor?.document)
+        schedule(!e.reason);
+    }),
+    v.workspace.onWillSaveTextDocument((e) => {
+      const doc = e.document,
+        folder = folderFor(doc);
+      if (!folder || protectedDocs.has(doc)) return;
+      const expected =
+        e.reason === v.TextDocumentSaveReason.Manual
+          ? "onManualSave"
+          : "onAutoSave";
+      if (mode(folder) !== expected) return;
+      e.waitUntil(
+        Promise.race([
+          save(doc, folder, expected).catch(() => []),
+          new Promise<v.TextEdit[]>((resolve) =>
+            setTimeout(() => resolve([]), 1000),
+          ),
+        ]),
+      );
+    }),
+  );
+  schedule(false);
 }

@@ -1,3 +1,5 @@
+// Exercise save participants before fixtures with intentionally incomplete graphs.
+require("./automatic.cjs");
 const v = require("vscode"),
   assert = require("node:assert/strict"),
   fs = require("node:fs"),

@@ -35,6 +35,7 @@ export type Request = {
     | "convert"
     | "graph";
   prefix?: string;
+  automatic?: boolean;
   usage?: boolean;
   starts?: string[];
   direction?: "impact" | "dependencies";
@@ -95,7 +96,7 @@ export type Reply<R extends Request> = Common &
         : R["method"] extends "convert"
           ? { data: string; sourceHash: string }
           : R["method"] extends "review"
-            ? { items: Finding[] }
+            ? { items: Finding[]; proof?: { context: string; used: string[] } }
             : R["method"] extends "batch"
               ? Batch
               : {

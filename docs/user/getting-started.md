@@ -136,3 +136,28 @@ De controle is conservatief. Bij variabelen in het doel of in de nieuwe bronkete
 Typ in de testmap op een ingesprongen regel New Browser. Kies **RobotClaude: Catalogus** en daarna **Externe keywords zoeken**, of start **RobotClaude: Externe keywords zoeken** direct. Typ New Brow. In de geïsoleerde demo zie je New Browser, Browser, robotframework-browser 19.3.1, de bron op PyPI en afwezig. Probeer Open Browser om twee afzonderlijke bronnen te zien.
 
 Ontbreekt een controleerbare interpreter, dan staat er onbekend. Een lokale versie kan andere keywords hebben. De lijst geeft informatie en verandert geen bestanden. Een externe treffer leidt niet tot een import via Ctrl+., Ctrl+Space of Fix All. Escape sluit de lijst.
+
+## Automatisch opruimen
+
+Open vanaf 0.14.0 met Start.cmd de geïsoleerde demo. Zet in de werkruimte Auto Save uit, schakel `robotclaude.unusedImports.enabled` in en zet `robotclaude.unusedImports.autoRemove` op `off`. Sla dit op als `tests/idle.robot`.
+
+```robotframework
+*** Settings ***
+# robotclaude.unusedImports.autoRemove: off
+Library    Collections
+Resource    ../resources/auth.resource
+
+*** Test Cases ***
+Idle
+    No Operation
+    Log In As Customer
+```
+
+Begin elke proef met deze tekst, kies de stand in de werkruimte, ga terug naar de suite en wacht twee seconden. Verwijder de hele regel met Log In As Customer.
+
+1. Bij `off` blijft de Resource ook na Ctrl+S staan. Controleer met Ctrl+. de preview en annuleer.
+2. Bij `immediate` verdwijnt de Resource na een korte typestop.
+3. Bij `onManualSave` verdwijnt de Resource pas met Ctrl+S.
+4. Bij `onAutoSave` zet je vooraf Auto Save op afterDelay of onFocusChange. Wacht op de opslag of ga naar een ander tabblad.
+
+Collections en de commentaarregel blijven steeds staan. Druk na een automatische verwijdering in de suite één keer op Ctrl+Z om de Resource te herstellen. De volgende automatische opslag laat de herstelde regel staan. Zet beide instellingen en Auto Save na de proef terug.

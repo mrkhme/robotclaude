@@ -9,3 +9,9 @@ Kies daarom een aparte lokale analyse op verzoek en na wijzigingen wanneer de in
 ## Vervolg vanaf 0.8.0
 
 [ADR 005](shared-core.md) deelt de analyse tussen de editor en de expliciet aangeroepen CLI. De standaard uitgeschakelde instelling regelt alleen de editor. De terminal leest opgeslagen bestanden en geeft bevindingen en beperkingen terug zonder verwijderactie. Zie het [CLI-contract](../user/cli.md).
+
+## Aanvulling in 0.14.0
+
+Handmatige verwijdering met preview blijft de standaardroute. Wie per vertrouwde map de controle en een automatisch moment inschakelt, geeft voor dat moment toestemming zonder preview. Altijd opruimen zou een pas toegevoegde import kunnen wissen. Een dialoog bij elke automatische opslag zou het typen onderbreken. Daarom vereist direct opruimen eerder aangetoond gebruik en vervalt een trage opslagactie na één seconde.
+
+Een library kan bijvoorbeeld in de constructor een listener registreren zonder dat de suite een keyword aanroept. Statische analyse ziet die bedoeling niet. Bescherm zulke imports expliciet met de [uitzondering](../user/configuration.md#automatisch-verwijderen) of houd automatische verwijdering uit. De gedeelde kern onderdrukt alleen de gebruiksbevinding voor de aangewezen regel. Bereikbaarheid en ontbrekende bronnen blijven meetellen.

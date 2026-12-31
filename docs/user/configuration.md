@@ -70,3 +70,18 @@ De CLI en editor gebruiken per sleutel eerst de standaard en daarna de projectwa
 | hideDocumentation | uit | Verberg Documentation en [Documentation] met vervolgregels |
 
 Een verborgen sectie verbergt ook haar kop en details. Alle verborgen code blijft leesbaar in de bron en blijft uitvoerbaar. Gebruik dit nooit voor geheimen.
+
+## Automatisch verwijderen
+
+Vanaf 0.14.0 kies je per vertrouwde werkmap met RobotCode een waarde voor `robotclaude.unusedImports.autoRemove`. Hiervoor moet `robotclaude.unusedImports.enabled` aan staan.
+
+| Waarde | Effect |
+| --- | --- |
+| `off` (standaard) | Alleen handmatig met preview en bevestiging. |
+| `immediate` | Na 650 ms rust verdwijnt een eerder gebruikte import als de laatste aantoonbare aanroep weg is. Een nieuwe import blijft staan. |
+| `onManualSave` | Ctrl+S verwijdert alle geschikte imports in het opgeslagen bestand. |
+| `onAutoSave` | Alleen bij automatische opslag door VS Code, bijvoorbeeld na vertraging of focusverlies. |
+
+Automatisch verwijderen gebeurt zonder preview. Eén Ctrl+Z herstelt de hele verwijdering. Bij twijfel over de analyse of als de opslagcontrole een seconde kost, blijven de regels staan. Controleer vooral initialisatie en gebruik buiten de map.
+
+Zet `# robotclaude.unusedImports.autoRemove: off` direct boven één import om die uit te zonderen van de gebruikscontrole, ook bij handmatig controleren, in de CLI en in het diagram. Witruimte rond de markering mag. Een lege regel of ander commentaar ertussen verbreekt de uitzondering. De verbinding in het diagram blijft bestaan. Zie de [proef](getting-started.md#automatisch-opruimen).
