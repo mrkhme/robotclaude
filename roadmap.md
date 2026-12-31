@@ -1,6 +1,6 @@
 # RobotClaude | Roadmap
 
-**Status** · [Item 12](docs/research/shared-core.md) verbindt editor en CLI in 0.8.0. De pakketproef is geslaagd. 8a/b en 11a–d zijn geïmplementeerd in proefversie 0.9.0. Zie [conversie](docs/research/robot-markdown.md) en [diagrammen](docs/research/dependencies.md). 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
+**Status** · [Item 12](docs/research/shared-core.md) verbindt editor en CLI in 0.8.0. De pakketproef is geslaagd. 8a/b en 11a–d zijn getest in de lokale versie 0.9.0. Zie [conversie](docs/research/robot-markdown.md) en [diagrammen](docs/research/dependencies.md). 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
 
 ## Doel
 
@@ -104,7 +104,7 @@ Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde mee
 | 11a | [Mermaid-projectoverzicht](openspec/changes/archive/2026-12-31-map-suite-dependencies/proposal.md) | Toon standaard alle suites en resources van één workspacefolder met hun directe imports. Maak indirecte paden, gedeelde bronnen, cycli en onopgeloste imports herkenbaar. |
 | 11b | [Impactanalyse](openspec/changes/archive/2026-12-31-trace-import-impact/proposal.md) | Volg imports in beide richtingen vanuit het actieve bestand, een selectie, een map met submappen of een library. Tel iedere betrokken suite één keer. |
 | 11c | [Mogelijk ongebruikte imports en resources](openspec/changes/archive/2026-12-31-highlight-unused-dependencies/proposal.md) | Markeer imports zonder gevonden gebruik en resources zonder bekend pad vanaf een suite afzonderlijk. Maak onzekerheid zichtbaar. |
-| 11d | [Interactief diagram en Markdown-export](openspec/changes/explore-dependency-diagrams/proposal.md) | Open een lokaal VS Code-tabblad met zoom, verschuiven, filters, in- en uitklappen, padmarkering en bronnavigatie. Exporteer de gekozen weergave als Mermaid-Markdown. |
+| 11d | [Interactief diagram en Markdown-export](openspec/changes/archive/2026-12-31-explore-dependency-diagrams/proposal.md) | Open een lokaal VS Code-tabblad met zoom, verschuiven, filters, in- en uitklappen, padmarkering en bronnavigatie. Exporteer de gekozen weergave als Mermaid-Markdown. |
 | 12 | [Gedeelde Python-kern voor extensie en CLI](openspec/changes/archive/2026-12-31-share-python-core/proposal.md) | [Implementatie en vergelijking](docs/research/shared-core.md) vóór 8 en 11. [CLI en CI](docs/user/cli.md) gebruiken dezelfde kern als de editor. |
 
 Deze volgorde is voorlopig. Voor mogelijkheid 5 is de [importcontrole](openspec/changes/archive/2026-12-31-inspect-unused-imports/proposal.md) afgerond en [getest](docs/research/import-usage.md). Deze uitbreiding valt buiten de uitvoeringsreeks 00–06. De importcontrole in 0.6.0 staat standaard uit. Zie [configuratie](docs/user/configuration.md#importcontrole-vanaf-060). Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
@@ -129,7 +129,7 @@ Onderzoek ook dictionary-operaties zoals `Get From Dictionary`, dictionary unpac
 
 ### Gedeelde kern en testomgeving
 
-**Item 12** · Zie [de zeven fasen van share-python-core](openspec/changes/archive/2026-12-31-share-python-core/tasks.md) en [de plancontrole](docs/research/plannen.md). Controleer de resterende proefstappen in de actieve taken van 8 en 11. Voor 06 blijft het stopbesluit gelden.
+**Item 12** · Zie [de zeven fasen van share-python-core](openspec/changes/archive/2026-12-31-share-python-core/tasks.md) en [de plancontrole](docs/research/plannen.md). 8a/b en 11a–d zijn afgerond en gearchiveerd. Volg de [gebruikersproef](docs/user/getting-started.md) voor 0.9.0. Voor 8c en 8d is nog geen change aangemaakt. Voor 06 blijft het stopbesluit gelden.
 
 Controleer eerst per bestaande en geplande functie wat RobotCode al biedt, inclusief optionele CLI-pakketten. Dupliceer dat gedrag nooit. Leg de vergelijking vast en implementeer alleen wat ontbreekt.
 
