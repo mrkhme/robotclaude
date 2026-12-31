@@ -150,6 +150,7 @@ De nummers hieronder blijven staan voor bestaande verwijzingen. De nummers staan
 | 11c | ✅ | [Mogelijk ongebruikte imports en resources](openspec/changes/archive/2026-12-31-highlight-unused-dependencies/proposal.md) | Markeer imports zonder gevonden gebruik en resources zonder bekend pad vanaf een suite afzonderlijk. Maak onzekerheid zichtbaar. |
 | 11d | ✅ | [Interactief diagram en Markdown-export](openspec/changes/archive/2026-12-31-explore-dependency-diagrams/proposal.md) | Open een lokaal VS Code-tabblad met zoom, verschuiven, filters, in- en uitklappen, padmarkering en bronnavigatie. Exporteer de gekozen weergave als Mermaid-Markdown. |
 | 12 | ✅ | [Gedeelde Python-kern voor extensie en CLI](openspec/changes/archive/2026-12-31-share-python-core/proposal.md) | [Implementatie en vergelijking](docs/research/shared-core.md) vóór 8 en 11. [CLI en CI](docs/user/cli.md) gebruiken dezelfde kern als de editor. |
+| 13 | ☐ | [Inzicht in code, keywords en testcases](#inzicht-in-code-keywords-en-testcases) | Maak herkomst, gebruik en gevolgen van wijzigingen controleerbaar voor ontwikkelaars en als basis voor toekomstige AI-besluiten. |
 
 Voor mogelijkheid 5 is de [importcontrole](openspec/changes/archive/2026-12-31-inspect-unused-imports/proposal.md) afgerond en [getest](docs/research/import-usage.md). Deze uitbreiding valt buiten de uitvoeringsreeks 00–06. De importcontrole in 0.6.0 staat standaard uit. Zie [configuratie](docs/user/configuration.md#importcontrole-vanaf-060). Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
 
@@ -180,6 +181,16 @@ Controleer eerst per bestaande en geplande functie wat RobotCode al biedt, inclu
 Laat de extensie en de CLI dezelfde Python-kern gebruiken. De pakketnaam is `robotframework-robotclaude` en het terminalcommando is `robotclaude`. De extensie beheert een eigen geïsoleerde Python-omgeving buiten het project. Laat de projectomgeving en globale installatie intact. De eerdere beperking op Python-uitvoering geldt voor de MVP. Toets bij de migratie ook responstijd, foutafhandeling en behoud van de bestaande editorfuncties.
 
 Gebruik Windows x64 met VS Code 1.151.1, RobotCode 2.9.0, Python 3.13.17 en Robot Framework 7.5.1. Volg de [bouwcommando’s](docs/developer/releasing.md). Lever een geteste, versiegebonden omgeving met `Start.cmd` op volgens [de oplevereisen](AGENTS.md#definition-of-done). De gebruiker moet na afloop de editor en CLI op dezelfde demo kunnen vergelijken zonder opnieuw te bouwen. Bewaar de bestaande testversies.
+
+### Inzicht in code, keywords en testcases
+
+**Item 13** · Onderzoek welke informatie een ontwikkelaar of AI nodig heeft om een wijziging te beoordelen, bijvoorbeeld welke tests na een aanpassing aan een gedeeld keyword opnieuw moeten draaien.
+
+- Verbind definities met aanroepen, argumenten, geneste keywords, setup, teardown en betrokken testcases. Geef bij elk inzicht de bronlocatie en het gevolgde pad.
+- Onderscheid statisch mogelijke paden van werkelijk uitgevoerde stappen en resultaten uit een beschikbaar `output.xml`. Markeer ontbrekende gegevens, ambiguïteit en verouderde resultaten.
+- Onderzoek een gestructureerde lokale uitvoer waarmee een AI een besluit kan onderbouwen. Maak zichtbaar welke feiten het besluit ondersteunen, wat onzeker blijft en wanneer een menselijke keuze nodig is.
+
+Hergebruik RobotCode en de gedeelde kern. Beoordeel met voorbeeldprojecten of de onderbouwing klopt. Beslis apart over gegevensdeling, modelgebruik en de bevoegdheid om wijzigingen toe te passen.
 
 ## Projectafspraken
 
