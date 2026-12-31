@@ -2,13 +2,13 @@
 
 ## Why
 
-[Importreeks 4](../../../roadmap.md#importreeks-na-090) na [stap 3](../archive/2026-12-31-manage-keyword-catalog-automatically/proposal.md). Een verdwenen bron kan hernoemd of opgesplitst zijn. De huidige batchactie voegt regels toe en kan een kapotte regel laten staan.
+[Importreeks 4](../../../../roadmap.md#importreeks-na-090) na [stap 3](../2026-12-31-manage-keyword-catalog-automatically/proposal.md). Een verdwenen bron kan hernoemd of opgesplitst zijn. De huidige batchactie voegt regels toe en kan een kapotte regel laten staan.
 
 ## What Changes
 
 Bied op de foutieve Resource-regel een keuze met verklaarde aanroepen. Laat Fix All vervangingen en toevoegingen gezamenlijk beoordelen in suites en resources.
 
-[RobotCode 2.9.0](../../../docs/research/robotcode-overlap.md) biedt in de editor en via optionele analyse importdiagnoses. De basis-CLI en de lintoptie zijn afzonderlijk te toetsen. Gebruik ResourceNotFound en actuele KeywordNotFound-meldingen van RobotCode. Controleer de ontbrekende herstelkeuze opnieuw.
+[RobotCode 2.9.0](../../../../docs/research/robotcode-overlap.md) biedt in de editor en via optionele analyse importdiagnoses. De basis-CLI en de lintoptie zijn afzonderlijk te toetsen. Gebruik ResourceNotFound en actuele KeywordNotFound-meldingen van RobotCode. Controleer de ontbrekende herstelkeuze opnieuw.
 
 ## Capabilities
 

@@ -2,7 +2,7 @@
 
 ## Why
 
-[Importreeks 5](../../../roadmap.md#importreeks-na-090) na [stap 4](../repair-imports-by-keyword-usage/proposal.md). Zonder geïnstalleerde library heeft de lokale omgeving vaak geen keywordinformatie. Een ontwikkelaar wil wel weten welk pakket een aanroep levert.
+[Importreeks 5](../../../roadmap.md#importreeks-na-090) na [stap 4](../archive/2026-12-31-repair-imports-by-keyword-usage/proposal.md). Zonder geïnstalleerde library heeft de lokale omgeving vaak geen keywordinformatie. Een ontwikkelaar wil wel weten welk pakket een aanroep levert.
 
 ## What Changes
 

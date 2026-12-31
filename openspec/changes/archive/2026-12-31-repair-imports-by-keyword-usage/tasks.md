@@ -22,8 +22,8 @@
 
 ## Overdracht
 
-Zie [de diagnoseproef](../../../docs/research/resource-repair.md). De expliciete keuze per regel is nodig bij gelijke scores. Controleer voor archivering de pakketmatrix, herstart en prestaties.
+Zie [de diagnoseproef](../../../../docs/research/resource-repair.md). De expliciete keuze per regel is nodig bij gelijke scores. Controleer voor archivering de pakketmatrix, herstart en prestaties.
 
 ## Pakket en overdracht
 
-[Resultaten en beperkingen](../../../docs/research/resource-repair.md). Alle scenario’s gecontroleerd. Ga door met stap 5.
+[Resultaten en beperkingen](../../../../docs/research/resource-repair.md). Alle scenario’s gecontroleerd. Ga door met stap 5.
