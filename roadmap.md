@@ -15,7 +15,41 @@ Beide routes ondersteunen ook een library uit een lokale catalogus, bijvoorbeeld
 
 ## Uitvoeringsvolgorde
 
-**Startopdracht voor één doorlopende sessie**
+**Eerstvolgende stap na 0.9.0** · Werk de [importreeks 1 t/m 5](#importreeks-na-090) in die volgorde uit als vijf afzonderlijke OpenSpec-voorstellen. Begin met `improve-project-wide-import-discovery`. De vijf namen zijn voorlopig. Er zijn nog geen changes voor aangemaakt. Start implementatie alleen op uitvoeringsopdracht.
+
+Deze reeks gaat vóór de overige open uitbreidingen, inclusief het voorstel voor automatisch verwijderen (5a). Het stopbesluit voor 06 blijft gelden en blokkeert de importreeks niet. Controleer bij hervatten [AGENTS.md](AGENTS.md), de actieve taken, het archief en het bewijs per stap.
+
+### Importreeks na 0.9.0
+
+| Stap | Voorgestelde OpenSpec-naam | Beoogd resultaat |
+| --- | --- | --- |
+| 1 | `improve-project-wide-import-discovery` | Quick Fix, aanvullen en Fix All vinden bruikbare bronnen op elke diepte, vanuit suites én resources. |
+| 2 | `investigate-robotcode-keyword-discovery` | Een proef bepaalt welke keywordgegevens RobotCode veilig en betrouwbaar beschikbaar stelt. |
+| 3 | `manage-keyword-catalog-automatically` | RobotClaude houdt de standaardkeywords en bekende geïnstalleerde libraries actueel buiten de projectmap. |
+| 4 | `repair-imports-by-keyword-usage` | Quick Fix en Fix All herstellen onbekende resourcepaden op basis van de gebruikte keywords. |
+| 5 | `discover-external-library-keywords` | De gebruiker kan ook keywords van nog niet geïnstalleerde libraries ontdekken en ziet of een import bruikbaar is. |
+
+**1. Projectbreed zoeken.** De [gedeelde kern](docs/research/shared-core.md) doorloopt de geopende projectmap al recursief. Reproduceer eerst in de editor wanneer een kandidaat wegvalt. Test vanuit een suite én een resource met `resource/n1/s1/login.resource`, bronnen buiten `resource/`, een verplaatst bestand en een onbekende library. Maak zichtbaar welke afhankelijkheid een voorstel blokkeert. Behoud onafhankelijke voorstellen waar de veiligheid aantoonbaar is.
+
+Neem binnen de bestaande mapgrenzen alle `.resource`- en `.robot`-bestanden mee, ook gesloten bestanden en actuele editorbuffers. Toets bij `.robot` of de inhoud geldig is als resource. Een suite met tests of taken kan zelf imports ontvangen, maar mag geen Resource-import worden. Controleer relatieve paden, indirecte imports en cycli.
+
+**2. RobotCode onderzoeken.** Vergelijk de [editor en optionele CLI-onderdelen](docs/research/robotcode-overlap.md) van RobotCode 2.9.0 voor zichtbare keywords, gesloten resources en geïnstalleerde libraries die nog nergens zijn geïmporteerd. Onderzoek of de informatie achter `getDocumentKeywords`, `getDocumentImports` en `getLibraryDocumentation` via een ondersteunde publieke interface bereikbaar is. Meet actualiteit en responstijd. Controleer of opvragen librarycode kan uitvoeren. Leg vóór stap 3 per bron vast wat herbruikbaar is, wat veilig lokaal kan worden aangevuld en waar de dekking ophoudt.
+
+**3. Catalogus automatisch beheren.** Dek alle publieke keywords van BuiltIn en de standaardlibraries van Robot Framework 7.5.1. Laat zichtbare aanvullingen aan RobotCode en voeg nooit een import voor BuiltIn toe. Onderzoek geïnstalleerde libraries via de gekozen interpreter en veilige metadata, ook zonder dependencybestand. Meld beperkingen bij dynamische keywords of vereiste initialisatie. Voer geen projectcode uit en laad geen onderzochte libraries.
+
+Vereis geen handmatige JSON-bestanden of projectconfiguratie. Bewaar een eventuele cache buiten het project, gescheiden per omgeving en versie. Vernieuw bij wisseling van interpreter of gewijzigde pakketten en bied handmatig vernieuwen aan. Houd bestaande expliciete bronnen bruikbaar. Controleer dat editor en CLI met dezelfde bronnen tot dezelfde conclusies komen.
+
+**4. Onbekende imports herstellen.** Gebruik de actuele RobotCode-melding op de Resource-regel. Toon per kandidaat het pad en welke nog onopgeloste aanroepen de bron verklaart. Zo kan `authentication.resource` vier van vier keywords leveren voor een verdwenen `oud.resource`. Na keuze vervangt Quick Fix het pad in de bestaande regel. Gelijkenis van bestandsnamen is geen voorwaarde.
+
+Laat [Fix All](docs/user/auto-import.md#fix-all-missing-imports) ook een opgesplitste resource en meerdere ontbrekende imports samen beoordelen. Controleer indirecte beschikbaarheid, variabelen, conflicten en cycli. Volledige keyworddekking alleen bewijst geen veilige vervanging. Toon onzekerheid, laat de gebruiker kiezen of overslaan en behoud opmaak en commentaar. Bevestig de gezamenlijke diff voor het actieve bestand en herstel alles met één Undo.
+
+**5. Externe keywords ontdekken.** Begin met Browser, SeleniumLibrary en RequestsLibrary. Onderzoek versiegebonden referentiegegevens met controleerbare herkomst voor libraries die lokaal ontbreken. Toon de importnaam, pakketnaam, versie en beschikbaarheid. Geef lokale versiegegevens voorrang. Houd bij onbekende of ontbrekende installatie de suggestie informatief. Test ook zonder `pyproject.toml`, zonder uv en met een interpreter buiten het project.
+
+**Later apart beslissen over installatie en synchronisatie.** De vijf stappen laten dependencies, lockfiles en Python-omgevingen intact. Onderzoek voor een eventuele vervolgchange hoe de gebruiker interpreter, pakketbeheerder en configuratie kiest, ook bij meerdere omgevingen of zonder projectmanifest. Veronderstel geen `.venv`, uv of `pyproject.toml`. Beslis vooraf over de projectafspraken, toestemming, netwerkverkeer, initialisatie en herstel bij fouten.
+
+### Oorspronkelijke reeks 00 t/m 06
+
+**Startopdracht voor één doorlopende sessie van deze reeks**
 
 > Voer alle changes 00 t/m 06 in deze roadmap in volgorde uit volgens AGENTS.md. Hervat bij de eerste open stap. Implementeer, test, documenteer, commit en push per mijlpaal. Synchroniseer en archiveer elke voltooide change en ga direct verder. Lever na 05 een lokaal geteste VSIX met testproject en korte testinstructie op. Bewaar die versie tijdens 06 en respecteer het afzonderlijke besluit over echte modelaanvragen.
 
@@ -85,14 +119,16 @@ Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde mee
 
 ## Na de MVP
 
-| Volgorde | Mogelijkheid | Beslispunt voor een eigen change |
+De nummers hieronder blijven staan voor bestaande verwijzingen. De [importreeks na 0.9.0](#importreeks-na-090) bepaalt de actuele prioriteit.
+
+| Item | Mogelijkheid | Beslispunt voor een eigen change |
 | --- | --- | --- |
 | 1 | [Fix All Missing Imports](openspec/changes/archive/2026-12-31-fix-all-missing-imports/proposal.md) voor geplakte suites | Afgerond in [0.7.0](docs/user/auto-import.md#fix-all-missing-imports). Start via Ctrl+., opdrachtenpalet of het submenu RobotClaude. Bij volledige zekerheid direct naar de diff, anders eerst Quick Pick. Bevestig alle imports samen en herstel ze met één Undo. |
 | 1b | Optioneel uitgebreid overzicht voor Fix All | Beoordeel na fase 1 of grote suites een apart selectietabblad nodig hebben. Werk in een eigen change filteren, bronkeuzes en behoud van de Quick Pick-selectie uit. |
 | 2 | Automatisch bij opslaan of na een typestop | Alleen opt-in. Eerst aantonen dat onvolledige invoer en conflicten nooit tot ongewenste imports leiden. |
-| 3 | Uitgebreidere Robot-syntax en librarydetectie | Kies per syntaxvorm fixtures en bepaal welke Python-omgeving en Workspace Trust nodig zijn. Onderzoek het ontdekken en selecteren van veelgebruikte libraries zoals Browser en MQ, eventueel via PyPI. Beoordeel afzonderlijk toestemming, netwerkverkeer en het wijzigen van `pyproject.toml` en de uv-omgeving. |
+| 3 | Uitgebreidere Robot-syntax en librarydetectie | Librarydetectie valt onder stap 2, 3 en 5 van de importreeks. Overweeg later ook MQ. Kies voor uitbreiding van de syntax per vorm eigen fixtures. |
 | 4 | Projectbrede Keyword Explorer en vergelijkbare namen | Vergelijk met RobotCode. Meet eerst lokale tekstmatching. Evalueer daarna voorstel 06. |
-| 5 | Importpaden herstellen, afhankelijkheden tonen en imports organiseren | Onderzoek ook het verwijderen van ongebruikte resource- en library-imports per bestand. Vereist betrouwbare afhankelijkheidsgraaf en preview; bewaak indirect gebruik, initialisatie en importvolgorde. |
+| 5 | Importpaden herstellen, afhankelijkheden tonen en imports organiseren | Padherstel valt onder stap 4 van de importreeks. Zie 11a–d voor afhankelijkheden en 5a voor automatisch verwijderen. Bewaak indirect gebruik, initialisatie en importvolgorde. |
 | 5a | [Ongebruikte imports automatisch verwijderen](openspec/changes/auto-remove-unused-imports/proposal.md) | Voorstel na de importcontrole en item 12. Kies het moment per werkmap en bescherm afzonderlijke imports. |
 | 6 | Sneltoets voor Quick Fix | Onderzoek hoe de bestaande VS Code-sneltoets instelbaar blijft en hoe conflicterende toetscombinaties worden uitgelegd. |
 | 7 | Imperatieven voor keywordnamen | Onderzoek een configureerbare lijst met suggesties via een sneltoets en een afzonderlijk instelbare melding bij namen die niet aan de conventie voldoen. |
@@ -108,7 +144,7 @@ Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde mee
 | 11d | [Interactief diagram en Markdown-export](openspec/changes/archive/2026-12-31-explore-dependency-diagrams/proposal.md) | Open een lokaal VS Code-tabblad met zoom, verschuiven, filters, in- en uitklappen, padmarkering en bronnavigatie. Exporteer de gekozen weergave als Mermaid-Markdown. |
 | 12 | [Gedeelde Python-kern voor extensie en CLI](openspec/changes/archive/2026-12-31-share-python-core/proposal.md) | [Implementatie en vergelijking](docs/research/shared-core.md) vóór 8 en 11. [CLI en CI](docs/user/cli.md) gebruiken dezelfde kern als de editor. |
 
-Deze volgorde is voorlopig. Voor mogelijkheid 5 is de [importcontrole](openspec/changes/archive/2026-12-31-inspect-unused-imports/proposal.md) afgerond en [getest](docs/research/import-usage.md). Deze uitbreiding valt buiten de uitvoeringsreeks 00–06. De importcontrole in 0.6.0 staat standaard uit. Zie [configuratie](docs/user/configuration.md#importcontrole-vanaf-060). Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
+Voor mogelijkheid 5 is de [importcontrole](openspec/changes/archive/2026-12-31-inspect-unused-imports/proposal.md) afgerond en [getest](docs/research/import-usage.md). Deze uitbreiding valt buiten de uitvoeringsreeks 00–06. De importcontrole in 0.6.0 staat standaard uit. Zie [configuratie](docs/user/configuration.md#importcontrole-vanaf-060). Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
 
 ### Uitzonderingen en verwijderen bij importcontrole
 
