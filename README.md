@@ -82,3 +82,4 @@ Met de omgeving op je PATH voer je in je eigen projectmap `robotclaude check imp
 - Lokale ontwikkeling vanaf 0.10.0 ondersteunt [imports uit diepe mappen en geldige .robot-resources](docs/user/getting-started.md#projectbrede-imports).
 - Vanaf de lokale versie 0.11.0 werkt [Collections zonder configuratie](docs/user/getting-started.md#automatische-catalogus).
 - Vanaf de lokale versie 0.12.0 kun je [ontbrekende resourcepaden herstellen](docs/user/getting-started.md#een-verdwenen-resource-herstellen).
+- Vanaf de lokale versie 0.13.0 vind je [externe keywords](docs/user/getting-started.md#externe-keywords) vóór installatie.

@@ -17,3 +17,7 @@ Behoud de publieke editorproviders voor zichtbare namen. De [matrix](../research
 ## Automatische catalogus vanaf 0.11.0
 
 Kies voor de standaardset een reproduceerbare tabel uit de vaste distributie. Dynamisch opvragen kan code starten. Een blijvende schijfcache vraagt eigen herstel en integriteitscontrole. Bewaar de geïnstalleerde metadata daarom alleen in het geïsoleerde proces per vertrouwde map, met de omgeving en pakketversies als sleutel. Lees de lijst van distributies opnieuw bij aanvragen. Een nieuwe omgeving of versie vervangt de set. De editor bewaakt metadata en trekt bij verversen de lopende keuzes in. De CLI begint iedere keer leeg. Dit kost extra lokale bestandscontroles en beperkt de automatische dekking tot statisch beschreven bronnen.
+
+## Externe referenties vanaf 0.13.0
+
+Zoek uitsluitend op verzoek in de drie gecontroleerde referentiebestanden. Een online register vereist netwerktoegang en kan lokale beschikbaarheid niet bewijzen. Bewaar de resultaten buiten de importindex. Onderscheid pakketversie, herkomst en lokale keywordgegevens. Bij een ongeldige hash vervalt alleen de betreffende lijst. Dit houdt de editor offline en vereist periodiek een bewuste versiecontrole.

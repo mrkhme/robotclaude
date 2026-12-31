@@ -24,6 +24,7 @@ export type Group = {
 export type Batch = { groups: Group[]; edit?: Edit; skipped: string[] };
 export type Request = {
   method:
+    | "references"
     | "catalog"
     | "completion"
     | "fix"
@@ -33,6 +34,7 @@ export type Request = {
     | "status"
     | "convert"
     | "graph";
+  prefix?: string;
   usage?: boolean;
   starts?: string[];
   direction?: "impact" | "dependencies";
@@ -69,23 +71,35 @@ type Common = {
   errors: { message: string; path: string }[];
 };
 export type Reply<R extends Request> = Common &
-  (R["method"] extends "repair"
+  (R["method"] extends "references"
     ? {
-        rows: { line: number; old: string }[];
-        options: { id: string; path: string; kind: string; detail: string }[];
-        reasons: string[];
-        after?: string;
+        hits: {
+          name: string;
+          module: string;
+          package: string;
+          version: string;
+          source: string;
+          status: string;
+        }[];
+        issues: string[];
       }
-    : R["method"] extends "graph"
-      ? Graph
-      : R["method"] extends "convert"
-        ? { data: string; sourceHash: string }
-        : R["method"] extends "review"
-          ? { items: Finding[] }
-          : R["method"] extends "batch"
-            ? Batch
-            : {
-                items: (Candidate & { edit: Edit })[];
-                call?: { start: number; end: number; name: string };
-                reasons: string[];
-              });
+    : R["method"] extends "repair"
+      ? {
+          rows: { line: number; old: string }[];
+          options: { id: string; path: string; kind: string; detail: string }[];
+          reasons: string[];
+          after?: string;
+        }
+      : R["method"] extends "graph"
+        ? Graph
+        : R["method"] extends "convert"
+          ? { data: string; sourceHash: string }
+          : R["method"] extends "review"
+            ? { items: Finding[] }
+            : R["method"] extends "batch"
+              ? Batch
+              : {
+                  items: (Candidate & { edit: Edit })[];
+                  call?: { start: number; end: number; name: string };
+                  reasons: string[];
+                });

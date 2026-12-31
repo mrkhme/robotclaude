@@ -103,3 +103,42 @@ suite("Standaardcatalogus", () =>
     assert.equal(doc.getText(), original);
   }),
 );
+
+suite("Referenties", () =>
+  test("offline zonder import", async () => {
+    const run = v.commands.executeCommand;
+    const { actions } = require("./fixes.cjs");
+    const file = path.join(
+      v.workspace.workspaceFolders[0].uri.fsPath,
+      "tests",
+      "external.robot",
+    );
+    const text = "*** Test Cases ***\nExample\n    New Browser";
+    fs.writeFileSync(file, text, { flag: "wx" });
+    const doc = await v.workspace.openTextDocument(file);
+    await v.window.showTextDocument(doc);
+    const fixes = await actions(doc);
+    assert.ok(!fixes.some((a) => a.title.startsWith("Import Library")));
+    const hits = await run("robotclaude.searchExternal", "New Brow");
+    assert.ok(
+      hits.some(
+        (h) =>
+          h.label === "New Browser" &&
+          h.description.includes("robotframework-browser 19.3.1") &&
+          h.detail.includes("afwezig"),
+      ),
+      JSON.stringify(hits),
+    );
+    const list = await run(
+      "vscode.executeCompletionItemProvider",
+      doc.uri,
+      doc.lineAt(2).range.end,
+    );
+    assert.ok(
+      !list.items.some((i) => i.label.description === "Library · Browser"),
+    );
+    assert.equal(await run("robotclaude.fixAll"), false);
+    assert.equal(doc.getText(), text);
+    assert.equal(fs.readFileSync(file, "utf8"), text);
+  }),
+);

@@ -130,3 +130,9 @@ Maak resources/authentication.resource met een Keywords-sectie. Zet elk van de v
 Verplaats de eerste twee definities naar resources/first.resource en de laatste twee naar resources/last.resource, elk met een eigen Keywords-sectie. Voeg in de test een stap `Convert To Upper Case    value` toe. Kies Fix All Missing Imports. Vink met Spatie beide resources en String aan en bevestig met Enter. Controleer in de diff de twee Resource-regels en één Library-regel. Bevestig en herstel met één Ctrl+Z. Bij meerdere onbekende paden krijg je een keuze per regel. Laat de selectie leeg om die regel over te slaan. Escape breekt alles af.
 
 De controle is conservatief. Bij variabelen in het doel of in de nieuwe bronketen, dynamische aanroepen of een naamconflict kan herstel vervallen. Controleer ook zelf of de gekozen bron dezelfde bedoeling heeft.
+
+## Externe keywords
+
+Typ in de testmap op een ingesprongen regel New Browser. Kies **RobotClaude: Catalogus** en daarna **Externe keywords zoeken**, of start **RobotClaude: Externe keywords zoeken** direct. Typ New Brow. In de geïsoleerde demo zie je New Browser, Browser, robotframework-browser 19.3.1, de bron op PyPI en afwezig. Probeer Open Browser om twee afzonderlijke bronnen te zien.
+
+Ontbreekt een controleerbare interpreter, dan staat er onbekend. Een lokale versie kan andere keywords hebben. De lijst geeft informatie en verandert geen bestanden. Een externe treffer leidt niet tot een import via Ctrl+., Ctrl+Space of Fix All. Escape sluit de lijst.

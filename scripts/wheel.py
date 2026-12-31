@@ -16,6 +16,7 @@ if wheel.name != f"robotframework_robotclaude-{version}-py3-none-any.whl":
     sys.exit("Pakketversies verschillen")
 with ZipFile(wheel) as archive:
     sources = {p.as_posix() for p in Path("robotclaude").glob("*.py")}
+    sources.update("robotclaude/" + name + ".json" for name in ("Browser", "SeleniumLibrary", "RequestsLibrary"))
     if sources != {p for p in archive.namelist() if ".dist-info/" not in p}:
         sys.exit("Onverwachte wheel-inhoud")
     if f'__version__ = "{version}"' not in archive.read("robotclaude/__init__.py").decode():

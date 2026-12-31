@@ -211,7 +211,11 @@ class Project:
             result["notes"] = self.notes + missing + ["Robot Framework 7.5.1 · BuiltIn via RobotCode · Remote dynamisch"]
         if method in ("review", "graph"):
             files = {p: text for p, (text, _) in self.files.items() if p.lower().endswith((".resource", ".robot"))}
-        if method == "graph":
+        if method == "references":
+            from .references import references
+
+            result.update(references(req.get("prefix", ""), self.environment, self.libs))
+        elif method == "graph":
             from .graph import graph
 
             result.update(graph(files, self.libs, errors, req))

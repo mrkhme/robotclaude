@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.13.0 · lokaal
+
+- Zoek offline naar externe keywords van Browser, SeleniumLibrary en RequestsLibrary. De catalogus toont herkomst en lokale beschikbaarheid.
+
 ## 0.12.0 · lokaal
 
 - Ctrl+. en Fix All herstellen ontbrekende Resource-paden op basis van nog onbekende aanroepen. Meerdere gekozen bronnen verschijnen samen in de diff.
