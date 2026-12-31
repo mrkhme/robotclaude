@@ -19,6 +19,11 @@ def actions(catalog, path, text, req, external=None):
         from .repair import repair
         return repair(catalog, target, text, calls, req)
     if method == "batch":
+        if target.resources and position:
+            from .repair import moved_resource
+            edit = moved_resource(catalog, target, text, calls, position)
+            if edit:
+                return {"groups": [], "skipped": [], "edit": edit}
         return batch(catalog, target, position, calls, req["ranges"], req.get("choices", {}))
     if method not in ("fix", "completion", "trial"):
         raise ValueError("Onbekende methode")
@@ -47,6 +52,17 @@ def missing_calls(calls, ranges):
     return requested, skipped
 
 
+def closure(catalog, ids):
+    queue = deque(ids)
+    scope = {}
+    while queue:
+        identity = queue.popleft()
+        if identity not in scope and catalog.index.get(identity):
+            scope[identity] = None
+            queue.extend(dependencies(catalog.index[identity]))
+    return scope
+
+
 def batch(catalog, target, position, calls, ranges, choices):
     requested, skipped = missing_calls(calls, ranges)
     result = {"groups": list(requested.values()), "skipped": skipped}
@@ -60,7 +76,7 @@ def batch(catalog, target, position, calls, ranges, choices):
     for name, group in requested.items():
         items = group["items"]
         if not items:
-            group["reason"] = "Geen veilige bron gevonden"
+            group["reason"] = "Geen passende definitie in de catalogus"
         elif name not in choices and len(items) == 1:
             selected[name] = key(items[0]["kind"], items[0]["path"])
         else:
@@ -73,18 +89,7 @@ def batch(catalog, target, position, calls, ranges, choices):
     if not roots:
         return result
 
-    def closure(ids):
-        # Catalog search already established that all edges resolve.
-        queue = deque(ids)
-        scope = {}
-        while queue:
-            identity = queue.popleft()
-            if identity not in scope:
-                scope[identity] = None
-                queue.extend(dependencies(catalog.index[identity]))
-        return scope
-
-    visible = closure(dependencies(target))
+    visible = closure(catalog, dependencies(target))
     protected = {normalize(c["name"]) for c in calls.values()} - requested.keys()
 
     def conflict(scope):
@@ -106,7 +111,7 @@ def batch(catalog, target, position, calls, ranges, choices):
 
     direct = dict(roots)
     for root, affected in roots.items():
-        scope = closure([root])
+        scope = closure(catalog, [root])
         name = conflict(scope)
         if name:
             direct.pop(root, None)

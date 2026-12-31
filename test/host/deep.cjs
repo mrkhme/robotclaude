@@ -61,15 +61,22 @@ suite("Diepe import", () => {
           !!fix,
           completion,
         );
-        assert.equal(!!fix, !bad);
-        assert.equal(completion, !bad);
+        assert.ok(fix);
+        assert.ok(completion);
         if (bad) {
           assert.match(
             await run("robotclaude.catalog"),
             /oud.resource|missingdeeplibrary/i,
           );
-          if (bad.startsWith("Library"))
-            assert.equal(await run("robotclaude.fixAll"), false);
+          if (bad.startsWith("Library")) {
+            assert.equal(await run("robotclaude.fixAll"), true);
+            assert.equal(
+              doc.getText(),
+              original.replace(bad, bad + "\nResource    " + prefix + source),
+            );
+            await run("undo");
+            assert.equal(doc.getText(), original);
+          }
           return;
         }
         const expected =
@@ -98,4 +105,20 @@ suite("Diepe import", () => {
       });
     }
   }
+  test("Fix All herstelt een verplaatste resource in een resource", async () => {
+    const original =
+      "*** Settings ***\nResource    login.resource    # bewaar\n\n*** Keywords ***\nStart Deep Session\n    Deep Login";
+    const doc = await v.workspace.openTextDocument(
+      write("resource/session.resource", original),
+    );
+    await v.window.showTextDocument(doc);
+    await waitFor(() => missing(doc));
+    assert.equal(await run("robotclaude.fixAll"), true);
+    assert.equal(
+      doc.getText(),
+      original.replace("login.resource", "n1/s1/login.resource"),
+    );
+    await run("undo");
+    assert.equal(doc.getText(), original);
+  });
 });

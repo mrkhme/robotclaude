@@ -74,10 +74,14 @@ class CatalogTests(TestCase):
                      SETTINGS + "Resource    ../res/middle.resource", SETTINGS + "Library    Collections    AS    C",
                      SETTINGS + "Library    Collections    WITH NAME    C"):
             self.assertFalse(catalog.search(parse(TARGET, text), "log", True)[0])
-        for path in ("${DIR}/a.resource", "../absent.resource", "../../../outside.resource"):
+        for path in ("${DIR}/a.resource", "../../../outside.resource"):
             items, reasons = catalog.search(parse(TARGET, SETTINGS + "Resource    " + path), "log", True)
             self.assertFalse(items)
             self.assertTrue(reasons)
+        for row in ("Resource    ../absent.resource", "Library    Browser"):
+            items, reasons = catalog.search(parse(TARGET, SETTINGS + row), "log", True)
+            self.assertEqual(len(items), 3)
+            self.assertIn("Onbekende bron", str(reasons))
 
     def test_cycles_duplicates_private_and_depth(self):
         a = resource("res/a.resource")
@@ -89,7 +93,7 @@ class CatalogTests(TestCase):
                parse("double.resource", KEYWORDS + NAME + "\nlog_in_as_customer")]
         target = parse("goal.resource", "")
         items, reasons = Catalog([a, *bad]).search(target, "log", True)
-        self.assertEqual([item["path"] for item in items], [a.path])
+        self.assertEqual([item["path"] for item in items], ["bad.resource", a.path])
         self.assertIn("Terugpad", str(reasons))
         self.assertIn("Cyclus", str(reasons))
         self.assertFalse(Catalog([a, a]).search(target, "log", True)[0])
@@ -133,9 +137,10 @@ class CatalogTests(TestCase):
             project = Project(root)
             req = dict(method="fix", target="demo.robot", line=2)
             result = project.request(req)
-            self.assertEqual([item["edit"]["label"] for item in result["items"]], ["a.robot"])
+            self.assertEqual([item["edit"]["label"] for item in result["items"]], ["a.robot", "bad.resource"])
             for reason in ("bad.resource", "Library:missing", "invalid.robot"):
                 self.assertIn(reason, str(result["reasons"]))
+            project.request(dict(req, buffers={"bad.resource": ""}))
             for suffix in ("*** Tasks ***", "*** Test Cases ***"):
                 self.assertFalse(project.request(dict(req, buffers={"a.robot": good+suffix}))["items"])
             self.assertFalse(project.request(dict(req, buffers={"a.robot": good.replace("Deep", "New")}))["items"])

@@ -74,17 +74,10 @@ suite("Fix All", () => {
     );
     await applied(run(id), doc, expected, 0);
   });
-  test("gedeeltelijk herstel en Escape", async () => {
+  test("gedeeltelijk herstel zonder bevestiging", async () => {
     const text = start + calls + "    Unknown One\n    Unknown Two\n";
     const doc = await open("partial.robot", text, 4);
-    const first = run(id);
-    await pause();
-    await run("workbench.action.closeQuickOpen");
-    assert.equal(await first, false);
-    const pending = run(id);
-    await pause();
-    await run("workbench.action.acceptSelectedQuickOpenItem");
-    await applied(pending, doc, head + auth + lib + "\n" + text, 2);
+    await applied(run(id), doc, head + auth + lib + "\n" + text, 2);
   });
   test("bronkeuze, submenu en resource", async () => {
     const text = "*** Keywords ***\nChild Action\n    Reset Account\n";
@@ -106,8 +99,6 @@ suite("Fix All", () => {
     const pending = run(id, doc.uri);
     await pause();
     await run("workbench.action.quickOpenSelectNext");
-    await run("workbench.action.acceptSelectedQuickOpenItem");
-    await pause();
     await run("workbench.action.acceptSelectedQuickOpenItem");
     await applied(pending, doc, head + auth + "\n" + text, 0);
   });
@@ -144,12 +135,19 @@ suite("Fix All", () => {
     const source = path.join(root, "resources/disappear.resource");
     fs.writeFileSync(
       source,
-      "*** Keywords ***\nTemporary Action\n    No Operation\n",
+      "*** Keywords ***\nReset Account\n    No Operation\n",
       { flag: "wx" },
     );
-    const text = start + "    Temporary Action\n    Unknown Example\n";
+    const text = start + "    Reset Account\n    Unknown Example\n";
     const doc = await open("stale-all.robot", text, 2);
-    await pause();
+    await waitFor(async () => {
+      const actions = await run(
+        "vscode.executeCodeActionProvider",
+        doc.uri,
+        doc.lineAt(2).range,
+      );
+      return actions.some((a) => a.title.includes("disappear.resource"));
+    });
     const pending = run(id);
     await pause();
     fs.unlinkSync(source);

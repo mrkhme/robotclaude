@@ -193,7 +193,9 @@ class Project:
             self.installed, self.notes = metadata(state)
             self.catalog = None
         changed = set(req.get("changed", ())) | updates.keys()
+        # A file can disappear during Quick Pick before VS Code delivers the watcher event.
         if (method in ("review", "status", "graph") or self.catalog is None
+                or (method == "batch" and req.get("choices"))
                 or self.explicit_only != (method == "trial")
                 or req.get("libraries", ()) != self.override
                 or any(not p.lower().endswith(".robot") for p in changed)):

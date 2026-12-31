@@ -3,12 +3,53 @@ from collections import Counter
 import posixpath
 import re
 
-from .actions import missing_calls
+from .actions import batch, closure, missing_calls
 from .catalog import dependencies, key, parse
 from .edits import insertion, label, utf16
 from .sources import normalize
 
 ROW = re.compile(r"(Resource(?: {2,}|\t+))(\S+(?: [^\s#]\S*)*)((?: {2,}|\t+)#.*|\s*)", re.I)
+
+
+def moved_resource(catalog, target, text, calls, position):
+    """Repair a moved file even before RobotCode refreshes its diagnostics."""
+    missing = [path for path, identity in zip(target.resources, dependencies(target))
+               if identity not in catalog.index and not identity.startswith(("Resource:../", "Resource:/"))]
+    if len(missing) != 1 or not calls:
+        return
+    old = missing[0]
+    filename = posixpath.basename(old).lower()
+    matches = [s for s in catalog.index.values()
+               if s and s.kind == "Resource" and posixpath.basename(s.path).lower() == filename]
+    if len(matches) != 1:
+        return
+    source = matches[0]
+    path = label(target, {"path": source.path, "kind": source.kind})
+    if not path:
+        return
+    # Reuse the batch conflict check for all other calls, including indirect imports.
+    names = {normalize(k.name) for k in source.keywords if not k.private}
+    if not any(normalize(c["name"]) in names for c in calls.values()):
+        return
+    # Calls supplied through the moved resource must travel with it.
+    for identity in closure(catalog, dependencies(source)):
+        names.update(normalize(k.name) for k in catalog.index[identity].keywords if not k.private)
+    ranges = [[line, c["start"], line, c["end"]] for line, c in calls.items() if normalize(c["name"]) in names]
+    proposal = batch(catalog, target, position, calls, ranges, {})
+    if proposal.get("edit", {}).get("label") != path:
+        return
+    offset = 0
+    settings = False
+    for line in text.splitlines(keepends=True):
+        row = line.rstrip("\r\n")
+        if not offset:
+            row = row.removeprefix("\ufeff")
+        if row.startswith("*"):
+            settings = bool(re.fullmatch(r"\*{3} *settings? *\*{3}\s*(?:#.*)?", row, re.I))
+        match = settings and ROW.fullmatch(row)
+        if match and match[2] == old:
+            return {"offset": offset + utf16(match[1]), "length": utf16(old), "text": path, "label": path}
+        offset += utf16(line)
 
 
 def repair(catalog, target, text, calls, req):
@@ -40,9 +81,9 @@ def repair(catalog, target, text, calls, req):
         return stop("Geen ontbrekend pad")
     base = parse(target.path, eol.join("" if i in broken else row for i, row in enumerate(lines)))
     validated = set()
-    items, reasons = catalog.search(base, requested=groups, validated=validated)
+    items, _ = catalog.search(base, requested=groups, validated=validated)
     if not items:
-        return stop("Geen veilige bron. " + " · ".join(reasons))
+        return stop("Geen passende definitie in de catalogus")
     wanted = set(groups)
     protected = {normalize(c["name"]) for c in calls.values()} - wanted
 
@@ -55,6 +96,8 @@ def repair(catalog, target, text, calls, req):
             if identity in seen:
                 continue
             source = catalog.index.get(identity)
+            if identity not in catalog.index:
+                continue
             if (not source or source.unsafe or source.repair_risk or
                     identity == key("Resource", target.path)):
                 return None
@@ -95,7 +138,7 @@ def repair(catalog, target, text, calls, req):
         result["options"].append(option)
     result["options"].sort(key=lambda o: (-o["count"], o["path"]))
     if not choices:
-        return stop("Geen veilige dekking. Controleer cycli, variabelen en naamconflicten")
+        return stop("Controleer cycli, variabelen en naamconflicten")
     selected = req.get("selected", {})
     changed = False
     for line, match in broken.items():

@@ -41,6 +41,23 @@ def run(names, choices=None, sources=demo, text=None):
 
 
 class BatchTests(TestCase):
+    def test_choice_rechecks_disk_before_watcher_event(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from robotclaude.domain import Project
+
+        with TemporaryDirectory() as root:
+            project = Project(root)
+            for stem in ("a", "b"):
+                Path(root, stem + ".resource").write_text("*** Keywords ***\nReset Account\n    No Operation")
+            Path(root, "case.robot").write_text(body(["Reset Account"]))
+            req = dict(method="batch", target="case.robot", ranges=[[2, 4, 2, 17]])
+            initial = project.request(req)
+            first, second = initial["groups"][0]["items"]
+            Path(root, second["path"]).unlink()
+            latest = project.request(dict(req, choices={"resetaccount": first["id"]}))
+            self.assertNotEqual(initial["stamp"], latest["stamp"])
+
     def test_minimal_and_indirect(self):
         for names in (["Start Session", "Check Connection"], ["check_connection", "START SESSION"]):
             names.extend(["Append To List", "Get From List"])
@@ -94,10 +111,12 @@ class BatchTests(TestCase):
 
     def test_uncertain_groups_isolated(self):
         names = ["Start Session", "Append To List"]
-        for dep in ("session.resource", "missing.resource", "${VAR}/indirect.resource"):
+        for dep in ("session.resource", "${VAR}/indirect.resource"):
             groups, result = run(names, sources=[session, resource("indirect", ["Check Connection"], [dep]), library])
             self.assertTrue(groups[0]["reason"])
             self.assertEqual(result, HEADER + LIBRARY + "\n\n" + body(names))
+        _, result = run(names, sources=[session, resource("indirect", ["Check Connection"], ["missing.resource"]), library])
+        self.assertEqual(result, HEADER + SESSION + "\n" + LIBRARY + "\n\n" + body(names))
         names = [f"Call {i}" for i in range(20)]
         groups, result = run(names, sources=[resource("many", names[:18])])
         self.assertEqual([g["lines"] for g in groups if g.get("reason")], [[21], [22]])

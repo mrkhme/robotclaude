@@ -127,6 +127,7 @@ class Catalog:
         current = key("Resource", target.path)
         term = normalize(query)
         visible = {normalize(name) for name in STANDARD['BuiltIn']}
+        unavailable = set()
         checked = {}
         reasons = {}
 
@@ -147,21 +148,27 @@ class Catalog:
                     return reject("Onzeker pad " + path)
             return True
 
-        def visit(identity, expose, depth):
+        def visit(identity, expose, depth, parent=target):
             if identity == current:
                 return reject("Terugpad naar " + target.path)
             if identity in checked:
                 return checked[identity]
             source = self.index.get(identity)
             if not source:
-                return reject(("Dubbele bron " if identity in self.index else "Onbekende bron ") + identity)
+                if identity in self.index:
+                    return reject("Dubbele bron " + identity)
+                # A missing local dependency has no definitions to expose.
+                reasons[parent.path + ": Onbekende bron " + identity] = None
+                if expose:
+                    unavailable.add(identity)
+                return identity != "Resource:.." and not identity.startswith(("Resource:../", "Resource:/"))
             checked[identity] = False
             if depth >= 512:
                 return reject("Te diepe importketen in " + source.path)
             if not valid(source, expose):
                 return reject("Cyclus of onzekere import in " + source.path)
             for dep in dependencies(source):
-                if not visit(dep, expose, depth + 1):
+                if not visit(dep, expose, depth + 1, source):
                     return reject("Cyclus of onzekere import in " + source.path)
             checked[identity] = True
             return True
@@ -191,7 +198,8 @@ class Catalog:
             for hit in references:
                 module = hit["module"]
                 name = normalize(hit["name"])
-                if name in visible or key("Library", module) in self.index:
+                if (name in visible or key("Library", module) in self.index
+                        or key("Library", module) in unavailable):
                     continue
                 items.append({"name": hit["name"], "normalized": name, "line": -1,
                               "path": module, "kind": "Library", "revision": 0,

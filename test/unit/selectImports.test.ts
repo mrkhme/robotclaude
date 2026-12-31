@@ -42,7 +42,6 @@ function run(count: number, conflicts = false) {
         : undefined,
     }),
     choices,
-    [],
   );
 }
 test("geen keuze bij nul of volledige dekking", async () => {
@@ -50,27 +49,13 @@ test("geen keuze bij nul of volledige dekking", async () => {
   expect((await run(20))?.edit?.text).toContain("a.resource");
   expect(pick).not.toHaveBeenCalled();
 });
-test("18 van 20, regelnummers, deselecteren en Escape", async () => {
-  pick.mockImplementationOnce((rows) =>
-    rows.filter((r: { picked: boolean }) => r.picked),
-  );
+test("18 van 20 zonder bevestiging", async () => {
   expect((await run(18))?.edit?.text).toContain("a.resource");
-  expect(
-    pick.mock.calls[0][0].slice(-2).map((r: { label: string }) => r.label),
-  ).toEqual([
-    expect.stringContaining("Action 18 · regel 21"),
-    expect.stringContaining("Action 19 · regel 22"),
-  ]);
-  pick.mockResolvedValueOnce([]);
-  expect((await run(18))?.edit).toBeUndefined();
-  expect(await run(18)).toBeUndefined();
+  expect(pick).not.toHaveBeenCalled();
 });
-test("terug en bronkeuzes herzien", async () => {
+test("Escape en terug bij echte bronkeuzes zonder slotvraag", async () => {
+  expect(await run(2, true)).toBeUndefined();
   for (const i of [0, 3, 1, 1]) pick.mockImplementationOnce((rows) => rows[i]);
-  pick.mockImplementationOnce((rows) => rows);
-  for (const i of [0, 0]) pick.mockImplementationOnce((rows) => rows[i]);
-  pick.mockImplementationOnce((rows) => rows.slice(0, 2));
-  expect((await run(2, true))?.edit?.text).toBe(
-    "*** Settings ***\nResource    a.resource\n\n",
-  );
+  expect((await run(2, true))?.edit?.text).toContain("a.resource");
+  expect(pick).toHaveBeenCalledTimes(5);
 });

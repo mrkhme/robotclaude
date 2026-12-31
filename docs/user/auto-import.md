@@ -23,7 +23,7 @@ Als je zowel Log In As Customer als Reset Account plakt, kan auth.resource beide
 
 ## Fix All Missing Imports
 
-Open in 0.8.0 de ongewijzigde demo met [Collections ingesteld](configuration.md). Plak onder Create List de volgende regels.
+Open de ongewijzigde demo met de [standaardcatalogus](configuration.md). Plak onder Create List de volgende regels.
 
 ```robotframework
     Log In As Customer
@@ -34,6 +34,8 @@ Open in 0.8.0 de ongewijzigde demo met [Collections ingesteld](configuration.md)
 2. De imports verschijnen direct. Na de bestaande session.resource-regel verschijnen precies `Resource    ../resources/auth.resource` en `Library    Collections`. Controleer de volledige wijziging.
 3. Beide onderstrepingen verdwijnen. Eén Ctrl+Z verwijdert de twee imports en behoudt je geplakte tekst.
 
-Voeg voor een tweede proef ook `    Reset Account` en `    Unknown One` toe. Kies in Quick Pick de bron voor Reset Account of sla de naam over. Controleer de [gevolgen van je keuze](#gezamenlijke-bronkeuze). Met spatie wijzig je de selectie. Vink **Bronkeuzes herzien** aan en druk Enter om terug te gaan. De regels onder **Overgeslagen** dienen alleen ter informatie. Unknown One blijft met regelnummer vermeld en wordt niet aangepast. Enter past de selectie direct toe. Escape annuleert.
+Voeg voor een tweede proef ook `    Reset Account` en `    Unknown One` toe. Kies in Quick Pick de bron voor Reset Account of sla de naam over. Controleer de [gevolgen van je keuze](#gezamenlijke-bronkeuze). De gekozen imports verschijnen direct. Unknown One blijft ongewijzigd. Escape annuleert tijdens de bronkeuze.
+
+Heeft een verplaatste resource dezelfde bestandsnaam en een passende definitie, dan kan Fix All eerst het oude pad vervangen. Voer de opdracht voor andere ontbrekende imports zo nodig nogmaals uit.
 
 Fix All gebruikt actuele RobotCode-meldingen en dezelfde ondersteunde cellen als de individuele actie. Bij gewijzigde bronnen of diagnoses start je opnieuw. Controleer zelf dynamische aanroepen en gebruik buiten deze statische analyse.

@@ -24,8 +24,6 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
   if (expected !== undefined && expected !== version) return stale();
   if (!(await writable(doc)))
     return stop("Controleer RobotCode en de schrijfrechten van het bestand.");
-  if (v.languages.getDiagnostics(doc.uri).some(missingResource))
-    return repairAll(doc, lookup);
   const read = () =>
     v.languages
       .getDiagnostics(doc.uri)
@@ -47,7 +45,7 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
   const base = await fetchPlan();
   if (!base)
     return stop("Geen actuele catalogus. Controleer RobotClaude: Status.");
-  const { skipped } = base;
+
   const valid = () =>
     !doc.isClosed &&
     doc.version === version &&
@@ -60,18 +58,16 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
     const result = choices.size ? await fetchPlan() : base;
     if (result?.stamp === base.stamp && valid()) return result;
   };
-  const selection = await selectImports(plan, choices, skipped);
+  if (
+    !base.edit?.length &&
+    v.languages.getDiagnostics(doc.uri).some(missingResource)
+  )
+    return repairAll(doc, lookup);
+  const selection = await selectImports(plan, choices);
   if (!selection) return false;
   if (!valid()) return stale();
-  if (!selection.edit) {
-    const notes = selection.groups
-      .filter((g) => g.reason)
-      .map((g) => g.name + " · regel " + g.lines.join(", ") + " · " + g.reason);
-    return stop(
-      ["Geen veilige imports geselecteerd.", ...notes, ...skipped].join(" "),
-    );
-  }
-  const { offset, text: insert } = selection.edit;
+  if (!selection.edit) return false;
+  const { offset, length = 0, text: insert } = selection.edit;
   const editor = v.window.activeTextEditor;
   if (!editor || !valid()) return stale();
   const latest = await fetchPlan();
@@ -89,8 +85,12 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
   )
     return stale();
   return (
-    (await editor.edit((b) => b.insert(doc.positionAt(offset), insert))) ||
-    stale()
+    (await editor.edit((b) =>
+      b.replace(
+        new v.Range(doc.positionAt(offset), doc.positionAt(offset + length)),
+        insert,
+      ),
+    )) || stale()
   );
 }
 

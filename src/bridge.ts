@@ -161,6 +161,10 @@ class Session {
           (!Number.isInteger(edit.offset) ||
             edit.offset < 0 ||
             edit.offset > doc.getText().length ||
+            (edit.length !== undefined &&
+              (!Number.isInteger(edit.length) ||
+                edit.length < 0 ||
+                edit.offset + edit.length > doc.getText().length)) ||
             typeof edit.text !== "string")
         )
           return;

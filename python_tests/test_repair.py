@@ -32,7 +32,7 @@ class Repairs(TestCase):
 
     def test_reject_unsafe(self):
         for head in ("*** Variables ***\n", "*** Settings ***\nResource    x.resource\n", "*** Settings ***\nResource    demo.robot\n",
-                     "*** Variables ***\n@{x}    unsafe\n","*** Settings ***\nLibrary    Unknown\n"):
+                     "*** Variables ***\n@{x}    unsafe\n"):
             self.assertFalse(check([source("x.resource", NAMES, head)])["options"])
         a = source("x.resource", NAMES)
         self.assertFalse(check([a], TEXT+"    Log    @{missing}\n")["options"])
@@ -41,3 +41,23 @@ class Repairs(TestCase):
         self.assertNotIn("after", check([a,b], selected={"1":["Resource:x.resource","Resource:b.resource"]}))
         c = source("c.resource", NAMES + ["Keep Me"])
         self.assertFalse(check([c], TEXT+"    Keep Me\n")["options"])
+
+    def test_moved_without_diagnostics(self):
+        text = HEAD + "*** Keywords ***\r\nStart Session\r\n    Alpha Repair\r\n"
+        moved = source("check/oud.resource", NAMES, "*** Settings ***\nLibrary    Unknown\n")
+        self.assertTrue(check([moved])["options"])
+        req = {"method": "batch", "ranges": []}
+        edit = actions(Catalog([moved]), "session.resource", text, req)["edit"]
+        start = edit["offset"]
+        self.assertEqual(text[:start] + edit["text"] + text[start + edit["length"]:],
+                         text.replace("oud.resource", "check/oud.resource"))
+        chain = source("check/oud.resource", NAMES, "*** Settings ***\nResource    child.resource\n")
+        child = source("check/child.resource", ["Indirect Call"])
+        chained = actions(Catalog([chain, child]), "session.resource", text+"    Indirect Call\r\n", req)
+        self.assertEqual(chained["edit"], edit)
+        collision = source("check/oud.resource", NAMES + ["Log"])
+        self.assertNotIn("edit", actions(Catalog([collision]), "session.resource", text+"    Log    keep\r\n", req))
+        for sources in ([moved, source("duplicate/oud.resource", NAMES)],
+                        [source("check/oud.resource", ["Unrelated"])],
+                        [source("check/oud.resource", NAMES, "*** Settings ***\nResource    ../session.resource\n")]):
+            self.assertNotIn("edit", actions(Catalog(sources), "session.resource", text, req))

@@ -128,8 +128,7 @@ export async function repairAll(doc: v.TextDocument, lookup: Lookup) {
     void v.window.showInformationMessage("RobotClaude · " + reason);
     return false;
   };
-  if (!base.options.some((o) => o.kind === "Resource"))
-    return stop(base.reasons.join(" · ") || "Geen veilige vervanging");
+  if (!base.options.some((o) => o.kind === "Resource")) return false;
   const selected: Record<string, string[]> = {};
   for (const row of base.rows) {
     const chosen = await v.window.showQuickPick(
