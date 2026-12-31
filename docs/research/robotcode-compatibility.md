@@ -30,3 +30,7 @@ Als proef is `dist/robotclaude.vsix` van broncommit `25cb5e7b13796bbec7f5183c2d8
 Een gerichte pakketproef met focuscontroles slaagde daarna voor alle vier Ctrl+Space-combinaties: resource en library, elk met en zonder bestaande Settings. Per geval zijn de volledige tekst, RobotCode-heranalyse, Robot-dry-run en één Undo gecontroleerd. De gebruiker kiest voorlopig voor Ctrl+Space en een proefversie, niet voor MVP-vrijgave. Hetzelfde pakket is buiten Git bewaard in `%USERPROFILE%\RobotClaude-Test\0.5.0-proef-25cb5e7`; de automatische route en volledige pakketmatrix blijven open.
 
 Een latere herhaling van tien gerichte pakkettests strandde uitsluitend op de focusvoorwaarde: het testvenster had geen focus bij de relevante opdrachten. Deze run zegt daarom niets over slagen of falen van de bewerkingen. De volledige pakketmatrix moet met focus worden herhaald.
+
+## Herhaling met 0.5.1
+
+Zie [pakketverslag](mvp-0.5.1.md). De proefversies van 0.5.0 blijven behouden. De nieuwe versie sluit een onvolledige lijst niet meer bij het verlengen van een prefix met letters, cijfers of underscores op dezelfde positie. De editor kan die lijst zelf verversen. De controles bij een gewijzigde bron en een gewijzigde invoegcontext blijven van kracht.

@@ -1,10 +1,10 @@
 # RobotClaude testen op Windows
 
-De huidige testversie is een proefversie, geen MVP-vrijgave. De automatische suggestielijst verschijnt soms niet; gebruik voorlopig Ctrl+Space.
+Gebruik voor versie 0.5.1 de map `%USERPROFILE%\RobotClaude-Test\0.5.1-ade27e9`. De proefversies van 0.5.0 blijven apart staan. Open de lijst met Ctrl+Space als deze niet vanzelf verschijnt.
 
 Dubbelklik in de bewaarde testmap op Start.cmd. Dit start een eigen VS Code-profiel met RobotCode 2.9.0 en opent demo/tests/demo.robot. Voor een nieuwe installatie volg je [installatie](installation.md) en [configuratie](configuration.md).
 
-Controleer via Ctrl+Shift+P → RobotClaude: Status dat beide extensies geladen zijn. Wacht op de RobotCode-analyse. Het profiel gebruikt de interpreter uit de projectmap, .venv/Scripts/python.exe (Python 3.13.17, Robot Framework 7.5.1). Onder demo/.vscode/settings.json staat al `"robotclaude.libraries": [{"name":"Collections","libdoc":"Collections.json"}]`.
+Controleer via Ctrl+Shift+P → RobotClaude: Status dat beide extensies geladen zijn. Wacht op de RobotCode-analyse. Het profiel gebruikt de interpreter uit de projectmap, `%USERPROFILE%\Workspace\robotclaude\.venv\Scripts\python.exe` (Python 3.13.17, Robot Framework 7.5.1). Onder demo/.vscode/settings.json staat al `"robotclaude.libraries": [{"name":"Collections","libdoc":"Collections.json"}]`.
 
 1. Plak onder Create List een regel met vier spaties en `Log In As Customer`. Zet de cursor op de onderstreepte naam en druk Ctrl+. Kies **Import Resource · ../resources/auth.resource**. De aanroep blijft staan en de onderstreping verdwijnt. Bovenaan verwacht je
 

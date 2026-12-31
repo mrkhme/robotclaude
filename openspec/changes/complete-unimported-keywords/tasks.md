@@ -23,14 +23,14 @@
 
 ## 4. MVP-vrijgave
 
-- [ ] 4.1 Voer de volledige matrix uit roadmap.md uit met RobotCode, inclusief alle vier combinaties van bron en route. Rapporteer diagnose, exacte tekst en Robot-dry-run per geval.
-- [ ] 4.2 Draai verify en package offline na setup. Inspecteer de VSIX en herhaal de kernroutes in een schoon profiel zonder ontwikkelmap, credentials of modelprovider.
+- [x] 4.1 Voer de volledige matrix uit roadmap.md uit met RobotCode, inclusief alle vier combinaties van bron en route. Rapporteer diagnose, exacte tekst en Robot-dry-run per geval.
+- [x] 4.2 Draai verify en package offline na setup. Inspecteer de VSIX en herhaal de kernroutes in een schoon profiel zonder ontwikkelmap, credentials of modelprovider.
 
 ## 5. Documentatie en oplevering
 
 - [x] 5.1 Schrijf docs/user/autocomplete.md en docs/user/faq.md. Controleer selecteren, annuleren en één Undo. Verifieer dat de FAQ bij ontbrekende suggesties naar de juiste instelling of beperking verwijst.
-- [ ] 5.2 Voeg de editorproef aan docs/developer/testing.md en de MVP-matrix aan docs/developer/releasing.md toe. Laat alle vier combinaties terugkomen in het releaseverslag.
-- [ ] 5.3 Controleer README.md, beide startpagina’s, CHANGELOG.md onder Unreleased en relevante ADR’s. Volg alle gewijzigde links en noteer bewijs of gemotiveerde uitzonderingen bij de taken.
+- [x] 5.2 Voeg de editorproef aan docs/developer/testing.md en de MVP-matrix aan docs/developer/releasing.md toe. Laat alle vier combinaties terugkomen in het releaseverslag.
+- [x] 5.3 Controleer README.md, beide startpagina’s, CHANGELOG.md onder Unreleased en relevante ADR’s. Volg alle gewijzigde links en noteer bewijs of gemotiveerde uitzonderingen bij de taken.
 
 Pakket 0.5.0 geïnstalleerd in RobotClaude-Test/0.5.0 buiten de repo. Zes hosttests voor status en Quick Fix en vier completiontests geslaagd, inclusief tekst, herstel, dry-run en Undo. Volgende stap aanvullende lijstinvalidatie en tijdmeting.
 
@@ -69,3 +69,7 @@ De gebruiker kiest voorlopig Ctrl+Space en een proefversie, geen MVP. De gericht
 Een latere herhaling van tien gerichte pakketproeven strandde op ontbrekende vensterfocus; er is daardoor geen nieuwe conclusie over de werking. Herhaal deze proeven met blijvende focus.
 
 2026-12-31 · 0.5.1 laat de onvolledige lijst bij verder typen van letters, cijfers en underscores op de oorspronkelijke cursorpositie door VS Code vernieuwen. Daardoor kan een laat sluitcommando deze nieuwe lijst niet meer raken. Bij wijzigingen aan bron, Settings of andere posities blijft de expliciete sluiting behouden. Nieuwe regressietest en alle 17 hostproeven in MATRIX geslaagd. Focus vóór en na alle vier Quick Fix-Undo’s en automatische acceptatie bevestigd. Verwerkte bronverwijdering, onopgeslagen wijziging en toegevoegde doelimport blokkeerden acceptatie. Bij onmiddellijke verwijdering was de volledige bewerking met één Undo teruggedraaid. Resterend bewijs voor 4 en 5 betreft de nieuwe pakketbuild.
+
+## Bewijs
+
+2026-12-31 · 17/17 taken afgerond voor de lokale MVP. Zie [pakketverslag](../../../docs/research/mvp-0.5.1.md). Verify groen met 148 unitproeven, negen dry-runs en 19 hostproeven. Pakketmatrix tweemaal 17/17 en status zonder RobotCode 1/1. Profiel en Start.cmd buiten Git, eerdere proefversies behouden. Hercontrole links, beide startgidsen, ADR 001/002, README, CHANGELOG en voorbeeld geslaagd. Geen publieke release. Volgende stap uitsluitend lokale vergelijking en testdubbel van 06.
