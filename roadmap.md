@@ -1,6 +1,6 @@
 # RobotClaude | Roadmap
 
-**Status** · De [importreeks](#importreeks-na-090) en [automatisch verwijderen](docs/research/auto-remove.md) zijn getest tot en met 0.14.0. [Item 12](docs/research/shared-core.md) verbindt editor en CLI in 0.8.0. De pakketproef is geslaagd. 8a/b en 11a–d zijn getest in de lokale versie 0.9.0. Zie [conversie](docs/research/robot-markdown.md) en [diagrammen](docs/research/dependencies.md). 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
+**Status** · De [projectgraaf](docs/research/project-graph.md) is getest in 0.16.0. De [importreeks](#importreeks-na-090) en [automatisch verwijderen](docs/research/auto-remove.md) zijn getest tot en met 0.14.0. [Item 12](docs/research/shared-core.md) verbindt editor en CLI in 0.8.0. De pakketproef is geslaagd. 8a/b en 11a–d zijn getest in de lokale versie 0.9.0. Zie [conversie](docs/research/robot-markdown.md) en [diagrammen](docs/research/dependencies.md). 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
 
 ## Doel
 
@@ -24,7 +24,7 @@ Het stopbesluit voor 06 blijft gelden. Controleer bij hervatten [AGENTS.md](AGEN
 | Stap | Klaar | OpenSpec-naam | Resultaat |
 | --- | :---: | --- | --- |
 | 6 | ✅ | [`streamline-import-actions`](openspec/changes/archive/2026-12-31-streamline-import-actions/proposal.md) | Directe importacties, betrouwbare uitzonderingen, gerichte meldingen en externe keywords tijdens typen. [Getest in 0.15.0](docs/research/import-actions.md). |
-| 7 | ☐ | [`create-project-dependency-graph`](openspec/changes/create-project-dependency-graph/proposal.md) | Eén opdracht voor een projectbreed Mermaid-diagram in Markdown. |
+| 7 | ✅ | [`create-project-dependency-graph`](openspec/changes/archive/2026-12-31-create-project-dependency-graph/proposal.md) | [Create dependency graph](docs/user/dependencies.md) schrijft het hele project naar Markdown met Mermaid. |
 
 ### Importreeks na 0.9.0
 

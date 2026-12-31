@@ -7,7 +7,7 @@ Ontwikkelaars zien hoe suites, resources en libraries binnen een project via imp
 ## Requirements
 
 ### Requirement: Volledig project
-RobotClaude MUST op verzoek standaard één vertrouwde workspacefolder lokaal via de beheerde Python-kern als Mermaid-diagram tonen zonder bronwijzigingen, netwerk, uitvoering van projectcode of laden van onderzochte libraries.
+RobotClaude MUST via uitsluitend Create dependency graph altijd één vertrouwde workspacefolder lokaal via de beheerde Python-kern als Mermaid-diagram tonen zonder bronwijzigingen, netwerk, uitvoering van projectcode of laden van onderzochte libraries.
 
 #### Scenario: Geen veilige analyse
 - **WHEN** de workspace niet vertrouwd is of de passende runtime ontbreekt

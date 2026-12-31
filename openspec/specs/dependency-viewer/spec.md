@@ -2,43 +2,29 @@
 
 ## Purpose
 
-Een tester kan grote diagrammen lokaal onderzoeken en een gekozen weergave als projectdocumentatie bewaren.
+Een tester kan de volledige projectgraaf lokaal openen en delen als Markdown met Mermaid.
 
 ## Requirements
 
-### Requirement: Interactieve weergave
-RobotClaude MUST het project in een eigen VS Code-tabblad openen met zoom, verschuiven, filteren, in- en uitklappen en padmarkering.
+### Requirement: Markdown direct openen
+RobotClaude MUST na een geldige opdracht dependency-graph.md opslaan en dit document direct tonen in VS Code.
 
-#### Scenario: Bron kiezen
-- **WHEN** de gebruiker een resource selecteert
-- **THEN** lichten de betrokken suites en hun importpaden op en vervagen overige onderdelen
+#### Scenario: Standaardpad
+- **WHEN** geen uitvoermap is ingesteld
+- **THEN** staat het bestand in de projectroot met één Mermaid-blok, legenda, relatieve paden en analysebeperkingen
 
-#### Scenario: Overzicht herstellen
-- **WHEN** de gebruiker na filteren, zoomen, verschuiven en inklappen het overzicht herstelt
-- **THEN** zijn alle projectonderdelen en de legenda weer zichtbaar
+#### Scenario: Eigen map
+- **WHEN** robotclaude.dependencyGraph.outputDirectory een geldige relatieve projectmap aanwijst
+- **THEN** verschijnt het bestand daar en blijft de inhoud projectbreed
 
-### Requirement: Bronnavigatie
-RobotClaude MUST alleen bekende lokale bronlocaties binnen het project openen.
+#### Scenario: Veilig bijwerken
+- **WHEN** opnieuw genereren een ongewijzigde eerdere uitvoer vervangt
+- **THEN** weerspiegelt de geopende Markdown de actuele buffers en blijven bronbestanden gelijk
 
-#### Scenario: Import openen
-- **WHEN** de gebruiker naar een bekende import navigeert
-- **THEN** opent het juiste bestand op de betreffende regel
+#### Scenario: Gebruikersbestanden beschermen
+- **WHEN** het doel handmatige wijzigingen heeft, buiten het project ligt, via een link loopt of de analyse verouderd is
+- **THEN** schrijft de extensie niets over bestaande inhoud en krijgt de gebruiker uitleg
 
 #### Scenario: Onveilig label
-- **WHEN** een label Mermaid- of HTML-instructies bevat of het doel ontbreekt
-- **THEN** blijft de naam gewone tekst en volgt geen externe of onbekende actie
-
-#### Scenario: Verouderde weergave
-- **WHEN** de projectrevisie wijzigt of de kern opnieuw start terwijl een diagram openstaat
-- **THEN** de editor vraagt om verversen vóór navigatie of export en schrijft niets op basis van de oude weergave
-
-### Requirement: Markdown bewaren
-RobotClaude MUST op expliciet verzoek de gekozen weergave lokaal als Markdown met Mermaid-blok opslaan.
-
-#### Scenario: Gefilterd diagram
-- **WHEN** de gebruiker een gefilterde weergave exporteert
-- **THEN** bevat het bestand de gekozen knopen en relaties, legenda en beperkingen zonder absolute lokale paden
-
-#### Scenario: Annuleren
-- **WHEN** de gebruiker opslaan afbreekt
-- **THEN** blijven bestaande bestanden ongewijzigd
+- **WHEN** een label instructies voor HTML, Mermaid of Markdown bevat
+- **THEN** blijft het gewone tekst zonder actieve opdracht of externe verwijzing

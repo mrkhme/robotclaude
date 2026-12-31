@@ -12,4 +12,4 @@
 - [x] 2.1 Synchroniseer de vier versies, draai npm run verify en valideer OpenSpec strikt.
 - [x] 2.2 Test geïnstalleerd pakket, projectgraaf, prestatiegrenzen, demo, CLI en Start.cmd na afsluiten. Noteer paden en hashes in docs/research/project-graph.md.
 
-Verify geslaagd met 60 Python-tests, 43 unittests en 46 hosttests. OpenSpec strikt 17/17. De [pakketproef](../../../docs/research/project-graph.md) slaagde inclusief de herhaalde prestatiemeting na een time-out. De gekozen Markdown-viewer bepaalt de renderlimiet.
+Verify geslaagd met 60 Python-tests, 43 unittests en 46 hosttests. OpenSpec strikt 17/17. De [pakketproef](../../../../docs/research/project-graph.md) slaagde inclusief de herhaalde prestatiemeting na een time-out. De gekozen Markdown-viewer bepaalt de renderlimiet.

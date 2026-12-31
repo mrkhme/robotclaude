@@ -22,4 +22,4 @@ De gebruiker wil vanuit elke context alle projectrelaties in een deelbaar bestan
 
 ## Impact
 
-Na [11a–d](../../../docs/research/dependencies.md) en de verbeterde importcontrole. RobotCode 2.9.0 biedt documentinformatie, navigatie en diagnoses. Ook in de optionele analyzer en Robocop ontbreekt een projectbrede Markdown-export. Hergebruik de bestaande graaf. Werk pakketcontrole, instellingen, ontwikkelaarsdocumentatie en demo bij.
+Na [11a–d](../../../../docs/research/dependencies.md) en de verbeterde importcontrole. RobotCode 2.9.0 biedt documentinformatie, navigatie en diagnoses. Ook in de optionele analyzer en Robocop ontbreekt een projectbrede Markdown-export. Hergebruik de bestaande graaf. Werk pakketcontrole, instellingen, ontwikkelaarsdocumentatie en demo bij.
