@@ -2,7 +2,7 @@
 
 ## Why
 
-[Importreeks 3](../../../roadmap.md#importreeks-na-090) na [stap 2](../investigate-robotcode-keyword-discovery/proposal.md). De demo koppelt Collections aan een Libdoc-bestand. Gebruikers moeten nu zelf metadata aanleveren, zelfs voor standaardlibraries.
+[Importreeks 3](../../../roadmap.md#importreeks-na-090) na [stap 2](../archive/2026-12-31-investigate-robotcode-keyword-discovery/proposal.md). De demo koppelt Collections aan een Libdoc-bestand. Gebruikers moeten nu zelf metadata aanleveren, zelfs voor standaardlibraries.
 
 ## What Changes
 

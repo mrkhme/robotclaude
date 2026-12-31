@@ -21,4 +21,4 @@
 
 ## Overdracht
 
-[Matrix en grenzen](../../../docs/research/keyword-discovery.md) en [herhaling](../../../docs/developer/keyword-discovery.md). Twee profielen met herstart, volledige CLI-vergelijking, geen marker. Voor de vier scenario’s zijn bronbereik, timing, afwijzingen en besluit vastgelegd. Alleen onderzoek, dus geen productwijziging, pakket, nieuwe README- of CHANGELOG-functie. Volgende stap is automatische metadata binnen de beschreven grenzen.
+[Matrix en grenzen](../../../../docs/research/keyword-discovery.md) en [herhaling](../../../../docs/developer/keyword-discovery.md). Twee profielen met herstart, volledige CLI-vergelijking, geen marker. Voor de vier scenario’s zijn bronbereik, timing, afwijzingen en besluit vastgelegd. Alleen onderzoek, dus geen productwijziging, pakket, nieuwe README- of CHANGELOG-functie. Volgende stap is automatische metadata binnen de beschreven grenzen.

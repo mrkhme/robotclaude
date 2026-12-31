@@ -2,13 +2,13 @@
 
 ## Why
 
-[Importreeks 2](../../../roadmap.md#importreeks-na-090) na [stap 1](../archive/2026-12-31-improve-project-wide-import-discovery/proposal.md). Een interne aanroep voor librarydocumentatie kan Python laden. De aanwezigheid van een methode zegt weinig over ondersteund gebruik vanuit een andere extensie.
+[Importreeks 2](../../../../roadmap.md#importreeks-na-090) na [stap 1](../2026-12-31-improve-project-wide-import-discovery/proposal.md). Een interne aanroep voor librarydocumentatie kan Python laden. De aanwezigheid van een methode zegt weinig over ondersteund gebruik vanuit een andere extensie.
 
 ## What Changes
 
 Lever een reproduceerbare compatibiliteitsmatrix met een besluit per gegevensbron voor stap 3. Een onderbouwde afwijzing van een route is ook een geldig proefresultaat.
 
-[RobotCode 2.9.0](../../../docs/research/robotcode-overlap.md) biedt in de editor en via optionele analyse importdiagnoses. De basis-CLI en de lintoptie zijn afzonderlijk te toetsen. Vergelijk documentkeywords, imports en librarydocumentatie met de keywordboom, completion en analyse.
+[RobotCode 2.9.0](../../../../docs/research/robotcode-overlap.md) biedt in de editor en via optionele analyse importdiagnoses. De basis-CLI en de lintoptie zijn afzonderlijk te toetsen. Vergelijk documentkeywords, imports en librarydocumentatie met de keywordboom, completion en analyse.
 
 ## Capabilities
 
