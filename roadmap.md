@@ -87,7 +87,8 @@ Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde mee
 
 | Volgorde | Mogelijkheid | Beslispunt voor een eigen change |
 | --- | --- | --- |
-| 1 | Fix All Missing Imports voor geplakte suites | Kunnen we gezamenlijke imports dedupliceren, conflicten overslaan en de volledige diff vooraf tonen? |
+| 1 | [Fix All Missing Imports](openspec/changes/fix-all-missing-imports/proposal.md) voor geplakte suites | Voorstel gereed. Start via Ctrl+., opdrachtenpalet of het submenu RobotClaude. Bij volledige zekerheid direct naar de diff, anders eerst Quick Pick. Bevestig alle imports samen en herstel ze met één Undo. |
+| 1b | Optioneel uitgebreid overzicht voor Fix All | Beoordeel na fase 1 of grote suites een apart selectietabblad nodig hebben. Werk in een eigen change filteren, bronkeuzes en behoud van de Quick Pick-selectie uit. |
 | 2 | Automatisch bij opslaan of na een typestop | Alleen opt-in. Eerst aantonen dat onvolledige invoer en conflicten nooit tot ongewenste imports leiden. |
 | 3 | Uitgebreidere Robot-syntax en librarydetectie | Kies per syntaxvorm fixtures en bepaal welke Python-omgeving en Workspace Trust nodig zijn. Onderzoek het ontdekken en selecteren van veelgebruikte libraries zoals Browser en MQ, eventueel via PyPI. Beoordeel afzonderlijk toestemming, netwerkverkeer en het wijzigen van `pyproject.toml` en de uv-omgeving. |
 | 4 | Projectbrede Keyword Explorer en vergelijkbare namen | Vergelijk met RobotCode. Meet eerst lokale tekstmatching. Evalueer daarna voorstel 06. |
