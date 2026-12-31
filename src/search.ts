@@ -5,8 +5,21 @@ export function normalize(name: string) {
   return name.replace(/[ _]/g, "").toLowerCase();
 }
 
-function key(kind: Source["kind"], path: string) {
+export function key(kind: Source["kind"], path: string) {
   return kind + ":" + path.toLowerCase();
+}
+
+export function* dependencies(
+  source: Pick<Source, "path" | "resources" | "libraries">,
+) {
+  for (const path of source.resources) {
+    const relative = posix.join(
+      posix.dirname(source.path),
+      path.replaceAll("\\", "/"),
+    );
+    yield key("Resource", relative);
+  }
+  for (const library of source.libraries) yield key("Library", library);
 }
 
 export function search(
@@ -67,15 +80,9 @@ export function search(
     for (const path of source.resources) {
       if (/^([\\/]|[a-z]:)|[$@%&]\{/i.test(path))
         return reject("Onzeker pad " + path);
-      const relative = posix.join(
-        posix.dirname(source.path),
-        path.replaceAll("\\", "/"),
-      );
-      if (!visit(key("Resource", relative), visibleHere)) return false;
     }
-    for (const library of source.libraries) {
-      if (!visit(key("Library", library), visibleHere)) return false;
-    }
+    for (const dependency of dependencies(source))
+      if (!visit(dependency, visibleHere)) return false;
     return true;
   }
 

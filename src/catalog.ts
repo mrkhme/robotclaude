@@ -67,17 +67,15 @@ export class Catalog {
     }
     if (this.latest.get(file) === revision) this.latest.delete(file);
   }
+  sources(target: string) {
+    if (!this.latest.size && allowed(target))
+      return [...this.resources.values(), ...this.configured.sources];
+  }
   query(target: string, text: string, q: string, prefix = false) {
     const reasons = [...this.errors.values(), ...this.configured.reasons];
-    if (this.latest.size || !allowed(target))
-      return { items: [], reasons: ["Catalogus niet beschikbaar"] };
-    const result = search(
-      [...this.resources.values(), ...this.configured.sources],
-      target,
-      text,
-      q,
-      prefix,
-    );
+    const sources = this.sources(target);
+    if (!sources) return { items: [], reasons: ["Catalogus niet beschikbaar"] };
+    const result = search(sources, target, text, q, prefix);
     return { ...result, reasons: [...reasons, ...result.reasons] };
   }
 }

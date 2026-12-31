@@ -7,11 +7,11 @@
 
 ## 2. Gezamenlijk importplan
 
-- [ ] 2.1 Verzamel actuele diagnoses voor het hele document. Test normalisatie, herhaalde aanroepen, niet-ondersteunde cellen, onbekende namen met regelnummers en isolatie per projectmap.
-- [ ] 2.2 Combineer exacte bronnen. Test Start Session en Check Connection in beide volgordes met Collections, bestaande imports, cycli en onzekere paden. Verwacht geen dubbele of overbodige regels.
-- [ ] 2.3 Bereken conflicten na iedere keuze opnieuw. Test Reset Account met Log In As Customer bij kiezen, overslaan en herzien. Bewijs dat onafhankelijke imports beschikbaar blijven en bestaande aanroepen beschermd zijn.
-- [ ] 2.4 Vorm één invoegblok. Vergelijk volledige teksten met en zonder Settings, CRLF, commentaar en vervolgregels. Weiger dubbele Settings.
-- [ ] 2.5 Documenteer de beslisregels in docs/developer/fix-all.md en de gebruikersgevolgen in docs/user/auto-import.md. Controleer beide met het voorbeeld van auth.resource en admin.resource.
+- [x] 2.1 Verzamel actuele diagnoses voor het hele document. Test normalisatie, herhaalde aanroepen, niet-ondersteunde cellen, onbekende namen met regelnummers en isolatie per projectmap.
+- [x] 2.2 Combineer exacte bronnen. Test Start Session en Check Connection in beide volgordes met Collections, bestaande imports, cycli en onzekere paden. Verwacht geen dubbele of overbodige regels.
+- [x] 2.3 Bereken conflicten na iedere keuze opnieuw. Test Reset Account met Log In As Customer bij kiezen, overslaan en herzien. Bewijs dat onafhankelijke imports beschikbaar blijven en bestaande aanroepen beschermd zijn.
+- [x] 2.4 Vorm één invoegblok. Vergelijk volledige teksten met en zonder Settings, CRLF, commentaar en vervolgregels. Weiger dubbele Settings.
+- [x] 2.5 Documenteer de beslisregels in docs/developer/fix-all.md en de gebruikersgevolgen in docs/user/auto-import.md. Controleer beide met het voorbeeld van auth.resource en admin.resource.
 
 ## 3. Editorintegratie
 
@@ -28,4 +28,4 @@
 
 ## Overdracht
 
-Previewproef geslaagd, zie docs/research/fix-all.md. Hervat bij 2.1. Let op focusverlies bij de diff en vertraagde bestandsevents tijdens de broncontrole.
+Previewproef geslaagd, zie docs/research/fix-all.md. 67 gerichte tests geslaagd. Hervat bij 3.1. Let op focusverlies bij de diff en vertraagde bestandsevents tijdens de broncontrole.

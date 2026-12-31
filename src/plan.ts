@@ -15,14 +15,11 @@ function resourcePath(folder: string, file: string) {
   if (posix.join(folder, label) === path) return label;
 }
 
-export function plan(text: string, target: string, source: ImportSource) {
-  const file = target.replaceAll("\\", "/");
-  if (
-    !/\.(robot|resource)$/i.test(file) ||
-    file.split("/").some((part) => !part || part === "." || part === "..") ||
-    file.includes(":")
-  )
-    return;
+function importLabel(
+  file: string,
+  existing: ReturnType<typeof parse>,
+  source: ImportSource,
+) {
   const folder = posix.dirname(file);
   const { kind, path } = source;
   const label =
@@ -33,8 +30,6 @@ export function plan(text: string, target: string, source: ImportSource) {
         : undefined;
   if (!label) return;
 
-  const existing = parse(text);
-  if (existing.unsafe) return;
   if (kind === "Resource") {
     const dest = posix.join(folder, label).toLowerCase();
     if (
@@ -51,6 +46,31 @@ export function plan(text: string, target: string, source: ImportSource) {
   )
     return;
 
+  return label;
+}
+
+export function plan(
+  text: string,
+  target: string,
+  source: ImportSource,
+  ...others: ImportSource[]
+) {
+  const file = target.replaceAll("\\", "/");
+  if (
+    !/\.(robot|resource)$/i.test(file) ||
+    file.split("/").some((part) => !part || part === "." || part === "..") ||
+    file.includes(":")
+  )
+    return;
+  const existing = parse(text);
+  if (existing.unsafe) return;
+  const rows = [];
+  for (const item of [source, ...others]) {
+    const label = importLabel(file, existing, item);
+    if (!label) return;
+    rows.push({ kind: item.kind, label });
+  }
+  const label = rows[0].label;
   const eol = text.includes("\r\n") ? "\r\n" : "\n";
   const bom = text.startsWith("\uFEFF") ? 1 : 0;
   const lines = text.slice(bom).split(eol);
@@ -96,7 +116,7 @@ export function plan(text: string, target: string, source: ImportSource) {
     } else if (/^(library|resource|variables)\b/i.test(line)) return;
   }
   if (first === undefined) return;
-  const row = kind + separator + label;
+  const row = rows.map((item) => item.kind + separator + item.label).join(eol);
   const offset =
     bom +
     lines.slice(0, after === undefined ? first : after + 1).join(eol).length;
