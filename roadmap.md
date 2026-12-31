@@ -19,6 +19,12 @@ Beide routes ondersteunen ook een library uit een lokale catalogus, bijvoorbeeld
 
 Het stopbesluit voor 06 blijft gelden. Controleer bij hervatten [AGENTS.md](AGENTS.md), de actieve taken, het archief en het bewijs per stap.
 
+### Vervolg na 0.14.0
+
+| Stap | Klaar | OpenSpec-naam | Resultaat |
+| --- | :---: | --- | --- |
+| 6 | ☐ | [`streamline-import-actions`](openspec/changes/streamline-import-actions/proposal.md) | Directe importacties, betrouwbare uitzonderingen, gerichte meldingen en externe keywords tijdens typen. |
+
 ### Importreeks na 0.9.0
 
 | Stap | Klaar | OpenSpec-naam | Resultaat |
