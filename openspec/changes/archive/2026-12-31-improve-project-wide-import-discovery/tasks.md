@@ -22,4 +22,4 @@
 
 ## Overdracht
 
-Zie [de nulmeting en regressies](../../../docs/research/project-imports.md). Na de gerichte proeven slaagden 49 Python-tests. Alle vijf scenario’s zijn gedekt door de indexproeven en de geïnstalleerde matrix. Pakket en prestaties geslaagd. Ga door met stap 2.
+Zie [de nulmeting en regressies](../../../../docs/research/project-imports.md). Na de gerichte proeven slaagden 49 Python-tests. Alle vijf scenario’s zijn gedekt door de indexproeven en de geïnstalleerde matrix. Pakket en prestaties geslaagd. Ga door met stap 2.

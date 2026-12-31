@@ -2,7 +2,7 @@
 
 ## Why
 
-[Importreeks 2](../../../roadmap.md#importreeks-na-090) na [stap 1](../improve-project-wide-import-discovery/proposal.md). Een interne aanroep voor librarydocumentatie kan Python laden. De aanwezigheid van een methode zegt weinig over ondersteund gebruik vanuit een andere extensie.
+[Importreeks 2](../../../roadmap.md#importreeks-na-090) na [stap 1](../archive/2026-12-31-improve-project-wide-import-discovery/proposal.md). Een interne aanroep voor librarydocumentatie kan Python laden. De aanwezigheid van een methode zegt weinig over ondersteund gebruik vanuit een andere extensie.
 
 ## What Changes
 
