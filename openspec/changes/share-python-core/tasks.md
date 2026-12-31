@@ -1,13 +1,13 @@
 # Eén refactorrun voor item 12
 
-Alleen de planning is gereed. Begin met 1.1. De runtime, prestaties, RobotCode-dekking en CLI zijn nog onbewezen. Noteer tijdens uitvoering per fase bewijs, open risico’s en hervatstap in `docs/research/shared-core.md`. Houd de bestaande testversie beschikbaar.
+Volg de eerste open taak en het [meetverslag](../../../docs/research/shared-core.md). Noteer tijdens uitvoering per fase bewijs, open risico’s en hervatstap in `docs/research/shared-core.md`. Houd de bestaande testversie beschikbaar.
 
 ## 1. Leg uitgangssituatie en overlap vast
 
-- [ ] 1.1 Controleer de bewaarde 0.7.0 met `Start.cmd`, hash en broncommit. Herhaal de vier MVP-routes, importcontrole en Fix All. Bewaar verwachte teksten, bevindingen en Undo-resultaten in `docs/research/shared-core.md`.
-- [ ] 1.2 Test per ondersteunde RobotCode-versie editor en CLI met en zonder de optionele analyse op vertrouwde fixtures. Noteer per functie publiek aanroeppunt, overlap, bewijs en keuze voor hergebruik, verwijzing of aanvullende logica. Blokkeer onopgeloste overlap.
-- [ ] 1.3 Meet koude start en warme respons volgens het ontwerp. Leg fixtures, commando’s, grenswaarden en terugweg vast in `docs/developer/testing.md` en het onderzoeksverslag. Verifieer dat de nulmeting herhaalbaar is.
-- [ ] 1.4 Leg de gevolgen voor ADR-001 en ADR-002, alternatieven en beslispunten vast in `docs/decisions/shared-core.md`. Controleer koppelingen naar bewijs en onderscheid historische afspraken van de nieuwe architectuur.
+- [x] 1.1 Controleer de bewaarde 0.7.0 met `Start.cmd`, hash en broncommit. Herhaal de vier MVP-routes, importcontrole en Fix All. Bewaar verwachte teksten, bevindingen en Undo-resultaten in `docs/research/shared-core.md`.
+- [x] 1.2 Test per ondersteunde RobotCode-versie editor en CLI met en zonder de optionele analyse op vertrouwde fixtures. Noteer per functie publiek aanroeppunt, overlap, bewijs en keuze voor hergebruik, verwijzing of aanvullende logica. Blokkeer onopgeloste overlap.
+- [x] 1.3 Meet koude start en warme respons volgens het ontwerp. Leg fixtures, commando’s, grenswaarden en terugweg vast in `docs/developer/testing.md` en het onderzoeksverslag. Verifieer dat de nulmeting herhaalbaar is.
+- [x] 1.4 Leg de gevolgen voor ADR-001 en ADR-002, alternatieven en beslispunten vast in `docs/decisions/shared-core.md`. Controleer koppelingen naar bewijs en onderscheid historische afspraken van de nieuwe architectuur.
 
 ## 2. Maak de gedeelde kern beschikbaar
 

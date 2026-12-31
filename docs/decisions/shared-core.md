@@ -1,0 +1,7 @@
+# ADR 005 · Gedeelde lokale analyse
+
+Besluit voor 0.8.0 op Windows x64. [ADR 001](ADR-001-desktop.md) blijft gelden voor de desktoptest. De ontwikkelomgeving dient voor de bouw. Een gebruiker kiest expliciet een gecontroleerd lokaal runtimepakket in eigen extensieopslag. Starten vanuit de projectomgeving zou projectcode en wisselende versies binnenhalen. Een interpreter in de VSIX vergroot iedere update en doorbreekt de pakketcontrole.
+
+De [bronkeuze van ADR 002](ADR-002-bronnen.md) blijft gelden zolang de [RobotCode-proef](../research/robotcode-compatibility.md) onvoldoende dekking toont. Verplaats de aanvullende index naar één Python-proces per vertrouwde map. Gebruik hetzelfde wheel rechtstreeks voor CI. Twee implementaties vragen dubbele regressiecontrole. Een proces per toetsaanslag herhaalt de opstartkosten. Daar staat bij een blijvend proces geheugen per map en beheer van wijzigingen, versies en herstel tegenover.
+
+De desktop houdt de selectie, diagnosecontrole, diff en Undo uit [ADR 003](ADR-003-importcontrole.md) en [ADR 004](ADR-004-fix-all.md). Het bekende risico van een laat bestandsevent blijft gelden. Bij overlap, afwijkende tekst of overschreden meetgrenzen blijft de vorige combinatie leidend. Herstel het hele 0.7.0-profiel. Koppel nooit een andere kernversie aan de extensie. Zie [proeven](../research/shared-core.md).

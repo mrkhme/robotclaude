@@ -17,3 +17,17 @@ Gebruik na 0.5.0 ook de regressietest met npm run test:unit -- completion-provid
 Voer `npm run test:unit -- usage` uit voor het bereik van gedeelde resources, libraries en onzekere syntax. Na de build draait `npm run test:integration -- -g Importcontrole` de proef uit test/host/usage.cjs in een tijdelijke demokopie. Houd focus op de host. Controleer het verschil tussen de eigen ImportUnused en ImportUnknown, het overzicht, intrekken van de instelling, gewijzigde bron tijdens de preview, de volledige CRLF-tekst, dry-run en één Undo. Dezelfde proef zit in de pakketmatrix.
 
 De scan volgt de uitsluitingen uit src/workspace.ts, combineert onopgeslagen buffers met lokale bestanden en leest de geconfigureerde Libdoc opnieuw vóór toepassing. Bij wijzigingen vervalt de vorige generatie. Een bestandssysteemwijziging tussen laatste controle en editorbewerking is niet atomair uit te sluiten. Zie [besluit](../decisions/ADR-003-importcontrole.md) en [proef](../research/import-usage.md).
+
+## Prestatieproef met geïnstalleerde extensies
+
+Gebruik op Windows na setup een geïsoleerde testversie met geïnstalleerde VSIX en RobotCode. Sluit andere testhosts, houd focus op het testvenster en voer vanuit de projectroot tweemaal uit.
+
+```powershell
+node scripts/benchmark.cjs "$env:USERPROFILE\RobotClaude-Test\0.7.0-dcf4f9c"
+```
+
+Vervang voor de kandidaat het laatste pad door de nieuwe testmap. Het script maakt zelf een nieuw meetprofiel in de tijdelijke map, kopieert de geïnstalleerde extensies, gebruikersinstellingen en eventuele beheerde kern uit het testprofiel en schakelt importcontrole en Collections in de kopie in. Geef uitsluitend een vertrouwd testprofiel op. Het script opent na elkaar twee nieuwe VS Code-processen. Het gebruikt de vier demo-resources en Collections.json. De grote map voegt 200 resources toe met elk twintig unieke keywords.
+
+Controleer beide regels `BENCH` en de bestanden `small/results.json` en `large/results.json` onder het afgedrukte pad. `coldMs` loopt vanaf de eerste suite in de nieuwe host tot de twee RobotCode-diagnoses en het eerste bruikbare resourcevoorstel. Een route geeft eerst de afzonderlijke eerste aanvraag en daarna mediaan, p95 (29e waarneming in gesorteerde volgorde) en maximum van dertig warme aanvragen in milliseconden. `fix2` en `complete2` meten de publieke lijst met de juiste resource, `fix3` en `complete3` de lijst met Collections. `batch` loopt van Fix All tot de diff met annuleerknop. De proef annuleert na elke meting. `review` loopt vanaf een wisselende bufferwijziging tot de waarschuwing op de juiste regel, inclusief de wachttijd van de editor. Voor diff en diagnose controleert de proef om de 10 ms. Een ontbrekend antwoord, een aanvraag van 10 seconden of een ontbrekend resultaat doet de proef falen.
+
+Vergelijk met de [nulmeting en grenzen](../research/performance.md). Draai bij een regressie de vorige combinatie via de eigen `Start.cmd` en onderzoek de mislukte route voordat je omschakelt. Het script verandert de bronprofielen niet. Het meetprofiel met de resultaten blijft tijdelijk bewaard.
