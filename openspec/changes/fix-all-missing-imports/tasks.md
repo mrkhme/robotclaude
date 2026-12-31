@@ -23,9 +23,9 @@
 
 ## 4. Integratiecontrole
 
-- [ ] 4.1 Draai npm run verify en npm run package. Test de geïnstalleerde VSIX in een schoon profiel met RobotCode, inclusief beide MVP-routes en importcontrole. Leg diagnoseherstel, dry-run van een volledig herstelde suite en resterende onbekende meldingen bij gedeeltelijk herstel vast in docs/research/fix-all.md.
-- [ ] 4.2 Vergelijk het bewijs met alle scenario’s, noteer beperkingen en voer npx --no-install openspec validate --all --strict uit.
+- [x] 4.1 Draai npm run verify en npm run package. Test de geïnstalleerde VSIX in een schoon profiel met RobotCode, inclusief beide MVP-routes en importcontrole. Leg diagnoseherstel, dry-run van een volledig herstelde suite en resterende onbekende meldingen bij gedeeltelijk herstel vast in docs/research/fix-all.md.
+- [x] 4.2 Vergelijk het bewijs met alle scenario’s, noteer beperkingen en voer npx --no-install openspec validate --all --strict uit.
 
 ## Overdracht
 
-Previewproef geslaagd, zie docs/research/fix-all.md. 67 gerichte tests geslaagd. npm run verify geslaagd met 212 unittests, negen dry-runs en 25 hostproeven. Alle drie menu-ingangen in de ontwikkelhost bekeken, statusbalk en Ctrl+Z bediend. Hervat bij 4.1 met het pakket. Let op focusverlies bij de diff en vertraagde bestandsevents tijdens de broncontrole.
+Previewproef geslaagd, zie docs/research/fix-all.md. 67 gerichte tests geslaagd. npm run verify geslaagd met 212 unittests, negen dry-runs en 25 hostproeven. Alle drie menu-ingangen in de ontwikkelhost bekeken, statusbalk en Ctrl+Z bediend. Na de focusaanpassing slaagde ook de afzonderlijke previewproef opnieuw. 23 pakketproeven en de statusproef zonder RobotCode groen. Zie docs/research/fix-all.md voor bewijs en de beperking bij vertraagde bestandsevents. Alle 13 scenario’s beoordeeld, lokale links en strikte validatie groen. Geen open implementatietaken.

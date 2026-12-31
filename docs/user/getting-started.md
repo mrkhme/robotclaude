@@ -28,4 +28,4 @@ Dubbelklik op `%USERPROFILE%\RobotClaude-Test\0.6.0-c6374bf\Start.cmd` voor de [
 
 ## Fix All in 0.7.0
 
-Gebruik de [pakketinstallatie](installation.md) of het bewaarde profiel van 0.7.0. Volg de [proef met twee ontbrekende imports](auto-import.md#fix-all-missing-imports). Laat de statusbalk zichtbaar voor bevestigen en annuleren.
+Dubbelklik op `%USERPROFILE%\RobotClaude-Test\0.7.0-dcf4f9c\Start.cmd` om de geïsoleerde demo met RobotCode en Collections te openen. Gebruik bij een nieuwe installatie de [pakketinstallatie](installation.md). Volg de [proef met twee ontbrekende imports](auto-import.md#fix-all-missing-imports). Laat de statusbalk zichtbaar voor bevestigen en annuleren.
