@@ -15,7 +15,7 @@ Beide routes ondersteunen ook een library uit een lokale catalogus, bijvoorbeeld
 
 ## Uitvoeringsvolgorde
 
-**Eerstvolgende stap na 0.9.0** · Werk de [importreeks 1 t/m 5](#importreeks-na-090) in die volgorde uit als vijf afzonderlijke OpenSpec-voorstellen. Begin met `improve-project-wide-import-discovery`. De vijf namen zijn voorlopig. Er zijn nog geen changes voor aangemaakt. Start implementatie alleen op uitvoeringsopdracht.
+**Eerstvolgende stap na 0.9.0** · De vijf voorstellen voor de [importreeks 1 t/m 5](#importreeks-na-090) zijn uitgewerkt. Alle uitvoeringstaken staan open. Begin bij een uitvoeringsopdracht met de [editorproef van stap 1](openspec/changes/improve-project-wide-import-discovery/tasks.md) en volg daarna de tabel.
 
 Deze reeks gaat vóór de overige open uitbreidingen, inclusief het voorstel voor automatisch verwijderen (5a). Het stopbesluit voor 06 blijft gelden en blokkeert de importreeks niet. Controleer bij hervatten [AGENTS.md](AGENTS.md), de actieve taken, het archief en het bewijs per stap.
 
@@ -23,11 +23,11 @@ Deze reeks gaat vóór de overige open uitbreidingen, inclusief het voorstel voo
 
 | Stap | Voorgestelde OpenSpec-naam | Beoogd resultaat |
 | --- | --- | --- |
-| 1 | `improve-project-wide-import-discovery` | Quick Fix, aanvullen en Fix All vinden bruikbare bronnen op elke diepte, vanuit suites én resources. |
-| 2 | `investigate-robotcode-keyword-discovery` | Een proef bepaalt welke keywordgegevens RobotCode veilig en betrouwbaar beschikbaar stelt. |
-| 3 | `manage-keyword-catalog-automatically` | RobotClaude houdt de standaardkeywords en bekende geïnstalleerde libraries actueel buiten de projectmap. |
-| 4 | `repair-imports-by-keyword-usage` | Quick Fix en Fix All herstellen onbekende resourcepaden op basis van de gebruikte keywords. |
-| 5 | `discover-external-library-keywords` | De gebruiker kan ook keywords van nog niet geïnstalleerde libraries ontdekken en ziet of een import bruikbaar is. |
+| 1 | [`improve-project-wide-import-discovery`](openspec/changes/improve-project-wide-import-discovery/proposal.md) | Quick Fix, aanvullen en Fix All vinden bruikbare bronnen op elke diepte, vanuit suites én resources. |
+| 2 | [`investigate-robotcode-keyword-discovery`](openspec/changes/investigate-robotcode-keyword-discovery/proposal.md) | Een proef bepaalt welke keywordgegevens RobotCode veilig en betrouwbaar beschikbaar stelt. |
+| 3 | [`manage-keyword-catalog-automatically`](openspec/changes/manage-keyword-catalog-automatically/proposal.md) | RobotClaude houdt de standaardkeywords en bekende geïnstalleerde libraries actueel buiten de projectmap. |
+| 4 | [`repair-imports-by-keyword-usage`](openspec/changes/repair-imports-by-keyword-usage/proposal.md) | Quick Fix en Fix All herstellen onbekende resourcepaden op basis van de gebruikte keywords. |
+| 5 | [`discover-external-library-keywords`](openspec/changes/discover-external-library-keywords/proposal.md) | De gebruiker kan ook keywords van nog niet geïnstalleerde libraries ontdekken en ziet of een import bruikbaar is. |
 
 **1. Projectbreed zoeken.** De [gedeelde kern](docs/research/shared-core.md) doorloopt de geopende projectmap al recursief. Reproduceer eerst in de editor wanneer een kandidaat wegvalt. Test vanuit een suite én een resource met `resource/n1/s1/login.resource`, bronnen buiten `resource/`, een verplaatst bestand en een onbekende library. Maak zichtbaar welke afhankelijkheid een voorstel blokkeert. Behoud onafhankelijke voorstellen waar de veiligheid aantoonbaar is.
 
