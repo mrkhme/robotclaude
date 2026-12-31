@@ -1,6 +1,6 @@
 # Wijzigingen
 
-## Unreleased
+## 0.9.0 · 31 december 2026
 
 - 0.9.0 voegt [omkeerbare suiteconversie](docs/user/robot-markdown.md) en `robotclaude convert` toe. De editor toont de diff en wisselt na bevestiging ook de bestandsnaam.
 - Het [lokale diagram](docs/user/dependencies.md) toont directe imports, impact, cycli, bereik en optionele gebruiksmeldingen. Filter de weergave en bewaar deze als Markdown.
