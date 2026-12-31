@@ -10,7 +10,7 @@ Gebruik Windows x64 met Python 3.13. In de [testomgeving](getting-started.md) st
 $LASTEXITCODE
 ```
 
-Met de omgeving op PATH gebruik je vanuit de projectmap `robotclaude check imports .` voor tekst met pad en regelnummer. De [catalogus](configuration.md) komt uit pyproject.toml in die map. De controle leest opgeslagen bestanden zonder projectcode te laden. Voor onbekende keywords, foutieve argumenten en dubbele imports gebruik je RobotCode.
+Met de omgeving op PATH gebruik je vanuit de projectmap `robotclaude check imports .` voor tekst met pad en regelnummer. Vanaf 0.11.0 gebruikt de CLI de standaardcatalogus en metadata bij zijn eigen interpreter. Gebruik dezelfde omgeving als RobotCode om te vergelijken. Expliciete [bronnen](configuration.md) komen uit pyproject.toml. De controle leest opgeslagen bestanden zonder projectcode te laden. Voor onbekende keywords, foutieve argumenten en dubbele imports gebruik je RobotCode.
 
 | Exitcode | Betekenis |
 | --- | --- |

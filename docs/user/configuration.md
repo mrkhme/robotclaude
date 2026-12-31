@@ -1,5 +1,9 @@
 # Lokale bronnen
-Open examples/demo als projectmap of gebruik de geïsoleerde kopie uit [installatie](installation.md). Voeg in de werkruimte-instellingen (JSON) deze eigenschap toe.
+Vanaf 0.11.0 is voor de standaardlibraries geen configuratie nodig. RobotClaude leest de interpreter uit robotcode.python of python.defaultInterpreterPath. Kies een volledig lokaal pad naar python.exe. Gebruik **RobotClaude: Status** voor de beschikbare metadata en beperkingen. Een pakketnaam alleen zegt niets over keywords. Dynamische libraries zoals Remote en libraries met verplichte constructorargumenten leveren geen kale imports op. [Bronformaat en grenzen](../developer/automatic-catalog.md).
+
+## Expliciete bron
+
+Een expliciete vermelding heeft voor die naam voorrang, ook als het opgegeven bestand onleesbaar is. Een instelling in VS Code vervangt de expliciete lijst uit pyproject.toml. Andere namen blijven automatisch beschikbaar. Open examples/demo als projectmap of gebruik de geïsoleerde kopie uit [installatie](installation.md). Voeg in de werkruimte-instellingen (JSON) deze eigenschap toe.
 
 ```json
 {

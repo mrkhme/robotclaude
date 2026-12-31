@@ -1,6 +1,6 @@
 {
   "name": "robotclaude",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Lokale hulp voor Robot Framework naast RobotCode",
   "main": "./dist/extension.js",
   "scripts": {
@@ -127,6 +127,10 @@
       {
         "command": "robotclaude.status",
         "title": "RobotClaude: Status"
+      },
+      {
+        "command": "robotclaude.refreshCatalog",
+        "title": "RobotClaude: Catalogus vernieuwen"
       },
       {
         "command": "robotclaude.catalog",

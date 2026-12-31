@@ -7,6 +7,7 @@ import re
 import tomllib
 
 from .actions import actions
+from .automatic import automatic, environment, metadata
 from .catalog import RESOURCE_TYPES, Catalog, resource_source
 from .sources import libraries
 from .usage import review
@@ -28,6 +29,7 @@ class Project:
         self.excluded = tuple(p.lower().rstrip("/") + "/" for p in excluded)
         self.buffers = {}
         self.sources = {}
+        self.environment = None
         self.files = {}
         self.errors = []
         self.catalog = None
@@ -99,7 +101,11 @@ class Project:
             self.origin = "VS Code"
             config = req["libraries"]
         self.config = config
-        self.libs = list(libraries(config, self._read, self._error))
+        self.libs = [s for s in libraries(config, self._read, self._error) if s.path.lower() != "builtin"]
+        # Keep the historical benchmark on its fixed, explicitly configured corpus.
+        self.explicit_only = req["method"] == "trial"
+        if not self.explicit_only:
+            self.libs.extend(automatic(config, self.installed, self.root, self.environment[0]))
 
     def _load(self, req):
         self.catalog = None
@@ -177,8 +183,14 @@ class Project:
                         "errors": [{"code": "conversion", "path": name, "message": str(exc)}]}
         # Review reads the disk again, including files shadowed by dirty buffers.
         # Interactive requests reuse the catalog until a source changes.
+        state = environment(req.get("interpreter"))
+        if state != self.environment or method == "status" or req.get("refresh"):
+            self.environment = state
+            self.installed, self.notes = metadata(state)
+            self.catalog = None
         changed = set(req.get("changed", ())) | updates.keys()
         if (method in ("review", "status", "graph") or self.catalog is None
+                or self.explicit_only != (method == "trial")
                 or req.get("libraries", ()) != self.override
                 or any(not p.lower().endswith(".robot") for p in changed)):
             self._load(req)
@@ -193,6 +205,10 @@ class Project:
                     pass
         errors = self.errors.copy()
         result = {"origin": self.origin, "errors": errors}
+        if method in ("catalog", "status"):
+            missing = [f"{name} · {dep} niet bevestigd" for name, dep in (("Telnet", "telnetlib"), ("Dialogs", "tkinter"))
+                       if not any(s.path == name for s in self.libs)]
+            result["notes"] = self.notes + missing + ["Robot Framework 7.5.1 · BuiltIn via RobotCode · Remote dynamisch"]
         if method in ("review", "graph"):
             files = {p: text for p, (text, _) in self.files.items() if p.lower().endswith((".resource", ".robot"))}
         if method == "graph":
@@ -205,7 +221,7 @@ class Project:
                                           errors.append({"code": code, "path": path, "message": message})))
         elif method != "status":
             result.update(self._editor(req))
-        evidence = [self.config, errors, sorted((p, digest) for p, (_, digest) in self.files.items())]
+        evidence = [self.config, self.environment, [(s.path, s.revision) for s in self.installed], errors, sorted((p, digest) for p, (_, digest) in self.files.items())]
         result["stamp"] = hashlib.sha256(json.dumps(evidence, sort_keys=True, default=str).encode()).hexdigest()
         return result
 

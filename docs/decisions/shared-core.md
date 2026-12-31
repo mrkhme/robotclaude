@@ -13,3 +13,7 @@ Gebruik het vastgezette Robot Framework-wheel ook in de geïsoleerde runtime. Ee
 ## Bereik van RobotCode 2.9.0
 
 Behoud de publieke editorproviders voor zichtbare namen. De [matrix](../research/keyword-discovery.md) geeft geen garantie voor een actuele volledige index of niet-geïmporteerde libraries. Interne RPC is versiegevoelig en kan code laden. Beperk aanvulling tot ontbrekende importinformatie uit de vertrouwde parser en gecontroleerde metadata, zonder afhankelijkheid van editorcaches.
+
+## Automatische catalogus vanaf 0.11.0
+
+Kies voor de standaardset een reproduceerbare tabel uit de vaste distributie. Dynamisch opvragen kan code starten. Een blijvende schijfcache vraagt eigen herstel en integriteitscontrole. Bewaar de geïnstalleerde metadata daarom alleen in het geïsoleerde proces per vertrouwde map, met de omgeving en pakketversies als sleutel. Lees de lijst van distributies opnieuw bij aanvragen. Een nieuwe omgeving of versie vervangt de set. De editor bewaakt metadata en trekt bij verversen de lopende keuzes in. De CLI begint iedere keer leeg. Dit kost extra lokale bestandscontroles en beperkt de automatische dekking tot statisch beschreven bronnen.

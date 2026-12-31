@@ -1,5 +1,5 @@
 import * as v from "vscode";
-import { relative } from "node:path";
+import { relative, dirname, basename, join, isAbsolute } from "node:path";
 import { runtime } from "./runtime";
 import { CoreProcess } from "./process";
 import type { Reply, Request } from "./contracts";
@@ -11,6 +11,9 @@ const relevant = (uri: v.Uri) =>
   /(?:\.(?:robot|resource|robot\.md|json)|\/pyproject\.toml)$/i.test(uri.path);
 class Session {
   generation = 0;
+  reload = false;
+  watcher?: v.FileSystemWatcher;
+  interpreter?: string;
   changed = new Set<string>();
   sent = new Map<string, number>();
   process?: CoreProcess;
@@ -19,8 +22,10 @@ class Session {
   constructor(
     readonly folder: v.WorkspaceFolder,
     private context: v.ExtensionContext,
+    private epoch: number,
   ) {}
   dispose() {
+    this.watcher?.dispose();
     this.closed = true;
     this.generation++;
     this.process?.dispose();
@@ -79,7 +84,40 @@ class Session {
     const excluded = (v.workspace.workspaceFolders ?? [])
       .map((f) => relativeName(folder, f.uri))
       .filter((p) => p && !p.startsWith("../"));
+    const interpreter =
+      v.workspace
+        .getConfiguration("robotcode", folder.uri)
+        .get<string>("python") ||
+      v.workspace
+        .getConfiguration("python", folder.uri)
+        .get<string>("defaultInterpreterPath") ||
+      "";
+    if (this.interpreter !== interpreter) {
+      this.interpreter = interpreter;
+      this.watcher?.dispose();
+      if (isAbsolute(interpreter) && !interpreter.startsWith("\\\\")) {
+        const dir = dirname(interpreter);
+        const site = join(
+          basename(dir).toLowerCase() === "scripts" ? dirname(dir) : dir,
+          "Lib",
+          "site-packages",
+        );
+        this.watcher = v.workspace.createFileSystemWatcher(
+          new v.RelativePattern(site, "*.dist-info{,/**}"),
+        );
+        const refresh = () => {
+          this.generation++;
+          this.reload = true;
+          void v.commands.executeCommand("hideSuggestWidget");
+        };
+        this.watcher.onDidCreate(refresh);
+        this.watcher.onDidChange(refresh);
+        this.watcher.onDidDelete(refresh);
+      }
+    }
     const payload = {
+      interpreter,
+      refresh: this.reload,
       ...req,
       target,
       libraries,
@@ -88,6 +126,7 @@ class Session {
       root: folder.uri.fsPath,
       excluded,
     };
+    this.reload = false;
     this.changed.clear();
     const result = (await core.request(payload, generation)) as Reply<R>;
     if (
@@ -126,15 +165,24 @@ class Session {
         )
           return;
     }
-    return { ...result, core, generation, catalog: this, target };
+    return {
+      ...result,
+      stamp: result.stamp && this.epoch + "-" + result.stamp,
+      core,
+      generation,
+      catalog: this,
+      target,
+    };
   }
 }
 
 export function bridge(context: v.ExtensionContext) {
+  let epoch = 0;
   const sessions = new Map<v.WorkspaceFolder, Session>();
   function reset() {
     for (const s of sessions.values()) s.dispose();
     sessions.clear();
+    epoch++;
   }
   const invalidated = new v.EventEmitter<void>();
   function change(uri: v.Uri) {
@@ -163,7 +211,7 @@ export function bridge(context: v.ExtensionContext) {
       throw Error("Werkruimte niet vertrouwd. Geen kern gestart.");
     if (folder.uri.scheme !== "file") throw Error("Open een lokale map.");
     let s = sessions.get(folder);
-    if (!s) sessions.set(folder, (s = new Session(folder, context)));
+    if (!s) sessions.set(folder, (s = new Session(folder, context, epoch)));
     const version = doc?.version;
     const generation = s.generation;
     const result = await s.analyze(req, doc, token);
@@ -199,6 +247,7 @@ export function bridge(context: v.ExtensionContext) {
       return result
         ? "Kern actief · libraries via " +
             result.origin +
+            (result.notes?.length ? " · " + result.notes.join(" · ") : "") +
             (result.errors.length ? " · " + result.errors[0].message : "")
         : "Invoer gewijzigd. Probeer opnieuw.";
     } catch (e) {
@@ -225,7 +274,22 @@ export function bridge(context: v.ExtensionContext) {
     v.workspace.onDidChangeWorkspaceFolders(invalidate),
     v.workspace.onDidGrantWorkspaceTrust(invalidate),
     v.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration("robotclaude")) invalidate();
+      if (
+        [
+          "robotclaude",
+          "robotcode.python",
+          "python.defaultInterpreterPath",
+        ].some((k) => e.affectsConfiguration(k))
+      )
+        invalidate();
+    }),
+    v.commands.registerCommand("robotclaude.refreshCatalog", async () => {
+      if (!v.workspace.isTrusted) return;
+      await v.commands.executeCommand("hideSuggestWidget");
+      invalidate();
+      const message = await status();
+      void v.window.showInformationMessage(message);
+      return message;
     }),
     v.commands.registerCommand("robotclaude.installRuntime", async () => {
       try {

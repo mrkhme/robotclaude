@@ -23,7 +23,14 @@ export function registerCompletion(
     watcher.onDidDelete(dismiss),
     v.workspace.onDidChangeWorkspaceFolders(dismiss),
     v.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration("robotclaude")) dismiss();
+      if (
+        [
+          "robotclaude",
+          "robotcode.python",
+          "python.defaultInterpreterPath",
+        ].some((k) => e.affectsConfiguration(k))
+      )
+        dismiss();
     }),
     v.workspace.onDidCloseTextDocument((doc) => {
       if (
@@ -89,6 +96,9 @@ export function registerCompletion(
             },
             v.CompletionItemKind.Function,
           );
+          // Give explicit project sources precedence over standard suggestions.
+          if (source.kind === "Library" && source.revision === 0)
+            item.sortText = "zz_" + source.name;
           item.insertText = source.name;
           item.range = new v.Range(pos.line, call.start, pos.line, call.end);
           item.filterText = call.name + source.name;

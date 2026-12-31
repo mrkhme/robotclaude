@@ -67,3 +67,39 @@ suite("Bronnen", () =>
     );
   }),
 );
+
+suite("Standaardcatalogus", () =>
+  test("Collections zonder configuratie en vernieuwen", async () => {
+    const run = v.commands.executeCommand;
+    const { actions, apply } = require("./fixes.cjs");
+    const dest = path.join(
+      v.workspace.workspaceFolders[0].uri.fsPath,
+      "tests",
+      "automatic.robot",
+    );
+    const original =
+      "*** Test Cases ***\nExample\n    ${items}=    Create List\n    Append To List    ${items}    ok\n    Log    ok";
+    fs.writeFileSync(dest, original, { flag: "wx" });
+    const doc = await v.workspace.openTextDocument(dest);
+    await v.window.showTextDocument(doc);
+    const choice = async () =>
+      (await actions(doc)).find(
+        (a) => a.title === "Import Library · Collections",
+      );
+    const previous = await choice();
+    assert.ok(previous);
+    assert.match(
+      await run("robotclaude.refreshCatalog"),
+      /Robot Framework 7.5.1/,
+    );
+    assert.equal(await apply(previous), false);
+    assert.equal(doc.getText(), original);
+    await apply(await choice());
+    assert.equal(
+      doc.getText(),
+      "*** Settings ***\nLibrary    Collections\n\n" + original,
+    );
+    await run("undo");
+    assert.equal(doc.getText(), original);
+  }),
+);

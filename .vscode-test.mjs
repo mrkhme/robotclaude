@@ -11,7 +11,7 @@ export default {
       : process.env.npm_lifecycle_event === "test:trial"
         ? "test/host/trial.cjs"
         : process.env.MATRIX
-          ? "test/host/{status,fixes,matrix,usage,fixAll,markdown,dependencies,deep}.cjs"
+          ? "test/host/{status,fixes,matrix,catalog,usage,fixAll,markdown,dependencies,deep}.cjs"
           : process.env.NO_RC
             ? "test/host/status.cjs"
             : "test/host/{status,probe,matrix,catalog,fixes,usage,fixAll,markdown,dependencies,deep}.cjs",

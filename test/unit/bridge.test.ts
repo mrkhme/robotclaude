@@ -10,6 +10,7 @@ const m = vi.hoisted(() => {
     textDocuments: [],
     getWorkspaceFolder: () => folder,
     getConfiguration: () => ({
+      get: () => undefined,
       inspect: () => ({ workspaceValue: ["fixture"] }),
     }),
     createFileSystemWatcher: () => ({
@@ -82,5 +83,5 @@ test("vertrouwen, runtime, annulering en wijzigingen tijdens analyse", async () 
     await api.query(folder, convert, undefined, token as never),
   ).toBeUndefined();
   m.request.mockResolvedValue({ stamp: "nieuw" });
-  expect(await api.query(folder, graph)).toMatchObject({ stamp: "nieuw" });
+  expect(await api.query(folder, graph)).toMatchObject({ stamp: "1-nieuw" });
 });

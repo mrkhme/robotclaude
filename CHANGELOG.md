@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.11.0 · lokaal
+
+- De catalogus herkent de standaardkeywords van Robot Framework 7.5.1 zonder JSON. Kies RobotClaude: Catalogus vernieuwen na een omgevingswijziging.
+
 ## 0.10.0 · lokaal
 
 - De importacties herkennen ook geldige resources met extensie .robot. De runtime bevat de statische Robot Framework-parser.

@@ -140,7 +140,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertTrue(all(e["usage"] == "no_usage_found" for e in result["edges"]))
         override = self.project.request(dict(req, libraries=[]))
         self.assertNotEqual(result["stamp"], override["stamp"])
-        self.assertTrue(all(e["usage"] == "unknown" for e in override["edges"]))
+        self.assertTrue(all(e["usage"] == "no_usage_found" for e in override["edges"]))
         dynamic = self.project.request(dict(req, buffers={"a.robot": SHARED["a.robot"] +
                                                          "\n*** Test Cases ***\nTest\n    Run Keyword    ${kw}"}))
         self.assertIn("Dynamische", dynamic["edges"][0]["reason"])

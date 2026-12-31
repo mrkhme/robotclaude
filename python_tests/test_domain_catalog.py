@@ -111,13 +111,13 @@ class CatalogTests(TestCase):
                 self.assertEqual(project.request(req), old)
             new = project.request(dict(req, buffers={source.name: KEYWORDS + "New\n    No Operation"}))
             self.assertNotEqual(old["stamp"], new["stamp"])
-            self.assertEqual(new["items"][0]["name"], "New")
+            self.assertEqual(next(i["name"] for i in new["items"] if i["kind"] == "Resource"), "New")
             self.assertEqual(project.request(dict(req, buffers={source.name: None})), old)
             source.rename(Path(folder) / "y.resource")
             renamed = project.request(dict(req, changed=["x.resource", "y.resource"]))
-            self.assertEqual([i["path"] for i in renamed["items"]], ["y.resource"])
+            self.assertEqual([i["path"] for i in renamed["items"] if i["kind"] == "Resource"], ["y.resource"])
             (Path(folder) / "y.resource").unlink()
-            self.assertFalse(project.request(dict(req, changed=["y.resource"]))["items"])
+            self.assertFalse(any(i["kind"] == "Resource" for i in project.request(dict(req, changed=["y.resource"]))["items"]))
             with self.assertRaises(ValueError):
                 project.request(dict(req, target="../demo.robot"))
 

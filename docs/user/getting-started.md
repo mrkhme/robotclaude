@@ -94,3 +94,17 @@ Kies Ctrl+. op Deep Login. Verwacht onder Settings de regel `Resource    ../reso
 ## Zichtbare keywords
 
 Open in de demo tests/demo.robot. Typ op een nieuwe ingesprongen regel Start Ses en druk Ctrl+Space. RobotCode kent Start Session via de bestaande Resource-import. Een geïnstalleerde library zonder import is daarmee nog niet zichtbaar. De [geïsoleerde proef](../developer/keyword-discovery.md) toont dit met Probe Visible en Probe Unused. Sluit de lijst met Escape en herstel je invoer.
+
+## Automatische catalogus
+
+Gebruik vanaf 0.11.0 een lege vertrouwde testmap in het geïsoleerde profiel met de eigen python/python.exe. Laat robotclaude.libraries, pyproject.toml en Libdoc-bestanden weg. Maak tests/automatic.robot en sla het volgende op.
+
+~~~robotframework
+*** Test Cases ***
+Example
+    ${items}=    Create List
+    Append To List    ${items}    ok
+    Log    ok
+~~~
+
+Kies **RobotClaude: Catalogus vernieuwen** via Ctrl+Shift+P. Controleer de vermelding van Robot Framework 7.5.1. Ctrl+. op Append To List biedt Collections. Na keuze staat onder Settings precies `Library    Collections`. Ctrl+Z herstelt het document. Probeer ook Ctrl+Space achter Append To. Bij Log blijft BuiltIn impliciet.

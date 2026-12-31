@@ -60,6 +60,7 @@ export type Graph = {
   suites: number;
 };
 type Common = {
+  notes?: string[];
   origin: string;
   stamp: string;
   errors: { message: string; path: string }[];

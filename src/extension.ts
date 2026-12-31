@@ -17,9 +17,13 @@ export function activate(context: v.ExtensionContext) {
       const doc = v.window.activeTextEditor?.document;
       const r = doc && (await lookup(doc, { method: "catalog" }));
       const message = r
-        ? [...new Set([...r.items.map((i) => i.path), ...r.reasons])].join(
-            " · ",
-          ) || "Geen importeerbare bronnen"
+        ? [
+            ...new Set([
+              ...r.items.map((i) => i.path),
+              ...r.reasons,
+              ...(r.notes ?? []),
+            ]),
+          ].join(" · ") || "Geen importeerbare bronnen"
         : await core.status();
       void v.window.showInformationMessage(message);
       return message;

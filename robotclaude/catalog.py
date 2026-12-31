@@ -5,6 +5,7 @@ import json
 import posixpath
 import re
 
+from .standard import STANDARD
 from .sources import CELLS, VARIABLE, Keyword, Source, normalize
 
 
@@ -123,7 +124,7 @@ class Catalog:
     def search(self, target, query="", prefix=False, requested=None):
         current = key("Resource", target.path)
         term = normalize(query)
-        visible = set()
+        visible = {normalize(name) for name in STANDARD['BuiltIn']}
         checked = {}
         reasons = {}
 
