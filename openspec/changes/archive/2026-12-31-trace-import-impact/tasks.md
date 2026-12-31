@@ -11,8 +11,8 @@
 
 ## 2. Integratie
 
-- [x] 2.1 Voer `npm run verify`, `npm run package` en `npx --no-install openspec validate --all --strict` uit. Controleer de scenario’s met de geïnstalleerde VSIX naast RobotCode en noteer resultaten en beperkingen in `docs/research/dependencies.md`. Bewaar de geteste combinatie met runtime en wheel volgens [AGENTS.md](../../../AGENTS.md#definition-of-done). Herstart via `Start.cmd` en controleer de bestaande CLI op dezelfde demo.
+- [x] 2.1 Voer `npm run verify`, `npm run package` en `npx --no-install openspec validate --all --strict` uit. Controleer de scenario’s met de geïnstalleerde VSIX naast RobotCode en noteer resultaten en beperkingen in `docs/research/dependencies.md`. Bewaar de geteste combinatie met runtime en wheel volgens [AGENTS.md](../../../../AGENTS.md#definition-of-done). Herstart via `Start.cmd` en controleer de bestaande CLI op dezelfde demo.
 
 ## Voortgang 0.9.0
 
-De [pakketproef](../../../docs/research/dependencies.md#pakketproef-090) omvat de gezamenlijke host, de afzonderlijke routes, de CLI en herstart. De [ontwikkelproef](../../../docs/developer/dependencies.md) beschrijft welke controles een testdubbel gebruiken. De interactieve weergave van 11d bevat ook de Mermaid-bron. De dekking blijft beperkt tot lokale statische imports.
+De [pakketproef](../../../../docs/research/dependencies.md#pakketproef-090) omvat de gezamenlijke host, de afzonderlijke routes, de CLI en herstart. De [ontwikkelproef](../../../../docs/developer/dependencies.md) beschrijft welke controles een testdubbel gebruiken. De interactieve weergave van 11d bevat ook de Mermaid-bron. De dekking blijft beperkt tot lokale statische imports.
