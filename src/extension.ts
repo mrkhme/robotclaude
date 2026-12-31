@@ -1,3 +1,4 @@
+import { bridge } from "./bridge";
 import { registerCompletion } from "./completion";
 import { registerFixes } from "./fixes";
 import { workspaceIndex } from "./workspace";
@@ -11,7 +12,8 @@ export function activate(context: v.ExtensionContext) {
   registerFixes(context, lookup);
   registerFixAll(context, lookup);
   registerCompletion(context, lookup);
-  registerReview(context);
+  const core = bridge(context);
+  registerReview(context, core);
   let observed = false;
   function refresh() {
     observed = v.languages
@@ -28,16 +30,19 @@ export function activate(context: v.ExtensionContext) {
         v.languages.getDiagnostics(uri).some((d) => d.source === "robotcode"),
       );
     }),
-    v.commands.registerCommand("robotclaude.status", () => {
+    v.commands.registerCommand("robotclaude.status", async () => {
       const rc = v.extensions.getExtension("d-biehl.robotcode");
-      const message = status(
-        context.extension.packageJSON.version,
-        rc && {
-          version: rc.packageJSON.version,
-          active: rc.isActive,
-          observed,
-        },
-      );
+      const message =
+        status(
+          context.extension.packageJSON.version,
+          rc && {
+            version: rc.packageJSON.version,
+            active: rc.isActive,
+            observed,
+          },
+        ) +
+        " · " +
+        (await core.status());
       void v.window.showInformationMessage(message);
       return message;
     }),

@@ -1,12 +1,7 @@
 import * as v from "vscode";
-import { relative } from "node:path";
-import { readFile } from "node:fs/promises";
-import { createHash } from "node:crypto";
-import { allowed, local } from "./catalog";
-import { libraries } from "./library";
 import { selector, writable } from "./fixes";
-import { excluded } from "./workspace";
-import { review, type Finding } from "./usage";
+import { relativeName, type Bridge } from "./bridge";
+import type { Finding } from "./contracts";
 
 const setting = "unusedImports.enabled";
 const remove = "robotclaude.removeImport";
@@ -20,84 +15,21 @@ const config = (folder: v.WorkspaceFolder) =>
   v.workspace.getConfiguration("robotclaude", folder.uri);
 const enabled = (folder: v.WorkspaceFolder) =>
   folder.uri.scheme === "file" && config(folder).get(setting) === true;
-const relativeName = (folder: v.WorkspaceFolder, uri: v.Uri) =>
-  relative(folder.uri.fsPath, uri.fsPath).replaceAll("\\", "/");
-
-async function scan(folder: v.WorkspaceFolder, current: () => boolean) {
-  const files = new Map<string, string>();
-  const hash = createHash("sha256");
-  const buffers = new Map(
-    v.workspace.textDocuments
-      .filter(
-        (d) =>
-          d.uri.scheme === "file" &&
-          v.workspace.getWorkspaceFolder(d.uri) === folder,
-      )
-      .map((d) => [relativeName(folder, d.uri), d]),
-  );
-  async function read(file: string) {
-    const path = await local(folder.uri.fsPath, file);
-    if (v.workspace.getWorkspaceFolder(v.Uri.file(path)) !== folder)
-      throw Error("Andere map");
-    const disk = await readFile(path, "utf8");
-    const text = buffers.get(file)?.getText() ?? disk;
-    hash.update(JSON.stringify([file, text, disk === text ? null : disk]));
-    return text;
-  }
-  const list = await v.workspace.findFiles(
-    new v.RelativePattern(folder, "**/*.{robot,resource,robot.md}"),
-    excluded,
-  );
-  const names = new Set(
-    list
-      .filter((u) => v.workspace.getWorkspaceFolder(u) === folder)
-      .map((u) => relativeName(folder, u)),
-  );
-  // VS Code houdt ook schone buffers van al verwijderde bestanden vast.
-  for (const [file, doc] of buffers)
-    if (
-      doc.isDirty &&
-      /\.(robot|resource|robot\.md)$/i.test(file) &&
-      allowed(file)
-    )
-      names.add(file);
-  let incomplete: string | undefined;
-  for (const file of [...names].sort()) {
-    if (!current()) return;
-    if (file.endsWith(".robot.md")) {
-      incomplete = "Niet-ondersteunde suite " + file;
-      continue;
-    }
-    try {
-      files.set(file, await read(file));
-    } catch {
-      incomplete = "Onleesbaar bestand " + file;
-    }
-  }
-  const entries = config(folder).get("libraries", []);
-  hash.update(JSON.stringify(entries));
-  const libs = await libraries(entries, read, 0);
-  return {
-    stamp: hash.digest("hex"),
-    items: review(files, libs.sources, incomplete),
-  };
-}
-
-type Snapshot = NonNullable<Awaited<ReturnType<typeof scan>>>;
-export function registerReview(context: v.ExtensionContext) {
+type Snapshot = {
+  items: Finding[];
+  stamp: string;
+  errors: { message: string }[];
+};
+export function registerReview(context: v.ExtensionContext, core: Bridge) {
   const diagnostics = v.languages.createDiagnosticCollection(
     "robotclaude.imports",
   );
   const results = new Map<v.WorkspaceFolder, Snapshot>();
   let generation = 0;
   function analyze(folder: v.WorkspaceFolder) {
-    const start = generation;
-    return scan(folder, () => generation === start).catch(() => undefined);
+    return core.query(folder, { method: "review" }).catch(() => undefined);
   }
   let timer: NodeJS.Timeout | undefined;
-  const watcher = v.workspace.createFileSystemWatcher(
-    "**/*.{robot,resource,robot.md,json}",
-  );
   async function refresh() {
     const start = generation;
     for (const folder of v.workspace.workspaceFolders ?? []) {
@@ -133,37 +65,9 @@ export function registerReview(context: v.ExtensionContext) {
     if (v.workspace.workspaceFolders?.some(enabled))
       timer = setTimeout(() => void refresh(), 350);
   }
-  function changed(uri: v.Uri) {
-    const folder = v.workspace.getWorkspaceFolder(uri);
-    if (
-      folder &&
-      enabled(folder) &&
-      /\.(robot|resource|robot\.md|json)$/i.test(uri.path) &&
-      allowed(relativeName(folder, uri))
-    )
-      invalidate();
-  }
   context.subscriptions.push(
     diagnostics,
-    watcher,
-    watcher.onDidCreate(changed),
-    watcher.onDidDelete(changed),
-    watcher.onDidChange(changed),
-    v.workspace.onDidChangeWorkspaceFolders(invalidate),
-    v.workspace.onDidChangeConfiguration((e) => {
-      if (
-        e.affectsConfiguration("robotclaude." + setting) ||
-        e.affectsConfiguration("robotclaude.libraries")
-      )
-        invalidate();
-    }),
-    v.workspace.onDidChangeTextDocument((e) => {
-      if (e.contentChanges.length) changed(e.document.uri);
-    }),
-    v.workspace.onDidOpenTextDocument((doc) => {
-      if (doc.isDirty) changed(doc.uri);
-    }),
-    v.workspace.onDidCloseTextDocument((doc) => changed(doc.uri)),
+    core.onChange(invalidate),
     new v.Disposable(() => {
       generation++;
       clearTimeout(timer);
@@ -189,7 +93,7 @@ export function registerReview(context: v.ExtensionContext) {
       }));
       if (!choices.length)
         return v.window.showInformationMessage(
-          "Geen importmeldingen gevonden.",
+          snapshot.errors[0]?.message ?? "Geen importmeldingen gevonden.",
         );
       const choice = await v.window.showQuickPick(choices, {
         title: "RobotClaude · Imports controleren",

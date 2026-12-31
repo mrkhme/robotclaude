@@ -4,7 +4,7 @@
   "description": "Lokale hulp voor Robot Framework naast RobotCode",
   "main": "./dist/extension.js",
   "scripts": {
-    "setup": "node scripts/python.cjs setup && node scripts/skills.cjs && node scripts/host.cjs setup && npm run build",
+    "setup": "node scripts/python.cjs setup && node scripts/skills.cjs && node scripts/host.cjs setup && npm run runtime && npm run build",
     "doctor": "node scripts/host.cjs doctor && node scripts/python.cjs doctor",
     "build": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --sourcemap",
     "watch": "npm run build -- --watch",
@@ -16,11 +16,12 @@
     "test:integration": "vscode-test",
     "test:preview": "esbuild src/preview.ts --bundle --platform=node --external:vscode --outfile=dist/preview.cjs && vscode-test --grep Preview",
     "test:robot": "node scripts/robot.cjs",
-    "verify": "npm run wheel && npm run test:python && npm run typecheck && npm run lint && npm run format:check && npm run build && npm run test:unit && npm run test:robot && npm run test:integration",
-    "package": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --minify && vsce package --no-dependencies --skip-license --out dist/robotclaude.vsix && pwsh -NoProfile -File scripts/check.ps1",
+    "verify": "npm run wheel && npm run test:python && npm run runtime && npm run typecheck && npm run lint && npm run format:check && npm run build && npm run test:unit && npm run test:robot && npm run test:integration",
+    "package": "npm run wheel && node scripts/runtime.cjs && esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --minify && vsce package --no-dependencies --skip-license --out dist/robotclaude.vsix && pwsh -NoProfile -File scripts/check.ps1",
     "test:trial": "esbuild test/experiment/trial.ts --bundle --platform=node --outfile=dist/trial.cjs && vscode-test",
     "wheel": "node scripts/python.cjs build",
-    "test:python": ".venv\\Scripts\\python.exe -I -m unittest discover -s python_tests"
+    "test:python": ".venv\\Scripts\\python.exe -I -m unittest discover -s python_tests",
+    "runtime": "node scripts/runtime.cjs .vscode-test/dev"
   },
   "keywords": [],
   "author": "",
@@ -96,6 +97,10 @@
       {
         "command": "robotclaude.catalog",
         "title": "RobotClaude: Catalogus"
+      },
+      {
+        "command": "robotclaude.installRuntime",
+        "title": "RobotClaude: Runtime installeren"
       }
     ],
     "configuration": {
@@ -139,5 +144,11 @@
   },
   "activationEvents": [
     "onLanguage:robotframework"
-  ]
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Alleen status, geen installatie of analyse."
+    }
+  }
 }

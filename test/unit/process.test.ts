@@ -1,0 +1,87 @@
+import { expect, test } from "vitest";
+import { resolve } from "node:path";
+import { execFileSync } from "node:child_process";
+import { CoreProcess } from "../../src/process";
+import * as manifest from "../../dist/runtime.json";
+const python = resolve(__dirname, "../../dist/runtime/python.exe");
+const root = resolve(__dirname, "../../examples/demo");
+const query = { root, excluded: [], method: "review" };
+test("versie, time-out en invoergrens", async () => {
+  await expect(new CoreProcess(python, "verkeerd").ready).rejects.toThrow(
+    "kernversie",
+  );
+  await expect(
+    new CoreProcess(python, manifest.version, 1).ready,
+  ).rejects.toThrow("Time-out");
+  const core = new CoreProcess(python, manifest.version);
+  await core.ready;
+  expect(() => core.request({ data: "x".repeat(16 * 1024 * 1024) }, 1)).toThrow(
+    "invoer",
+  );
+});
+test("twee mappen, bufferdelta, schijf, uitval, herstart en opruiming", async () => {
+  const first = new CoreProcess(python, manifest.version);
+  const second = new CoreProcess(python, manifest.version);
+  const file = "tests/demo.robot";
+  const buffers = {
+    [file]: "*** Settings ***\nResource    ../resources/auth.resource\n",
+  };
+  try {
+    await Promise.all([first.ready, second.ready]);
+    expect(await first.request({ ...query, buffers }, 1)).toMatchObject({
+      items: [
+        { file: "resources/session.resource", line: 1 },
+        { file, line: 1 },
+      ],
+    });
+    expect(await first.request(query, 1)).toMatchObject({
+      items: [
+        { file: "resources/session.resource", line: 1 },
+        { file, line: 1 },
+      ],
+    });
+    const other = resolve(root, "resources");
+    expect(await second.request({ ...query, root: other }, 1)).toMatchObject({
+      items: [{ file: "session.resource", line: 1 }],
+    });
+    expect(
+      await first.request({ ...query, buffers: { [file]: null } }, 2),
+    ).toMatchObject({ items: [] });
+    const cli = JSON.parse(
+      execFileSync(
+        python,
+        [
+          "-I",
+          "-m",
+          "robotclaude.cli",
+          "check",
+          "imports",
+          root,
+          "--format",
+          "json",
+        ],
+        { encoding: "utf8" },
+      ),
+    );
+    expect(cli).toMatchObject({ complete: true, findings: [] });
+    await expect(first.request({ method: "invalid" }, 3)).rejects.toThrow(
+      "gestopt",
+    );
+    const fresh = new CoreProcess(python, manifest.version);
+    try {
+      await fresh.ready;
+      expect(await fresh.request({ ...query, buffers }, 4)).toMatchObject({
+        items: [
+          { file: "resources/session.resource", line: 1 },
+          { file, line: 1 },
+        ],
+      });
+    } finally {
+      fresh.dispose();
+    }
+    expect(() => fresh.request(query, 5)).toThrow("afgesloten");
+  } finally {
+    first.dispose();
+    second.dispose();
+  }
+});

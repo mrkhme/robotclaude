@@ -57,7 +57,8 @@ function dryRun(file, content) {
       );
     }
     execFileSync(
-      path.resolve(__dirname, "../../.venv/Scripts/python.exe"),
+      v.workspace.getConfiguration("robotcode").get("python") ||
+        path.resolve(__dirname, "../../.venv/Scripts/python.exe"),
       [
         "-m",
         "robot",

@@ -24,9 +24,9 @@ Volg de eerste open taak en het [meetverslag](../../../docs/research/shared-core
 
 ## 4. Verbind de extensie met de beheerde omgeving
 
-- [ ] 4.1 Bouw het aparte runtimepakket met gecontroleerde herkomst, licenties en hashes. Test expliciete inrichting, weigering, beschadigde bestanden, mislukte upgrade en herstel buiten het project. Controleer dat globale installatie, projectomgeving en persoonlijk profiel gelijk blijven.
-- [ ] 4.2 Test processtart in vertrouwde mappen, versiecontrole, invoergrenzen, time-out, annulering, crash, herstart en opruimen bij afsluiten. Bewijs dat onbetrouwbare projecten en Python-zoekpaden geen projectcode starten. Beschrijf het protocol in `docs/developer/architecture.md`.
-- [ ] 4.3 Koppel editorbuffers en gedeelde importcontrole. Test onopgeslagen wijzigingen, verwijderde bestanden, twee workspacefolders, configuratiewisseling, standaard uitgeschakelde controle, verwijderpreview en Undo. Vergelijk na opslaan de uitkomsten met de CLI.
+- [x] 4.1 Bouw het aparte runtimepakket met gecontroleerde herkomst, licenties en hashes. Test expliciete inrichting, weigering, beschadigde bestanden, mislukte upgrade en herstel buiten het project. Controleer dat globale installatie, projectomgeving en persoonlijk profiel gelijk blijven.
+- [x] 4.2 Test processtart in vertrouwde mappen, versiecontrole, invoergrenzen, time-out, annulering, crash, herstart en opruimen bij afsluiten. Bewijs dat onbetrouwbare projecten en Python-zoekpaden geen projectcode starten. Beschrijf het protocol in `docs/developer/architecture.md`.
+- [x] 4.3 Koppel editorbuffers en gedeelde importcontrole. Test onopgeslagen wijzigingen, verwijderde bestanden, twee workspacefolders, configuratiewisseling, standaard uitgeschakelde controle, verwijderpreview en Undo. Vergelijk na opslaan de uitkomsten met de CLI.
 - [ ] 4.4 Werk `docs/user/installation.md` en `docs/user/troubleshooting.md` bij. Herhaal de inrichting zonder ontwikkelmap, controleer status zonder runtime en herstel daarna de passende versie.
 
 ## 5. Migreer de overige bestaande editorroutes
