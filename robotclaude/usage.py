@@ -1,0 +1,147 @@
+"""Conservative usage checks over every import scope a source belongs to."""
+from dataclasses import dataclass, field
+import posixpath
+import re
+
+from .sources import CELLS, VARIABLE, normalize
+
+
+@dataclass
+class Edge:
+    line: int
+    text: str
+    source: str
+    identity: str
+
+
+@dataclass
+class Unit:
+    imports: list[Edge] = field(default_factory=list)
+    names: set[str] = field(default_factory=set)
+    calls: set[str] = field(default_factory=set)
+    reason: str = ""
+    hidden: bool = False
+
+
+def inspect(file, text):
+    unit = Unit()
+    section = ""
+    settings = False
+    for line, raw in enumerate(text.removeprefix("\ufeff").split("\n")):
+        raw = raw.removesuffix("\r")
+        row = raw.strip()
+        if not row or row.startswith("#"):
+            continue
+        if row.startswith("*"):
+            section = normalize(row.strip("*")).removesuffix("s")
+            if (section not in ("setting", "keyword", "testcase", "task", "comment")
+                    or (section == "setting" and settings) or raw[0].isspace()):
+                unit.hidden = True
+                unit.reason = "Onbekende of dubbele sectie of variabelen"
+            settings |= section == "setting"
+            continue
+        if section == "comment":
+            continue
+        cells = [s.strip() for s in CELLS.split(row)]
+        key = normalize(cells[0])
+        if not section or row.startswith("|") or key == "..." or re.search(r"[\\\ufffd\x00-\x1f\x7f-\x9f]|[^\S \t]", row):
+            unit.reason = "Niet-ondersteunde syntax of vervolgregel"
+        if section == "setting" and key in ("resource", "library"):
+            target = cells[1] if len(cells) > 1 else ""
+            resource = key == "resource"
+            source = (posixpath.normpath(posixpath.join(posixpath.dirname(file), target))
+                      if resource else "lib:" + target)
+            unsafe = not target or VARIABLE.search(target) or re.search(r"^[/#]|[:\\\x00-\x1f]", target)
+            if (len(cells) != 2 or unsafe or cells[0].lower() != key or raw[0].isspace()
+                    or any(edge.source == source for edge in unit.imports)):
+                unit.reason = "Onzeker pad, argument, alias, commentaar of dubbele import"
+            identity = key.title() + " " + ("?" if unsafe else target)
+            unit.imports.append(Edge(line, raw, source, identity))
+            continue
+        if section == "keyword" and not raw[0].isspace():
+            if len(cells) != 1 or VARIABLE.search(row):
+                unit.reason = "Onbekende keyworddefinitie"
+            unit.names.add(key)
+            continue
+        if (section == "setting" and key == "variable") or key == "variables" or "template" in key:
+            unit.reason = "Variabelen of template"
+        index = 0
+        while index < len(cells) and re.fullmatch(r"[$@&]\{[^{}]+\}\s*=?", cells[index]):
+            index += 1
+        call = normalize(cells[index]) if index < len(cells) else ""
+        if (re.search(r"runkeyword|repeatkeyword|waituntilkeywordsucceeds|importresource|importlibrary|importvariables|evaluate|callmethod", normalize(row))
+                or VARIABLE.search(call) or (index and not call)
+                or call in ("if", "else", "elseif", "var", "for", "while", "try", "except", "group")
+                or (key.endswith(("setup", "teardown", "[setup]", "[teardown]"))
+                    and len(cells) > 1 and VARIABLE.search(cells[1]))):
+            unit.reason = "Dynamische aanroep of niet-ondersteunde instructie"
+        # Retain possible argument and setup matches, BDD and qualified names.
+        for cell in cells:
+            name = normalize(cell)
+            unit.calls.add(name)
+            unit.calls.add(re.sub(r"^(given|when|then|and|but)", "", name))
+            while "." in name:
+                name = name.split(".", 1)[1]
+                unit.calls.add(name)
+    if re.search(r"importresource|^\s*\||^\s*language:|^\s*\.\.\.", normalize(text), re.M):
+        unit.hidden = True
+    return unit
+
+
+def review(files, libs, incomplete, error):
+    units = {file: inspect(file, text) for file, text in files.items()}
+    hidden = ""
+    for file, unit in units.items():
+        if unit.hidden or any(not e.source.startswith("lib:") and e.source not in files for e in unit.imports):
+            hidden = hidden or "Mogelijke onbekende gebruiker in " + file
+        if unit.reason and not unit.imports:
+            error("unsupported", file, unit.reason)
+    for lib in libs:
+        units["lib:" + lib.path] = Unit(names={normalize(k.name) for k in lib.keywords})
+
+    cache = {}
+    stack = set()
+
+    def closure(file):
+        if file in cache:
+            return cache[file]
+        scope = {file}
+        if file not in units:
+            return scope
+        if file in stack or len(stack) >= 128:
+            units[file].reason = "Cyclus of te diepe importketen"
+            return scope
+        stack.add(file)
+        for edge in units[file].imports:
+            scope.update(closure(edge.source))
+        stack.remove(file)
+        cache[file] = scope
+        return scope
+
+    # A sibling resource may consume a transitive keyword of this source.
+    contexts = {}
+    for root in files:
+        scope = closure(root)
+        for file in scope:
+            if file in files and units[file].imports:
+                contexts.setdefault(file, set()).update(scope)
+    for file in sorted(contexts):
+        reason = incomplete or (hidden if file.lower().endswith(".resource") else "")
+        if posixpath.basename(file).lower() == "__init__.robot":
+            reason = "Suite-initialisatie"
+        calls = set()
+        for source in sorted(contexts[file]):
+            if source not in units:
+                # Never echo unresolved absolute paths or library parameters.
+                reason = reason or "Onbekende bron"
+            else:
+                other = units[source]
+                if other.reason:
+                    reason = reason or source + " · " + other.reason
+                calls.update(other.calls)
+        for edge in units[file].imports:
+            if reason or not any(dep in units and units[dep].names & calls for dep in closure(edge.source)):
+                item = {"file": file, "line": edge.line, "text": edge.text, "import": edge.identity}
+                if reason:
+                    item["reason"] = reason
+                yield item

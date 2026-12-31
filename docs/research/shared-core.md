@@ -15,3 +15,9 @@ Op 31 december 2026 opende `%USERPROFILE%\RobotClaude-Test\0.7.0-dcf4f9c\Start.c
 Alle 23 pakketproeven slaagden inclusief de volledige tekstvergelijkingen en Undo. Create Keyword en de eigen Log-suggestie van RobotCode bleven beschikbaar. Bij verwijdering vlak vóór verwerking van het event volgde een volledige completion en Undo, conform ADR 002.
 
 De [optionele RobotCode-analyse](robotcode-overlap.md) dekt de aanvullende importkeuze en beoordeling per importregel niet. De [nulmeting](performance.md) is met twee profielen herhaald. Herstel bij regressie de volledige oude combinatie. Volgende proef na deze referentie is de installatie van het wheel.
+
+## 2 en 3 · Wheel en CLI
+
+De PyPI-JSON-route voor robotframework-robotclaude antwoordde 404 en Get-Command vond geen bestaand robotclaude op PATH. Dat reserveert geen naam. De wheelbouw gebruikt flit_core 3.12.0 met hash en dezelfde vaste bouwtijd. Twee ongewijzigde builds hadden dezelfde SHA-256. Een verse venv .venv/clean8 installeerde het wheel met --no-index --no-deps. Help, versie 0.8.0 en beide CLI-vormen op examples/demo slaagden zonder Node of editor. Exit 0, complete true, lege findings en errors.
+
+Na npm ci meldde de gerichte doctor het ontbrekende flit_core met hersteladvies. Setup, herhaling en doctor slaagden. De twaalf eerste Python-proeven dekten onder meer indirect gebruik, cycli, junction, een library met bijwerking, lege en ongeldige invoer, exit 0/1/2, gelijke JSON-bytes en ongewijzigde bestanden. Een Windows-opdracht met voorwaartse strepen in het npm-script faalde aanvankelijk en is hersteld. De editor gebruikt in deze tussenstap nog 0.7-logica. Volgende proef is het beheerde proces.

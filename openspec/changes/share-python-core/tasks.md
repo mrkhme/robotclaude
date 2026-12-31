@@ -11,16 +11,16 @@ Volg de eerste open taak en het [meetverslag](../../../docs/research/shared-core
 
 ## 2. Maak de gedeelde kern beschikbaar
 
-- [ ] 2.1 Controleer pakket- en commandonaam op conflicten. Bouw lokaal een wheel voor `robotframework-robotclaude` met vergrendelde afhankelijkheden. Installeer vanuit lokale bestanden in een schone omgeving en controleer versies en `robotclaude --help` zonder VS Code.
-- [ ] 2.2 Integreer Python-build en tests in setup, doctor en verify. Test een schone installatie, herhaling en ontbrekende afhankelijkheid. Werk `docs/developer/python.md` en `docs/developer/development-environment.md` bij en herhaal de commando’s.
-- [ ] 2.3 Implementeer gedeelde configuratie en bestandsinventaris. Test mapisolatie, uitsluitingen, padontsnapping, expliciete lege lijsten, ongeldige TOML en bestaande VS Code-instellingen. Documenteer het Collections-voorbeeld en de voorrang in `docs/user/configuration.md`.
-- [ ] 2.4 Migreer de aanvullende importcontrole en catalogusinvoer. Vergelijk met `test/unit/usage.test.ts` en catalogusfixtures voor direct en indirect gebruik, cycli, onbekende bronnen, ongeldige Libdoc en onvolledige dekking. Bewijs dat een testlibrary met bijwerking nooit wordt geladen.
+- [x] 2.1 Controleer pakket- en commandonaam op conflicten. Bouw lokaal een wheel voor `robotframework-robotclaude` met vergrendelde afhankelijkheden. Installeer vanuit lokale bestanden in een schone omgeving en controleer versies en `robotclaude --help` zonder VS Code.
+- [x] 2.2 Integreer Python-build en tests in setup, doctor en verify. Test een schone installatie, herhaling en ontbrekende afhankelijkheid. Werk `docs/developer/python.md` en `docs/developer/development-environment.md` bij en herhaal de commando’s.
+- [x] 2.3 Implementeer gedeelde configuratie en bestandsinventaris. Test mapisolatie, uitsluitingen, padontsnapping, expliciete lege lijsten, ongeldige TOML en bestaande VS Code-instellingen. Documenteer het Collections-voorbeeld en de voorrang in `docs/user/configuration.md`.
+- [x] 2.4 Migreer de aanvullende importcontrole en catalogusinvoer. Vergelijk met `test/unit/usage.test.ts` en catalogusfixtures voor direct en indirect gebruik, cycli, onbekende bronnen, ongeldige Libdoc en onvolledige dekking. Bewijs dat een testlibrary met bijwerking nooit wordt geladen.
 
 ## 3. Lever de alleen-lezen CLI
 
-- [ ] 3.1 Implementeer `robotclaude check imports <map>` en test vanuit een andere werkmap, met spaties en Unicode. Vergelijk tekstlocaties en controleer via bestanden vóór en na dat niets is gewijzigd.
-- [ ] 3.2 Test het JSON-contract en exitcodes 0, 1 en 2 met een schoon project, geen gevonden gebruik, onzeker gebruik, gemengde resultaten, lege map, onleesbare suite en ongeldige configuratie. Vergelijk twee runs byte voor byte en controleer scheiding van stdout en stderr.
-- [ ] 3.3 Beschrijf installatie, beperkingen, voorbeelden en exitcodes in `docs/user/cli.md`. Leg schema en niet-interactieve CI-proef vast in `docs/developer/testing.md`. Voer de voorbeelden offline uit zonder editor of Node.
+- [x] 3.1 Implementeer `robotclaude check imports <map>` en test vanuit een andere werkmap, met spaties en Unicode. Vergelijk tekstlocaties en controleer via bestanden vóór en na dat niets is gewijzigd.
+- [x] 3.2 Test het JSON-contract en exitcodes 0, 1 en 2 met een schoon project, geen gevonden gebruik, onzeker gebruik, gemengde resultaten, lege map, onleesbare suite en ongeldige configuratie. Vergelijk twee runs byte voor byte en controleer scheiding van stdout en stderr.
+- [x] 3.3 Beschrijf installatie, beperkingen, voorbeelden en exitcodes in `docs/user/cli.md`. Leg schema en niet-interactieve CI-proef vast in `docs/developer/testing.md`. Voer de voorbeelden offline uit zonder editor of Node.
 
 ## 4. Verbind de extensie met de beheerde omgeving
 

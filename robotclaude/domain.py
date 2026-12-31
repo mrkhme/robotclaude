@@ -1,0 +1,153 @@
+"""One project per editor workspace folder, or per CLI invocation."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import tomllib
+
+from .sources import libraries
+from .usage import review
+
+EXCLUDED = {".git", ".venv", "node_modules", ".vscode-test", ".tools", ".work",
+            "dist", "out", "build", "coverage"}
+SUITES = (".robot", ".resource", ".robot.md")
+
+
+def allowed(name):
+    return (isinstance(name, str) and not re.search(r'[:*?"<>|\\\x00-\x1f\x7f-\x9f]', name)
+            and all(part and not part.endswith((".", " ")) and part.lower() not in EXCLUDED
+                    and not os.path.isreserved(part) for part in name.split("/")))
+
+
+class Project:
+    def __init__(self, root, excluded=()):
+        self.root = Path(root).resolve()
+        self.excluded = tuple(p.lower().rstrip("/") + "/" for p in excluded)
+        self.buffers = {}
+        self.files = {}
+        self.errors = []
+        self.ready = False
+
+    def _error(self, code, path, message):
+        self.errors.append({"code": code, "path": path, "message": message})
+
+    def _allowed(self, name):
+        return allowed(name) and not (name.lower() + "/").startswith(self.excluded)
+
+    def _local(self, name):
+        if not self._allowed(name):
+            raise ValueError("Ongeldig lokaal pad")
+        path = self.root
+        for part in name.split("/"):
+            path = path / part
+            if path.is_symlink() or path.is_junction():
+                raise ValueError("Link buiten de catalogus")
+        if path.resolve(strict=True) != path or not path.is_file():
+            raise ValueError("Geen lokaal bestand")
+        return path
+
+    def _read(self, name):
+        disk = self._local(name).read_bytes()
+        text = self.buffers[name] if name in self.buffers else disk.decode("utf-8")
+        digest = hashlib.sha256(disk).hexdigest()
+        if name in self.buffers:
+            digest += hashlib.sha256(text.encode("utf-8")).hexdigest()
+        self.files[name] = (text, digest)
+        return text, int(digest[-13:], 16)
+
+    def _walk(self, folder=""):
+        try:
+            with os.scandir(self.root / folder) as scan:
+                entries = sorted(scan, key=lambda e: e.name)
+        except OSError:
+            self._error("unreadable", folder, "Onleesbare projectmap")
+            return
+        for entry in entries:
+            name = folder + "/" + entry.name if folder else entry.name
+            if not self._allowed(name):
+                continue
+            try:
+                if entry.is_symlink() or entry.is_junction():
+                    self._error("link", name, "Link of junction overgeslagen")
+                elif entry.is_dir(follow_symlinks=False):
+                    yield from self._walk(name)
+                elif name.lower().endswith(SUITES):
+                    yield name
+            except OSError:
+                self._error("unreadable", name, "Onleesbare bron")
+
+    def _config(self, req):
+        self.origin = "standaard"
+        config = []
+        try:
+            text, _ = self._read("pyproject.toml")
+            table = tomllib.loads(text.removeprefix("\ufeff")).get("tool", {}).get("robotclaude", {})
+            if not isinstance(table, dict):
+                raise ValueError
+            if "libraries" in table:
+                self.origin = "pyproject.toml"
+                config = table["libraries"]
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError, AttributeError, RecursionError):
+            self._error("config", "pyproject.toml", "Ongeldige of onleesbare projectconfiguratie")
+        if "libraries" in req:
+            self.origin = "VS Code"
+            config = req["libraries"]
+        self.config = config
+        self.libs = list(libraries(config, self._read, self._error))
+
+    def _load(self, req):
+        self.errors = []
+        self.files.clear()
+        self._config(req)
+        names = set(self._walk())
+        names.update(name for name in self.buffers if name.lower().endswith(SUITES))
+        if not names:
+            self._error("empty", "", "Geen Robot Framework-bronnen gevonden")
+        for name in sorted(names):
+            if name.lower().endswith(".robot.md"):
+                self._error("unsupported", name, "Niet-ondersteunde suite " + name)
+                continue
+            try:
+                self._read(name)
+            except (OSError, ValueError):
+                self._error("unreadable", name, "Onleesbaar bestand " + name)
+        self.ready = True
+
+    def request(self, req):
+        method = req["method"]
+        updates = req.get("buffers", {})
+        for name, text in updates.items():
+            if self._allowed(name):
+                if text is None:
+                    self.buffers.pop(name, None)
+                else:
+                    self.buffers[name] = text
+        self._load(req)
+        errors = self.errors.copy()
+        result = {"origin": self.origin, "errors": errors}
+        if method == "review":
+            files = {p: text for p, (text, _) in self.files.items() if p.lower().endswith((".resource", ".robot"))}
+            incomplete = errors[0]["message"] if errors else ""
+            result["items"] = list(review(files, self.libs, incomplete, lambda code, path, message:
+                                          errors.append({"code": code, "path": path, "message": message})))
+        elif method != "status":
+            raise ValueError("Onbekende methode")
+        evidence = [self.config, errors, sorted((p, digest) for p, (_, digest) in self.files.items())]
+        result["stamp"] = hashlib.sha256(json.dumps(evidence, sort_keys=True, default=str).encode()).hexdigest()
+        return result
+
+    def check(self):
+        result = self.request({"method": "review"})
+        findings = []
+        complete = not result["errors"]
+        for item in result["items"]:
+            finding = {"path": item["file"], "line": item["line"] + 1, "import": item["import"],
+                       "kind": "unknown" if "reason" in item else "no_usage_found"}
+            if "reason" in item:
+                complete = False
+                finding["reason"] = item["reason"]
+            findings.append(finding)
+        return {"schemaVersion": 1, "complete": complete, "findings": findings, "errors": result["errors"]}

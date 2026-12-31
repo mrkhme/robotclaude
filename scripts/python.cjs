@@ -9,6 +9,7 @@ const archive = dir + ".nupkg";
 const runtime = path.resolve(dir, "tools/python.exe");
 const python = path.resolve(".venv/Scripts/python.exe");
 const lock = "requirements.lock";
+const core = require("../package.json").version;
 
 function run(file, ...args) {
   execFileSync(file, args, { stdio: "inherit" });
@@ -80,6 +81,9 @@ print(json.dumps({d.name.lower():d.version for d in m.distributions()}))`,
         `${name} ${installed[name] ?? "ontbreekt"}, verwacht ${expected}`,
       );
   }
+  if (installed["robotframework-robotclaude"] !== core)
+    throw new Error("RobotClaude " + core + " ontbreekt");
+  run(path.resolve(".venv/Scripts/robotclaude.exe"), "--version");
   console.log(
     `Python ${version}, Robot Framework ${installed.robotframework}, RobotCode ${installed.robotcode} OK`,
   );
@@ -89,6 +93,12 @@ try {
   if (process.platform !== "win32" || process.arch !== "x64")
     throw new Error("Windows x64 vereist voor de vastgelegde Python-runtime.");
   if (process.argv[2] === "setup") setup();
+  if (["setup", "build"].includes(process.argv[2])) {
+    run(python, "-I", "scripts/wheel.py");
+    run(python, "-I", "-m", "pip", "--isolated", "install", "--no-index",
+      "--no-deps", "--force-reinstall", "--require-virtualenv",
+      `dist/robotframework_robotclaude-${core}-py3-none-any.whl`);
+  }
   check();
 } catch (error) {
   console.error(

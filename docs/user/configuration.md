@@ -9,13 +9,13 @@ Open examples/demo als projectmap of gebruik de geïsoleerde kopie uit [installa
 }
 ```
 
-Open tests/demo.robot en kies RobotClaude: Catalogus. Verwacht Collections en resources/auth.resource. Bij een onleesbaar pad herstel je Collections.json ten opzichte van de projectmap. Verwijder de instelling om alleen resources te gebruiken. De extensie voert geen Python uit en installeert niets. Gebruik de interpreter waarin de module beschikbaar is.
+Open tests/demo.robot en kies RobotClaude: Catalogus. Verwacht Collections en resources/auth.resource. Bij een onleesbaar pad herstel je Collections.json ten opzichte van de projectmap. Kies voor RobotCode de interpreter waarin de module beschikbaar is. De beheerde kern leest de beschrijving zonder de module te laden.
 
 Alleen lokale Libdoc 4 JSON met module-identiteit, inits zonder vereiste argumenten en keywords met tags is ondersteund. Resources gebruiken gewone Engelstalige koppen en statische paden met /. Onbekende imports kunnen voorstellen blokkeren. Controleer de reden via het cataloguscommando.
 
 ## Importcontrole vanaf 0.6.0
 
-Standaard staat de controle uit. Open de demo in het afzonderlijke 0.6.0-profiel met RobotCode. Zoek in VS Code met Ctrl+, naar `@id:robotclaude.unusedImports.enabled`. Vink de instelling onder Werkruimte aan of voeg in de JSON-instellingen `"robotclaude.unusedImports.enabled": true` toe.
+Standaard staat de controle uit. Open de demo in het afzonderlijke testprofiel met RobotCode. Zoek in VS Code met Ctrl+, naar `@id:robotclaude.unusedImports.enabled`. Vink de instelling onder Werkruimte aan of voeg in de JSON-instellingen `"robotclaude.unusedImports.enabled": true` toe.
 
 1. Open tests/demo.robot. Voeg in Settings onder de bestaande import de regel `Resource    ../resources/auth.resource` toe. Laat de testcase ongewijzigd.
 2. Wacht op **Geen gebruik gevonden** van RobotClaude. Open met Ctrl+Shift+P **RobotClaude: Imports controleren**. Kies een melding om naar de regel te gaan. Openen wijzigt niets.
@@ -27,3 +27,14 @@ De controle telt ook indirecte aanroepen in lokale Engelstalige suites en resour
 Geen gevonden gebruik garandeert geen veilige verwijdering. Controleer initialisatie en gebruikers buiten de onderzochte map, inclusief uitgesloten bouw- en omgevingsmappen. Bij wijzigingen tijdens de preview kan de actie vervallen. Controleer dan opnieuw.
 
 Vanaf 0.7.0 staat **Imports controleren** ook in het submenu RobotClaude van de editor. De schakelaar geldt alleen voor die controle. [Fix All Missing Imports](auto-import.md#fix-all-missing-imports) werkt ook wanneer deze uitstaat.
+
+## Gedeelde catalogus vanaf 0.8.0
+
+Voeg in pyproject.toml in de geopende hoofdmap deze tabel toe of vul de bestaande tabel aan.
+
+```toml
+[tool.robotclaude]
+libraries = [{ name = "Collections", libdoc = "Collections.json" }]
+```
+
+De [CLI](cli.md) en de editor beginnen met een lege lijst en lezen daarna de projectwaarde. Een expliciete VS Code-instelling vervangt de hele lijst, ook bij `[]`. Verwijder de expliciete instelling op alle niveaus om de projectwaarde te gebruiken. Bekijk de effectieve bron via **RobotClaude: Status**. Sla de buffers op en gebruik dezelfde hoofdmap en pakketversie voor een vergelijking. De schakelaars voor aanvullen en importmeldingen gelden alleen in de editor.

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["flit_core==3.12.0"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "robotframework-robotclaude"
+version = "0.8.0"
+description = "Lokale importcontrole voor Robot Framework naast RobotCode"
+requires-python = ">=3.13"
+license = "ISC"
+dependencies = []
+
+[project.scripts]
+robotclaude = "robotclaude.cli:main"
+
+[tool.flit.module]
+name = "robotclaude"
