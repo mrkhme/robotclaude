@@ -1,6 +1,6 @@
 # RobotClaude | Roadmap
 
-**Status** · [Item 12](docs/research/shared-core.md) verbindt editor en CLI in 0.8.0. De pakketproef is geslaagd. 8a/b en 11a–d zijn getest in de lokale versie 0.9.0. Zie [conversie](docs/research/robot-markdown.md) en [diagrammen](docs/research/dependencies.md). 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
+**Status** · De [importreeks](#importreeks-na-090) en [automatisch verwijderen](docs/research/auto-remove.md) zijn getest tot en met 0.14.0. [Item 12](docs/research/shared-core.md) verbindt editor en CLI in 0.8.0. De pakketproef is geslaagd. 8a/b en 11a–d zijn getest in de lokale versie 0.9.0. Zie [conversie](docs/research/robot-markdown.md) en [diagrammen](docs/research/dependencies.md). 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
 
 ## Doel
 
@@ -15,19 +15,19 @@ Beide routes ondersteunen ook een library uit een lokale catalogus, bijvoorbeeld
 
 ## Uitvoeringsvolgorde
 
-**Eerstvolgende stap** · De vijf importstappen en [automatisch verwijderen in 0.14.0](docs/research/auto-remove.md) zijn gereed. De providerproef van 06 blijft buiten de opdracht.
+**Klaar** · ✅ afgerond · ◐ gedeeltelijk afgerond · ☐ open. Zie [Na de MVP](#na-de-mvp) voor de resterende uitbreidingen.
 
 Het stopbesluit voor 06 blijft gelden. Controleer bij hervatten [AGENTS.md](AGENTS.md), de actieve taken, het archief en het bewijs per stap.
 
 ### Importreeks na 0.9.0
 
-| Stap | Voorgestelde OpenSpec-naam | Beoogd resultaat |
-| --- | --- | --- |
-| 1 | [`improve-project-wide-import-discovery`](openspec/changes/archive/2026-12-31-improve-project-wide-import-discovery/proposal.md) | Quick Fix, aanvullen en Fix All vinden bruikbare bronnen op elke diepte, vanuit suites én resources. |
-| 2 | [`investigate-robotcode-keyword-discovery`](openspec/changes/archive/2026-12-31-investigate-robotcode-keyword-discovery/proposal.md) | Een proef bepaalt welke keywordgegevens RobotCode veilig en betrouwbaar beschikbaar stelt. |
-| 3 | [`manage-keyword-catalog-automatically`](openspec/changes/archive/2026-12-31-manage-keyword-catalog-automatically/proposal.md) | RobotClaude houdt de standaardkeywords en bekende geïnstalleerde libraries actueel buiten de projectmap. |
-| 4 | [`repair-imports-by-keyword-usage`](openspec/changes/archive/2026-12-31-repair-imports-by-keyword-usage/proposal.md) | Quick Fix en Fix All herstellen onbekende resourcepaden op basis van de gebruikte keywords. |
-| 5 | [`discover-external-library-keywords`](openspec/changes/archive/2026-12-31-discover-external-library-keywords/proposal.md) | De gebruiker kan ook keywords van nog niet geïnstalleerde libraries ontdekken en ziet of een import bruikbaar is. |
+| Stap | Klaar | OpenSpec-naam | Resultaat |
+| --- | :---: | --- | --- |
+| 1 | ✅ | [`improve-project-wide-import-discovery`](openspec/changes/archive/2026-12-31-improve-project-wide-import-discovery/proposal.md) | Quick Fix, aanvullen en Fix All vinden bruikbare bronnen op elke diepte, vanuit suites én resources. |
+| 2 | ✅ | [`investigate-robotcode-keyword-discovery`](openspec/changes/archive/2026-12-31-investigate-robotcode-keyword-discovery/proposal.md) | Een proef bepaalt welke keywordgegevens RobotCode veilig en betrouwbaar beschikbaar stelt. |
+| 3 | ✅ | [`manage-keyword-catalog-automatically`](openspec/changes/archive/2026-12-31-manage-keyword-catalog-automatically/proposal.md) | RobotClaude houdt de standaardkeywords en bekende geïnstalleerde libraries actueel buiten de projectmap. |
+| 4 | ✅ | [`repair-imports-by-keyword-usage`](openspec/changes/archive/2026-12-31-repair-imports-by-keyword-usage/proposal.md) | Quick Fix en Fix All herstellen onbekende resourcepaden op basis van de gebruikte keywords. |
+| 5 | ✅ | [`discover-external-library-keywords`](openspec/changes/archive/2026-12-31-discover-external-library-keywords/proposal.md) | De gebruiker kan ook keywords van nog niet geïnstalleerde libraries ontdekken en ziet of een import bruikbaar is. |
 
 **1. Projectbreed zoeken.** De [gedeelde kern](docs/research/shared-core.md) doorloopt de geopende projectmap al recursief. Reproduceer eerst in de editor wanneer een kandidaat wegvalt. Test vanuit een suite én een resource met `resource/n1/s1/login.resource`, bronnen buiten `resource/`, een verplaatst bestand en een onbekende library. Maak zichtbaar welke afhankelijkheid een voorstel blokkeert. Behoud onafhankelijke voorstellen waar de veiligheid aantoonbaar is.
 
@@ -45,7 +45,7 @@ Laat [Fix All](docs/user/auto-import.md#fix-all-missing-imports) ook een opgespl
 
 **5. Externe keywords ontdekken.** Begin met Browser, SeleniumLibrary en RequestsLibrary. Onderzoek versiegebonden referentiegegevens met controleerbare herkomst voor libraries die lokaal ontbreken. Toon de importnaam, pakketnaam, versie en beschikbaarheid. Geef lokale versiegegevens voorrang. Houd bij onbekende of ontbrekende installatie de suggestie informatief. Test ook zonder `pyproject.toml`, zonder uv en met een interpreter buiten het project.
 
-**Later apart beslissen over installatie en synchronisatie.** De vijf stappen laten dependencies, lockfiles en Python-omgevingen intact. Onderzoek voor een eventuele vervolgchange hoe de gebruiker interpreter, pakketbeheerder en configuratie kiest, ook bij meerdere omgevingen of zonder projectmanifest. Veronderstel geen `.venv`, uv of `pyproject.toml`. Beslis vooraf over de projectafspraken, toestemming, netwerkverkeer, initialisatie en herstel bij fouten.
+**Later apart beslissen over installatie en synchronisatie.** De vijf stappen laten dependencies, lockfiles en Python-omgevingen intact. Onderzoek voor een eventuele vervolgchange hoe de gebruiker interpreter, pakketbeheerder en configuratie kiest, ook bij meerdere omgevingen of zonder projectmanifest. Onderzoek bijvoorbeeld of de gebruiker libraries uit PyPI kan kiezen, de wijzigingen in `pyproject.toml` kan controleren en daarna met uv kan synchroniseren. Veronderstel geen `.venv`, uv of `pyproject.toml`. Beslis vooraf over de projectafspraken, toestemming, netwerkverkeer, initialisatie en herstel bij fouten.
 
 ### Oorspronkelijke reeks 00 t/m 06
 
@@ -55,28 +55,28 @@ Laat [Fix All](docs/user/auto-import.md#fix-all-missing-imports) ook een opgespl
 
 **Startpunt voor een nieuwe chat.** Lees eerst [AGENTS.md](AGENTS.md). Volg de nummers hieronder, ook als OpenSpec de changes op wijzigingsdatum toont. Begin bij 00 of hervat de eerste onafgeronde change. Controleer `tasks.md`, bewijs en eventuele blokkades. Een volledig voorstel betekent alleen dat de planning klaar is.
 
-| Stap | OpenSpec-naam | Startvoorwaarde |
-| --- | --- | --- |
-| 00 | [establish-project-documentation](openspec/changes/archive/2026-12-30-establish-project-documentation/proposal.md) | Eerst de documentatiestructuur, verantwoordelijkheden en controle inrichten |
-| 01 | `bootstrap-development-environment` | 00 afgerond |
-| 02 | `verify-robotcode-integration` | 01 afgerond |
-| 03 | `index-keyword-sources` | 02 afgerond met onderbouwde keuze voor brongegevens |
-| 04 | `add-keyword-import-fixes` | 03 afgerond en betrouwbare diagnose bevestigd |
-| 05 | `complete-unimported-keywords` | 04 afgerond en gecombineerde bewerking bewezen |
-| 06 | `suggest-keywords-with-ai` | Optioneel na de MVP. Eerst lokale vergelijking en apart besluit vóór een echte modelaanvraag |
+| Stap | Klaar | OpenSpec-naam | Startvoorwaarde |
+| --- | :---: | --- | --- |
+| 00 | ✅ | [establish-project-documentation](openspec/changes/archive/2026-12-30-establish-project-documentation/proposal.md) | Eerst de documentatiestructuur, verantwoordelijkheden en controle inrichten |
+| 01 | ✅ | `bootstrap-development-environment` | 00 afgerond |
+| 02 | ✅ | `verify-robotcode-integration` | 01 afgerond |
+| 03 | ✅ | `index-keyword-sources` | 02 afgerond met onderbouwde keuze voor brongegevens |
+| 04 | ✅ | `add-keyword-import-fixes` | 03 afgerond en betrouwbare diagnose bevestigd |
+| 05 | ✅ | `complete-unimported-keywords` | 04 afgerond en gecombineerde bewerking bewezen |
+| 06 | ◐ | `suggest-keywords-with-ai` | Optioneel na de MVP. Eerst lokale vergelijking en apart besluit vóór een echte modelaanvraag |
 
 De MVP wordt na 05 beoordeeld. Bij een blokkade blijft de betreffende stap open. Leg vast welke proef of beslissing nog nodig is. Parallel werk binnen een stap mag als de deeltaken onafhankelijk zijn.
 
 ### Bewijs per technische stap
 
-| Nr. | Fase en voorstel | Vereist | Bewijs om verder te gaan |
-| --- | --- | --- | --- |
-| 01 | [Lokale tooling en skills](openspec/changes/archive/2026-12-30-bootstrap-development-environment/proposal.md) | 00 | Schone installatie, F5, tests en lokaal installeerbare VSIX |
-| 02 | [RobotCode-proef](openspec/changes/archive/2026-12-30-verify-robotcode-integration/proposal.md) | 01 | Metingen in een echte host voor diagnostics, symbolen, completion en herstel na import |
-| 03 | [Lokale bronnen en importstatus](openspec/changes/archive/2026-12-30-index-keyword-sources/proposal.md) | 02, besluit over brongegevens | Gedeelde index voor resources en expliciet geconfigureerde libraries, met herkomst en conflicten |
-| 04 | [Importbewerking en Quick Fix](openspec/changes/archive/2026-12-30-add-keyword-import-fixes/proposal.md) | 03 | Gekopieerde aanroep werkt, bestaande opmaak blijft intact, één Undo herstelt het document |
-| 05 | [Aanvullen inclusief import](openspec/changes/archive/2026-12-31-complete-unimported-keywords/proposal.md) | 03 en de importbewerking uit 04 | Selecteren, annuleren en Undo werken naast RobotCode |
-| 06 | [Optionele AI-suggesties](openspec/changes/suggest-keywords-with-ai/proposal.md) | Na vrijgave MVP en aparte keuze van model en gegevensbeleid | Alleen op verzoek, aantoonbare meerwaarde boven lokale zoekresultaten, geen autonome edits |
+| Nr. | Klaar | Fase en voorstel | Vereist | Bewijs om verder te gaan |
+| --- | :---: | --- | --- | --- |
+| 01 | ✅ | [Lokale tooling en skills](openspec/changes/archive/2026-12-30-bootstrap-development-environment/proposal.md) | 00 | Schone installatie, F5, tests en lokaal installeerbare VSIX |
+| 02 | ✅ | [RobotCode-proef](openspec/changes/archive/2026-12-30-verify-robotcode-integration/proposal.md) | 01 | Metingen in een echte host voor diagnostics, symbolen, completion en herstel na import |
+| 03 | ✅ | [Lokale bronnen en importstatus](openspec/changes/archive/2026-12-30-index-keyword-sources/proposal.md) | 02, besluit over brongegevens | Gedeelde index voor resources en expliciet geconfigureerde libraries, met herkomst en conflicten |
+| 04 | ✅ | [Importbewerking en Quick Fix](openspec/changes/archive/2026-12-30-add-keyword-import-fixes/proposal.md) | 03 | Gekopieerde aanroep werkt, bestaande opmaak blijft intact, één Undo herstelt het document |
+| 05 | ✅ | [Aanvullen inclusief import](openspec/changes/archive/2026-12-31-complete-unimported-keywords/proposal.md) | 03 en de importbewerking uit 04 | Selecteren, annuleren en Undo werken naast RobotCode |
+| 06 | ◐ | [Optionele AI-suggesties](openspec/changes/suggest-keywords-with-ai/proposal.md) | Na vrijgave MVP en aparte keuze van model en gegevensbeleid | Alleen op verzoek, aantoonbare meerwaarde boven lokale zoekresultaten, geen autonome edits |
 
 00–02 zijn randvoorwaarden. 03–05 vormen samen de werkende MVP. 06 is een afzonderlijk toekomstvoorstel. Bij archivering verhuist een change naar `openspec/changes/archive/`. Werk daarbij de betreffende koppelingen bij en controleer ook de teruglinks.
 
@@ -105,44 +105,44 @@ RobotCode 2.9.0 bevat in de lokaal bekeken broncode de diagnose `robotcode / Key
 
 Gebruik een geïsoleerde fixture met één suite, twee resources met een gedeelde naam, een indirect geïmporteerde resource en Collections. Voer de matrix uit met de vastgelegde versies en zonder netwerk na installatie.
 
-| Proef | Verwacht resultaat |
-| --- | --- |
-| Resource en library × plakken en aanvullen | Alle vier combinaties geven de gekozen import precies één keer. RobotCode meldt voor die aanroep geen ontbrekend keyword meer. Robot Framework dry-run slaagt. |
-| Twee gelijknamige bronnen | Bronpad of library is vooraf zichtbaar. Alleen de geselecteerde bron wordt toegevoegd. |
-| Bestaand, indirect, onbekend of ongeldig | Geen dubbel importvoorstel, geen verzonnen match, geen beschadiging bij ongeldige syntax |
-| Annuleren, verouderde selectie en Undo | Geen gedeeltelijke wijziging. Eén Undo herstelt de oorspronkelijke tekst na acceptatie. |
-| Nieuwe Settings, bestaande commentaren en CRLF | Alleen de noodzakelijke tekst verandert. Vergelijk het hele bestand met een verwachte versie. |
-| RobotCode ontbreekt of wordt uitgeschakeld | Geen crash, geen automatische wijzigingen, duidelijke uitleg bij expliciet opvragen van de status |
-| Privacy en distributie | Geen modelverkeer, geen Python-uitvoering door de toenmalige MVP-extensie, geen ontwikkelskills of testprojecten in de VSIX |
+| Proef | Klaar | Verwacht resultaat |
+| --- | :---: | --- |
+| Resource en library × plakken en aanvullen | ✅ | Alle vier combinaties geven de gekozen import precies één keer. RobotCode meldt voor die aanroep geen ontbrekend keyword meer. Robot Framework dry-run slaagt. |
+| Twee gelijknamige bronnen | ✅ | Bronpad of library is vooraf zichtbaar. Alleen de geselecteerde bron wordt toegevoegd. |
+| Bestaand, indirect, onbekend of ongeldig | ✅ | Geen dubbel importvoorstel, geen verzonnen match, geen beschadiging bij ongeldige syntax |
+| Annuleren, verouderde selectie en Undo | ✅ | Geen gedeeltelijke wijziging. Eén Undo herstelt de oorspronkelijke tekst na acceptatie. |
+| Nieuwe Settings, bestaande commentaren en CRLF | ✅ | Alleen de noodzakelijke tekst verandert. Vergelijk het hele bestand met een verwachte versie. |
+| RobotCode ontbreekt of wordt uitgeschakeld | ✅ | Geen crash, geen automatische wijzigingen, duidelijke uitleg bij expliciet opvragen van de status |
+| Privacy en distributie | ✅ | Geen modelverkeer, geen Python-uitvoering door de toenmalige MVP-extensie, geen ontwikkelskills of testprojecten in de VSIX |
 
 Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde meetresultaten en bekende beperkingen in de README. Test ook de geïnstalleerde VSIX buiten de ontwikkelmap.
 
 ## Na de MVP
 
-De nummers hieronder blijven staan voor bestaande verwijzingen. De [importreeks na 0.9.0](#importreeks-na-090) bepaalt de actuele prioriteit.
+De nummers hieronder blijven staan voor bestaande verwijzingen. De nummers staan los van de [importreeks na 0.9.0](#importreeks-na-090).
 
-| Item | Mogelijkheid | Beslispunt voor een eigen change |
-| --- | --- | --- |
-| 1 | [Fix All Missing Imports](openspec/changes/archive/2026-12-31-fix-all-missing-imports/proposal.md) voor geplakte suites | Afgerond in [0.7.0](docs/user/auto-import.md#fix-all-missing-imports). Start via Ctrl+., opdrachtenpalet of het submenu RobotClaude. Bij volledige zekerheid direct naar de diff, anders eerst Quick Pick. Bevestig alle imports samen en herstel ze met één Undo. |
-| 1b | Optioneel uitgebreid overzicht voor Fix All | Beoordeel na fase 1 of grote suites een apart selectietabblad nodig hebben. Werk in een eigen change filteren, bronkeuzes en behoud van de Quick Pick-selectie uit. |
-| 2 | Automatisch bij opslaan of na een typestop | Alleen opt-in. Eerst aantonen dat onvolledige invoer en conflicten nooit tot ongewenste imports leiden. |
-| 3 | Uitgebreidere Robot-syntax en librarydetectie | Librarydetectie valt onder stap 2, 3 en 5 van de importreeks. Overweeg later ook MQ. Kies voor uitbreiding van de syntax per vorm eigen fixtures. |
-| 4 | Projectbrede Keyword Explorer en vergelijkbare namen | Vergelijk met RobotCode. Meet eerst lokale tekstmatching. Evalueer daarna voorstel 06. |
-| 5 | Importpaden herstellen, afhankelijkheden tonen en imports organiseren | Padherstel valt onder stap 4 van de importreeks. Zie 11a–d voor afhankelijkheden en 5a voor automatisch verwijderen. Bewaak indirect gebruik, initialisatie en importvolgorde. |
-| 5a | [Ongebruikte imports automatisch verwijderen](openspec/changes/archive/2026-12-31-auto-remove-unused-imports/proposal.md) | Getest in 0.14.0. Kies het moment per werkmap en bescherm afzonderlijke imports. |
-| 6 | Sneltoets voor Quick Fix | Onderzoek hoe de bestaande VS Code-sneltoets instelbaar blijft en hoe conflicterende toetscombinaties worden uitgelegd. |
-| 7 | Imperatieven voor keywordnamen | Onderzoek een configureerbare lijst met suggesties via een sneltoets en een afzonderlijk instelbare melding bij namen die niet aan de conventie voldoen. |
-| 8a | [Robot en Markdown wisselen](openspec/changes/archive/2026-12-31-convert-robot-markdown/proposal.md) | Samen met 8b. Eén opdracht voor `.robot` en `.robot.md` met diff, bevestiging en exact herstel. Bewaar handgeschreven Markdown en blokkeer verlies. |
-| 8b | [Instelbare presentatie](openspec/changes/archive/2026-12-31-convert-robot-markdown/design.md) | Kies koppen en zichtbaarheid per onderdeel. Verberg bijvoorbeeld Settings via HTML-commentaar. Teststappen en `[Documentation]` blijven Robot-code. |
-| 8c | Mappen inclusief submappen converteren | Eigen vervolg na 8a en 8b. Onderzoek selectie via de VS Code Explorer, richting per opdracht, recursie, conflicten, gezamenlijke preview en herstel bij gedeeltelijke fouten. |
-| 8d | Editorhulp in `.robot.md` | Eigen vervolg na 8a en 8b. Onderzoek met RobotCode hoe importcontrole, Quick Fix, Fix All en IntelliSense binnen Robot-blokken werken zonder omliggende Markdown te wijzigen. |
-| 9 | IntelliSense voor dynamische named arguments | Onderzoek hoe ondersteunde keys van `&{kwargs}` betrouwbaar en contextbewust als `key=` kunnen worden voorgesteld, aanvullend op RobotCode. |
-| 10 | Mermaid-stroomdiagram per testcase | Toon elke stap in volgorde en werk geneste user keywords uit tot de concrete aanroepen van BuiltIn en andere libraries. Onderzoek hoe setup, teardown, vertakkingen en lussen zichtbaar blijven. Onderscheid mogelijke paden uit de broncode van werkelijk uitgevoerde stappen uit `output.xml`. |
-| 11a | [Mermaid-projectoverzicht](openspec/changes/archive/2026-12-31-map-suite-dependencies/proposal.md) | Toon standaard alle suites en resources van één workspacefolder met hun directe imports. Maak indirecte paden, gedeelde bronnen, cycli en onopgeloste imports herkenbaar. |
-| 11b | [Impactanalyse](openspec/changes/archive/2026-12-31-trace-import-impact/proposal.md) | Volg imports in beide richtingen vanuit het actieve bestand, een selectie, een map met submappen of een library. Tel iedere betrokken suite één keer. |
-| 11c | [Mogelijk ongebruikte imports en resources](openspec/changes/archive/2026-12-31-highlight-unused-dependencies/proposal.md) | Markeer imports zonder gevonden gebruik en resources zonder bekend pad vanaf een suite afzonderlijk. Maak onzekerheid zichtbaar. |
-| 11d | [Interactief diagram en Markdown-export](openspec/changes/archive/2026-12-31-explore-dependency-diagrams/proposal.md) | Open een lokaal VS Code-tabblad met zoom, verschuiven, filters, in- en uitklappen, padmarkering en bronnavigatie. Exporteer de gekozen weergave als Mermaid-Markdown. |
-| 12 | [Gedeelde Python-kern voor extensie en CLI](openspec/changes/archive/2026-12-31-share-python-core/proposal.md) | [Implementatie en vergelijking](docs/research/shared-core.md) vóór 8 en 11. [CLI en CI](docs/user/cli.md) gebruiken dezelfde kern als de editor. |
+| Item | Klaar | Mogelijkheid | Beslispunt voor een eigen change |
+| --- | :---: | --- | --- |
+| 1 | ✅ | [Fix All Missing Imports](openspec/changes/archive/2026-12-31-fix-all-missing-imports/proposal.md) voor geplakte suites | Afgerond in [0.7.0](docs/user/auto-import.md#fix-all-missing-imports). Start via Ctrl+., opdrachtenpalet of het submenu RobotClaude. Bij volledige zekerheid direct naar de diff, anders eerst Quick Pick. Bevestig alle imports samen en herstel ze met één Undo. |
+| 1b | ☐ | Optioneel uitgebreid overzicht voor Fix All | Beoordeel na fase 1 of grote suites een apart selectietabblad nodig hebben. Werk in een eigen change filteren, bronkeuzes en behoud van de Quick Pick-selectie uit. |
+| 2 | ☐ | Ontbrekende imports automatisch toevoegen bij opslaan of na een typestop | Alleen opt-in. Eerst aantonen dat onvolledige invoer en conflicten nooit tot ongewenste imports leiden. |
+| 3 | ◐ | Uitgebreidere Robot-syntax en librarydetectie | Stappen 2, 3 en 5 leveren de eerste librarydetectie. Overweeg later ook MQ. Kies voor uitbreiding van de syntax per vorm eigen fixtures. |
+| 4 | ☐ | Projectbrede Keyword Explorer en vergelijkbare namen | Vergelijk met RobotCode. Meet eerst lokale tekstmatching. Evalueer daarna voorstel 06. |
+| 5 | ◐ | Importpaden herstellen, afhankelijkheden tonen en imports organiseren | Padherstel is klaar in stap 4 van de importreeks. Imports organiseren staat nog open. Zie 11a–d voor afhankelijkheden en 5a voor automatisch verwijderen. Bewaak indirect gebruik, initialisatie en importvolgorde. |
+| 5a | ✅ | [Ongebruikte imports automatisch verwijderen](openspec/changes/archive/2026-12-31-auto-remove-unused-imports/proposal.md) | Getest in 0.14.0. Kies het moment per werkmap en bescherm afzonderlijke imports. |
+| 6 | ☐ | Sneltoets voor Quick Fix | Onderzoek hoe de bestaande VS Code-sneltoets instelbaar blijft en hoe conflicterende toetscombinaties worden uitgelegd. |
+| 7 | ☐ | Imperatieven voor keywordnamen | Onderzoek een configureerbare lijst met suggesties zoals Open, Verifieer en Sluit via een sneltoets en een afzonderlijk instelbare melding bij namen die niet aan de conventie voldoen. |
+| 8a | ✅ | [Robot en Markdown wisselen](openspec/changes/archive/2026-12-31-convert-robot-markdown/proposal.md) | Samen met 8b. Eén opdracht voor `.robot` en `.robot.md` met diff, bevestiging en exact herstel. Bewaar handgeschreven Markdown en blokkeer verlies. |
+| 8b | ✅ | [Instelbare presentatie](openspec/changes/archive/2026-12-31-convert-robot-markdown/design.md) | Kies koppen en zichtbaarheid per onderdeel. Verberg bijvoorbeeld Settings via HTML-commentaar. Teststappen en `[Documentation]` blijven Robot-code. |
+| 8c | ☐ | Mappen inclusief submappen converteren | Eigen vervolg na 8a en 8b. Onderzoek selectie via de VS Code Explorer, richting per opdracht, recursie, conflicten, gezamenlijke preview en herstel bij gedeeltelijke fouten. |
+| 8d | ☐ | Editorhulp in `.robot.md` | Eigen vervolg na 8a en 8b. Onderzoek met RobotCode hoe importcontrole, Quick Fix, Fix All en IntelliSense binnen Robot-blokken werken zonder omliggende Markdown te wijzigen. |
+| 9 | ☐ | IntelliSense voor dynamische named arguments | Onderzoek hoe ondersteunde keys van `&{kwargs}` betrouwbaar en contextbewust als `key=` kunnen worden voorgesteld, aanvullend op RobotCode. |
+| 10 | ☐ | Mermaid-stroomdiagram per testcase | Toon elke stap in volgorde en werk geneste user keywords uit tot de concrete aanroepen van BuiltIn en andere libraries. Onderzoek hoe setup, teardown, vertakkingen en lussen zichtbaar blijven. Onderscheid mogelijke paden uit de broncode van werkelijk uitgevoerde stappen uit `output.xml`. |
+| 11a | ✅ | [Mermaid-projectoverzicht](openspec/changes/archive/2026-12-31-map-suite-dependencies/proposal.md) | Toon standaard alle suites en resources van één workspacefolder met hun directe imports. Maak indirecte paden, gedeelde bronnen, cycli en onopgeloste imports herkenbaar. |
+| 11b | ✅ | [Impactanalyse](openspec/changes/archive/2026-12-31-trace-import-impact/proposal.md) | Volg imports in beide richtingen vanuit het actieve bestand, een selectie, een map met submappen of een library. Tel iedere betrokken suite één keer. |
+| 11c | ✅ | [Mogelijk ongebruikte imports en resources](openspec/changes/archive/2026-12-31-highlight-unused-dependencies/proposal.md) | Markeer imports zonder gevonden gebruik en resources zonder bekend pad vanaf een suite afzonderlijk. Maak onzekerheid zichtbaar. |
+| 11d | ✅ | [Interactief diagram en Markdown-export](openspec/changes/archive/2026-12-31-explore-dependency-diagrams/proposal.md) | Open een lokaal VS Code-tabblad met zoom, verschuiven, filters, in- en uitklappen, padmarkering en bronnavigatie. Exporteer de gekozen weergave als Mermaid-Markdown. |
+| 12 | ✅ | [Gedeelde Python-kern voor extensie en CLI](openspec/changes/archive/2026-12-31-share-python-core/proposal.md) | [Implementatie en vergelijking](docs/research/shared-core.md) vóór 8 en 11. [CLI en CI](docs/user/cli.md) gebruiken dezelfde kern als de editor. |
 
 Voor mogelijkheid 5 is de [importcontrole](openspec/changes/archive/2026-12-31-inspect-unused-imports/proposal.md) afgerond en [getest](docs/research/import-usage.md). Deze uitbreiding valt buiten de uitvoeringsreeks 00–06. De importcontrole in 0.6.0 staat standaard uit. Zie [configuratie](docs/user/configuration.md#importcontrole-vanaf-060). Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
 
