@@ -23,7 +23,7 @@ Het stopbesluit voor 06 blijft gelden. Controleer bij hervatten [AGENTS.md](AGEN
 
 | Stap | Klaar | OpenSpec-naam | Resultaat |
 | --- | :---: | --- | --- |
-| 6 | ☐ | [`streamline-import-actions`](openspec/changes/streamline-import-actions/proposal.md) | Directe importacties, betrouwbare uitzonderingen, gerichte meldingen en externe keywords tijdens typen. |
+| 6 | ✅ | [`streamline-import-actions`](openspec/changes/archive/2026-12-31-streamline-import-actions/proposal.md) | Directe importacties, betrouwbare uitzonderingen, gerichte meldingen en externe keywords tijdens typen. [Getest in 0.15.0](docs/research/import-actions.md). |
 | 7 | ☐ | [`create-project-dependency-graph`](openspec/changes/create-project-dependency-graph/proposal.md) | Eén opdracht voor een projectbreed Mermaid-diagram in Markdown. |
 
 ### Importreeks na 0.9.0
@@ -50,7 +50,7 @@ Vereis geen handmatige JSON-bestanden of projectconfiguratie. Bewaar een eventue
 
 Laat [Fix All](docs/user/auto-import.md#fix-all-missing-imports) ook een opgesplitste resource en meerdere ontbrekende imports samen beoordelen. Controleer indirecte beschikbaarheid, variabelen, conflicten en cycli. Volledige keyworddekking alleen bewijst geen veilige vervanging. Toon onzekerheid, laat de gebruiker kiezen of overslaan en behoud opmaak en commentaar. Bevestig de gezamenlijke diff voor het actieve bestand en herstel alles met één Undo.
 
-**5. Externe keywords ontdekken.** Begin met Browser, SeleniumLibrary en RequestsLibrary. Onderzoek versiegebonden referentiegegevens met controleerbare herkomst voor libraries die lokaal ontbreken. Toon de importnaam, pakketnaam, versie en beschikbaarheid. Geef lokale versiegegevens voorrang. Houd bij onbekende of ontbrekende installatie de suggestie informatief. Test ook zonder `pyproject.toml`, zonder uv en met een interpreter buiten het project.
+**5. Externe keywords ontdekken.** Begin met Browser, SeleniumLibrary en RequestsLibrary. Onderzoek versiegebonden referentiegegevens met controleerbare herkomst voor libraries die lokaal ontbreken. Toon de importnaam, pakketnaam, versie en beschikbaarheid. Geef lokale versiegegevens voorrang. Vanaf 0.15.0 voegt expliciet aanvullen ook bij ontbrekende installatie de import toe. Toon de status vóór de keuze. Test ook zonder `pyproject.toml`, zonder uv en met een interpreter buiten het project.
 
 **Later apart beslissen over installatie en synchronisatie.** De vijf stappen laten dependencies, lockfiles en Python-omgevingen intact. Onderzoek voor een eventuele vervolgchange hoe de gebruiker interpreter, pakketbeheerder en configuratie kiest, ook bij meerdere omgevingen of zonder projectmanifest. Onderzoek bijvoorbeeld of de gebruiker libraries uit PyPI kan kiezen, de wijzigingen in `pyproject.toml` kan controleren en daarna met uv kan synchroniseren. Veronderstel geen `.venv`, uv of `pyproject.toml`. Beslis vooraf over de projectafspraken, toestemming, netwerkverkeer, initialisatie en herstel bij fouten.
 
@@ -130,7 +130,7 @@ De nummers hieronder blijven staan voor bestaande verwijzingen. De nummers staan
 
 | Item | Klaar | Mogelijkheid | Beslispunt voor een eigen change |
 | --- | :---: | --- | --- |
-| 1 | ✅ | [Fix All Missing Imports](openspec/changes/archive/2026-12-31-fix-all-missing-imports/proposal.md) voor geplakte suites | Afgerond in [0.7.0](docs/user/auto-import.md#fix-all-missing-imports). Start via Ctrl+., opdrachtenpalet of het submenu RobotClaude. Bij volledige zekerheid direct naar de diff, anders eerst Quick Pick. Bevestig alle imports samen en herstel ze met één Undo. |
+| 1 | ✅ | [Fix All Missing Imports](openspec/changes/archive/2026-12-31-fix-all-missing-imports/proposal.md) voor geplakte suites | Afgerond in [0.7.0](docs/user/auto-import.md#fix-all-missing-imports). Start via Ctrl+., opdrachtenpalet of het submenu RobotClaude. Vanaf 0.15.0 bij volledige zekerheid direct toepassen, anders eerst Quick Pick. Herstel alle imports met één Undo. |
 | 1b | ☐ | Optioneel uitgebreid overzicht voor Fix All | Beoordeel na fase 1 of grote suites een apart selectietabblad nodig hebben. Werk in een eigen change filteren, bronkeuzes en behoud van de Quick Pick-selectie uit. |
 | 2 | ☐ | Ontbrekende imports automatisch toevoegen bij opslaan of na een typestop | Alleen opt-in. Eerst aantonen dat onvolledige invoer en conflicten nooit tot ongewenste imports leiden. |
 | 3 | ◐ | Uitgebreidere Robot-syntax en librarydetectie | Stappen 2, 3 en 5 leveren de eerste librarydetectie. Overweeg later ook MQ. Kies voor uitbreiding van de syntax per vorm eigen fixtures. |
@@ -163,7 +163,7 @@ Voor mogelijkheid 5 is de [importcontrole](openspec/changes/archive/2026-12-31-i
 
 **5a · Getest in 0.14.0.** Met de importcontrole aan bepaalt `robotclaude.unusedImports.autoRemove` wanneer ongebruikte Resource- en Library-regels verdwijnen. Kies `off` (standaard), `immediate` na de laatste aanroep, `onAutoSave` of `onManualSave`. Indirect en onzeker gebruik blijven beschermd.
 
-De commentaarregel `# robotclaude.unusedImports.autoRemove: off` voorkomt verwijdering en meldingen voor uitsluitend de import direct eronder. Automatische bewerkingen vereisen geen bevestiging en zijn samen met één Undo te herstellen. De handmatige actie behoudt de preview. Zie [ontwerp](openspec/changes/archive/2026-12-31-auto-remove-unused-imports/design.md) en [taken](openspec/changes/archive/2026-12-31-auto-remove-unused-imports/tasks.md).
+De commentaarregel `# robotclaude.unusedImports.autoRemove: off` voorkomt verwijdering en meldingen voor uitsluitend de import direct eronder. Automatische bewerkingen vereisen geen bevestiging en zijn samen met één Undo te herstellen. Sinds 0.15.0 verwijdert de handmatige actie de gekozen regel direct. Zie [ontwerp](openspec/changes/archive/2026-12-31-auto-remove-unused-imports/design.md) en [taken](openspec/changes/archive/2026-12-31-auto-remove-unused-imports/tasks.md).
 
 ### Dynamische named arguments
 

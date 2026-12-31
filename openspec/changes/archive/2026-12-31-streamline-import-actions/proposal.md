@@ -23,4 +23,4 @@ De zes meldingen na 0.14.0 betreffen overbodige bevestigingen, onduidelijke uitz
 
 ## Impact
 
-Bouwt voort op de [importreeks](../../../roadmap.md#importreeks-na-090) en de gedeelde kern. [RobotCode 2.9.0](../../../docs/research/robotcode-overlap.md) verzorgt zichtbare namen en diagnoses. Editor, CLI, analyze en Robocop bieden geen gezamenlijke importactie, verwijdering per ongebruikte import of offline aanvulling voor afwezige pakketten. Werk handleidingen, architectuurbesluiten, testinstructies en proefpakket bij. Geen installatie in het project, netwerkverkeer of AI.
+Bouwt voort op de [importreeks](../../../../roadmap.md#importreeks-na-090) en de gedeelde kern. [RobotCode 2.9.0](../../../../docs/research/robotcode-overlap.md) verzorgt zichtbare namen en diagnoses. Editor, CLI, analyze en Robocop bieden geen gezamenlijke importactie, verwijdering per ongebruikte import of offline aanvulling voor afwezige pakketten. Werk handleidingen, architectuurbesluiten, testinstructies en proefpakket bij. Geen installatie in het project, netwerkverkeer of AI.

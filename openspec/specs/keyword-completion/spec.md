@@ -53,3 +53,11 @@ Het accepteren MUST de gekozen spelling en bijbehorende import in één herstelb
 #### Scenario: Eén Undo
 - **WHEN** de gecombineerde suggestie wordt teruggedraaid
 - **THEN** zowel de oorspronkelijke prefix als de oorspronkelijke Settings zijn terug
+
+#### Scenario: Status tijdens typen
+- **WHEN** de gebruiker een prefix typt voor een nog niet geïmporteerde library
+- **THEN** is de importstatus herkenbaar en zijn externe referenties met hun lokale installatiestatus te onderscheiden van bruikbare lokale bronnen
+
+#### Scenario: Demo zonder catalogusbestand
+- **WHEN** de gebruiker in de demo zonder Collections.json en zonder projectconfiguratie Append To aanvult
+- **THEN** voegt de keuze Append To List en Library Collections samen toe

@@ -22,4 +22,4 @@
 
 ## Pakket en overdracht
 
-[Resultaten en beperkingen](../../../docs/research/import-actions.md). Alle scenario’s gecontroleerd. Hierna volgt de projectbrede Markdown-graaf.
+[Resultaten en beperkingen](../../../../docs/research/import-actions.md). Alle scenario’s gecontroleerd. Hierna volgt de projectbrede Markdown-graaf.
