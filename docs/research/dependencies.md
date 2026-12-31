@@ -23,3 +23,29 @@ Pop-Location
 | 11b | Geen opdracht gevonden voor omgekeerd bereik van combinaties van bronnen met aantallen unieke suites. Individuele referenties blijven bij RobotCode. |
 | 11c | Drie KeywordNotUsed en één VariableNotUsed op definities, geen melding op de imports van idle.robot. Hergebruik de RobotClaude-importcontrole op regelniveau en bepaal afzonderlijk bereik vanaf suites. |
 | 11d | Geen interactieve projectgraaf of Mermaid-export gevonden bij de editoropdrachten, analyseformaten of rapporten van de optionele lintinstallatie met Robocop 9.6.1. Beperk eigen navigatie tot de bronnen en importregels in de graaf. |
+
+## Pakketproef 0.9.0
+
+Broncommit `e9f7f9e0333745d22f39ebb768d20ed939e310f5`. De bewaarde testomgeving staat in `C:\Users\Mark Henneman\RobotClaude-Test\0.9.0-e9f7f9e`. Start de [demo](../user/getting-started.md) met Start.cmd en bekijk ook de afzonderlijke [routes](../user/dependencies.md). Geen publicatie.
+
+| Bestand | SHA-256 |
+| --- | --- |
+| RobotClaude-0.9.0.vsix | `9B0D04674E703A4E474AC65FD83D4BFF04B78101068F004358E5A391D2DA8F48` |
+| robotframework_robotclaude-0.9.0-py3-none-any.whl | `6A39FA6751F106364A9065DDCDF16EADED1F8DAFCA5D116D581AB2959A81312A` |
+| runtime-0.9.0.zip | `E42AFDDFE3C72BD8855C50A611FCC0850469465C890395EE0A130063F04EAC2C` |
+
+De schone installatie met npm ci, setup en doctor slaagde. npm run verify gaf 47 Python-tests, 41 unit-tests, beide Robot-importfixtures en 29 hosttests zonder fouten. Een extra [test van de verbinding](../../test/unit/bridge.test.ts) bracht de losse unit-run op 42. Die test simuleert een onbetrouwbare map, ontbrekende runtime, annulering, een bronwijziging en cataloguswissel tijdens een aanvraag. npm run package leverde acht verwachte bestanden in 986,83 KiB. Daarvan is de lokale Mermaid 11.17.2 vóór compressie 3,41 MiB. OpenSpec valideerde alle 15 onderdelen strikt.
+
+De [hosttest](../../test/host/dependencies.cjs) draaide met geblokkeerde externe namen. De volledige weergave na toevoeging van 200 resources renderde in 2074 ms, exclusief het inlezen en de analyse. De knop Ververs is nodig na een bronwijziging. Bij te grote diagrammen of een fout in Mermaid is de diagramtekst beschikbaar. De beheerste berichtgrootte en time-out van de kern blijven gelden. De [weergavetests](../developer/dependencies.md) combineren de echte host met een testdubbel voor de dialogen.
+
+### Geïnstalleerde extensies en herstart
+
+Het pakket naast RobotCode 2.9.0 in VS Code 1.151.1 slaagde voor alle 27 hosttests, inclusief Quick Fix en aanvullen met resource en library, Fix All, importcontrole, [conversie](robot-markdown.md), diagram en impact. De grote fixture renderde in 2097 ms. De selectie van de map en van beide bestanden leverde twee unieke suites op. Na wijziging van een tussenliggende import in het geheugen bleef één bekende suite over met dekkingswaarschuwing. De bronbestanden bleven gelijk. Afzonderlijke statusproeven zonder RobotCode en zonder beheerde kern slaagden.
+
+De [extra routesproef](../../test/host/routes.cjs) op de bewaarde map leverde twee suites via Common.resource naar Collections, zowel in het volledige overzicht als bij keuze van de library. De impact van de actieve resource telde twee suites. De losse cyclus ontbrak bij impact en was als onbereikbaar gemarkeerd in het overzicht. De drie weergaven renderden in 102, 68 en 71 ms. Beide suites slaagden voor de dry-run.
+
+Start.cmd opende tweemaal demo.robot in demo met tussentijds sluiten. De normale start liet Restricted Mode intact. Daarna slaagden in de vertrouwde testhost op dezelfde demo alle vier de importproeven met Undo. De opgeslagen demo bleef intact. CLI.cmd --format json meldde volledige dekking zonder bevindingen, exit 0. De interpreter is python\python.exe met Python 3.13.17 en Robot Framework 7.5.1 naast Start.cmd.
+
+### Prestatieproef
+
+De eerste [meting](../developer/testing.md#prestatieproef-met-geïnstalleerde-extensies) haalde de [grenzen](performance.md). Kleine en grote fixture gaven respectievelijk 7527 en 8968 ms bij koude start en 260 en 268 MiB gecombineerd. De hoogste p95 van beide bronnen was 29,3 en 20,9 ms voor Quick Fix en 35,4 en 38,8 ms voor completion. Fix All haalde 171,7 en 171,5 ms en de importcontrole 382 en 556 ms. Eén completion op de grote fixture duurde 408,4 ms. De grens geldt voor p95.

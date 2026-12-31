@@ -19,3 +19,9 @@ Voer na het bouwen van wheel, runtime en extensie `npm run test:integration -- -
 - Na bevestiging was alleen het doel op schijf en dat bestand was actief. De bytes kwamen overeen met `robotclaude convert tests/login.robot` uit het geïnstalleerde wheel. Robot Framework dry-run op de gegenereerde Markdown slaagde. Terugwisselen herstelde BOM, CRLF en de ontbrekende laatste newline. Undo na terugwisselen herstelde exact de Markdown.
 
 De opdrachtproef roept de geregistreerde opdracht rechtstreeks aan. Hij simuleert geen fysieke sneltoets, procescrash of stroomuitval. Het renderresultaat is op HTML gecontroleerd, niet op beeldschermpixels.
+
+## Geïnstalleerde versie
+
+De [bewaarde VSIX en hashes](dependencies.md#pakketproef-090) horen bij broncommit e9f7f9e. De drie bovenstaande proeven slaagden ook in de geïnstalleerde versie naast RobotCode. In de eerste gecombineerde ontwikkelrun bleek de eerdere RobotCode-proef tests/login.robot al te gebruiken. Hij heeft nu een eigen probe-login.robot. De gemeten pakketproef draaide met een nieuwe werkmap.
+
+De zeven tests in [test_markdown.py](../../python_tests/test_markdown.py) op het geïnstalleerde wheel slaagden, inclusief modelvergelijking en dry-run met één test, inverse in beide richtingen, behoud van uitleg en alle twaalf projectopties met expliciete editorwaarden. De [procesproef](../../test/unit/process.test.ts) vergeleek de binaire conversie met het antwoord van de beheerde JSONL-kern en controleerde de invoergrens. Na herstart gaf de bewaarde CLI op tests/demo.robot dezelfde Settings in een verborgen codeblok. Een pad naar de andere proefmap werd geweigerd met exit 2. Een apart profiel zonder runtime gaf het hersteladvies voor 0.9.0.

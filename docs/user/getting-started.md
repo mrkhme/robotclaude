@@ -1,8 +1,8 @@
 # RobotClaude testen op Windows
 
-Open in Verkenner `%USERPROFILE%\RobotClaude-Test`. Gebruik de map `0.8.0-d81b776` uit [het pakketverslag](../research/shared-core.md). Laat de map op die plek staan. De instellingen verwijzen naar de eigen interpreter. Voor een losse VSIX volg je [installatie](installation.md).
+Open in Verkenner `%USERPROFILE%\RobotClaude-Test`. Gebruik de map `0.9.0-e9f7f9e` uit [het pakketverslag](../research/dependencies.md). Laat de map op die plek staan. De instellingen verwijzen naar de eigen interpreter. Voor een losse VSIX volg je [installatie](installation.md).
 
-Dubbelklik op **Start.cmd**. Dit opent de map `demo` en het bestand `tests/demo.robot` in VS Code Desktop met eigen profiel en extensies. Verschijnt **Restricted Mode**, kies dan in de blauwe balk **Manage** en vertrouw alleen de bekende map `C:\Users\Mark Henneman\RobotClaude-Test\0.8.0-d81b776\demo` via **Trust**. Laat de bovenliggende map buiten de keuze. Zonder mapvertrouwen start de kern niet. Wacht op RobotCode 2.9.0. Controleer met Ctrl+Shift+P → **RobotClaude: Status** of RobotClaude 0.8.0 en de beheerde kern beschikbaar zijn.
+Dubbelklik op **Start.cmd**. Dit opent de map `demo` en het bestand `tests/demo.robot` in VS Code Desktop met eigen profiel en extensies. Verschijnt **Restricted Mode**, kies dan in de blauwe balk **Manage** en vertrouw alleen de bekende map `C:\Users\Mark Henneman\RobotClaude-Test\0.9.0-e9f7f9e\demo` via **Trust**. Laat de bovenliggende map buiten de keuze. Zonder mapvertrouwen start de kern niet. Wacht op RobotCode 2.9.0. Controleer met Ctrl+Shift+P → **RobotClaude: Status** of RobotClaude 0.9.0 en de beheerde kern beschikbaar zijn.
 
 Voor RobotCode en de terminal staat in de testmap `python\python.exe` met Python 3.13.17 en Robot Framework 7.5.1. De extensie gebruikt haar eigen kopie van de kern in de profielopslag. In `demo\pyproject.toml` delen editor en CLI deze [catalogus](configuration.md).
 
@@ -44,7 +44,23 @@ Sluit het testvenster en dubbelklik opnieuw op **Start.cmd**. Herhaal de eerste 
 ## Gegevens en modellen
 Deze versie zoekt lokaal en heeft geen AI-instelling of modelprovider nodig. Er wordt geen vraag of code naar een model gestuurd. De afzonderlijke ontwikkelproef werkt met gesimuleerde keuzes en een lokale testdubbel. De proef staat standaard uit, is alleen via het testsysteem bereikbaar en schakelt de testoptie na afloop uit. Zie de [onderzoeksuitkomst](../research/ai-evaluation.md).
 
+## Conversie en impact in 0.9.0
+
+Open de ongewijzigde demo. Kies **RobotClaude: Suiteafhankelijkheden** via Ctrl+Shift+P. Volg het pad van demo.robot via session.resource naar indirect.resource. Sluit het diagram. Voor twee suites en een losse cyclus gebruik je het [voorbeeld routes](dependencies.md).
+
+Voer naast Start.cmd in PowerShell uit om de omzetting te bekijken.
+
+```powershell
+Push-Location .\demo
+..\python\Scripts\robotclaude.exe convert tests/demo.robot
+Pop-Location
+```
+
+Kies in de editor **RobotClaude: Robot en Markdown wisselen**. In de diff staat rechts demo.robot.md met de kop demo en de oorspronkelijke Settings in HTML-commentaar. Kies **Bestand wisselen**. Controleer met Ctrl+Shift+V dat de stappen zichtbaar blijven. Sluit de preview, keer terug naar het bestand en druk eenmaal Ctrl+Z. Open zo nodig tests/demo.robot opnieuw. Controleer of alleen dat oorspronkelijke bestand aanwezig is. Zie [eigen uitleg toevoegen](robot-markdown.md).
+
 ## Eerdere testversies
+
+De vorige gedeelde kern staat in `%USERPROFILE%\RobotClaude-Test\0.8.0-d81b776`.
 
 De MVP staat in `%USERPROFILE%\RobotClaude-Test\0.5.1-ade27e9`. Bewaar de proefversies 0.5.0 apart.
 

@@ -23,9 +23,9 @@ De VSIX-controle accepteert alleen twee metadatabestanden, manifest, README, dis
 
 [demo.ps1](../../scripts/demo.ps1) weigert een bestaande doelmap. Zonder argument gebruikt het de korte hash van HEAD. Bij de eerste bouw kan pip het Robot Framework-wheel voor de lokale cache ophalen met de hash uit requirements.lock. De installatie zelf gebruikt alleen lokale wheels. De RobotCode-interpreter in `python` komt uit het vastgezette NuGet-archief. Het script richt de gecontroleerde extensieruntime apart in onder `data/User/globalStorage`. Het installeert de exacte VSIX, vergelijkt de bundel, test CLI en dry-run en schrijft Start.cmd. De [handmatige installatie](../user/installation.md) test de expliciete toestemming in een ander profiel.
 
-Bewaar de map `$p` buiten Git. Vergelijk `source.txt` en `SHA256SUMS.txt` met de gecontroleerde commit en pakketten. Noteer die gegevens samen met de resultaten in [het pakketverslag](../research/shared-core.md). Een mislukte build blijft een proefversie. Laat eerdere combinaties intact.
+Bewaar de map `$p` buiten Git. Vergelijk `source.txt` en `SHA256SUMS.txt` met de gecontroleerde commit en pakketten. Noteer die gegevens samen met de resultaten in [het pakketverslag](../research/dependencies.md). Een mislukte build blijft een proefversie. Laat eerdere combinaties intact.
 
-## Test van de geïnstalleerde 0.8.0
+## Test van de geïnstalleerde 0.9.0
 
 Sluit het testvenster en gebruik dezelfde PowerShell-sessie. Houd het testvenster tijdens de hostproeven op de voorgrond. De testhost opent een eigen kopie van de fixture naast de blijvende demo.
 
