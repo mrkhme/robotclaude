@@ -19,7 +19,7 @@ Een resource kan alleen door andere onbereikbare resources worden geïmporteerd.
 
 ## Impact
 
-Vereist [11a](../map-suite-dependencies/proposal.md), [11b](../trace-import-impact/proposal.md) en de gedeelde importcontrole van item 12. Koppel de [markeringen](../../../roadmap.md#na-de-mvp) aan bestaande bevindingen van `robotclaude/usage.py` binnen de instelling voor importcontrole.
+Vereist [11a](../archive/2026-12-31-map-suite-dependencies/proposal.md), [11b](../trace-import-impact/proposal.md) en de gedeelde importcontrole van item 12. Koppel de [markeringen](../../../roadmap.md#na-de-mvp) aan bestaande bevindingen van `robotclaude/usage.py` binnen de instelling voor importcontrole.
 
 Vergelijk vóór uitvoering gebruik per import en bereikbaarheid met de [RobotCode-proef](../../../docs/research/plannen.md). Gebruik aanwezige functies via publieke interfaces of verwijs ernaar.
 

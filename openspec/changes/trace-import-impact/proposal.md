@@ -19,7 +19,7 @@ Een ontwikkelaar wil vóór een wijziging weten welke suites en tussenliggende r
 
 ## Impact
 
-Vereist [11a](../map-suite-dependencies/proposal.md) op de gedeelde kern. De editor en Explorer geven startpunten door. De kern berekent de [impact](../../../roadmap.md#na-de-mvp) over dezelfde volledige projectgraaf.
+Vereist [11a](../archive/2026-12-31-map-suite-dependencies/proposal.md) op de gedeelde kern. De editor en Explorer geven startpunten door. De kern berekent de [impact](../../../roadmap.md#na-de-mvp) over dezelfde volledige projectgraaf.
 
 Vergelijk vóór uitvoering impact in beide richtingen met de [RobotCode-proef](../../../docs/research/plannen.md). Gebruik aanwezige functies via publieke interfaces of verwijs ernaar.
 
