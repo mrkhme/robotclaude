@@ -21,6 +21,8 @@ Als de gebruiker alle changes in één opdracht wil uitvoeren, geldt de opdracht
 
 ## Projectgrenzen
 
+- Dupliceer nooit functionaliteit van RobotCode. Controleer bij voorstellen, refactors en vóór implementatie de ondersteunde RobotCode-versies, inclusief optionele CLI-onderdelen en editorfuncties. Leg met bron of proef vast wat RobotCode al doet. Hergebruik publieke interfaces of verwijs naar RobotCode. Bouw bij gedeeltelijke overlap uitsluitend het ontbrekende gedrag. Een lokaal ontbrekend pakket of een ontbrekende publieke API rechtvaardigt geen kopie.
+
 - Werk bij voorkeur in het Nederlands. RobotClaude is een VS Code-desktopextensie voor Robot Framework die naast RobotCode werkt. Beide MVP-routes gebruiken dezelfde lokale bronnen en importregels.
 - Installeer projectspecifieke Node-pakketten in deze repo, Python-afhankelijkheden in `.venv` en skills in `.agents/skills`. Wijzig geen globale configuratie of persoonlijk VS Code-profiel. Gebruik de lokale CLI en de scripts die daadwerkelijk in package.json staan.
 - Geen modelverkeer voor de MVP. Houd ontwikkelhulpmiddelen buiten de VSIX. Behoud gebruikerswerk, opmaak en Undo. Test met geïsoleerde fixtures.
@@ -61,6 +63,9 @@ Controleer `git status -sb`, de staged diff, de huidige branch en de upstream. H
 3. Werk na verplaatsing de roadmaplinks en teruglinks bij. Controleer de gewijzigde hoofdstructuur, de archiefmap en alle verwijzingen. Voer `npx --no-install openspec validate --all --strict` opnieuw uit. Commit de bijgewerkte hoofdspecificaties, archiefverplaatsing en links samen als `chore(openspec): archiveer <naam>` en push volgens bovenstaande stappen. Meld de volgende stap in de roadmap.
 
 ## Definition of Done
+
+- [ ] Voor functionele wijzigingen is de vergelijking met RobotCode vastgelegd in `docs/research/`. Controleer ook bestaande overlap bij een refactor.
+- [ ] Lever bij elke functionele oplevering een blijvend beschikbare testomgeving buiten Git in `%USERPROFILE%\RobotClaude-Test\<versie>-<commit>\`. Bescherm eerdere versies. Controleer na afsluiten dat `Start.cmd` de geteste VSIX en RobotCode met eigen profiel, extensiemap en demo opnieuw opent zonder het persoonlijke profiel te wijzigen. Lever de benodigde runtime mee en controleer bij CLI-functionaliteit dezelfde demo ook vanuit de terminal. Vermeld volledig startpad, teststappen en verwacht resultaat in de overdracht en documenteer de proef in `docs/user/getting-started.md`.
 
 - [ ] De afgesproken wijziging werkt binnen de scope. Relevante tests en acceptatiescenario’s zijn uitgevoerd en het resultaat is vastgelegd.
 - [ ] Gebruikers kunnen de stappen in `docs/user/` volgen. Ontwikkelaars kunnen de wijziging met `docs/developer/` reproduceren, testen en onderzoeken.

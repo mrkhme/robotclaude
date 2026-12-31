@@ -1,8 +1,10 @@
 # Taken voor 8a en 8b
 
-Alleen het voorstel is uitgewerkt. De parserverkenning in [het ontwerp](design.md) is geen acceptatietest. Begin bij 1.1. Exact herstel en veilig wisselen op schijf zijn nog onbewezen.
+Alleen het voorstel is uitgewerkt. De parserverkenning in [het ontwerp](design.md) is geen acceptatietest. Begin bij 1.0. Exact herstel en veilig wisselen op schijf zijn nog onbewezen.
 
 ## 1. Bewijs de technische voorwaarden
+
+- [ ] 1.0 Controleer de oplevering van item 12 en vergelijk conversie in RobotCode-editor en CLI inclusief optionele onderdelen. Leg versies, overlap en ontbrekend gedrag vast in `docs/research/robot-markdown.md`. Dupliceer geen bestaande functionaliteit.
 
 - [ ] 1.1 Test hernoemen en tekstwijziging in beide richtingen in de geïsoleerde VS Code-host met `login.robot`. Controleer schijf, actieve editor, één Undo, bestaand doel en een geforceerde schrijffout. Leg de uitkomst vast in `docs/research/robot-markdown.md`. Blokkeer afhankelijke bestandsbewerkingen als herstel faalt.
 - [ ] 1.2 Vergelijk met de vastgelegde Python-omgeving Robot-model en dry-run van fixtures met Collections, relatief Resource-pad, tags, documentatie en vervolgregels. Controleer verborgen Settings ook in VS Code-preview. Beschrijf de reproduceerbare proef in `docs/developer/robot-markdown.md`.
@@ -10,7 +12,7 @@ Alleen het voorstel is uitgewerkt. De parserverkenning in [het ontwerp](design.m
 
 ## 2. Bouw de lokale conversie
 
-- [ ] 2.1 Implementeer tekstbehoud en inverse controle. Test met `npm run test:unit` bytegelijkheid vanuit beide formaten inclusief BOM, CRLF, LF, Unicode, tabs, lege regels en ontbrekende laatste newline.
+- [ ] 2.1 Implementeer tekstbehoud en inverse controle in de gedeelde Python-kern. Test bytegelijkheid vanuit beide formaten inclusief BOM, CRLF, LF, Unicode, tabs, lege regels en ontbrekende laatste newline. Leg de testopdracht vast in `docs/developer/robot-markdown.md`.
 - [ ] 2.2 Test herstel zonder externe staat met meerdere blokken, beide soorten begrenzers, tabellen, Python, afbeeldingen, commentaar en gewijzigde koppen. Controleer na drie wisselingen dat bewerkte tekst en testercode elk eenmaal aanwezig zijn.
 - [ ] 2.3 Blokkeer beschadigde markeringen, ongesloten blokken, onzekere syntax en verlies. Controleer per negatieve fixture de reden en locatie. Documenteer markeringen en grenzen in `docs/developer/robot-markdown.md` met een herstelvoorbeeld.
 
@@ -30,3 +32,4 @@ Alleen het voorstel is uitgewerkt. De parserverkenning in [het ontwerp](design.m
 
 - [ ] 5.1 Draai `npm run verify`, `npm run package` en `npx --no-install openspec validate --all --strict`. Controleer pakketinhoud en documenteer resultaten en resterende risico’s in `docs/research/robot-markdown.md`.
 - [ ] 5.2 Test de VSIX met RobotCode in een schoon profiel. Controleer alle scenario’s, één gevonden suite per wisseling, preview, dry-run en herstel. Noteer versies, pakket-hash en bewijs per scenario in hetzelfde onderzoeksverslag.
+- [ ] 5.3 Lever de versiegebonden testomgeving met `Start.cmd` volgens [AGENTS.md](../../../AGENTS.md#definition-of-done). Herstart de demo na afsluiten, vergelijk CLI en editor op identieke uitvoer en fouten en test uitval van de beheerde Python-omgeving. Herhaal de stappen uit `docs/user/getting-started.md` en vermeld het volledige startpad bij overdracht.

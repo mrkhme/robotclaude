@@ -5,11 +5,15 @@ context: |
   Volg de genummerde uitvoeringsvolgorde in roadmap.md en de projectafspraken in AGENTS.md.
   Houd tooling en AI-skills projectlokaal. Scheid ontwikkelskills van optionele AI voor eindgebruikers.
   Maak onderscheid tussen de werkende MVP en latere uitbreidingen.
+  Dupliceer nooit RobotCode-functionaliteit in de extensie, de CLI of de gedeelde kern. Hergebruik RobotCode of verwijs ernaar.
 
 rules:
   proposal:
+    - Vergelijk het beoogde gedrag met RobotCode in de editor en de CLI inclusief optionele onderdelen. Benoem uitsluitend de ontbrekende functionaliteit als eigen werk.
     - Benoem de voorgangers en de gevolgen voor gebruikers- en ontwikkelaarsdocumentatie.
   tasks:
+    - Verifieer de afbakening met RobotCode per ondersteunde versie en leg het bewijs vast in docs/research/.
+    - Lever bij functionele wijzigingen de blijvende geïsoleerde testomgeving met Start.cmd volgens AGENTS.md en controleer herstart en gebruikersstappen.
     - Neem per relevant onderdeel afvinkbare taken op voor beide doelgroepen met bestandspad en controleerbaar voorbeeld.
     - Neem de controle van README, CHANGELOG, relevante ontwerpbesluiten en interne verwijzingen op.
 

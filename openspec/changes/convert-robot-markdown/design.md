@@ -16,7 +16,7 @@ Een verkennende parserproef met Robot Framework 7.5.1 en markdown-it-py 4.4.0 li
 
 ### 1. Bewaar de oorspronkelijke tekst in delen
 
-Lees opgeslagen UTF-8 als bytes en vergelijk met de editor. Bewaar BOM, regeleinden, inspringing en laatste regel. Vermijd opnieuw formatteren vanuit een syntaxisboom. Gebruik een lokale TypeScript-converter die tekst, richting en opties ontvangt en resultaat of een fout met locatie teruggeeft.
+Lees opgeslagen UTF-8 als bytes en vergelijk met de editor. Bewaar BOM, regeleinden, inspringing en laatste regel. Vermijd opnieuw formatteren vanuit een syntaxisboom. Gebruik voor CLI en extensie dezelfde Python-functie die bronbytes, pad, richting en opties ontvangt en resultaat of een fout met locatie teruggeeft. De extensie gebruikt haar eigen beheerde Python-omgeving. Als die ontbreekt, blijft de bron intact en krijgt de gebruiker hersteladvies. Een tweede converter in TypeScript zou twee implementaties vereisen.
 
 - **Robot als origineel.** Omhul intacte code met `robotframework`-blokken. Gebruik een langere afsluiting dan mogelijke conflicterende regels. Markeer toegevoegde witruimte, koppen en omhulsels met versiegebonden HTML-commentaar. Verwijder bij terugkeer alleen aantoonbaar ongewijzigde toevoegingen. Bewaar gewijzigde presentatie als eigen Markdown op dezelfde positie.
 - **Markdown als origineel.** Herken gesloten `robot`- en `robotframework`-blokken met backticks of tildes. Bewaar overige tekst, originele blokgrenzen en verwijderde inspringing in begrensde Robot-commentaarregels. Geef elke tekstregel een commentaarprefix, ook bij sectiekoppen. Herstel bij terugkeer de bestaande indeling vóór toepassing van nieuwe voorkeuren. Genereer geen tweede kop waar al een bewaarde kop staat.

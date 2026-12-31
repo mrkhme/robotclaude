@@ -105,7 +105,7 @@ Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde mee
 | 11b | [Impactanalyse](openspec/changes/trace-import-impact/proposal.md) | Volg imports in beide richtingen vanuit het actieve bestand, een selectie, een map met submappen of een library. Tel iedere betrokken suite één keer. |
 | 11c | [Mogelijk ongebruikte imports en resources](openspec/changes/highlight-unused-dependencies/proposal.md) | Markeer imports zonder gevonden gebruik en resources zonder bekend pad vanaf een suite afzonderlijk. Maak onzekerheid zichtbaar. |
 | 11d | [Interactief diagram en Markdown-export](openspec/changes/explore-dependency-diagrams/proposal.md) | Open een lokaal VS Code-tabblad met zoom, verschuiven, filters, in- en uitklappen, padmarkering en bronnavigatie. Exporteer de gekozen weergave als Mermaid-Markdown. |
-| 12 | CLI voor terminal en CI/CD | Onderzoek welke functies zonder VS Code bruikbaar zijn, te beginnen met importcontrole. Neem ook Robot/Markdown-conversie en Mermaid-diagrammen mee als kandidaten. Vergelijk een Python-CLI met hergebruik van de bestaande TypeScript-code op installatiegemak, onderhoud en gelijke resultaten. Beproef met dezelfde testmap leesbare terminaluitvoer en een niet-interactieve CI-controle met JSON, voorspelbare exitcodes en ongewijzigde bronbestanden. |
+| 12 | [Gedeelde Python-kern voor extensie en CLI](#gedeelde-kern-en-testomgeving) | Voer de migratie in één refactorrun uit vóór nieuwe gedeelde functionaliteit zoals 8 en 11. Begin met importcontrole. Vergelijk editor en terminal op dezelfde demo en test CI/CD met JSON, voorspelbare exitcodes en ongewijzigde bronbestanden. |
 
 Deze volgorde is voorlopig. Voor mogelijkheid 5 is de [importcontrole](openspec/changes/archive/2026-12-31-inspect-unused-imports/proposal.md) afgerond en [getest](docs/research/import-usage.md). Deze uitbreiding valt buiten de uitvoeringsreeks 00–06. De importcontrole in 0.6.0 staat standaard uit. Zie [configuratie](docs/user/configuration.md#importcontrole-vanaf-060). Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
 
@@ -126,6 +126,14 @@ Onderzoek ook dictionary-operaties zoals `Get From Dictionary`, dictionary unpac
 11a en 11b vormen samen de eerste versie. Het volledige projectoverzicht is het vertrekpunt. Kies bijvoorbeeld `Common.resource` om te zien welke suites via andere resources van dit bestand afhangen. Een pijl loopt altijd van de importeur naar de geïmporteerde bron. Twee suites die een bron delen, krijgen elk hun eigen importpad. Een import zegt op zichzelf niets over welke keywords tijdens een test zijn uitgevoerd.
 
 11c beoordeelt bereikbaarheid vanuit alle suites, ook als een filter sommige suites verbergt. De markering per import volgt de bestaande [importcontrole](docs/user/configuration.md#importcontrole-vanaf-060). 11d maakt de weergave interactief en exporteerbaar. Alle vier de voorstellen werken lokaal zonder modelverkeer en laten de Robot-bestanden intact.
+
+### Gedeelde kern en testomgeving
+
+Controleer eerst per bestaande en geplande functie wat RobotCode al biedt, inclusief optionele CLI-pakketten. Dupliceer dat gedrag nooit. Leg de vergelijking vast en implementeer alleen wat ontbreekt.
+
+Laat de extensie en de CLI dezelfde Python-kern gebruiken. De beoogde pakketnaam is `robotframework-robotclaude` en het beoogde terminalcommando is `robotclaude`. De extensie beheert een eigen geïsoleerde Python-omgeving buiten het project. Laat de projectomgeving en globale installatie intact. De eerdere beperking op Python-uitvoering geldt voor de MVP. Toets bij de migratie ook responstijd, foutafhandeling en behoud van de bestaande editorfuncties.
+
+Lever een geteste, versiegebonden omgeving met `Start.cmd` op volgens [de oplevereisen](AGENTS.md#definition-of-done). De gebruiker moet na afloop de editor en CLI op dezelfde demo kunnen vergelijken zonder opnieuw te bouwen. Bewaar de bestaande testversies.
 
 ## Projectafspraken
 

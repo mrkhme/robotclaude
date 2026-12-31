@@ -6,6 +6,17 @@ Testers kunnen één uitvoerbare suite wisselen tussen Robot en Markdown zonder 
 
 ## ADDED Requirements
 
+### Requirement: Gelijke conversie in terminal en editor
+RobotClaude MUST met dezelfde bron, richting en opties in de CLI en de extensie hetzelfde conversieresultaat geven.
+
+#### Scenario: Geldige suite
+- **WHEN** de gebruiker dezelfde suite in beide interfaces laat converteren
+- **THEN** de uitvoerbytes van de CLI zijn gelijk aan de voorgestelde doelinhoud van de editor
+
+#### Scenario: Onveilige suite
+- **WHEN** een Robot-blok in Markdown geen afsluiting heeft
+- **THEN** beide interfaces weigeren de conversie om dezelfde reden en laten de bron intact
+
 ### Requirement: Eén opdracht voor beide richtingen
 RobotClaude MUST via het opdrachtenpalet, het submenu RobotClaude en een door de gebruiker instelbare sneltoets dezelfde lokale conversie aanbieden.
 

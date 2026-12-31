@@ -23,6 +23,6 @@ Geen. De bestaande importcontrole blijft `.robot.md` als onzeker behandelen.
 
 ## Impact
 
-Na de afgeronde MVP en [Fix All](../../../docs/research/fix-all.md) kan de extensie de ervaring met een alleen-lezen diff benutten. De AI-proef is onafhankelijk. Nieuwe onderdelen zijn een lokale tekstconversie, VS Code-opdracht, instellingen en herstel van bestandsnaam en inhoud. Geen modelverkeer of Python in de extensie.
+Na [de refactor uit item 12](../../../roadmap.md#gedeelde-kern-en-testomgeving) delen CLI en extensie de conversie. Controleer eerst welke conversiestappen RobotCode al levert en vul alleen ontbrekend gedrag aan. De extensie verzorgt instellingen, herstel en de alleen-lezen diff uit [Fix All](../../../docs/research/fix-all.md). Geen modelverkeer.
 
 `docs/user/` legt wisselen, zichtbaarheid en herstel uit. `docs/developer/` beschrijft het bestandsformaat, fixtures en verificatie met Robot Framework en Markdown-preview.
