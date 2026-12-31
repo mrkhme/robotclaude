@@ -16,3 +16,5 @@ Zie [architectuur](architecture.md).
 
 De [hosttests](testing.md) controleren Ctrl+. en aanvullen in de editor.
 Voor het optionele onderzoek buiten het pakket staan de [metingen en proefopdracht](../research/ai-evaluation.md) apart.
+
+Volg voor [Fix All Missing Imports](fix-all.md) de previewproef en het gezamenlijke herstel in de host.

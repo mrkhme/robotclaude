@@ -15,11 +15,11 @@
 
 ## 3. Editorintegratie
 
-- [ ] 3.1 Bouw Quick Pick met voorselectie en bronkeuze. Test directe preview bij volledige zekerheid, 18 van 20 oplosbaar, nul treffers, alles uitvinken, teruggaan en Escape.
-- [ ] 3.2 Koppel de diff aan hercontrole en één bewerking. Test gewijzigde diagnose, bronverwijdering, documentwijziging, ontbrekende RobotCode, alleen-lezen doel en annuleren. Controleer dat geen gedeeltelijke edit of opslag plaatsvindt.
-- [ ] 3.3 Registreer de drie ingangen. Controleer in de host Ctrl+. bij een ontbrekend keyword, het opdrachtenpalet en het submenu RobotClaude met Imports controleren aan en uit. Test .robot en .resource en controleer dat opslaan niets start.
-- [ ] 3.4 Doorloop docs/user/auto-import.md en docs/user/configuration.md met de demo en Collections. Beschrijf in docs/developer/fix-all.md de hosttests en controleer de verwachte diff en Undo.
-- [ ] 3.5 Controleer README.md, CHANGELOG.md, beide documentatiestartpagina’s en docs/decisions/ op gevolgen. Leg blijvende keuzes met alternatieven vast en controleer alle gewijzigde links en voorbeelden.
+- [x] 3.1 Bouw Quick Pick met voorselectie en bronkeuze. Test directe preview bij volledige zekerheid, 18 van 20 oplosbaar, nul treffers, alles uitvinken, teruggaan en Escape.
+- [x] 3.2 Koppel de diff aan hercontrole en één bewerking. Test gewijzigde diagnose, bronverwijdering, documentwijziging, ontbrekende RobotCode, alleen-lezen doel en annuleren. Controleer dat geen gedeeltelijke edit of opslag plaatsvindt.
+- [x] 3.3 Registreer de drie ingangen. Controleer in de host Ctrl+. bij een ontbrekend keyword, het opdrachtenpalet en het submenu RobotClaude met Imports controleren aan en uit. Test .robot en .resource en controleer dat opslaan niets start.
+- [x] 3.4 Doorloop docs/user/auto-import.md en docs/user/configuration.md met de demo en Collections. Beschrijf in docs/developer/fix-all.md de hosttests en controleer de verwachte diff en Undo.
+- [x] 3.5 Controleer README.md, CHANGELOG.md, beide documentatiestartpagina’s en docs/decisions/ op gevolgen. Leg blijvende keuzes met alternatieven vast en controleer alle gewijzigde links en voorbeelden.
 
 ## 4. Integratiecontrole
 
@@ -28,4 +28,4 @@
 
 ## Overdracht
 
-Previewproef geslaagd, zie docs/research/fix-all.md. 67 gerichte tests geslaagd. Hervat bij 3.1. Let op focusverlies bij de diff en vertraagde bestandsevents tijdens de broncontrole.
+Previewproef geslaagd, zie docs/research/fix-all.md. 67 gerichte tests geslaagd. npm run verify geslaagd met 212 unittests, negen dry-runs en 25 hostproeven. Alle drie menu-ingangen in de ontwikkelhost bekeken, statusbalk en Ctrl+Z bediend. Hervat bij 4.1 met het pakket. Let op focusverlies bij de diff en vertraagde bestandsevents tijdens de broncontrole.

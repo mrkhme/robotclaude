@@ -4,10 +4,12 @@ import { workspaceIndex } from "./workspace";
 import * as v from "vscode";
 import { status } from "./status";
 import { registerReview } from "./review";
+import { registerFixAll } from "./fixAll";
 
 export function activate(context: v.ExtensionContext) {
   const lookup = workspaceIndex(context);
   registerFixes(context, lookup);
+  registerFixAll(context, lookup);
   registerCompletion(context, lookup);
   registerReview(context);
   let observed = false;

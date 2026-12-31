@@ -65,6 +65,10 @@ export async function preview(doc: v.TextDocument, after: string) {
   } finally {
     for (const d of disposables) d.dispose();
     const tab = tabs.all.flatMap((g) => g.tabs).find(ours);
-    if (tab) await tabs.close(tab, true);
+    if (tab) {
+      const restore = active() && !doc.isClosed;
+      await tabs.close(tab, true);
+      if (restore && !doc.isClosed) await v.window.showTextDocument(doc);
+    }
   }
 }

@@ -25,3 +25,5 @@ Standaard staat de controle uit. Open de demo in het afzonderlijke 0.6.0-profiel
 De controle telt ook indirecte aanroepen in lokale Engelstalige suites en resources. Voor libraries is de bovenstaande catalogus nodig. Bij **Gebruik niet vast te stellen** zie je de reden en ontbreekt de verwijderactie. Dat kan gebeuren bij dynamische aanroepen, variabelensecties, aliassen of onbekende bronnen. Ook een tekst in een argument kan een melding onderdrukken.
 
 Geen gevonden gebruik garandeert geen veilige verwijdering. Controleer initialisatie en gebruikers buiten de onderzochte map, inclusief uitgesloten bouw- en omgevingsmappen. Bij wijzigingen tijdens de preview kan de actie vervallen. Controleer dan opnieuw.
+
+Vanaf 0.7.0 staat **Imports controleren** ook in het submenu RobotClaude van de editor. De schakelaar geldt alleen voor die controle. [Fix All Missing Imports](auto-import.md#fix-all-missing-imports) werkt ook wanneer deze uitstaat.

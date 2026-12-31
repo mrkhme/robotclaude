@@ -6,14 +6,14 @@ fs.cpSync("examples/demo", workspace, { recursive: true });
 export default {
   files:
     process.env.npm_lifecycle_event === "test:preview"
-      ? "test/host/preview.cjs" :
-    process.env.npm_lifecycle_event === "test:trial"
-      ? "test/host/trial.cjs"
-      : process.env.MATRIX
-        ? "test/host/{status,fixes,matrix,usage}.cjs"
-        : process.env.NO_RC
-          ? "test/host/status.cjs"
-          : "test/host/{status,probe,matrix,catalog,fixes,usage}.cjs",
+      ? "test/host/preview.cjs"
+      : process.env.npm_lifecycle_event === "test:trial"
+        ? "test/host/trial.cjs"
+        : process.env.MATRIX
+          ? "test/host/{status,fixes,matrix,usage,fixAll}.cjs"
+          : process.env.NO_RC
+            ? "test/host/status.cjs"
+            : "test/host/{status,probe,matrix,catalog,fixes,usage,fixAll}.cjs",
   useInstallation: { fromPath: host.code },
   workspaceFolder: workspace,
   launchArgs: [

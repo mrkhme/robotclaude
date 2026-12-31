@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 0.7.0 voegt Fix All Missing Imports toe met bronkeuze, volledige diff en één Undo. Het nieuwe submenu RobotClaude bevat ook Imports controleren.
+
 - 0.6.0 voegt optionele importcontrole toe met meldingen, overzicht, preview en Undo. De instelling robotclaude.unusedImports.enabled staat standaard uit.
 
 - Startpagina’s voor gebruikers en ontwikkelaars, OpenSpec-werkwijze en besluitformaat toegevoegd.

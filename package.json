@@ -1,6 +1,6 @@
 {
   "name": "robotclaude",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Lokale hulp voor Robot Framework naast RobotCode",
   "main": "./dist/extension.js",
   "scripts": {
@@ -51,7 +51,37 @@
     "dist/extension.js"
   ],
   "contributes": {
+    "submenus": [
+      {
+        "id": "robotclaude.imports",
+        "label": "RobotClaude"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "robotclaude.imports",
+          "when": "editorLangId == robotframework && resourceScheme == file && resourceExtname =~ /^\\.(robot|resource)$/",
+          "group": "1_modification@90"
+        }
+      ],
+      "robotclaude.imports": [
+        {
+          "command": "robotclaude.fixAll",
+          "group": "imports@1"
+        },
+        {
+          "command": "robotclaude.inspectImports",
+          "group": "imports@2"
+        }
+      ]
+    },
     "commands": [
+      {
+        "command": "robotclaude.fixAll",
+        "category": "RobotClaude",
+        "title": "Fix All Missing Imports"
+      },
       {
         "command": "robotclaude.inspectImports",
         "title": "RobotClaude: Imports controleren",
