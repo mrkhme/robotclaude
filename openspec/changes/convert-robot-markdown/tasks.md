@@ -24,16 +24,16 @@ Zie de voortgang en resterende controles onderaan.
 
 ## 4. Koppel de opdracht aan VS Code
 
-- [ ] 4.1 Test palet, submenu en zelf toegewezen sneltoets met beide extensies. Controleer diff, annuleren en sluiten. Voer de bestaande Fix All-previewtests opnieuw uit. Toets de nieuwe JSONL-aanvraag met de CLI-bytes uit 2.1. Test onbetrouwbare mappen, overschrijding van de berichtlimiet, annulering en herstart tussen preview en bevestiging.
+- [x] 4.1 Test palet, submenu en zelf toegewezen sneltoets met beide extensies. Controleer diff, annuleren en sluiten. Voer de bestaande Fix All-previewtests opnieuw uit. Toets de nieuwe JSONL-aanvraag met de CLI-bytes uit 2.1. Test onbetrouwbare mappen, overschrijding van de berichtlimiet, annulering en herstart tussen preview en bevestiging.
 - [x] 4.2 Pas de bewezen bestandsbewerking toe. Test gewijzigde bron, onopgeslagen editor, gewijzigde opties, laat doelconflict, fout, herstel en Undo via `npm run test:integration`. Controleer dat andere bestanden intact blijven.
 - [x] 4.3 Laat `docs/user/robot-markdown.md` de wisseling van `login.robot` met eigen uitleg en terug demonstreren. Herhaal de stappen inclusief Undo. Beschrijf padwijziging en beperkingen van importhulp. Controleer README, CHANGELOG, voorbeelden en interne links. Neem het alleen-lezen CLI-voorbeeld op in `docs/user/cli.md`.
 
 ## 5. Verifieer het geheel
 
 - [x] 5.1 Draai `npm run verify`, `npm run package` en `npx --no-install openspec validate --all --strict`. Controleer pakketinhoud en documenteer resultaten en resterende risico’s in `docs/research/robot-markdown.md`.
-- [ ] 5.2 Test de VSIX met RobotCode in een schoon profiel. Controleer alle scenario’s, één gevonden suite per wisseling, preview, dry-run en herstel. Noteer versies, pakket-hash en bewijs per scenario in hetzelfde onderzoeksverslag.
-- [ ] 5.3 Lever de versiegebonden testomgeving met `Start.cmd` volgens [AGENTS.md](../../../AGENTS.md#definition-of-done). Herstart de demo na afsluiten, vergelijk CLI en editor op identieke uitvoer en fouten en test uitval van de beheerde Python-omgeving. Herhaal de stappen uit `docs/user/getting-started.md` en vermeld het volledige startpad bij overdracht.
+- [x] 5.2 Test de VSIX met RobotCode in een schoon profiel. Controleer alle scenario’s, één gevonden suite per wisseling, preview, dry-run en herstel. Noteer versies, pakket-hash en bewijs per scenario in hetzelfde onderzoeksverslag.
+- [x] 5.3 Lever de versiegebonden testomgeving met `Start.cmd` volgens [AGENTS.md](../../../AGENTS.md#definition-of-done). Herstart de demo na afsluiten, vergelijk CLI en editor op identieke uitvoer en fouten en test uitval van de beheerde Python-omgeving. Herhaal de stappen uit `docs/user/getting-started.md` en vermeld het volledige startpad bij overdracht.
 
 ## Voortgang 0.9.0
 
-Zie de [proeven](../../../docs/research/robot-markdown.md) en de [pakketgegevens](../../../docs/research/dependencies.md#pakketproef-090). Herhaal de fysieke bediening en controleer de sneltoets en uitval tijdens de diff.
+De [pakketproef](../../../docs/research/robot-markdown.md) beschrijft de bediening, CLI-pariteit, dry-run, uitval en herstel. Zie [het pakket](../../../docs/research/dependencies.md#pakketproef-090) voor hashes, herstart en prestatiecontrole. Externe gelijktijdige schrijvers blijven een risico. De volgende uitbreidingen 8c en 8d vallen buiten deze change.
