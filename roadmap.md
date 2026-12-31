@@ -1,6 +1,6 @@
 # RobotClaude | Roadmap
 
-**Status** · 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 blijft apart.
+**Status** · 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open.
 
 ## Doel
 

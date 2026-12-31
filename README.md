@@ -14,3 +14,4 @@ Ctrl+. voegt na bronkeuze één regel toe, bijvoorbeeld Resource    ../resources
 Tijdens typen kun je ook een niet-geïmporteerd keyword kiezen. Typ in een keywordcel `Log In As` en kies **Log In As Customer · Resource · ../resources/auth.resource** uit de automatische suggesties of na Ctrl+Space. De naam en import worden samen toegevoegd; Escape verandert niets en Ctrl+Z herstelt beide. Zie [aanvullen](docs/user/autocomplete.md).
 
 Resources moeten binnen dezelfde projectmap staan; libraries moeten vooraf in de [lokale catalogus](docs/user/configuration.md) zijn ingesteld. De extensie installeert geen libraries en gebruikt geen model. Als een resource direct vóór acceptatie wordt verwijderd, kan de import toch worden ingevoegd voordat VS Code de verwijdering verwerkt; Ctrl+Z herstelt de bewerking.
+De [lokale vergelijking van 36 zoekvragen](docs/research/ai-evaluation.md) is een ontwikkelproef buiten de VSIX. Er is geen modelprovider gekozen.

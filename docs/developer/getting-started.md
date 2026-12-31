@@ -15,3 +15,4 @@ Zie [RobotCode-proef](robotcode-integration.md).
 Zie [architectuur](architecture.md).
 
 De [hosttests](testing.md) controleren Ctrl+. en aanvullen in de editor.
+Voor het optionele onderzoek buiten het pakket staan de [metingen en proefopdracht](../research/ai-evaluation.md) apart.

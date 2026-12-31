@@ -16,7 +16,8 @@
     "test:integration": "vscode-test",
     "test:robot": "node scripts/robot.cjs",
     "verify": "npm run typecheck && npm run lint && npm run format:check && npm run build && npm run test:unit && npm run test:robot && npm run test:integration",
-    "package": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --minify && vsce package --no-dependencies --skip-license --out dist/robotclaude.vsix && pwsh -NoProfile -File scripts/check.ps1"
+    "package": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --minify && vsce package --no-dependencies --skip-license --out dist/robotclaude.vsix && pwsh -NoProfile -File scripts/check.ps1",
+    "test:trial": "esbuild test/experiment/trial.ts --bundle --platform=node --outfile=dist/trial.cjs && vscode-test"
   },
   "keywords": [],
   "author": "",

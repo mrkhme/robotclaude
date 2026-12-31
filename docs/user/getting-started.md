@@ -19,3 +19,6 @@ Controleer via Ctrl+Shift+P → RobotClaude: Status dat beide extensies geladen 
 4. Sluit zonder opslaan om opnieuw te beginnen. Escape sluit een lijst zonder import.
 
 Zie [Quick Fix](auto-import.md), [aanvullen](autocomplete.md), [FAQ](faq.md) en [problemen oplossen](troubleshooting.md).
+
+## Gegevens en modellen
+Deze versie zoekt lokaal en heeft geen AI-instelling of modelprovider nodig. Er wordt geen vraag of code naar een model gestuurd. De afzonderlijke ontwikkelproef werkt met gesimuleerde keuzes en een lokale testdubbel. De proef staat standaard uit, is alleen via het testsysteem bereikbaar en schakelt de testoptie na afloop uit. Zie de [onderzoeksuitkomst](../research/ai-evaluation.md).

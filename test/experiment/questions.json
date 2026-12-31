@@ -1,0 +1,118 @@
+[
+  [
+    "exact",
+    "Log In As Customer",
+    "Log In As Customer",
+    "resources/auth.resource"
+  ],
+  ["exact", "append_to_list", "Append To List", "Collections"],
+  ["exact", "GET DICTIONARY KEYS", "Get Dictionary Keys", "Collections"],
+  ["exact", "Reverse List", "Reverse List", "Collections"],
+  ["exact", "Start Session", "Start Session", "resources/session.resource"],
+  [
+    "exact",
+    "Check Connection",
+    "Check Connection",
+    "resources/indirect.resource"
+  ],
+  [
+    "synonym",
+    "add an element at the end of a list",
+    "Append To List",
+    "Collections"
+  ],
+  ["synonym", "merge two lists", "Combine Lists", "Collections"],
+  ["synonym", "deduplicate entries", "Remove Duplicates", "Collections"],
+  [
+    "synonym",
+    "show all dictionary contents in the log",
+    "Log Dictionary",
+    "Collections"
+  ],
+  [
+    "synonym",
+    "authenticate a customer",
+    "Log In As Customer",
+    "resources/auth.resource"
+  ],
+  ["synonym", "find position in list", "Get Index From List", "Collections"],
+  ["nl", "meld de klant aan", "Log In As Customer", "resources/auth.resource"],
+  [
+    "nl",
+    "voeg achteraan iets toe aan de lijst",
+    "Append To List",
+    "Collections"
+  ],
+  [
+    "nl",
+    "geef de keys van een dictionary",
+    "Get Dictionary Keys",
+    "Collections"
+  ],
+  ["nl", "sorteer mijn lijst", "Sort List", "Collections"],
+  [
+    "nl",
+    "start een nieuwe sessie",
+    "Start Session",
+    "resources/session.resource"
+  ],
+  ["nl", "verwijder duplicaten", "Remove Duplicates", "Collections"],
+  ["typo", "Apend To List", "Append To List", "Collections"],
+  [
+    "typo",
+    "Chek Connection",
+    "Check Connection",
+    "resources/indirect.resource"
+  ],
+  ["typo", "Sort Lsit", "Sort List", "Collections"],
+  [
+    "typo",
+    "Log In As Custmer",
+    "Log In As Customer",
+    "resources/auth.resource"
+  ],
+  ["typo", "Revers Lisst", "Reverse List", "Collections"],
+  ["typo", "Get Dictionry Values", "Get Dictionary Values", "Collections"],
+  [
+    "duplicate",
+    "Reset Account from admin",
+    "Reset Account",
+    "resources/admin.resource"
+  ],
+  [
+    "duplicate",
+    "Reset Account from auth",
+    "Reset Account",
+    "resources/auth.resource"
+  ],
+  [
+    "duplicate",
+    "administrator account reset",
+    "Reset Account",
+    "resources/admin.resource"
+  ],
+  [
+    "duplicate",
+    "customer account reset",
+    "Reset Account",
+    "resources/auth.resource"
+  ],
+  [
+    "duplicate",
+    "reset het beheerdersaccount",
+    "Reset Account",
+    "resources/admin.resource"
+  ],
+  [
+    "duplicate",
+    "reset het klantaccount",
+    "Reset Account",
+    "resources/auth.resource"
+  ],
+  ["none", "open browser", null, null],
+  ["none", "send email", null, null],
+  ["none", "verzend een factuur", null, null],
+  ["none", "terminate session", null, null],
+  ["none", "delete customer account", null, null],
+  ["none", "encrypt dictionary", null, null]
+]

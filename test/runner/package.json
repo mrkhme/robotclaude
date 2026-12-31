@@ -4,5 +4,17 @@
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.150.0"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "RobotClaude test",
+      "properties": {
+        "robotclaude.experimentalRanking": {
+          "type": "boolean",
+          "default": false,
+          "description": "Lokale testdubbel in de geïsoleerde proef."
+        }
+      }
+    }
   }
 }
