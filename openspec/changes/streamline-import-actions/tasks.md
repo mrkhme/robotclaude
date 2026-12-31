@@ -18,4 +18,8 @@
 ## 4. Integratie
 
 - [x] 4.1 Synchroniseer versies, bouw wheel en runtime en controleer npm run verify en strikte OpenSpec-validatie.
-- [ ] 4.2 Test de geïnstalleerde VSIX met en zonder RobotCode, CLI, prestaties en herstart via Start.cmd. Leg hashes en uitslagen vast in docs/research/import-actions.md.
+- [x] 4.2 Test de geïnstalleerde VSIX met en zonder RobotCode, CLI, prestaties en herstart via Start.cmd. Leg hashes en uitslagen vast in docs/research/import-actions.md.
+
+## Pakket en overdracht
+
+[Resultaten en beperkingen](../../../docs/research/import-actions.md). Alle scenario’s gecontroleerd. Hierna volgt de projectbrede Markdown-graaf.

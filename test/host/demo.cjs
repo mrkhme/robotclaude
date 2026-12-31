@@ -50,7 +50,7 @@ exports.run = async () => {
     [
       "Library · Collections",
       "Append To List",
-      "Append To",
+      "Append To L",
       "    ${items}    ok",
     ],
   ]) {
