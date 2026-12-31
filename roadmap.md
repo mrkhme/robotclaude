@@ -99,6 +99,12 @@ Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde mee
 
 Deze volgorde is voorlopig. Voor mogelijkheid 5 is de [importcontrole](openspec/changes/archive/2026-12-31-inspect-unused-imports/proposal.md) afgerond en [getest](docs/research/import-usage.md). Deze uitbreiding valt buiten de uitvoeringsreeks 00–06. De importcontrole in 0.6.0 staat standaard uit. Zie [configuratie](docs/user/configuration.md#importcontrole-vanaf-060). Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
 
+### Uitzonderingen en verwijderen bij importcontrole
+
+Onderzoek een commentaarregel direct boven een import van een resource of keyword om de controle voor die import uit te schakelen, vergelijkbaar met Robocop. Bijvoorbeeld `# robotclaude: disable check`; de exacte syntaxis wordt nog bepaald. Zo kan de gebruiker bewust behouden imports die als niet of onzeker gebruikt worden gemarkeerd uitzonderen.
+
+Onderzoek daarnaast een instelling om gemarkeerde imports te verwijderen in plaats van alleen een waarschuwing te tonen. Een import met zo'n uitzonderingscommentaar blijft behouden, ook wanneer verwijderen is ingesteld. Bepaal voor een eigen change wanneer verwijdering plaatsvindt en hoe onzeker gebruik, indirecte afhankelijkheden, initialisatie, preview en Undo veilig worden behandeld. Dit wijzigt het bestaande gedrag niet zolang die change niet is uitgevoerd.
+
 ### Dynamische named arguments
 
 Bij een keyword met `[Arguments]    &{gegevens}` kan statische analyse van bijvoorbeeld `${gegevens}[bsn]`, `${gegevens}[werkgever]` en `${gegevens}[contracturen]` bij de aanroep de suggesties `bsn=`, `werkgever=` en `contracturen=` opleveren. Zo hoeft een tester de implementatie of documentatie niet eerst te raadplegen.
