@@ -67,3 +67,15 @@ Een bevestigde verwijderactie MUST uitsluitend de gekozen import uit het actieve
 #### Scenario: Undo
 - **WHEN** de gebruiker de bevestigde verwijdering één keer ongedaan maakt
 - **THEN** is de oorspronkelijke inhoud van het actieve bestand exact hersteld
+
+### Requirement: Instelbare importcontrole
+
+RobotClaude MUST de importcontrole per workspacefolder uitschakelbaar maken via `robotclaude.unusedImports.enabled`.
+
+#### Scenario: Standaard uit
+- **WHEN** de instelling ontbreekt of uit staat
+- **THEN** voert RobotClaude geen importcontrole uit en blijven beide bestaande importroutes beschikbaar
+
+#### Scenario: Uitschakelen
+- **WHEN** de gebruiker de controle uitschakelt na een analyse
+- **THEN** verdwijnen de bijbehorende meldingen en kunnen eerdere verwijderacties geen bewerking meer uitvoeren
