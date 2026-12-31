@@ -24,6 +24,7 @@ Het stopbesluit voor 06 blijft gelden. Controleer bij hervatten [AGENTS.md](AGEN
 | Stap | Klaar | OpenSpec-naam | Resultaat |
 | --- | :---: | --- | --- |
 | 6 | ☐ | [`streamline-import-actions`](openspec/changes/streamline-import-actions/proposal.md) | Directe importacties, betrouwbare uitzonderingen, gerichte meldingen en externe keywords tijdens typen. |
+| 7 | ☐ | [`create-project-dependency-graph`](openspec/changes/create-project-dependency-graph/proposal.md) | Eén opdracht voor een projectbreed Mermaid-diagram in Markdown. |
 
 ### Importreeks na 0.9.0
 
