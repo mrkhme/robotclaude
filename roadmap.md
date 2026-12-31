@@ -15,7 +15,7 @@ Beide routes ondersteunen ook een library uit een lokale catalogus, bijvoorbeeld
 
 ## Uitvoeringsvolgorde
 
-**Eerstvolgende stap** · Stap 1 is [getest in 0.10.0](docs/research/project-imports.md). De [RobotCode-matrix](docs/research/keyword-discovery.md) is gereed. Ga door met stap 3.
+**Eerstvolgende stap** · Stappen 1–3 zijn afgerond. Zie [0.10.0](docs/research/project-imports.md), [RobotCode](docs/research/keyword-discovery.md) en [0.11.0](docs/research/automatic-catalog.md). Ga door met stap 4.
 
 Deze reeks gaat vóór de overige open uitbreidingen, inclusief het voorstel voor automatisch verwijderen (5a). Het stopbesluit voor 06 blijft gelden en blokkeert de importreeks niet. Controleer bij hervatten [AGENTS.md](AGENTS.md), de actieve taken, het archief en het bewijs per stap.
 
@@ -25,7 +25,7 @@ Deze reeks gaat vóór de overige open uitbreidingen, inclusief het voorstel voo
 | --- | --- | --- |
 | 1 | [`improve-project-wide-import-discovery`](openspec/changes/archive/2026-12-31-improve-project-wide-import-discovery/proposal.md) | Quick Fix, aanvullen en Fix All vinden bruikbare bronnen op elke diepte, vanuit suites én resources. |
 | 2 | [`investigate-robotcode-keyword-discovery`](openspec/changes/archive/2026-12-31-investigate-robotcode-keyword-discovery/proposal.md) | Een proef bepaalt welke keywordgegevens RobotCode veilig en betrouwbaar beschikbaar stelt. |
-| 3 | [`manage-keyword-catalog-automatically`](openspec/changes/manage-keyword-catalog-automatically/proposal.md) | RobotClaude houdt de standaardkeywords en bekende geïnstalleerde libraries actueel buiten de projectmap. |
+| 3 | [`manage-keyword-catalog-automatically`](openspec/changes/archive/2026-12-31-manage-keyword-catalog-automatically/proposal.md) | RobotClaude houdt de standaardkeywords en bekende geïnstalleerde libraries actueel buiten de projectmap. |
 | 4 | [`repair-imports-by-keyword-usage`](openspec/changes/repair-imports-by-keyword-usage/proposal.md) | Quick Fix en Fix All herstellen onbekende resourcepaden op basis van de gebruikte keywords. |
 | 5 | [`discover-external-library-keywords`](openspec/changes/discover-external-library-keywords/proposal.md) | De gebruiker kan ook keywords van nog niet geïnstalleerde libraries ontdekken en ziet of een import bruikbaar is. |
 

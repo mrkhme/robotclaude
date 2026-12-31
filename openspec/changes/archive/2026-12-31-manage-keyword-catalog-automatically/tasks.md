@@ -22,8 +22,8 @@
 
 ## Voortgang
 
-De [vergelijking](../../../docs/research/automatic-catalog.md) en de [herhaalstappen](../../../docs/developer/automatic-catalog.md) beschrijven de gecontroleerde bronnen. De host weigerde de oude Quick Fix na handmatig vernieuwen en kon daarna Collections invoegen en herstellen. Bij Append To kwam ook OperatingSystem in beeld. Sorteer de expliciete keuze vóór automatische bronnen. Controleer bij de pakketproef de herstart en de CLI op dezelfde demo.
+De [vergelijking](../../../../docs/research/automatic-catalog.md) en de [herhaalstappen](../../../../docs/developer/automatic-catalog.md) beschrijven de gecontroleerde bronnen. De host weigerde de oude Quick Fix na handmatig vernieuwen en kon daarna Collections invoegen en herstellen. Bij Append To kwam ook OperatingSystem in beeld. Sorteer de expliciete keuze vóór automatische bronnen. Controleer bij de pakketproef de herstart en de CLI op dezelfde demo.
 
 ## Pakket en overdracht
 
-[Resultaten en beperkingen](../../../docs/research/automatic-catalog.md). Alle scenario’s gecontroleerd. Ga door met stap 4.
+[Resultaten en beperkingen](../../../../docs/research/automatic-catalog.md). Alle scenario’s gecontroleerd. Ga door met stap 4.

@@ -2,7 +2,7 @@
 
 ## Why
 
-[Importreeks 4](../../../roadmap.md#importreeks-na-090) na [stap 3](../manage-keyword-catalog-automatically/proposal.md). Een verdwenen bron kan hernoemd of opgesplitst zijn. De huidige batchactie voegt regels toe en kan een kapotte regel laten staan.
+[Importreeks 4](../../../roadmap.md#importreeks-na-090) na [stap 3](../archive/2026-12-31-manage-keyword-catalog-automatically/proposal.md). Een verdwenen bron kan hernoemd of opgesplitst zijn. De huidige batchactie voegt regels toe en kan een kapotte regel laten staan.
 
 ## What Changes
 
