@@ -57,3 +57,18 @@ De tweede meting gaf respectievelijk 6994 en 9452 ms koude start en 262 en 267 M
 Een kopie van het geïnstalleerde profiel opende de map routes onder de naam routes9 met een kopie van de democatalogus en ingeschakelde importcontrole. De losse cyclus kreeg zowel onbereikbaar op beide resources als onzeker op beide cyclische pijlen. Common.resource regel 2 naar Collections kreeg geen gebruik. De opgeslagen CLI-JSON gaf dezelfde vijf imports zonder gebruik en twee onzekere cyclische imports, exit 2. Met filter Common en Enter bleef de telling twee suites en bleef Common bereikbaar. Herstel liet beide suites terugkomen. Een extra bestandsnaam met een sluitende haak, procenttekens en een Mermaid-instructie verscheen als gecodeerd label. De knoppen gebruiken tekst. Navigatie accepteert alleen bekende posities in de actuele weergave. De webview blokkeert externe bronnen met default-src none. Er is geen afzonderlijke pakketregistratie van netwerkverkeer gemaakt.
 
 Na inklappen van los en rechts bevatte afhankelijkheden.md de keten First.robot → links/Steps.resource → Common.resource → Collections, de legenda en relatieve paden. Second.robot stond er als losse suite bij. De verborgen takken ontbraken. De opslagdialoog schreef uitsluitend in de tijdelijke proefmap. De testdubbel controleerde daarnaast annuleren en overschrijven. Na zoomen, herstel en markering van Common is de eigen proefkern beëindigd. De knop Markdown opslaan weigerde de verouderde aanvraag en vroeg om verversen. Ververs startte een nieuwe kern. Navigatie via de knop Open Common.resource selecteerde de volledige tweede regel. Deze proeven controleren functioneel gedrag. Visuele weergave buiten VS Code kan per Mermaid-versie verschillen.
+
+## Compatibiliteitsproef 0.9.1
+
+Op Windows x64 weigerde de officiële VS Code 1.149.0 (fd90a6de) de VSIX van 0.9.0 met de melding dat de extensie niet compatibel was. Het verpakte manifest vereiste 1.150.0. Dezelfde editor accepteerde de VSIX van 0.9.1. De [beschrijving van de testomgeving](../developer/development-environment.md#minimumversie-van-vs-code) geeft de herhaalstappen. De aanvullende functies en de integratie met RobotCode 2.9.0 zijn ongewijzigd.
+
+Broncommit `7aa5ff820e08de1efb931bcce6f7300726421c2a`. In VS Code 1.149.0 slaagden npm ci, setup, doctor, verify en package. De controles omvatten 47 Python-tests, 42 unit-tests, de Robot-fixtures en 29 hosttests. De geïnstalleerde VSIX slaagde in een nieuw profiel voor vijf gerichte tests van status, Markdown en suiteafhankelijkheden. De CLI uit de uitgepakte [release](https://github.com/mrkhme/robotclaude/releases/tag/v0.9.1) controleerde de demo zonder bevindingen.
+
+| Bestand | SHA-256 |
+| --- | --- |
+| RobotClaude-0.9.1.vsix | `A7A108F8CDFB54F6E45B118144BE2745BA3E85FD34CF8F192D364D12BEB0F511` |
+| robotframework_robotclaude-0.9.1-py3-none-any.whl | `AE33F0191D521ED6CF6530A73B7F3B421ACF787A0121C90BBDDDE589C1A37AB6` |
+| runtime-0.9.1.zip | `54F7CD244028555C8BC6D51254AA66B39E1416AC9507F6D4705BC45756159427` |
+| RobotClaude-0.9.1-windows-x64.zip | `5B92B54180515CDA7B580B65FD577561800D614E00C1504195368FE3565DCA6C` |
+
+Op de bewaarde demo in `%USERPROFILE%\RobotClaude-Test\0.9.1-7aa5ff8` werkten in 1.149.0 Quick Fix en aanvullen voor zowel Resource als Library met Undo. De CLI gaf exitcode 0. Een afzonderlijk profiel met VS Code 1.151.1 accepteerde dezelfde VSIX en slaagde voor de statuscontrole en de Quick Fix met Undo. De pakketcontrole weigert de eerdere hogere minimumversie.
