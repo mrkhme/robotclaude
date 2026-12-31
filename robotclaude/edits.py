@@ -2,7 +2,7 @@
 import posixpath
 import re
 
-from .catalog import dependencies, key
+from .catalog import RESOURCE_TYPES, dependencies, key
 from .sources import MODULE, VARIABLE, normalize
 
 
@@ -63,7 +63,7 @@ def label(target, source):
         return None
     if kind == "Library":
         return path if MODULE.fullmatch(path) else None
-    if (not path.lower().endswith(".resource") or path.lower() == target.path.lower()
+    if (not path.lower().endswith(RESOURCE_TYPES) or path.lower() == target.path.lower()
             or re.search(r'[:*?"<>|\x00-\x1f\x7f-\x9f]| {2}|[^\S ]', path) or VARIABLE.search(path)
             or any(not part or part.startswith((" ", "#")) or part.endswith((".", " ")) for part in path.split("/"))):
         return None

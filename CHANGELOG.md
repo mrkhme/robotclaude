@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.10.0 · lokaal
+
+- De importacties herkennen ook geldige resources met extensie .robot. De runtime bevat de statische Robot Framework-parser.
+
 ## 0.9.1 · 31 december 2026
 
 - RobotClaude kan nu ook op VS Code 1.149 worden geïnstalleerd. Gebruik de VSIX en runtime uit [hetzelfde pakket](INSTALLATIE.md).

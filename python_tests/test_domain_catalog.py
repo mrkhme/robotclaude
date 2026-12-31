@@ -104,12 +104,12 @@ class CatalogTests(TestCase):
             target = "demo.robot"
             (Path(folder) / target).touch()
             source = Path(folder) / "x.resource"
-            source.write_text(KEYWORDS + "Old")
+            source.write_text(KEYWORDS + "Old\n    No Operation")
             req = {"method": "catalog", "target": target}
             old = project.request(req)
             with patch.object(project, "_read", side_effect=AssertionError):
                 self.assertEqual(project.request(req), old)
-            new = project.request(dict(req, buffers={source.name: KEYWORDS + "New"}))
+            new = project.request(dict(req, buffers={source.name: KEYWORDS + "New\n    No Operation"}))
             self.assertNotEqual(old["stamp"], new["stamp"])
             self.assertEqual(new["items"][0]["name"], "New")
             self.assertEqual(project.request(dict(req, buffers={source.name: None})), old)
@@ -120,3 +120,43 @@ class CatalogTests(TestCase):
             self.assertFalse(project.request(dict(req, changed=["y.resource"]))["items"])
             with self.assertRaises(ValueError):
                 project.request(dict(req, target="../demo.robot"))
+
+    def test_robot_role_and_independent_sources(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "demo.robot").write_text("*** Tasks ***\nExample\n    Deep Login")
+            good = KEYWORDS + "Deep Login\n    No Operation\n"
+            (root / "a.robot").write_text(good)
+            (root / "bad.resource").write_text(SETTINGS + "Library    Missing\n" + good)
+            (root / "private.robot").write_text(good + "    [Tags]    robot:private\n")
+            (root / "invalid.robot").write_text(KEYWORDS + "Deep Login\n    IF    True\n")
+            project = Project(root)
+            req = dict(method="fix", target="demo.robot", line=2)
+            result = project.request(req)
+            self.assertEqual([item["edit"]["label"] for item in result["items"]], ["a.robot"])
+            for reason in ("bad.resource", "Library:missing", "invalid.robot"):
+                self.assertIn(reason, str(result["reasons"]))
+            for suffix in ("*** Tasks ***", "*** Test Cases ***"):
+                self.assertFalse(project.request(dict(req, buffers={"a.robot": good+suffix}))["items"])
+            self.assertFalse(project.request(dict(req, buffers={"a.robot": good.replace("Deep", "New")}))["items"])
+            (root / "deep").mkdir()
+            (root / "a.robot").rename(root / "deep/a.robot")
+            moved = project.request(dict(req, buffers={"a.robot": None}, changed=["deep/a.robot"]))
+            self.assertEqual(moved["items"][0]["edit"]["label"], "deep/a.robot")
+
+    def test_branches_below_common_parent(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            caller = "web/team/tests/login/api/case.robot"
+            source = "web/team/shared/n1/n2/auth.robot"
+            for path in (caller, source):
+                (root / path).parent.mkdir(parents=True)
+            (root / caller).write_text("*** Test Cases ***\nExample\n    Deep Login")
+            (root / source).write_text(KEYWORDS + "Deep Login\n    No Operation\n")
+            project = Project(root)
+            expected = "Resource    ../../../shared/n1/n2/auth.robot"
+            for method in ("fix", "completion", "batch"):
+                result = project.request(dict(method=method, target=caller, line=2, character=14,
+                                              ranges=[[2, 4, 2, 14]]))
+                plan = result if method == "batch" else result["items"][0]
+                self.assertIn(expected, plan["edit"]["text"])

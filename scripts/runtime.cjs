@@ -20,13 +20,41 @@ fs.mkdirSync(".tools", { recursive: true });
 if (!fs.existsSync(cache))
   execFileSync("curl.exe", ["-fsSL", "--remove-on-error", "-o", cache, source]);
 if (hash(cache) !== sha256) throw Error("Ongeldige CPython-download: " + cache);
+const framework = "robotframework-7.5.1-py3-none-any.whl";
+const packageFile = path.resolve(".tools", framework);
+const lock = fs
+  .readFileSync("requirements.lock", "utf8")
+  .split(/\r?\n/)
+  .find((line) => line.startsWith("robotframework==7.5.1 "));
+if (!fs.existsSync(packageFile))
+  execFileSync(
+    ".venv/Scripts/python.exe",
+    [
+      "-I",
+      "-m",
+      "pip",
+      "--isolated",
+      "download",
+      "--dest",
+      ".tools",
+      "--require-hashes",
+      "--no-deps",
+      "--only-binary=:all:",
+      "-r",
+      "-",
+    ],
+    { input: lock },
+  );
+if (lock !== "robotframework==7.5.1 --hash=sha256:" + hash(packageFile))
+  throw Error("Ongeldig Robot Framework-wheel");
 const stage = fs.mkdtempSync(path.join(dist, "embed-"));
 try {
   execFileSync("tar.exe", ["-xf", cache, "-C", stage]);
   fs.copyFileSync(path.join(dist, wheel), path.join(stage, wheel));
+  fs.copyFileSync(packageFile, path.join(stage, framework));
   fs.writeFileSync(
     path.join(stage, "python313._pth"),
-    `python313.zip\n${wheel}\n.\n`,
+    `python313.zip\n${wheel}\n${framework}\n.\n`,
   );
   for (const name of fs.readdirSync(stage))
     manifest.files[name] = hash(path.join(stage, name));

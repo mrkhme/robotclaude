@@ -236,4 +236,4 @@ suite("Quick Fix", () => {
     await run("workbench.action.revertAndCloseActiveEditor");
   });
 });
-module.exports = { dryRun, missing, waitFor };
+module.exports = { dryRun, missing, waitFor, actions, apply };

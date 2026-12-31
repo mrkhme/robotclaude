@@ -5,3 +5,7 @@ Besluit voor 0.8.0 op Windows x64. [ADR 001](ADR-001-desktop.md) blijft gelden v
 De [bronkeuze van ADR 002](ADR-002-bronnen.md) blijft gelden zolang de [RobotCode-proef](../research/robotcode-compatibility.md) onvoldoende dekking toont. Verplaats de aanvullende index naar één Python-proces per vertrouwde map. Gebruik hetzelfde wheel rechtstreeks voor CI. Twee implementaties vragen dubbele regressiecontrole. Een proces per toetsaanslag herhaalt de opstartkosten. Daar staat bij een blijvend proces geheugen per map en beheer van wijzigingen, versies en herstel tegenover.
 
 De desktop houdt de selectie, diagnosecontrole, diff en Undo uit [ADR 003](ADR-003-importcontrole.md) en [ADR 004](ADR-004-fix-all.md). Het bekende risico van een laat bestandsevent blijft gelden. Bij overlap, afwijkende tekst of overschreden meetgrenzen blijft de vorige combinatie leidend. Herstel het hele 0.7.0-profiel. Koppel nooit een andere kernversie aan de extensie. Zie [proeven](../research/shared-core.md).
+
+## Resourcevalidatie vanaf 0.10.0
+
+Gebruik het vastgezette Robot Framework-wheel ook in de geïsoleerde runtime. Een extensiefilter mist geldige resources en alleen een kopregelcontrole zou ongeldige secties doorlaten. Valideer in resourcecontext op een tekststroom, zonder library-import. Bewaar per project alleen de laatste classificatie per bron en inhoudshash. De parser kost opstarttijd en het archief wordt groter. Bij wijzigingen vervalt de index, ongewijzigde classificaties blijven beschikbaar.

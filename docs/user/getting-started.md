@@ -70,3 +70,23 @@ Dubbelklik op `%USERPROFILE%\RobotClaude-Test\0.6.0-c6374bf\Start.cmd` voor de [
 ## Fix All in 0.7.0
 
 Dubbelklik op `%USERPROFILE%\RobotClaude-Test\0.7.0-dcf4f9c\Start.cmd` om de geïsoleerde demo met RobotCode en Collections te openen. Volg de [proef met twee ontbrekende imports](auto-import.md#fix-all-missing-imports). Laat de statusbalk zichtbaar voor bevestigen en annuleren.
+
+## Projectbrede imports
+
+Maak in een kopie van de demo het bestand resource/n1/s1/login.resource met de volgende tekst. Sla het op en sluit het.
+
+~~~robotframework
+*** Keywords ***
+Deep Login
+    No Operation
+~~~
+
+Maak tests/login.robot met deze inhoud. Maak ook other/sub/caller.resource met dezelfde inhoud en vervang daar Test Cases door Keywords.
+
+~~~robotframework
+*** Test Cases ***
+Example
+    Deep Login
+~~~
+
+Kies Ctrl+. op Deep Login. Verwacht onder Settings de regel `Resource    ../resource/n1/s1/login.resource` vanuit de suite en `Resource    ../../resource/n1/s1/login.resource` vanuit de resource. Herstel met Ctrl+Z. Probeer ook Ctrl+Space achter Deep Log en daarna Fix All op de volledige naam. Controleer de diff en herstel steeds met één Undo. Een .robot met alleen geldige resource-inhoud mag eveneens als bron dienen. Suites met tests of taken blijven uitgesloten als bron.

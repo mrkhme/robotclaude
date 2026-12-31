@@ -14,7 +14,7 @@ export function registerCompletion(
     offered = undefined;
   }
   const watcher = v.workspace.createFileSystemWatcher(
-    "**/*.{resource,json,toml}",
+    "**/*.{resource,robot,json,toml}",
   );
   context.subscriptions.push(
     watcher,
@@ -26,7 +26,10 @@ export function registerCompletion(
       if (e.affectsConfiguration("robotclaude")) dismiss();
     }),
     v.workspace.onDidCloseTextDocument((doc) => {
-      if (doc === offered || /\.(resource|json|toml)$/i.test(doc.fileName))
+      if (
+        doc === offered ||
+        /\.(resource|robot|json|toml)$/i.test(doc.fileName)
+      )
         dismiss();
     }),
     v.workspace.onDidChangeTextDocument((e) => {
@@ -47,7 +50,7 @@ export function registerCompletion(
       }
       if (
         e.document === offered ||
-        /\.(resource|json|toml)$/i.test(e.document.fileName)
+        /\.(resource|robot|json|toml)$/i.test(e.document.fileName)
       )
         dismiss();
     }),

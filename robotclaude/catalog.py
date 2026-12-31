@@ -1,9 +1,28 @@
 """Catalog of additional, statically importable definitions."""
+import ast
+from io import StringIO
 import json
 import posixpath
 import re
 
 from .sources import CELLS, VARIABLE, Keyword, Source, normalize
+
+
+RESOURCE_TYPES = (".resource", ".robot")
+
+
+def resource_source(path, text, revision):
+    from robot.api import get_resource_model
+    from robot.parsing.model.blocks import InvalidSection
+
+    source = parse(path, text, revision)
+    try:
+        model = get_resource_model(StringIO(text.removeprefix("\ufeff")))
+        if any(isinstance(node, InvalidSection) or node.errors for node in ast.walk(model)):
+            source.unsafe = "Ongeldige resource of suite"
+    except (ValueError, RecursionError):
+        source.unsafe = "Onleesbare resource"
+    return source
 
 
 def rows(text):

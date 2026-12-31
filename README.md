@@ -79,3 +79,4 @@ Met de omgeving op je PATH voer je in je eigen projectmap `robotclaude check imp
 
 - [CLI en conversie](docs/user/cli.md) · [CLI in CI](docs/developer/testing.md#cli-in-ci) · [Problemen oplossen](docs/user/troubleshooting.md)
 - [Zelf bouwen](docs/developer/getting-started.md) · [Ontwikkelomgeving](docs/developer/development-environment.md) · [Roadmap](roadmap.md)
+- Lokale ontwikkeling vanaf 0.10.0 ondersteunt [imports uit diepe mappen en geldige .robot-resources](docs/user/getting-started.md#projectbrede-imports).

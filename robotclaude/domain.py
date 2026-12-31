@@ -7,7 +7,7 @@ import re
 import tomllib
 
 from .actions import actions
-from .catalog import Catalog, parse
+from .catalog import RESOURCE_TYPES, Catalog, resource_source
 from .sources import libraries
 from .usage import review
 
@@ -27,6 +27,7 @@ class Project:
         self.root = Path(root).resolve()
         self.excluded = tuple(p.lower().rstrip("/") + "/" for p in excluded)
         self.buffers = {}
+        self.sources = {}
         self.files = {}
         self.errors = []
         self.catalog = None
@@ -124,9 +125,14 @@ class Project:
         if not self._allowed(target) or not target.lower().endswith((".robot", ".resource")):
             raise ValueError("Ongeldig doel")
         if self.catalog is None:
-            resources = [parse(path, text, int(digest[-13:], 16))
-                         for path, (text, digest) in self.files.items() if path.lower().endswith(".resource")]
-            self.catalog = Catalog(resources + self.libs)
+            resources = {}
+            for path, (text, digest) in self.files.items():
+                if path.lower().endswith(RESOURCE_TYPES):
+                    cached = self.sources.get(path)
+                    resources[path] = (cached if cached and cached[0] == digest else
+                                       (digest, resource_source(path, text, int(digest[-13:], 16))))
+            self.sources = resources
+            self.catalog = Catalog([source for _, source in resources.values()] + self.libs)
         if target not in self.files:
             raise ValueError("Doel niet beschikbaar")
         result = actions(self.catalog, target, self.files[target][0], req)
@@ -177,6 +183,8 @@ class Project:
                 or any(not p.lower().endswith(".robot") for p in changed)):
             self._load(req)
         else:
+            if changed:
+                self.catalog = None
             for name in changed:
                 self.files.pop(name, None)
                 try:
