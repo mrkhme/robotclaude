@@ -93,6 +93,7 @@ Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde mee
 | 3 | Uitgebreidere Robot-syntax en librarydetectie | Kies per syntaxvorm fixtures en bepaal welke Python-omgeving en Workspace Trust nodig zijn. Onderzoek het ontdekken en selecteren van veelgebruikte libraries zoals Browser en MQ, eventueel via PyPI. Beoordeel afzonderlijk toestemming, netwerkverkeer en het wijzigen van `pyproject.toml` en de uv-omgeving. |
 | 4 | Projectbrede Keyword Explorer en vergelijkbare namen | Vergelijk met RobotCode. Meet eerst lokale tekstmatching. Evalueer daarna voorstel 06. |
 | 5 | Importpaden herstellen, afhankelijkheden tonen en imports organiseren | Onderzoek ook het verwijderen van ongebruikte resource- en library-imports per bestand. Vereist betrouwbare afhankelijkheidsgraaf en preview; bewaak indirect gebruik, initialisatie en importvolgorde. |
+| 5a | [Ongebruikte imports automatisch verwijderen](openspec/changes/auto-remove-unused-imports/proposal.md) | Voorstel na de importcontrole en item 12. Kies het moment per werkmap en bescherm afzonderlijke imports. |
 | 6 | Sneltoets voor Quick Fix | Onderzoek hoe de bestaande VS Code-sneltoets instelbaar blijft en hoe conflicterende toetscombinaties worden uitgelegd. |
 | 7 | Imperatieven voor keywordnamen | Onderzoek een configureerbare lijst met suggesties via een sneltoets en een afzonderlijk instelbare melding bij namen die niet aan de conventie voldoen. |
 | 8a | [Robot en Markdown wisselen](openspec/changes/archive/2026-12-31-convert-robot-markdown/proposal.md) | Samen met 8b. Eén opdracht voor `.robot` en `.robot.md` met diff, bevestiging en exact herstel. Bewaar handgeschreven Markdown en blokkeer verlies. |
@@ -111,9 +112,9 @@ Deze volgorde is voorlopig. Voor mogelijkheid 5 is de [importcontrole](openspec/
 
 ### Uitzonderingen en verwijderen bij importcontrole
 
-Onderzoek een commentaarregel direct boven een import van een resource of keyword om de controle voor die import uit te schakelen, vergelijkbaar met Robocop. Bijvoorbeeld `# robotclaude: disable check`; de exacte syntaxis wordt nog bepaald. Zo kan de gebruiker bewust behouden imports die als niet of onzeker gebruikt worden gemarkeerd uitzonderen.
+**5a · Voorgesteld, nog niet geïmplementeerd.** Met de importcontrole aan bepaalt `robotclaude.unusedImports.autoRemove` wanneer ongebruikte Resource- en Library-regels verdwijnen. Kies `off` (standaard), `immediate` na de laatste aanroep, `onAutoSave` of `onManualSave`. Indirect en onzeker gebruik blijven beschermd.
 
-Onderzoek daarnaast een instelling om gemarkeerde imports te verwijderen in plaats van alleen een waarschuwing te tonen. Een import met zo'n uitzonderingscommentaar blijft behouden, ook wanneer verwijderen is ingesteld. Bepaal voor een eigen change wanneer verwijdering plaatsvindt en hoe onzeker gebruik, indirecte afhankelijkheden, initialisatie, preview en Undo veilig worden behandeld. Dit wijzigt het bestaande gedrag niet zolang die change niet is uitgevoerd.
+De commentaarregel `# robotclaude.unusedImports.autoRemove: off` voorkomt verwijdering en meldingen voor uitsluitend de import direct eronder. Automatische bewerkingen vereisen geen bevestiging en zijn samen met één Undo te herstellen. De handmatige actie behoudt de preview. Zie [ontwerp](openspec/changes/auto-remove-unused-imports/design.md) en [taken](openspec/changes/auto-remove-unused-imports/tasks.md).
 
 ### Dynamische named arguments
 
