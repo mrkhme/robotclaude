@@ -22,8 +22,8 @@
 
 ## Hervatten
 
-Stappen 1–4 gearchiveerd. [Bronnen en proeven](../../../docs/research/external-keywords.md). Referenties blijven informatief. Controleer pakket en prestaties. Daarna volgt auto-remove-unused-imports. suggest-keywords-with-ai blijft buiten de opdracht.
+Stappen 1–4 gearchiveerd. [Bronnen en proeven](../../../../docs/research/external-keywords.md). Referenties blijven informatief. Controleer pakket en prestaties. Daarna volgt auto-remove-unused-imports. suggest-keywords-with-ai blijft buiten de opdracht.
 
 ## Pakket en overdracht
 
-[Resultaten en beperkingen](../../../docs/research/external-keywords.md). Alle scenario’s gecontroleerd. Ga door met automatisch verwijderen van ongebruikte imports.
+[Resultaten en beperkingen](../../../../docs/research/external-keywords.md). Alle scenario’s gecontroleerd. Ga door met automatisch verwijderen van ongebruikte imports.

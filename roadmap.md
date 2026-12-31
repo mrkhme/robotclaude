@@ -15,7 +15,7 @@ Beide routes ondersteunen ook een library uit een lokale catalogus, bijvoorbeeld
 
 ## Uitvoeringsvolgorde
 
-**Eerstvolgende stap** · Stappen 1–4 zijn gereed, inclusief [padherstel in 0.12.0](docs/research/resource-repair.md). Ga door met externe keywords in stap 5.
+**Eerstvolgende stap** · Stappen 1–5 zijn gereed, inclusief de [offline catalogus in 0.13.0](docs/research/external-keywords.md). Ga door met stap 5a.
 
 Deze reeks gaat vóór de overige open uitbreidingen, inclusief het voorstel voor automatisch verwijderen (5a). Het stopbesluit voor 06 blijft gelden en blokkeert de importreeks niet. Controleer bij hervatten [AGENTS.md](AGENTS.md), de actieve taken, het archief en het bewijs per stap.
 
@@ -27,7 +27,7 @@ Deze reeks gaat vóór de overige open uitbreidingen, inclusief het voorstel voo
 | 2 | [`investigate-robotcode-keyword-discovery`](openspec/changes/archive/2026-12-31-investigate-robotcode-keyword-discovery/proposal.md) | Een proef bepaalt welke keywordgegevens RobotCode veilig en betrouwbaar beschikbaar stelt. |
 | 3 | [`manage-keyword-catalog-automatically`](openspec/changes/archive/2026-12-31-manage-keyword-catalog-automatically/proposal.md) | RobotClaude houdt de standaardkeywords en bekende geïnstalleerde libraries actueel buiten de projectmap. |
 | 4 | [`repair-imports-by-keyword-usage`](openspec/changes/archive/2026-12-31-repair-imports-by-keyword-usage/proposal.md) | Quick Fix en Fix All herstellen onbekende resourcepaden op basis van de gebruikte keywords. |
-| 5 | [`discover-external-library-keywords`](openspec/changes/discover-external-library-keywords/proposal.md) | De gebruiker kan ook keywords van nog niet geïnstalleerde libraries ontdekken en ziet of een import bruikbaar is. |
+| 5 | [`discover-external-library-keywords`](openspec/changes/archive/2026-12-31-discover-external-library-keywords/proposal.md) | De gebruiker kan ook keywords van nog niet geïnstalleerde libraries ontdekken en ziet of een import bruikbaar is. |
 
 **1. Projectbreed zoeken.** De [gedeelde kern](docs/research/shared-core.md) doorloopt de geopende projectmap al recursief. Reproduceer eerst in de editor wanneer een kandidaat wegvalt. Test vanuit een suite én een resource met `resource/n1/s1/login.resource`, bronnen buiten `resource/`, een verplaatst bestand en een onbekende library. Maak zichtbaar welke afhankelijkheid een voorstel blokkeert. Behoud onafhankelijke voorstellen waar de veiligheid aantoonbaar is.
 
