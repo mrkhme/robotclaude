@@ -68,10 +68,9 @@ suite("Importcontrole", () =>
       await editor.edit((b) =>
         b.replace(doc.lineAt(7).range, "    Run Keyword    Start Session"),
       );
-      await waitFor(() =>
-        diagnostics().some((d) => d.code === "ImportUnknown"),
-      );
-      assert.equal(await action(), undefined);
+      const uncertain = await waitFor(action);
+      assert.match(uncertain.title, /gebruik onzeker/);
+      assert.deepEqual(diagnostics(), []);
       await run("undo");
       assert.equal(doc.getText(), original);
       const stale = await waitFor(action);
@@ -108,6 +107,14 @@ suite("Importcontrole", () =>
       assert.equal(doc.getText(), original.replace(row + "\r\n", ""));
       await run("undo");
       assert.equal(doc.getText(), original.replace(row, library));
+      const broken = "Library    Browser";
+      await editor.edit((b) => b.replace(doc.lineAt(2).range, broken));
+      const removeBroken = await waitFor(action);
+      assert.deepEqual(diagnostics(), []);
+      assert.equal(await apply(removeBroken), true);
+      assert.equal(doc.getText(), original.replace(row + "\r\n", ""));
+      await run("undo");
+      assert.equal(doc.getText(), original.replace(row, broken));
       await run("workbench.action.revertAndCloseActiveEditor");
     } finally {
       await run("workbench.action.closeQuickOpen");

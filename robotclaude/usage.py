@@ -6,6 +6,8 @@ import re
 
 from .sources import CELLS, VARIABLE, normalize
 
+KEEP = "# robotclaude.unusedImports.autoRemove: off"
+
 
 @dataclass
 class Edge:
@@ -14,6 +16,7 @@ class Edge:
     source: str
     identity: str
     exempt: bool = False
+    continued: bool = False
 
 
 @dataclass
@@ -29,6 +32,7 @@ def inspect(file, text):
     unit = Unit()
     section = ""
     settings = False
+    pending = None
     lines = text.removeprefix("\ufeff").split("\n")
     for line, raw in enumerate(lines):
         raw = raw.removesuffix("\r")
@@ -36,6 +40,7 @@ def inspect(file, text):
         if not row or row.startswith("#"):
             continue
         if row.startswith("*"):
+            pending = None
             section = normalize(row.strip("*")).removesuffix("s")
             if (section not in ("setting", "keyword", "testcase", "task", "comment")
                     or (section == "setting" and settings) or raw[0].isspace()):
@@ -47,9 +52,15 @@ def inspect(file, text):
             continue
         cells = [s.strip() for s in CELLS.split(row)]
         key = normalize(cells[0])
+        if key == "..." and pending:
+            pending.continued = True
+        pending = None
         if not section or row.startswith("|") or key == "..." or re.search(r"[\\\ufffd\x00-\x1f\x7f-\x9f]|[^\S \t]", row):
             unit.reason = "Niet-ondersteunde syntax of vervolgregel"
         if section == "setting" and key in ("resource", "library"):
+            inline = len(cells) >= 3 and cells[-1] == KEEP
+            if inline:
+                cells.pop()
             target = cells[1] if len(cells) > 1 else ""
             resource = key == "resource"
             source = (posixpath.normpath(posixpath.join(posixpath.dirname(file), target))
@@ -59,8 +70,9 @@ def inspect(file, text):
                     or any(edge.source == source for edge in unit.imports)):
                 unit.reason = "Onzeker pad, argument, alias, commentaar of dubbele import"
             identity = key.title() + " " + ("?" if unsafe else target)
-            exempt = line > 0 and lines[line-1].strip() == "# robotclaude.unusedImports.autoRemove: off"
-            unit.imports.append(Edge(line, raw, source, identity, exempt))
+            exempt = inline or (line > 0 and lines[line-1].strip() == KEEP)
+            pending = Edge(line, raw, source, identity, exempt)
+            unit.imports.append(pending)
             continue
         if section == "keyword" and not raw[0].isspace():
             if len(cells) != 1 or VARIABLE.search(row):
@@ -155,7 +167,7 @@ def review(files, libs, incomplete, error, *, units=None, target=None, proof=Non
         # A known call still needs its import when another branch is broken.
         # Use actual call cells, never arguments or a test name, as positive evidence.
         direct = set()
-        if reason and not units[file].reason:
+        if reason:
             from .standard import STANDARD
             count = Counter(units[file].names)
             count.update(normalize(name) for name in STANDARD["BuiltIn"])
@@ -176,6 +188,8 @@ def review(files, libs, incomplete, error, *, units=None, target=None, proof=Non
                 item = {"file": file, "line": edge.line, "text": edge.text, "import": edge.identity}
                 if reason:
                     item["reason"] = reason
+                    if edge.continued:
+                        item["continued"] = True
                 yield item
 
 

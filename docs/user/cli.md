@@ -30,4 +30,4 @@ Bij succes verschijnen de exacte doelbytes op stdout en is de exitcode 0. Bij ee
 
 De CLI leest alleen. De opslagkeuze van de editor heeft geen invloed op de CLI. Met `# robotclaude.unusedImports.autoRemove: off` direct boven een import vervalt de gebruiksmelding voor die regel in tekst en JSON. Als dit de enige bevinding was en de analyse volledig is, wordt de exitcode 0. Een ontbrekende bron blijft de analyse onvolledig maken.
 
-Vanaf 0.15.0 maakt een ontbrekend statisch pad in een andere suite een geldig relatief pad niet onzeker. Als een aanroep via een bekende bron loopt en die bron zelf een import mist, controleer dan de melding op de kapotte import. Onzekerheid blijft verwijdering blokkeren waar het gebruik onbekend is.
+Vanaf 0.15.0 maakt een ontbrekend statisch pad in een andere suite een geldig relatief pad niet onzeker. Als een aanroep via een bekende bron loopt en die bron zelf een import mist, controleer dan de melding op de kapotte import. Onzekerheid blijft automatische verwijdering blokkeren waar het gebruik onbekend is.

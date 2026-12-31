@@ -9,7 +9,7 @@ const risk =
   "Initialisatie of gebruik buiten de workspace kan nodig zijn. Verwijderen kan gevolgen hebben.";
 const message = (f: Finding) =>
   f.reason
-    ? "Gebruik niet vast te stellen · " + f.reason
+    ? "Controleer deze import handmatig · " + f.reason
     : "Geen gebruik gevonden. " + risk;
 const config = (folder: v.WorkspaceFolder) =>
   v.workspace.getConfiguration("robotclaude", folder.uri);
@@ -40,15 +40,14 @@ export function registerReview(context: v.ExtensionContext, core: Bridge) {
       results.set(folder, snapshot);
       const groups = new Map<string, v.Diagnostic[]>();
       for (const f of snapshot.items) {
+        if (f.reason) continue;
         const d = new v.Diagnostic(
           new v.Range(f.line, 0, f.line, f.text.length),
           message(f),
-          f.reason
-            ? v.DiagnosticSeverity.Information
-            : v.DiagnosticSeverity.Warning,
+          v.DiagnosticSeverity.Warning,
         );
         d.source = "RobotClaude";
-        d.code = f.reason ? "ImportUnknown" : "ImportUnused";
+        d.code = "ImportUnused";
         const group = groups.get(f.file) ?? [];
         group.push(d);
         groups.set(f.file, group);
@@ -110,19 +109,34 @@ export function registerReview(context: v.ExtensionContext, core: Bridge) {
     v.languages.registerCodeActionsProvider(
       selector,
       {
-        provideCodeActions(doc, range) {
+        async provideCodeActions(doc, range, actionContext) {
           const folder = v.workspace.getWorkspaceFolder(doc.uri);
           if (!folder || !enabled(folder)) return [];
+          if (
+            !results.has(folder) &&
+            actionContext.triggerKind === v.CodeActionTriggerKind.Invoke &&
+            /^\s*(?:resource|library)\s/i.test(
+              doc.lineAt(range.start.line).text,
+            )
+          ) {
+            // Ctrl+. can arrive before the debounced diagnostics refresh.
+            const start = generation;
+            const snapshot = await analyze(folder);
+            if (!snapshot || start !== generation || doc.isClosed) return [];
+            results.set(folder, snapshot);
+          }
           const file = relativeName(folder, doc.uri);
           const item = results
             .get(folder)
             ?.items.find(
               (f) =>
-                f.file === file && f.line === range.start.line && !f.reason,
+                f.file === file && f.line === range.start.line && !f.continued,
             );
           if (!item || item.text !== doc.lineAt(item.line).text) return [];
           const action = new v.CodeAction(
-            "RobotClaude · Import verwijderen",
+            item.reason
+              ? "RobotClaude · Import verwijderen (gebruik onzeker)"
+              : "RobotClaude · Import verwijderen",
             v.CodeActionKind.QuickFix,
           );
           action.command = {
@@ -146,7 +160,7 @@ export function registerReview(context: v.ExtensionContext, core: Bridge) {
         const snapshot = results.get(folder);
         const file = relativeName(folder, doc.uri);
         const item = snapshot?.items.find(
-          (f) => !f.reason && f.file === file && f.line === line,
+          (f) => !f.continued && f.file === file && f.line === line,
         );
         const valid = () =>
           generation === start &&
@@ -170,7 +184,8 @@ export function registerReview(context: v.ExtensionContext, core: Bridge) {
             (f) =>
               f.file === file &&
               f.line === line &&
-              !f.reason &&
+              !f.continued &&
+              f.reason === item.reason &&
               f.text === item.text,
           )
         )
@@ -200,7 +215,7 @@ export function registerAutomatic(context: v.ExtensionContext, core: Bridge) {
       : undefined;
   const protectedDocs = new WeakSet<v.TextDocument>();
   type Evidence = { context: string; used: string[] };
-  let previous: Evidence | undefined;
+  let previous: (Evidence & { version: number }) | undefined;
   let timer: NodeJS.Timeout | undefined;
   let serial = 0;
 
@@ -221,7 +236,7 @@ export function registerAutomatic(context: v.ExtensionContext, core: Bridge) {
       core.query(folder, { method: "review", automatic: true }, doc);
     const snapshot = await read();
     const proof = snapshot?.proof;
-    if (!valid() || !proof || !snapshot || snapshot.errors.length) return;
+    if (!valid() || !proof || !snapshot) return;
     const file = relativeName(folder, doc.uri);
 
     const candidates = snapshot.items.filter(
@@ -260,7 +275,7 @@ export function registerAutomatic(context: v.ExtensionContext, core: Bridge) {
     }
     return { proof, changes };
   }
-  function schedule(changed: boolean) {
+  function schedule(changed: boolean, deletion = false) {
     const id = ++serial;
     clearTimeout(timer);
     if (!changed) previous = undefined;
@@ -284,12 +299,16 @@ export function registerAutomatic(context: v.ExtensionContext, core: Bridge) {
         mode(folder) !== "immediate"
       )
         return;
-      previous = result?.proof;
+      const join = deletion && previous?.version === version - 1;
+      previous = result && { ...result.proof, version };
       if (!result?.changes.length || protectedDocs.has(doc)) return;
       previous = undefined;
-      await editor.edit((b) => {
-        for (const edit of result.changes) b.delete(edit.range);
-      });
+      await editor.edit(
+        (b) => {
+          for (const edit of result.changes) b.delete(edit.range);
+        },
+        { undoStopBefore: !join, undoStopAfter: true },
+      );
     };
     timer = setTimeout(
       () =>
@@ -329,7 +348,10 @@ export function registerAutomatic(context: v.ExtensionContext, core: Bridge) {
       if (e.reason) protectedDocs.add(e.document);
       else protectedDocs.delete(e.document);
       if (e.document === v.window.activeTextEditor?.document)
-        schedule(!e.reason);
+        schedule(
+          !e.reason,
+          e.contentChanges.every((c) => c.rangeLength > 0 && !c.text),
+        );
     }),
     v.workspace.onWillSaveTextDocument((e) => {
       const doc = e.document,

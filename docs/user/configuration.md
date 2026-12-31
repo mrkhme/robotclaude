@@ -3,7 +3,7 @@ Vanaf 0.11.0 is voor de standaardlibraries geen configuratie nodig. RobotClaude 
 
 ## Expliciete bron
 
-Een expliciete vermelding heeft voor die naam voorrang, ook als het opgegeven bestand onleesbaar is. Een instelling in VS Code vervangt de expliciete lijst uit pyproject.toml. Andere namen blijven automatisch beschikbaar. Gebruik voor deze optionele proef examples/demo uit de repository met de gegenereerde Collections.json. Laat de geïsoleerde demo op de ingebouwde catalogus staan. Voeg in de werkruimte-instellingen (JSON) deze eigenschap toe.
+Een expliciete vermelding heeft voor die naam voorrang, ook als het opgegeven bestand onleesbaar is. Een instelling in VS Code vervangt de expliciete lijst uit pyproject.toml. Andere namen blijven automatisch beschikbaar. Gebruik voor deze optionele proef een kopie van examples/demo en kopieer test/fixtures/Collections.json naar de hoofdmap van die kopie. Laat de geïsoleerde demo op de ingebouwde catalogus staan. Voeg in de werkruimte-instellingen (JSON) deze eigenschap toe.
 
 ```json
 {
@@ -26,7 +26,7 @@ Standaard staat de controle uit. Open de demo in het afzonderlijke testprofiel m
 3. Druk op de toegevoegde regel Ctrl+. en kies **RobotClaude · Import verwijderen**. De regel verdwijnt direct. De session.resource-import blijft staan. Eén Ctrl+Z herstelt de toegevoegde regel.
 4. Zet de instelling uit. De meldingen en verwijderactie verdwijnen zonder herstart. Ctrl+. voor ontbrekende imports en Ctrl+Space blijven werken.
 
-De controle telt ook indirecte aanroepen in lokale Engelstalige suites en resources. Voor libraries geldt de ingebouwde of expliciete catalogus. Bij **Gebruik niet vast te stellen** zie je de reden en ontbreekt de verwijderactie. Dat kan gebeuren bij dynamische aanroepen, variabelensecties, aliassen of onbekende bronnen. Ook een tekst in een argument kan een melding onderdrukken.
+De controle telt ook indirecte aanroepen in lokale Engelstalige suites en resources. Voor libraries geldt de ingebouwde of expliciete catalogus. Bij twijfel zie je de reden alleen via **Imports controleren**. Ctrl+. op een enkelregelige import biedt dan **Import verwijderen (gebruik onzeker)**. Controleer eerst zelf of je de import nodig hebt. Dat kan gebeuren bij dynamische aanroepen, variabelensecties, aliassen of onbekende bronnen. Ook een tekst in een argument kan een melding onderdrukken.
 
 Geen gevonden gebruik garandeert geen veilige verwijdering. Controleer initialisatie en gebruikers buiten de onderzochte map, inclusief uitgesloten bouw- en omgevingsmappen. Bij wijzigingen na het openen van Quick Fix kan de actie vervallen. Controleer dan opnieuw.
 
@@ -94,6 +94,6 @@ Vanaf 0.14.0 kies je per vertrouwde werkmap met RobotCode een waarde voor `robot
 | `onManualSave` | Ctrl+S verwijdert alle geschikte imports in het opgeslagen bestand. |
 | `onAutoSave` | Alleen bij automatische opslag door VS Code, bijvoorbeeld na vertraging of focusverlies. |
 
-Automatisch verwijderen gebeurt zonder preview. Eén Ctrl+Z herstelt de verwijderde imports. Bij `immediate` herstelt de tweede Ctrl+Z de apart gewiste aanroep. Bij twijfel over de analyse of als de opslagcontrole een seconde kost, blijven de regels staan. Controleer vooral initialisatie en gebruik buiten de map.
+Automatisch verwijderen gebeurt zonder preview. Eén Ctrl+Z herstelt de verwijderde imports. Bij `immediate` kan dezelfde Ctrl+Z ook de zojuist gewiste aanroep herstellen. Heeft de editor de vorige bewerking al afgesloten, druk dan nogmaals Ctrl+Z. Bij twijfel over de analyse of als de opslagcontrole een seconde kost, blijven de regels staan. Controleer vooral initialisatie en gebruik buiten de map.
 
-Zet `# robotclaude.unusedImports.autoRemove: off` direct boven één import om die uit te zonderen van de gebruikscontrole, ook bij handmatig controleren, in de CLI en in het diagram. Witruimte rond de markering mag. Een lege regel of ander commentaar ertussen verbreekt de uitzondering. De verbinding in het diagram blijft bestaan. Zie de [proef](getting-started.md#automatisch-opruimen).
+Zet `# robotclaude.unusedImports.autoRemove: off` direct boven één import of achter die import met minstens twee spaties ertussen om die uit te zonderen van de gebruikscontrole, ook bij handmatig controleren, in de CLI en in het diagram. Witruimte rond de markering mag. Een lege regel of ander commentaar ertussen verbreekt de uitzondering. De verbinding in het diagram blijft bestaan. Zie de [proef](getting-started.md#automatisch-opruimen).

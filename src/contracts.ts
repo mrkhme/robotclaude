@@ -13,8 +13,14 @@ export type Candidate = {
   id: string;
   normalized: string;
 };
-export type Edit = { offset: number; text: string; label: string };
+export type Edit = {
+  offset: number;
+  length?: number;
+  text: string;
+  label: string;
+};
 export type Finding = {
+  continued?: boolean;
   file: string;
   line: number;
   text: string;

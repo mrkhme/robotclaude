@@ -240,7 +240,9 @@ class Project:
             proof = {} if req.get("automatic") else None
             result["items"] = list(review(files, self.libs, incomplete, report,
                                           proof=proof, target=target))
-            if proof is not None and not errors and proof.get("ready"):
+            # review already excludes load failures and uncertain consumers of target.
+            # A separate suite's unsupported syntax need not block this edit.
+            if proof is not None and proof.get("ready"):
                 dependencies = sorted((p, digest) for p, (_, digest) in self.files.items() if p != target)
                 context = [self.config, self.environment, [(s.path, s.revision) for s in self.libs], dependencies]
                 proof["context"] = hashlib.sha256(json.dumps(context, sort_keys=True).encode()).hexdigest()

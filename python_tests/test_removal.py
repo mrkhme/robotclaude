@@ -48,6 +48,44 @@ class Removal(TestCase):
         self.assertFalse(self.project.check()["complete"])
         self.assertFalse(self.project.check()["findings"])
 
+    def test_inline_and_multiline(self):
+        inline = IMPORT.rstrip() + "    " + KEEP
+        self.suite.write_text(HEAD + inline + LIB + BODY)
+        result = self.project.request(self.req)
+        self.assertTrue(result["proof"]["ready"])
+        self.assertEqual([i["text"] for i in result["items"]], [LIB.strip()])
+        self.suite.write_text(HEAD + IMPORT + "Library    Browser\n# comment\n...    arg\n" + BODY)
+        first, second = self.project.request(self.req)["items"]
+        self.assertNotIn("continued", first)
+        self.assertTrue(second["continued"])
+
+    def test_independent_proof(self):
+        self.suite.write_text(HEAD + IMPORT + BODY)
+        (self.root / "other.robot").write_text(BODY + "    Run Keyword    ${name}\n")
+        self.assertTrue(self.project.request(self.req)["proof"]["ready"])
+        (self.root / "entry.resource").write_text(HEAD + IMPORT + "*** Keywords ***\nStart\n    Log    hi\n")
+        entry = dict(self.req, target="entry.resource")
+        self.assertTrue(self.project.request(entry)["proof"]["ready"])
+        (self.root / "other.robot").write_text(BODY + "    Import Resource    ${path}\n")
+        self.assertNotIn("proof", self.project.request(entry))
+        (self.root / "other.robot").write_bytes(b"\xff")
+        self.assertNotIn("proof", self.project.request(self.req))
+
+    def test_session_still_used_by_suite(self):
+        session = self.root / "session.resource"
+        idle = HEAD + IMPORT + "*** Keywords ***\nStart Session\n    Log    started\n"
+        session.write_text(idle + "    First\n")
+        suite = HEAD + "Resource    session.resource\n" + BODY + "    Start Session\n"
+        self.suite.write_text(suite + "    First\n")
+        req = dict(self.req, target=session.name)
+        self.assertEqual(self.project.request(req)["proof"]["used"], [IMPORT.strip()])
+        req["buffers"] = {session.name: idle}
+        self.assertFalse(self.project.request(req)["items"])
+        req["buffers"][self.suite.name] = suite
+        unused, = self.project.request(req)["items"]
+        self.assertEqual(unused["text"], IMPORT.strip())
+        self.assertNotIn("reason", unused)
+
     def test_moved_and_broken(self):
         folder = self.root / "n1"
         folder.mkdir()

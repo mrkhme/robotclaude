@@ -112,6 +112,17 @@ suite("Automatisch opruimen", () => {
     await run("redo");
     await time();
     assert.equal(doc.getText(), head + body);
+    await replace(start + call);
+    await time();
+    editor.selection = new v.Selection(
+      doc.positionAt(start.length),
+      doc.positionAt(doc.getText().length),
+    );
+    await run("deleteLeft");
+    await time(1700);
+    assert.equal(doc.getText(), head + body);
+    await run("undo");
+    assert.equal(doc.getText(), start + call);
     await replace(start);
     await time();
     assert.equal(doc.getText(), start);
