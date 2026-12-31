@@ -16,10 +16,10 @@
 
 ## 3. Gezamenlijke controle
 
-- [ ] 3.1 Bouw wheel, runtime en extensie. Voer npm run test:python en npm run verify uit en vergelijk de metingen met docs/research/performance.md.
-- [ ] 3.2 Volg na npm run package docs/developer/releasing.md. Bewaar VSIX, runtime en RobotCode met demo buiten Git onder %USERPROFILE%\\RobotClaude-Test\\<versie>-<commit>\\. Controleer demo.ps1, CLI op dezelfde demo, Stop en herstart via Start.cmd. Noteer commit, SHA-256 van VSIX, wheel en runtime en resultaten.
-- [ ] 3.3 Controleer elk scenario tegen het bewijs, noteer risico’s en hervatstap en draai npx --no-install openspec validate --all --strict.
+- [x] 3.1 Bouw wheel, runtime en extensie. Voer npm run test:python en npm run verify uit en vergelijk de metingen met docs/research/performance.md.
+- [x] 3.2 Volg na npm run package docs/developer/releasing.md. Bewaar VSIX, runtime en RobotCode met demo buiten Git onder %USERPROFILE%\\RobotClaude-Test\\<versie>-<commit>\\. Controleer demo.ps1, CLI op dezelfde demo, Stop en herstart via Start.cmd. Noteer commit, SHA-256 van VSIX, wheel en runtime en resultaten.
+- [x] 3.3 Controleer elk scenario tegen het bewijs, noteer risico’s en hervatstap en draai npx --no-install openspec validate --all --strict.
 
 ## Overdracht
 
-Zie [de nulmeting en regressies](../../../docs/research/project-imports.md). Na de gerichte proeven slaagden 49 Python-tests. Herhaal de hostmatrix op de geïnstalleerde VSIX en vergelijk de prestatierun met de grenzen. Controleer daarna alle scenario’s.
+Zie [de nulmeting en regressies](../../../docs/research/project-imports.md). Na de gerichte proeven slaagden 49 Python-tests. Alle vijf scenario’s zijn gedekt door de indexproeven en de geïnstalleerde matrix. Pakket en prestaties geslaagd. Ga door met stap 2.
