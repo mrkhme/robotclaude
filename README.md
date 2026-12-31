@@ -1,28 +1,81 @@
-# RobotClaude
+# 🤖 RobotClaude
 
-[Download 0.9.1 voor Windows x64](https://github.com/mrkhme/robotclaude/releases/download/v0.9.1/RobotClaude-0.9.1-windows-x64.zip) · [Installatie en demo](INSTALLATIE.md)
+**Typ het keyword. Kies de bron. RobotClaude regelt de import.**
 
-Lokale hulp bij Robot Framework-imports naast RobotCode in VS Code Desktop. Versie 0.9.1 voor Windows x64 en VS Code vanaf 1.149.0. Gebruik een vertrouwde map met RobotCode 2.9.0 en de meegeleverde runtime. Na npm ci en npm run setup bouw je het pakket met npm run package. Zie de [ontwikkelomgeving](docs/developer/development-environment.md) voor netwerk en herstel.
+Werk je met Robot Framework en RobotCode in VS Code? Met RobotClaude voeg je ontbrekende imports toe vanuit je test en controleer je ongebruikte imports in de terminal. Alles draait lokaal, zonder account of API-sleutel.
 
-- [Eén suite wisselen tussen Robot en Markdown](docs/user/robot-markdown.md)
-- [Suiteafhankelijkheden, impact en Markdown-export](docs/user/dependencies.md)
-- [Gebruiken](docs/user/getting-started.md)
-- [Ontwikkelen](docs/developer/getting-started.md)
-- [Roadmap](roadmap.md) en [wijzigingen](CHANGELOG.md)
+**[⬇️ Download 0.9.1 voor Windows x64](https://github.com/mrkhme/robotclaude/releases/download/v0.9.1/RobotClaude-0.9.1-windows-x64.zip)** · [Installatie](INSTALLATIE.md) · [CLI](#cli) · [Changelog](CHANGELOG.md)
 
-Met [robotclaude check imports .](docs/user/cli.md) controleer je opgeslagen bestanden zonder editor. De CLI en de extensie gebruiken één lokaal Python-wheel met gedeelde instellingen uit pyproject.toml. De editor verwerkt ook onopgeslagen tekst. De beheerde interpreter staat los van je eigen Robot Framework-omgeving.
+## 🚀 Snel aan de slag in VS Code
 
-RobotClaude: Status toont de kern en de herkomst van libraries en meldt ontbrekende, inactieve, onbeproefde of waargenomen RobotCode-analyse.
+Pak de ZIP uit. Gebruik VS Code Desktop vanaf 1.149.0 met RobotCode 2.9.0 en een eigen Python-interpreter met Robot Framework voor RobotCode.
 
-RobotClaude: Catalogus toont lokale resources, ingestelde libraries en uitsluitingsredenen.
+1. Open de map `demo` in VS Code. Vertrouw de map als je de inhoud kent.
+2. Open het opdrachtenpalet met **Ctrl+Shift+P**. Kies **Extensions: Install from VSIX...** en selecteer `RobotClaude-0.9.1.vsix`.
+3. Open `tests/demo.robot`. Kies **RobotClaude: Runtime installeren**, selecteer de uitgepakte map `runtime` en bevestig met **Installeren**.
+4. Kies **Developer: Reload Window**. Controleer via **RobotClaude: Status** of je **Kern actief** ziet.
 
-De individuele importactie via Ctrl+. voegt na bronkeuze één regel toe, bijvoorbeeld Resource    ../resources/auth.resource onder de bestaande import. Ondersteund zijn lokale .robot en .resource met statische aanroepen in Engelstalige, spatiegescheiden secties. Templates, pipes, BDD, dynamische namen en onzekere imports worden overgeslagen.
+### Probeer je eerste import
 
-Tijdens typen kun je ook een niet-geïmporteerd keyword kiezen. Typ in een keywordcel `Log In As` en kies **Log In As Customer · Resource · ../resources/auth.resource** uit de automatische suggesties of na Ctrl+Space. De naam en import worden samen toegevoegd; Escape verandert niets en Ctrl+Z herstelt beide. Zie [aanvullen](docs/user/autocomplete.md).
+Plak deze stap onder `Create List` met vier spaties voor de naam.
 
-Resources moeten binnen dezelfde projectmap staan; libraries moeten vooraf in de [lokale catalogus](docs/user/configuration.md) zijn ingesteld. De extensie installeert geen libraries en gebruikt geen model. Als een resource direct vóór acceptatie wordt verwijderd, kan de import toch worden ingevoegd voordat VS Code de verwijdering verwerkt; Ctrl+Z herstelt de bewerking.
-De [lokale vergelijking van 36 zoekvragen](docs/research/ai-evaluation.md) is een ontwikkelproef buiten de VSIX. Er is geen modelprovider gekozen.
+```robotframework
+    Log In As Customer
+```
 
-De [optionele importcontrole](docs/user/configuration.md#importcontrole-vanaf-060) staat standaard uit. Zet `robotclaude.unusedImports.enabled` aan voor meldingen en **RobotClaude: Imports controleren**. Alleen na preview en bevestiging kan één import verdwijnen. Controleer altijd initialisatie en gebruik buiten de projectmap.
+Zet de cursor op het onderstreepte keyword, druk op **Ctrl+.** en kies **Import Resource · ../resources/auth.resource**. Bovenaan je suite staat nu de extra regel voor `auth.resource`.
 
-[Fix All Missing Imports](docs/user/auto-import.md#fix-all-missing-imports) herstelt meerdere imports in het actieve bestand. Open Ctrl+., het opdrachtenpalet of het submenu RobotClaude. Beoordeel de diff, bevestig via de statusbalk en herstel zo nodig met één Ctrl+Z.
+```robotframework
+*** Settings ***
+Resource    ../resources/session.resource
+Resource    ../resources/auth.resource
+```
+
+Druk op **Ctrl+Z** om de import terug te draaien. Kort het keyword in tot `Log In As` en druk op **Ctrl+Space**. Kies dezelfde bron om de naam én de import in één keer toe te voegen.
+
+## ✨ Wat kun je nog meer?
+
+| Je wilt… | Probeer dit |
+| --- | --- |
+| Meerdere imports tegelijk herstellen | Bekijk de diff van [Fix All Missing Imports](docs/user/auto-import.md#fix-all-missing-imports) en bevestig de wijzigingen in het actieve bestand. |
+| Mogelijk ongebruikte imports vinden | Zet de [optionele importcontrole](docs/user/configuration.md#importcontrole-vanaf-060) aan en kies **RobotClaude: Imports controleren**. |
+| Zien welke suites een resource gebruiken | Open [Suiteafhankelijkheden](docs/user/dependencies.md) en exporteer het diagram naar Markdown. |
+| Een suite als Markdown bekijken | [Wissel tussen Robot en Markdown](docs/user/robot-markdown.md) in de editor of gebruik `robotclaude convert`. |
+
+De [importsuggesties](docs/user/autocomplete.md) gebruiken resources uit je projectmap en libraries uit je [lokale catalogus](docs/user/configuration.md). Ze werken met statische aanroepen in Engelstalige, spatiegescheiden `.robot`- en `.resource`-bestanden. Templates, pipes, BDD en dynamische namen worden overgeslagen.
+
+<a id="cli"></a>
+
+## 💻 CLI in PowerShell
+
+Open PowerShell in de uitgepakte map naast de VSIX. Met de meegeleverde runtime kun je de demo direct controleren, ook zonder VS Code of eigen Python-installatie.
+
+```powershell
+.\runtime\python.exe -I -m robotclaude.cli check imports .\demo --format json
+$LASTEXITCODE
+```
+
+De ongewijzigde demo geeft `"complete": true`, een lege lijst `findings` en exitcode `0`.
+
+### Installeer de CLI in een eigen omgeving
+
+Gebruik Python 3.13 en het wheel uit dezelfde ZIP. Voer deze opdrachten uit in dezelfde map.
+
+```powershell
+python -m venv .cli
+.\.cli\Scripts\python.exe -m pip install --no-index --no-deps .\robotframework_robotclaude-0.9.1-py3-none-any.whl
+.\.cli\Scripts\robotclaude.exe check imports .\demo --format json
+```
+
+Met de omgeving op je PATH voer je in je eigen projectmap `robotclaude check imports .` uit. De CLI leest opgeslagen bestanden en de catalogus in `pyproject.toml`. Je bestanden blijven ongewijzigd.
+
+| Exitcode | Betekenis |
+| --- | --- |
+| `0` | Volledige controle zonder bevindingen. |
+| `1` | Minstens één import lijkt ongebruikt. Controleer ook initialisatie en gebruik buiten de map voordat je iets verwijdert. |
+| `2` | De controle is onvolledig of het gebruik is onzeker. Bekijk de gemelde redenen. |
+
+## 📚 Verder lezen
+
+- [CLI en conversie](docs/user/cli.md) · [CLI in CI](docs/developer/testing.md#cli-in-ci) · [Problemen oplossen](docs/user/troubleshooting.md)
+- [Zelf bouwen](docs/developer/getting-started.md) · [Ontwikkelomgeving](docs/developer/development-environment.md) · [Roadmap](roadmap.md)
