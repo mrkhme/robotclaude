@@ -1,6 +1,6 @@
 # Proposal — Fix All Missing Imports
 
-[Roadmap](../../../roadmap.md#na-de-mvp) · Uitbreiding 1 na de MVP
+[Roadmap](../../../../roadmap.md#na-de-mvp) · Uitbreiding 1 na de MVP
 
 ## Why
 
@@ -25,7 +25,7 @@ Geen.
 
 ## Impact
 
-Voortbouwend op 02–05 en de [geteste MVP](../../../docs/research/mvp-0.5.1.md) gebruiken we de RobotCode-diagnoses, catalogus en importplanner. De [importcontrole](../../../docs/research/import-usage.md) deelt alleen het menu. De providerproef van 06 is onafhankelijk.
+Voortbouwend op 02–05 en de [geteste MVP](../../../../docs/research/mvp-0.5.1.md) gebruiken we de RobotCode-diagnoses, catalogus en importplanner. De [importcontrole](../../../../docs/research/import-usage.md) deelt alleen het menu. De providerproef van 06 is onafhankelijk.
 
 Betrokken zijn het extensiemanifest, de editorintegratie, de lokale analyse en de unit- en hosttests. Voeg een gebruikersvoorbeeld toe in `docs/user/auto-import.md` en een reproduceerbare proef in `docs/developer/fix-all.md`. Het uitgebreide selectietabblad volgt eventueel in een eigen change.
 

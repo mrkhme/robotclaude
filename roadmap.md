@@ -1,6 +1,6 @@
 # RobotClaude | Roadmap
 
-**Status** · 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open.
+**Status** · 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
 
 ## Doel
 
@@ -87,7 +87,7 @@ Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde mee
 
 | Volgorde | Mogelijkheid | Beslispunt voor een eigen change |
 | --- | --- | --- |
-| 1 | [Fix All Missing Imports](openspec/changes/fix-all-missing-imports/proposal.md) voor geplakte suites | Voorstel gereed. Start via Ctrl+., opdrachtenpalet of het submenu RobotClaude. Bij volledige zekerheid direct naar de diff, anders eerst Quick Pick. Bevestig alle imports samen en herstel ze met één Undo. |
+| 1 | [Fix All Missing Imports](openspec/changes/archive/2026-12-31-fix-all-missing-imports/proposal.md) voor geplakte suites | Afgerond in [0.7.0](docs/user/auto-import.md#fix-all-missing-imports). Start via Ctrl+., opdrachtenpalet of het submenu RobotClaude. Bij volledige zekerheid direct naar de diff, anders eerst Quick Pick. Bevestig alle imports samen en herstel ze met één Undo. |
 | 1b | Optioneel uitgebreid overzicht voor Fix All | Beoordeel na fase 1 of grote suites een apart selectietabblad nodig hebben. Werk in een eigen change filteren, bronkeuzes en behoud van de Quick Pick-selectie uit. |
 | 2 | Automatisch bij opslaan of na een typestop | Alleen opt-in. Eerst aantonen dat onvolledige invoer en conflicten nooit tot ongewenste imports leiden. |
 | 3 | Uitgebreidere Robot-syntax en librarydetectie | Kies per syntaxvorm fixtures en bepaal welke Python-omgeving en Workspace Trust nodig zijn. Onderzoek het ontdekken en selecteren van veelgebruikte libraries zoals Browser en MQ, eventueel via PyPI. Beoordeel afzonderlijk toestemming, netwerkverkeer en het wijzigen van `pyproject.toml` en de uv-omgeving. |
