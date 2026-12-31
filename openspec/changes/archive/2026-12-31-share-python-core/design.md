@@ -2,9 +2,9 @@
 
 ## Context
 
-De [proef met RobotCode](../../../docs/research/robotcode-compatibility.md) onderbouwt de lokale index voor 2.9.0. De lokale CLI-installatie toont alleen config en profiles. Herhaal de vergelijking met de optionele analyse in een geïsoleerde omgeving. Neem geen functionaliteit over op basis van de beperkte installatie.
+De [proef met RobotCode](../../../../docs/research/robotcode-compatibility.md) onderbouwt de lokale index voor 2.9.0. De lokale CLI-installatie toont alleen config en profiles. Herhaal de vergelijking met de optionele analyse in een geïsoleerde omgeving. Neem geen functionaliteit over op basis van de beperkte installatie.
 
-De huidige extensie registreert acties in `src/extension.ts`. `review.ts` combineert editorbuffers en schijf, `usage.ts` rekent gebruik uit en `workspace.ts` beheert per map een catalogus. De [catalogusspecificatie](../../specs/keyword-catalog/spec.md) verbiedt nog alle Python-uitvoering. De delta beperkt de uitzondering tot de vertrouwde kern. De [pakketafspraak](../../specs/development-environment/spec.md) blijft gelden.
+De huidige extensie registreert acties in `src/extension.ts`. `review.ts` combineert editorbuffers en schijf, `usage.ts` rekent gebruik uit en `workspace.ts` beheert per map een catalogus. De [catalogusspecificatie](../../../specs/keyword-catalog/spec.md) verbiedt nog alle Python-uitvoering. De delta beperkt de uitzondering tot de vertrouwde kern. De [pakketafspraak](../../../specs/development-environment/spec.md) blijft gelden.
 
 ## Goals / Non-Goals
 

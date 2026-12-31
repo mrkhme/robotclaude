@@ -1,6 +1,6 @@
 # Eén refactorrun voor item 12
 
-Volg de eerste open taak en het [meetverslag](../../../docs/research/shared-core.md). Noteer tijdens uitvoering per fase bewijs, open risico’s en hervatstap in `docs/research/shared-core.md`. Houd de bestaande testversie beschikbaar.
+Volg de eerste open taak en het [meetverslag](../../../../docs/research/shared-core.md). Noteer tijdens uitvoering per fase bewijs, open risico’s en hervatstap in `docs/research/shared-core.md`. Houd de bestaande testversie beschikbaar.
 
 ## 1. Leg uitgangssituatie en overlap vast
 

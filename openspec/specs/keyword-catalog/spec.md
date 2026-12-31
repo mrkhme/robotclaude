@@ -16,7 +16,7 @@ De catalogus MUST de bronsoort en importidentiteit van iedere kandidaat bewaren.
 
 #### Scenario: Library
 - **WHEN** een geldige lokale catalogus Collections aan de bijbehorende Libdoc-JSON koppelt
-- **THEN** Append To List is vindbaar met importnaam Collections zonder Python-code uit te voeren
+- **THEN** Append To List is vindbaar met importnaam Collections via de gedeelde Python-kern zonder de onderzochte library te laden of projectcode uit te voeren
 
 #### Scenario: Ongeldige gegevens
 - **WHEN** een JSON-bestand kapot is of buiten de map wijst
