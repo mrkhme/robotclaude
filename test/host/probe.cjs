@@ -39,7 +39,7 @@ suite("RobotCode", () =>
       const file = path.join(
         root,
         "tests",
-        idx ? "library.robot" : "login.robot",
+        idx ? "library.robot" : "probe-login.robot",
       );
       fs.writeFileSync(file, text);
       let start = Date.now();

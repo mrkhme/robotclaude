@@ -23,11 +23,41 @@ export type Group = {
 };
 export type Batch = { groups: Group[]; edit?: Edit; skipped: string[] };
 export type Request = {
-  method: "catalog" | "completion" | "fix" | "batch" | "review" | "status";
+  method:
+    | "catalog"
+    | "completion"
+    | "fix"
+    | "batch"
+    | "review"
+    | "status"
+    | "convert"
+    | "graph";
+  usage?: boolean;
+  starts?: string[];
+  direction?: "impact" | "dependencies";
+  options?: Record<string, unknown>;
   line?: number;
   character?: number;
   ranges?: number[][];
   choices?: Record<string, string | null>;
+};
+export type Graph = {
+  nodes: {
+    id: string;
+    kind: "suite" | "init" | "resource" | "library";
+    label: string;
+    reach?: "unreachable" | "unknown";
+  }[];
+  edges: {
+    from: string;
+    to: string;
+    line: number;
+    cycle: boolean;
+    detail: string;
+    usage?: "no_usage_found" | "unknown";
+    reason?: string;
+  }[];
+  suites: number;
 };
 type Common = {
   origin: string;
@@ -35,12 +65,16 @@ type Common = {
   errors: { message: string; path: string }[];
 };
 export type Reply<R extends Request> = Common &
-  (R["method"] extends "review"
-    ? { items: Finding[] }
-    : R["method"] extends "batch"
-      ? Batch
-      : {
-          items: (Candidate & { edit: Edit })[];
-          call?: { start: number; end: number; name: string };
-          reasons: string[];
-        });
+  (R["method"] extends "graph"
+    ? Graph
+    : R["method"] extends "convert"
+      ? { data: string; sourceHash: string }
+      : R["method"] extends "review"
+        ? { items: Finding[] }
+        : R["method"] extends "batch"
+          ? Batch
+          : {
+              items: (Candidate & { edit: Edit })[];
+              call?: { start: number; end: number; name: string };
+              reasons: string[];
+            });

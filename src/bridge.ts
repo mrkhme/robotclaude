@@ -91,6 +91,7 @@ class Session {
     this.changed.clear();
     const result = (await core.request(payload, generation)) as Reply<R>;
     if (
+      core.failure ||
       this.generation !== generation ||
       this.closed ||
       token?.isCancellationRequested ||
@@ -125,7 +126,7 @@ class Session {
         )
           return;
     }
-    return { ...result, generation, catalog: this, target };
+    return { ...result, core, generation, catalog: this, target };
   }
 }
 

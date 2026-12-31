@@ -1,6 +1,6 @@
 # RobotClaude | Roadmap
 
-**Status** · [Item 12](docs/research/shared-core.md) verbindt editor en CLI in 0.8.0. De pakketproef is geslaagd. 8 en 11 zijn bijgewerkte voorstellen. 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
+**Status** · [Item 12](docs/research/shared-core.md) verbindt editor en CLI in 0.8.0. De pakketproef is geslaagd. 8a/b en 11a–d zijn geïmplementeerd in proefversie 0.9.0. Zie [conversie](docs/research/robot-markdown.md) en [diagrammen](docs/research/dependencies.md). 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
 
 ## Doel
 
@@ -95,7 +95,7 @@ Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde mee
 | 5 | Importpaden herstellen, afhankelijkheden tonen en imports organiseren | Onderzoek ook het verwijderen van ongebruikte resource- en library-imports per bestand. Vereist betrouwbare afhankelijkheidsgraaf en preview; bewaak indirect gebruik, initialisatie en importvolgorde. |
 | 6 | Sneltoets voor Quick Fix | Onderzoek hoe de bestaande VS Code-sneltoets instelbaar blijft en hoe conflicterende toetscombinaties worden uitgelegd. |
 | 7 | Imperatieven voor keywordnamen | Onderzoek een configureerbare lijst met suggesties via een sneltoets en een afzonderlijk instelbare melding bij namen die niet aan de conventie voldoen. |
-| 8a | [Robot en Markdown wisselen](openspec/changes/convert-robot-markdown/proposal.md) | Voorstel samen met 8b. Eén opdracht voor `.robot` en `.robot.md` met diff, bevestiging en exact herstel. Bewaar handgeschreven Markdown en blokkeer verlies. |
+| 8a | [Robot en Markdown wisselen](openspec/changes/convert-robot-markdown/proposal.md) | Samen met 8b. Eén opdracht voor `.robot` en `.robot.md` met diff, bevestiging en exact herstel. Bewaar handgeschreven Markdown en blokkeer verlies. |
 | 8b | [Instelbare presentatie](openspec/changes/convert-robot-markdown/design.md) | Kies koppen en zichtbaarheid per onderdeel. Verberg bijvoorbeeld Settings via HTML-commentaar. Teststappen en `[Documentation]` blijven Robot-code. |
 | 8c | Mappen inclusief submappen converteren | Eigen vervolg na 8a en 8b. Onderzoek selectie via de VS Code Explorer, richting per opdracht, recursie, conflicten, gezamenlijke preview en herstel bij gedeeltelijke fouten. |
 | 8d | Editorhulp in `.robot.md` | Eigen vervolg na 8a en 8b. Onderzoek met RobotCode hoe importcontrole, Quick Fix, Fix All en IntelliSense binnen Robot-blokken werken zonder omliggende Markdown te wijzigen. |
@@ -125,11 +125,11 @@ Onderzoek ook dictionary-operaties zoals `Get From Dictionary`, dictionary unpac
 
 11a en 11b vormen samen de eerste versie. Het volledige projectoverzicht is het vertrekpunt. Kies bijvoorbeeld `Common.resource` om te zien welke suites via andere resources van dit bestand afhangen. Een pijl loopt altijd van de importeur naar de geïmporteerde bron. Twee suites die een bron delen, krijgen elk hun eigen importpad. Een import zegt op zichzelf niets over welke keywords tijdens een test zijn uitgevoerd.
 
-11c beoordeelt bereikbaarheid vanuit alle suites, ook als een filter sommige suites verbergt. De markering per import volgt de bestaande [importcontrole](docs/user/configuration.md#importcontrole-vanaf-060). 11d maakt de weergave interactief en exporteerbaar. Alle vier de voorstellen werken lokaal zonder modelverkeer en laten de Robot-bestanden intact.
+11c beoordeelt bereikbaarheid vanuit alle suites, ook als een filter sommige suites verbergt. De markering per import volgt de bestaande [importcontrole](docs/user/configuration.md#importcontrole-vanaf-060). 11d maakt de weergave interactief en exporteerbaar. Alle vier de onderdelen werken lokaal zonder modelverkeer en laten de Robot-bestanden intact.
 
 ### Gedeelde kern en testomgeving
 
-**Item 12** · Zie [de zeven fasen van share-python-core](openspec/changes/archive/2026-12-31-share-python-core/tasks.md) en [de plancontrole](docs/research/plannen.md). Een afzonderlijke opdracht kan nu 8a/8b of 11a starten. Daarna volgen voor diagrammen 11b, 11c en 11d. Voor 06 blijft het stopbesluit gelden.
+**Item 12** · Zie [de zeven fasen van share-python-core](openspec/changes/archive/2026-12-31-share-python-core/tasks.md) en [de plancontrole](docs/research/plannen.md). Controleer de resterende proefstappen in de actieve taken van 8 en 11. Voor 06 blijft het stopbesluit gelden.
 
 Controleer eerst per bestaande en geplande functie wat RobotCode al biedt, inclusief optionele CLI-pakketten. Dupliceer dat gedrag nooit. Leg de vergelijking vast en implementeer alleen wat ontbreekt.
 

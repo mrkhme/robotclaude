@@ -1,6 +1,8 @@
 # RobotClaude
-Lokale hulp bij Robot Framework-imports naast RobotCode in VS Code Desktop. Lokale testversie 0.8.0 voor Windows x64. Gebruik een vertrouwde map met RobotCode 2.9.0 en de [afzonderlijke runtime van dezelfde build](docs/user/installation.md). Na npm ci en npm run setup bouw je het pakket met npm run package. Zie de [ontwikkelomgeving](docs/developer/development-environment.md) voor netwerk en herstel.
+Lokale hulp bij Robot Framework-imports naast RobotCode in VS Code Desktop. Lokale testversie 0.9.0 voor Windows x64. Gebruik een vertrouwde map met RobotCode 2.9.0 en de [afzonderlijke runtime van dezelfde build](docs/user/installation.md). Na npm ci en npm run setup bouw je het pakket met npm run package. Zie de [ontwikkelomgeving](docs/developer/development-environment.md) voor netwerk en herstel.
 
+- [Eén suite wisselen tussen Robot en Markdown](docs/user/robot-markdown.md)
+- [Suiteafhankelijkheden, impact en Markdown-export](docs/user/dependencies.md)
 - [Gebruiken](docs/user/getting-started.md)
 - [Ontwikkelen](docs/developer/getting-started.md)
 - [Roadmap](roadmap.md) en [wijzigingen](CHANGELOG.md)

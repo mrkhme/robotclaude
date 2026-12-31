@@ -1,10 +1,10 @@
-# RobotClaude 0.8.0 installeren op Windows x64
+# RobotClaude 0.9.0 installeren op Windows x64
 
 Voor de bewaarde demo volstaat [Start.cmd](getting-started.md). Die omgeving heeft een eigen profiel met de bijpassende runtime. Laat het profiel van 0.7.0 intact.
 
-## Van 0.7.0 naar 0.8.0
+## Van 0.7.0 naar 0.9.0
 
-De aanvullende functies vereisen nu een eigen lokale Python-kern. Gebruik de VSIX en de map `runtime` van **dezelfde build** uit een vertrouwde bron. Vergelijk de pakketcontrolesommen met [het pakketverslag](../research/shared-core.md). Bewaar beide onderdelen voor herstel.
+De aanvullende functies vereisen nu een eigen lokale Python-kern. Gebruik de VSIX en de map `runtime` van **dezelfde build** uit een vertrouwde bron. Vergelijk de pakketcontrolesommen met [het pakketverslag](../research/dependencies.md). Bewaar beide onderdelen voor herstel.
 
 1. Open je afzonderlijke testprofiel in VS Code Desktop. Gebruik RobotCode 2.9.0 en de interpreter van je testproject met Robot Framework. Open de projectmap zelf, bijvoorbeeld `demo`. Vertrouw alleen projecten waarvan je de inhoud kent.
 2. Kies **Extensions → … → Install from VSIX…** en selecteer de VSIX. Herlaad het venster en open een Robot-bestand. Kies via Ctrl+Shift+P **RobotClaude: Status**. Zonder passende omgeving blijft de status beschikbaar. RobotCode werkt zelfstandig door.

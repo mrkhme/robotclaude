@@ -115,7 +115,13 @@ suite("Fix All", () => {
     );
     assert.deepEqual(
       manifest.menus[submenu.submenu].map((m) => m.command),
-      [id, "robotclaude.inspectImports"],
+      [
+        id,
+        "robotclaude.inspectImports",
+        "robotclaude.convert",
+        "robotclaude.impact",
+        "robotclaude.outgoing",
+      ],
     );
     const pending = run(id, doc.uri);
     await pause();

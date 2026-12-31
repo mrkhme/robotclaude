@@ -1,3 +1,5 @@
+import { registerMarkdown } from "./markdown";
+import { registerDependencies } from "./dependencies";
 import { bridge } from "./bridge";
 import { registerCompletion } from "./completion";
 import { registerFixes } from "./fixes";
@@ -8,6 +10,7 @@ import { registerFixAll } from "./fixAll";
 
 export function activate(context: v.ExtensionContext) {
   const core = bridge(context);
+  registerDependencies(context, core);
   const { lookup } = core;
   context.subscriptions.push(
     v.commands.registerCommand("robotclaude.catalog", async () => {
@@ -22,6 +25,7 @@ export function activate(context: v.ExtensionContext) {
       return message;
     }),
   );
+  registerMarkdown(context, core);
   registerFixes(context, lookup);
   registerFixAll(context, lookup);
   registerCompletion(context, lookup);

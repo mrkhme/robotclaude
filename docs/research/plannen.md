@@ -18,7 +18,7 @@ In de aparte proefomgeving met analyze en lint zijn ook de volgende opdrachten g
 
 De algemene analysehulp noemt dependency graphs. De geregistreerde subopdrachten waren alleen `code` en `cache`. Bij `code` ontbrak een diagramoptie. De optie `--collect-unused` gaat over definities van keywords en variabelen. De rapporten en formatters van Robocop 9.6.1 boden geen van de beoogde diagrammen of een omkeerbare omzetting met behoud van vrije tekst. Dit is een eerste vergelijking. Beproef vóór elke implementatie de dan ondersteunde versies en publieke ingangen op vertrouwde fixtures. Bij dekking volgt hergebruik of een verwijzing.
 
-## Actieve plannen
+## Plannen bij oplevering van 0.8.0
 
 Elke cel benoemt de wijziging in het betreffende artefact. De [architectuur](../decisions/shared-core.md) bepaalt de grens tussen de beheerde kern en VS Code. De kern berekent, de editor beheert de bediening en bewerkingen.
 

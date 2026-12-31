@@ -1,6 +1,6 @@
 ## 1. Impactanalyse
 
-- [ ] 1.0 Controleer de [voorgangers](proposal.md#impact). Vergelijk impact in beide richtingen per ondersteunde RobotCode-versie in de editor en de CLI inclusief optionele onderdelen. Leg de proef, hergebruik en resterende scope vast in `docs/research/dependencies.md`.
+- [x] 1.0 Controleer de [voorgangers](proposal.md#impact). Vergelijk impact in beide richtingen per ondersteunde RobotCode-versie in de editor en de CLI inclusief optionele onderdelen. Leg de proef, hergebruik en resterende scope vast in `docs/research/dependencies.md`.
 
 - [ ] 1.1 Bouw de omgekeerde index in de kern op de graaf uit 11a. Test beide richtingen, twee routes naar dezelfde suite, een cyclus en nul bekende gebruikers bij beperkte dekking. Test ook een onopgeslagen tussenstap en een vervallen start-ID bij procesherstart.
 - [ ] 1.2 Voeg opdrachten voor de actieve editor, Explorer en librarykeuze toe. Test multiselect en een recursieve map met een gebruiker buiten die map.
@@ -12,3 +12,7 @@
 ## 2. Integratie
 
 - [ ] 2.1 Voer `npm run verify`, `npm run package` en `npx --no-install openspec validate --all --strict` uit. Controleer de scenario’s met de geïnstalleerde VSIX naast RobotCode en noteer resultaten en beperkingen in `docs/research/dependencies.md`. Bewaar de geteste combinatie met runtime en wheel volgens [AGENTS.md](../../../AGENTS.md#definition-of-done). Herstart via `Start.cmd` en controleer de bestaande CLI op dezelfde demo.
+
+## Voortgang 0.9.0
+
+Zie [vergelijking en proef](../../../docs/research/dependencies.md). De graaf en de editor zijn gekoppeld. Controleer de gezamenlijke versie met de geïnstalleerde VSIX.

@@ -1,0 +1,21 @@
+# Proeven met Robot en Markdown
+
+31 december 2026 op Windows x64, VS Code 1.151.1, RobotCode 2.9.0, Python 3.13.17 en Robot Framework 7.5.1. De [pakketproef van item 12](shared-core.md) en [plancontrole](plannen.md) vormen de uitgangspositie.
+
+## Afbakening
+
+De opdrachten uit het manifest in `.vscode-test/dev/extensions/d-biehl.robotcode-2.9.0/package.json` bevatten onder meer een documentatieviewer, nieuwe bestanden, notebooks en uitvoering. Herhaal naast deze lijst de [optionele CLI-proef](robotcode-overlap.md) met `robotcode --help`, `robotcode analyze --help` en `robocop list formatters` in `.venv/overlap/Scripts`. Geen van de gecontroleerde opdrachten wisselt één opgeslagen suite bytegetrouw en omkeerbaar tussen Robot en Markdown met behoud van eigen uitleg. RobotCode blijft verantwoordelijk voor de bestaande taalhulp. De renderer voor de weergave is die van VS Code zelf.
+
+## Bestandsproef
+
+In een afzonderlijke host met een kopie van de demo gaf een WorkspaceEdit met `renameFile` en `replace` na opslaan en één Undo het oorspronkelijke pad terug. Op schijf stond nog de gegenereerde Markdown en de editor was gewijzigd. Die variant verviel. Met `createFile` inclusief doelbytes, zonder overschrijven, gevolgd door `deleteFile` binnen dezelfde WorkspaceEdit herstelde één Undo in beide richtingen het oorspronkelijke pad en alle bytes. De doeleditor sloot. De oorspronkelijke suite moet zo nodig opnieuw worden geopend. Een bestaand doel en een ongeldige Windows-bestandsnaam met `?` leverden beide een geweigerde bewerking op. De bron bleef intact. Zie [het besluit en de grenzen van herstel](../decisions/robot-markdown.md).
+
+## Herhaalbare hostcontrole
+
+Voer na het bouwen van wheel, runtime en extensie `npm run test:integration -- --grep Markdown` uit. De drie [hostproeven](../../test/host/markdown.cjs) slaagden met de ontwikkelbuild 0.9.0.
+
+- Bij `tests/login.robot` met Collections, een relatief Resource-pad, tags en documentatie met vervolg gaf `markdown.api.render` van de ingebouwde VS Code-extensie zichtbare stappen, een inhoudsopgave met anker en de letterlijke naam met sterretjes, ampersand en accent. Collections ontbrak buiten HTML-commentaar. Met expliciet `hideSettings=false` werd Collections zichtbaar.
+- Beide relatieve paden stonden in de diff. Annuleren, de tab sluiten, gewijzigde instellingen, een later ontstaan doel en gewijzigde of onopgeslagen invoer verhinderden toepassing. De test controleert de manifestregistratie voor palet en submenu en het ontbreken van een gereserveerde toets.
+- Na bevestiging was alleen het doel op schijf en dat bestand was actief. De bytes kwamen overeen met `robotclaude convert tests/login.robot` uit het geïnstalleerde wheel. Robot Framework dry-run op de gegenereerde Markdown slaagde. Terugwisselen herstelde BOM, CRLF en de ontbrekende laatste newline. Undo na terugwisselen herstelde exact de Markdown.
+
+De opdrachtproef roept de geregistreerde opdracht rechtstreeks aan. Hij simuleert geen fysieke sneltoets, procescrash of stroomuitval. Het renderresultaat is op HTML gecontroleerd, niet op beeldschermpixels.

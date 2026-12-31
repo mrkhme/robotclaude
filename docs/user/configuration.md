@@ -38,3 +38,31 @@ libraries = [{ name = "Collections", libdoc = "Collections.json" }]
 ```
 
 De [CLI](cli.md) en de editor beginnen met een lege lijst en lezen daarna de projectwaarde. Een expliciete VS Code-instelling vervangt de hele lijst, ook bij `[]`. Verwijder de expliciete instelling op alle niveaus om de projectwaarde te gebruiken. Bekijk de effectieve bron via **RobotClaude: Status**. Sla de buffers op en gebruik dezelfde hoofdmap en pakketversie voor een vergelijking. De schakelaars voor aanvullen en importmeldingen gelden alleen in de editor.
+
+## Markdown vanaf 0.9.0
+
+Voor [Robot en Markdown wisselen](robot-markdown.md) kun je per optie een voorkeur delen in pyproject.toml in de geopende projectmap. Met dit voorbeeld wordt ook de inhoud van Settings getoond. De technische sectieregel blijft verborgen.
+
+```toml
+[tool.robotclaude.markdown]
+hideSettings = false
+```
+
+De CLI en editor gebruiken per sleutel eerst de standaard en daarna de projectwaarde. In de editor heeft een expliciete waarde zoals `"robotclaude.markdown.hideSettings": true` voorrang. De instelling van de map gaat boven die van de werkruimte en vervolgens die van de gebruiker. Ook `false` telt. Gebruik uitsluitend booleans. De diff vermeldt de expliciete editoropties. Voor een bestaande Markdown-indeling geldt herstel vóór nieuwe opmaak.
+
+| Sleutel na `robotclaude.markdown.` | Standaard | Effect bij aan |
+| --- | --- | --- |
+| generateTitle | aan | Bestandsnaam als titel |
+| generateSectionHeadings | aan | Kop bij elke zichtbare sectie |
+| generateTestHeadings | aan | Kop per test of taak |
+| generateKeywordHeadings | aan | Kop per zichtbaar keyword |
+| generateTableOfContents | uit | Links naar gegenereerde secties, tests en keywords |
+| hideSettings | aan | Verberg alle Settings |
+| hideVariables | uit | Verberg alle Variables |
+| hideKeywords | uit | Verberg alle Keywords |
+| hideTags | uit | Verberg tags met vervolgregels |
+| hideSetupTeardown | uit | Verberg setup en teardown met vervolgregels |
+| hideTechnicalHeaders | aan | Verberg Robot-sectieregels |
+| hideDocumentation | uit | Verberg Documentation en [Documentation] met vervolgregels |
+
+Een verborgen sectie verbergt ook haar kop en details. Alle verborgen code blijft leesbaar in de bron en blijft uitvoerbaar. Gebruik dit nooit voor geheimen.

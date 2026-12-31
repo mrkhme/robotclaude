@@ -30,6 +30,7 @@ if ($manifest.version -ne $version -or $manifest.files.$wheel -ne (Get-FileHash 
 
 # Geen -Force. Maak ook na een onderbreking nooit een bestaande combinatie stuk.
 New-Item -ItemType Directory -Path $base | Out-Null
+Copy-Item examples/routes -Destination "$base/routes" -Recurse
 Copy-Item dist/robotclaude.vsix "$base/$vsix"
 Copy-Item "dist/$wheel", ".tools/$framework", dist/runtime.json -Destination $base
 Copy-Item dist/runtime -Destination $base -Recurse
