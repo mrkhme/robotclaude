@@ -12,12 +12,24 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(prog="robotclaude", description=__doc__)
     parser.add_argument("--version", action="version", version=__version__)
-    check = parser.add_subparsers(required=True).add_parser("check", help="Project controleren")
+    commands = parser.add_subparsers(required=True)
+    convert = commands.add_parser("convert", help="Geef de omgezette suite op stdout")
+    convert.add_argument("suite")
+    check = commands.add_parser("check", help="Project controleren")
     imports = check.add_subparsers(required=True).add_parser("imports", help="Gebruik van imports")
     imports.add_argument("map", type=Path)
     imports.add_argument("--format", choices=("text", "json"), default="text")
     args = parser.parse_args()
     from .domain import Project
+
+    if hasattr(args, "suite"):
+        try:
+            _, output = Project(Path.cwd()).convert(args.suite.replace(chr(92), "/"), {})
+            sys.stdout.buffer.write(output)
+            return 0
+        except (ValueError, OSError, RuntimeError, OverflowError) as exc:
+            print(str(exc), file=sys.stderr)
+            return 2
 
     try:
         result = Project(args.map.resolve(strict=True)).check()

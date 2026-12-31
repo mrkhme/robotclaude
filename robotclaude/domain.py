@@ -134,6 +134,15 @@ class Project:
             result["reasons"][:0] = [e["message"] for e in self.errors]
         return result
 
+    def convert(self, name, options):
+        from .markdown import convert
+
+        path = self._local(name)
+        if not name.lower().endswith((".robot", ".robot.md")):
+            raise ValueError("Kies een .robot of .robot.md")
+        data = path.read_bytes()
+        return data, convert(self.root, name, data, options)
+
     def request(self, req):
         method = req["method"]
         updates = req.get("buffers", {})
@@ -143,6 +152,23 @@ class Project:
                     self.buffers.pop(name, None)
                 else:
                     self.buffers[name] = text
+        if method == "convert":
+            import base64
+
+            # The next catalog request must still incorporate the buffer delta.
+            self.catalog = None
+            name = req["target"]
+            try:
+                data, output = self.convert(name, req.get("options", {}))
+                if len(output) >= 12 * 1024 * 1024 - 1024:
+                    raise ValueError("Conversie te groot voor de editor")
+                return {"origin": "conversie", "errors": [],
+                        "stamp": hashlib.sha256(output).hexdigest(),
+                        "sourceHash": hashlib.sha256(data).hexdigest(),
+                        "data": base64.b64encode(output).decode("ascii")}
+            except (OSError, ValueError, RuntimeError, OverflowError) as exc:
+                return {"origin": "conversie", "stamp": "", "sourceHash": "", "data": "",
+                        "errors": [{"code": "conversion", "path": name, "message": str(exc)}]}
         # Review reads the disk again, including files shadowed by dirty buffers.
         # Interactive requests reuse the catalog until a source changes.
         changed = set(req.get("changed", ())) | updates.keys()
