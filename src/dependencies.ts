@@ -108,6 +108,10 @@ async function createGraph(bridge: Bridge, uri?: v.Uri) {
     throw Error(stale);
   const file = save(folder.uri.fsPath, directory, markdown);
   await v.window.showTextDocument(file, { preview: false });
+  if (base.errors.length)
+    void v.window.showWarningMessage(
+      "RobotClaude · Onvolledige projectgraaf · " + base.errors[0].message,
+    );
   return markdown;
 }
 

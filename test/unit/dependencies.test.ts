@@ -69,7 +69,8 @@ const graph: Snapshot = {
 test("labels blijven data en markeringen behouden hun betekenis", () => {
   const markdown = diagram(graph);
   expect(markdown).not.toMatch(/\nclick|https:|<script|%%/);
-  expect(markdown).toContain("onbereikbaar");
+  expect(markdown).not.toContain("onbereikbaar");
+  expect(markdown).toContain("stroke-dasharray");
   expect(markdown).toContain("geen gebruik");
   expect(markdown.match(/\x60\x60\x60/g)).toHaveLength(2);
 });
@@ -122,8 +123,8 @@ test("projectkeuze, actualiteit, links en bestaande uitvoer", async () => {
     });
     expect(first).toContain("A.robot");
     expect(readFileSync(file, "utf8")).toBe(first);
-    result.suites = 2;
-    expect(await run(folder.uri)).toContain("Bekende suites: 2");
+    result.nodes = result.nodes.slice(0, 3);
+    expect(await run(folder.uri)).not.toBe(first);
     const copy = join(root, "copy.md");
     linkSync(file, copy);
     result.suites = 3;

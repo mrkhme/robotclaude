@@ -6,7 +6,7 @@ VS Code opent `dependency-graph.md` in de hoofdmap of de [ingestelde submap](con
 
 ## Twee suites vergelijken
 
-Open de map `routes` naast de demo in hetzelfde testprofiel. Vertrouw alleen deze bekende proefmap. Klik in de verkenner met rechts op `First.robot` en kies **Create dependency graph**. Zoek naar `Bekende suites: 2`. Beide routes komen bij dezelfde bron uit.
+Open de map `routes` naast de demo in hetzelfde testprofiel. Vertrouw alleen deze bekende proefmap. Klik in de verkenner met rechts op `First.robot` en kies **Create dependency graph**. Zoek naar `First.robot` en `Second.robot`. De preview bevat alleen het diagram. VS Code meldt een onvolledige analyse afzonderlijk. Beide routes komen bij dezelfde bron uit.
 
 - First.robot → links/Steps.resource → Common.resource → Collections
 - Second.robot → rechts/Steps.resource → Common.resource → Collections

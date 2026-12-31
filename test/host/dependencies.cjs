@@ -47,7 +47,10 @@ suite("Suiteafhankelijkheden", () =>
       });
       assert.equal(opened.isDirty, false);
       assert.equal(result.match(/Independent\.robot/g)?.length, 1);
-      assert.match(result, /Bekende suites: 3/);
+      assert.match(
+        result,
+        /^<!-- RobotClaude [a-f0-9]+ -->\n```mermaid\nflowchart LR\n[^\x60]*\n```\n$/,
+      );
       assert.match(result, /First\.robot/);
       assert.match(result, /Second\.robot/);
       assert.equal(result.match(/^```mermaid/gm)?.length, 1);
@@ -89,7 +92,7 @@ suite("Suiteafhankelijkheden", () =>
         ),
       );
       const changed = await diagram(output, "Common.resource");
-      assert.match(changed, /Beperking/);
+      assert.doesNotMatch(changed, /Beperking/);
       assert.notEqual(changed, all);
       for (let i = 0; i < 200; i++) {
         const name = "extra" + i + ".resource";

@@ -1,8 +1,6 @@
 import type { Graph } from "./contracts";
 
 export type Snapshot = Graph & { errors: { path: string; message: string }[] };
-export const legend =
-  "Pijl van importeur naar bron. Rood betekent cyclus. Grijs met stippelrand betekent onbereikbaar vanaf bekende suites. Oranje stippelpijl betekent geen gebruik gevonden. Initialisatie en externe suites kunnen relevant blijven. Library-installaties zijn niet geverifieerd.";
 // Keep Mermaid syntax, HTML, links and directives outside untrusted labels.
 function label(value: string) {
   return value.replace(
@@ -16,15 +14,9 @@ export function diagram(graph: Snapshot) {
   const lines = ["flowchart LR"];
   for (const n of nodes) {
     const id = ids.get(n.id);
-    const reach =
-      n.reach === "unknown"
-        ? " · bereik onzeker"
-        : n.reach
-          ? " · onbereikbaar"
-          : "";
-    lines.push(
-      "  " + id + '["' + n.kind + " · " + label(n.label) + reach + '"]',
-    );
+    lines.push("  " + id + '["' + n.kind + " · " + label(n.label) + '"]');
+    if (n.reach === "unknown")
+      lines.push("  style " + id + " stroke-dasharray:2 2");
     if (n.reach === "unreachable")
       lines.push(
         "  style " + id + " fill:#555,color:#fff,stroke-dasharray:4 3",
@@ -63,18 +55,5 @@ export function diagram(graph: Snapshot) {
       );
   });
   const source = lines.join("\n");
-  const notes = [
-    "Bekende suites: " + graph.suites,
-    legend,
-    ...graph.errors.map(
-      (e) => "Beperking · " + label(e.path) + " " + label(e.message),
-    ),
-  ];
-  const markdown =
-    [
-      "# Suiteafhankelijkheden",
-      ...notes,
-      "\x60\x60\x60mermaid\n" + source + "\n\x60\x60\x60",
-    ].join("\n\n") + "\n";
-  return markdown;
+  return "\x60\x60\x60mermaid\n" + source + "\n\x60\x60\x60\n";
 }
