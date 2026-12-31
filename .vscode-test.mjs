@@ -3,6 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 const workspace = fs.mkdtempSync(path.join(host.base, "run-"));
 fs.cpSync("examples/demo", workspace, { recursive: true });
+fs.copyFileSync(
+  "test/fixtures/Collections.json",
+  path.join(workspace, "Collections.json"),
+);
 export default {
   files: process.env.PARITY
     ? "test/host/parity.cjs"

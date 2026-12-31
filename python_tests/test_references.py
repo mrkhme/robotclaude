@@ -44,6 +44,22 @@ class References(TestCase):
             self.assertFalse(p.request(dict(method="fix", target="a.robot", line=2, buffers={"a.robot":body}))["items"])
             self.assertEqual(suite.read_text(),body)
 
+    def test_offline_catalog_and_completion(self):
+        with TemporaryDirectory() as temp:
+            project = Project(temp)
+            suite = Path(temp) / "a.robot"
+            suite.write_text("*** Tasks ***\nExample\n    No Operation")
+            notes = project.request(dict(method="catalog", target=suite.name))["notes"]
+            for module, prefix, keyword in [("SSHLibrary", "Open", "Open Connection"),
+                                             ("DatabaseLibrary", "Connect To D", "Connect To Database")]:
+                self.assertTrue(any(n.startswith(module + " · ") for n in notes))
+                body = "*** Tasks ***\nExample\n    " + prefix
+                result = project.request(dict(method="completion", target=suite.name, line=2,
+                                              character=4+len(prefix), buffers={suite.name: body}))
+                hit, = [item for item in result["items"] if item["name"] == keyword]
+                self.assertEqual(hit["reference"]["module"], module)
+                self.assertIn("Library    " + module, hit["edit"]["text"])
+
     def test_independent(self):
         read = ref.read
         invalid = json.loads(read("Browser"))

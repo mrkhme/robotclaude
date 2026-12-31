@@ -22,7 +22,7 @@ Verwacht vier regels met OK. Bij een afwijkende uitkomst staan de Robot-meldinge
 in de testuitvoer. Controleer eerst of je de beginsuite en resources lokaal hebt
 gewijzigd. Verplaats eigen experimenten naar een kopie.
 
-De test vergelijkt ook [Collections.json](../../examples/demo/Collections.json)
+De test vergelijkt ook [Collections.json](../../test/fixtures/Collections.json)
 met de geïnstalleerde standaardlibrary. `node scripts/robot.cjs --catalog`
 vernieuwt deze fixture na een bewuste upgrade via `robot.libdoc --specdocformat RAW`.
 De fixture bewaart naam, type, scope, versies, initialisatiegegevens, keywordnamen

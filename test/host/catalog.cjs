@@ -122,10 +122,10 @@ suite("Referenties", () =>
     assert.ok(
       !(await v.commands.getCommands()).includes("robotclaude.searchExternal"),
     );
-    assert.match(
-      await run("robotclaude.catalog"),
-      /robotframework-browser 19\.3\.1/,
-    );
+    const catalog = await run("robotclaude.catalog");
+    assert.match(catalog, /robotframework-browser 19\.3\.1/);
+    assert.match(catalog, /robotframework-databaselibrary 2\.6\.0/);
+    assert.match(catalog, /robotframework-sshlibrary 3\.8\.0/);
     const list = await run(
       "vscode.executeCompletionItemProvider",
       doc.uri,
@@ -140,6 +140,7 @@ suite("Referenties", () =>
     assert.match(suggestion.label.detail, /niet geïmporteerd/);
     assert.match(suggestion.label.description, /afwezig/);
     assert.match(suggestion.detail, /robotframework-browser 19\.3\.1/);
+    assert.match(suggestion.detail, /Python-pakket afwezig/);
     assert.equal(await run("robotclaude.fixAll"), false);
     assert.equal(doc.getText(), text);
     const editor = v.window.activeTextEditor;

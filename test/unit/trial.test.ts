@@ -1,12 +1,13 @@
 import { test, expect, vi } from "vitest";
 import { trial, double, type Trial, type Request } from "../experiment/trial";
 import { resolve } from "node:path";
+import { trialRoot } from "./trial-root";
 import { snapshot } from "../experiment/trial";
 
 const name = "Log In As Customer";
 const fixture = snapshot(
   resolve(".venv/Scripts/python.exe"),
-  resolve("examples/demo"),
+  trialRoot,
   "tests/demo.robot",
   "*** Test Cases ***\nExample\n    Login    argument-secret",
   2,

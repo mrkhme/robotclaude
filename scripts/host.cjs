@@ -77,10 +77,7 @@ if (require.main === module) {
         );
     }
     if (!fs.existsSync(workspace))
-      fs.cpSync("examples/demo", workspace, {
-        recursive: true,
-        filter: (file) => path.basename(file) !== "Collections.json",
-      });
+      fs.cpSync("examples/demo", workspace, { recursive: true });
   }
   for (const f of [
     code,

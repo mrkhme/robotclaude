@@ -7,6 +7,8 @@ from pathlib import Path
 from .sources import normalize
 
 PINS = {
+    "DatabaseLibrary": "c0a2463bf44fbec695cbc51b7f6760368a4152239cc664532dff5758794f02e6",
+    "SSHLibrary": "b8334f61ed729a719d104d08728cf8126161fd27b51a1d2c270afcb6f6244200",
     "Browser": "371ecb3c331ab9a7927e731f332f82a4e36f67c51ad4b33a1b654a14a9d2778d",
     "SeleniumLibrary": "42ee598bdd5af060b69e8339d907cbfe5bf5c3cf80b060911aed130cc7287873",
     "RequestsLibrary": "4b0a147d5d579893be3bb2e1c944c2273e461b780a69a5d32d60ea318b86d841",

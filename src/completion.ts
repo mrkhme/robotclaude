@@ -106,9 +106,17 @@ export function registerCompletion(
             item.sortText = "zz_" + source.name;
           if (ref) {
             item.sortText = "zzz_" + source.name;
-            item.detail = ref.package + " " + ref.version + " · " + ref.status;
+            item.detail =
+              ref.package +
+              " " +
+              ref.version +
+              " · Python-pakket " +
+              ref.status;
             item.documentation =
               ref.source + "\nVoegt de Library-regel toe zonder installatie.";
+          } else if (source.kind === "Library") {
+            item.detail =
+              edit.label + " · nog niet geïmporteerd in Robot Framework";
           }
           item.insertText = source.name;
           item.range = new v.Range(pos.line, call.start, pos.line, call.end);

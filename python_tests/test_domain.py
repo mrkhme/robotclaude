@@ -93,7 +93,7 @@ class InventoryTests(unittest.TestCase):
 class LibdocTests(unittest.TestCase):
     def test_demo_and_private(self):
         def read(path):
-            return (Path("examples/demo") / path).read_text(encoding="utf-8"), 23
+            return (Path("test/fixtures") / path).read_text(encoding="utf-8"), 23
         source, = libraries([LIB], read, self.fail)
         self.assertEqual((source.kind, source.path, source.revision), ("Library", "Collections", 23))
         self.assertIn(Keyword("Append To List", -1), source.keywords)

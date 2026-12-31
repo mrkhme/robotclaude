@@ -2,12 +2,13 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, test } from "vitest";
 import { rank } from "../experiment/baseline";
+import { trialRoot } from "./trial-root";
 import { snapshot } from "../experiment/trial";
 
 function candidates() {
   const result = snapshot(
     resolve(".venv/Scripts/python.exe"),
-    resolve("examples/demo"),
+    trialRoot,
     "tests/demo.robot",
     "*** Test Cases ***\nExample\n    Login",
     2,

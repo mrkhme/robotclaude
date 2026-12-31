@@ -2,17 +2,23 @@
 
 Na [padherstel](resource-repair.md) geldt de [RobotCode-matrix](keyword-discovery.md) voor 2.9.0. Zichtbare aanvullingen, navigatie en documentatie blijven bij de editor. De basis-CLI, optionele analyze en Robocop 9.6.1 geven geen offline zoeklijst voor afwezige pakketten. De proef gebruikt geen online register in de extensie.
 
-De statische controle van de gepubliceerde wheels levert de volgende versies. De [generator](../../scripts/references.py) controleert de SHA-256-waarden van PyPI en kopieert de distributielicentie. De referenties zijn afgeleide lijsten van publieke namen zonder implementatie of documentatietekst.
+De statische controle van de gepubliceerde distributies levert de volgende versies. De [generator](../../scripts/references.py) controleert de SHA-256-waarden van PyPI en kopieert de distributielicentie. De referenties zijn afgeleide lijsten van publieke namen zonder implementatie of documentatietekst.
 
-| Import | Distributie en versie | Namen | Licentie in wheel |
+| Import | Distributie en versie | Namen | Licentie in distributie |
 | --- | --- | ---: | --- |
 | Browser | [robotframework-browser 19.3.1](https://pypi.org/project/robotframework-browser/19.3.1/) | 144 | Apache 2.0, LICENSE |
 | SeleniumLibrary | [robotframework-seleniumlibrary 6.7.1](https://pypi.org/project/robotframework-seleniumlibrary/6.7.1/) | 182 | Apache 2.0, LICENSE.txt |
 | RequestsLibrary | [robotframework-requests 0.9.7](https://pypi.org/project/robotframework-requests/0.9.7/) | 26 | MIT, LICENSE.md |
+| DatabaseLibrary | [robotframework-databaselibrary 2.6.0](https://pypi.org/project/robotframework-databaselibrary/2.6.0/) | 27 | Apache 2.0, licenses/LICENSE |
+| SSHLibrary | [robotframework-sshlibrary 3.8.0](https://pypi.org/project/robotframework-sshlibrary/3.8.0/) | 34 | Apache 2.0, LICENSE.txt |
 
-De licenties staan herdistributie toe met behoud van de voorwaarden. De JSON-bestanden bevatten de meegeleverde licentieteksten inclusief de MIT-vermelding. De twee Apache-wheels bevatten geen afzonderlijke NOTICE. De drie bestanden zijn afzonderlijk gecontroleerd. Dynamisch toegevoegde namen en een werkende installatie zijn hiermee niet aangetoond. [Herhaalstappen](../developer/external-keywords.md).
+De licenties staan herdistributie toe met behoud van de voorwaarden. De JSON-bestanden bevatten de meegeleverde licentieteksten inclusief de MIT-vermelding. De gecontroleerde archieven bevatten geen afzonderlijke NOTICE. Dynamisch toegevoegde namen en een werkende installatie zijn hiermee niet aangetoond. [Herhaalstappen](../developer/external-keywords.md).
 
 De tweede generatie gaf byte-identieke bestanden. De geïsoleerde host toonde New Browser als afwezig zonder actie voor de drie importroutes. De gezamenlijke SHA-256 van beide lockfiles, de demo en de pakketmetadata bleef vóór en na de hostproef 31a7edc6d0d3ef6532be80f122317f5e7024889784c135397e155bb6d454cc10. De runtime zonder interpreter toonde onbekend. De kerntests controleren twee treffers voor Open Browser, de voorrang van lokale metadata en isolatie bij een afwijkende versie of beschadigde JSON.
+
+## Uitbreiding in 0.17.0
+
+De offline catalogus bevat nu ook DatabaseLibrary en SSHLibrary. De generator produceerde twee keer dezelfde vijf SHA-256-waarden. De [kerntest](../../python_tests/test_references.py) controleert de catalogus en de aanvullingen voor `Open` → `Open Connection` en `Connect To D` → `Connect To Database`. Een Library-regel importeert de gekozen module in Robot Framework. Het toevoegen van die regel installeert geen Python-pakket. De suggestie toont beide statussen apart. De [RobotCode-vergelijking](keyword-discovery.md) geldt ook voor deze twee ontbrekende pakketten.
 
 ## Pakketproef 0.13.0
 

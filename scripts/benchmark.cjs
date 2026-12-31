@@ -39,7 +39,7 @@ async function main() {
     const resources = path.join(folder, "resources");
     fs.cpSync("examples/demo/resources", resources, { recursive: true });
     fs.copyFileSync(
-      "examples/demo/Collections.json",
+      "test/fixtures/Collections.json",
       path.join(folder, "Collections.json"),
     );
     fs.mkdirSync(path.join(folder, "tests"));
