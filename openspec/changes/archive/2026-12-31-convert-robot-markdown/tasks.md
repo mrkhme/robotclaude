@@ -32,8 +32,8 @@ Zie de voortgang en resterende controles onderaan.
 
 - [x] 5.1 Draai `npm run verify`, `npm run package` en `npx --no-install openspec validate --all --strict`. Controleer pakketinhoud en documenteer resultaten en resterende risico’s in `docs/research/robot-markdown.md`.
 - [x] 5.2 Test de VSIX met RobotCode in een schoon profiel. Controleer alle scenario’s, één gevonden suite per wisseling, preview, dry-run en herstel. Noteer versies, pakket-hash en bewijs per scenario in hetzelfde onderzoeksverslag.
-- [x] 5.3 Lever de versiegebonden testomgeving met `Start.cmd` volgens [AGENTS.md](../../../AGENTS.md#definition-of-done). Herstart de demo na afsluiten, vergelijk CLI en editor op identieke uitvoer en fouten en test uitval van de beheerde Python-omgeving. Herhaal de stappen uit `docs/user/getting-started.md` en vermeld het volledige startpad bij overdracht.
+- [x] 5.3 Lever de versiegebonden testomgeving met `Start.cmd` volgens [AGENTS.md](../../../../AGENTS.md#definition-of-done). Herstart de demo na afsluiten, vergelijk CLI en editor op identieke uitvoer en fouten en test uitval van de beheerde Python-omgeving. Herhaal de stappen uit `docs/user/getting-started.md` en vermeld het volledige startpad bij overdracht.
 
 ## Voortgang 0.9.0
 
-De [pakketproef](../../../docs/research/robot-markdown.md) beschrijft de bediening, CLI-pariteit, dry-run, uitval en herstel. Zie [het pakket](../../../docs/research/dependencies.md#pakketproef-090) voor hashes, herstart en prestatiecontrole. Externe gelijktijdige schrijvers blijven een risico. De volgende uitbreidingen 8c en 8d vallen buiten deze change.
+De [pakketproef](../../../../docs/research/robot-markdown.md) beschrijft de bediening, CLI-pariteit, dry-run, uitval en herstel. Zie [het pakket](../../../../docs/research/dependencies.md#pakketproef-090) voor hashes, herstart en prestatiecontrole. Externe gelijktijdige schrijvers blijven een risico. De volgende uitbreidingen 8c en 8d vallen buiten deze change.
