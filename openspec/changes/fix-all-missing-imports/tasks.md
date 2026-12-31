@@ -2,8 +2,8 @@
 
 ## 1. Preview en herstel bewijzen
 
-- [ ] 1.1 Test in de geïsoleerde VS Code-host met RobotCode en een onopgeslagen suite een alleen-lezen diff met twee imports. Controleer sluiten, annuleren, focus, doelwisseling, bevestigen en exact herstel met één Undo.
-- [ ] 1.2 Leg in docs/research/fix-all.md de versies, begintekst, diff en uitkomst vast. Beschrijf in docs/developer/fix-all.md hoe de hostproef herhaald wordt en controleer die stappen.
+- [x] 1.1 Test in de geïsoleerde VS Code-host met RobotCode en een onopgeslagen suite een alleen-lezen diff met twee imports. Controleer sluiten, annuleren, focus, doelwisseling, bevestigen en exact herstel met één Undo.
+- [x] 1.2 Leg in docs/research/fix-all.md de versies, begintekst, diff en uitkomst vast. Beschrijf in docs/developer/fix-all.md hoe de hostproef herhaald wordt en controleer die stappen.
 
 ## 2. Gezamenlijk importplan
 
@@ -28,4 +28,4 @@
 
 ## Overdracht
 
-Alleen de planning is uitgewerkt. Er zijn nog geen implementatieproeven uitgevoerd. Begin bij 1.1. Let op focusverlies bij de diff en vertraagde bestandsevents tijdens de broncontrole.
+Previewproef geslaagd, zie docs/research/fix-all.md. Hervat bij 2.1. Let op focusverlies bij de diff en vertraagde bestandsevents tijdens de broncontrole.

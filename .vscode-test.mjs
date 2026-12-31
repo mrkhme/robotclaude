@@ -5,6 +5,8 @@ const workspace = fs.mkdtempSync(path.join(host.base, "run-"));
 fs.cpSync("examples/demo", workspace, { recursive: true });
 export default {
   files:
+    process.env.npm_lifecycle_event === "test:preview"
+      ? "test/host/preview.cjs" :
     process.env.npm_lifecycle_event === "test:trial"
       ? "test/host/trial.cjs"
       : process.env.MATRIX
