@@ -1,0 +1,28 @@
+# Robot en Markdown omkeerbaar wisselen
+
+## Why
+
+Testers willen één uitvoerbare suite onderhouden en de business wil die suite met eigen toelichting lezen. Handmatig knippen en plakken kan uitleg verliezen of twee uitvoerbare kopieën achterlaten.
+
+## What Changes
+
+- **8a** Eén opdracht wisselt het actieve lokale bestand tussen `.robot` en `.robot.md`. Een diff toont de inhoud en de naamswijziging vóór bevestiging. Bij onzeker herstel stopt de conversie.
+- **8b** De tester kiest per onderdeel welke koppen verschijnen en welke technische code in de Markdown-weergave verborgen blijft. Teststappen blijven Robot-code. Handgeschreven uitleg blijft onafhankelijk van `[Documentation]`.
+- Beide richtingen bewaren opmaak en inhoud in het bestand zelf. Een collega kan de conversie zonder lokale geschiedenis terugdraaien.
+- Mapconversie (8c) en editorhulp in Markdown (8d) volgen afzonderlijk op de [roadmap](../../../roadmap.md#na-de-mvp).
+
+## Capabilities
+
+### New Capabilities
+
+- `robot-markdown-conversion` regelt omkeerbaarheid, presentatie en veilige vervanging van één suite.
+
+### Modified Capabilities
+
+Geen. De bestaande importcontrole blijft `.robot.md` als onzeker behandelen.
+
+## Impact
+
+Na de afgeronde MVP en [Fix All](../../../docs/research/fix-all.md) kan de extensie de ervaring met een alleen-lezen diff benutten. De AI-proef is onafhankelijk. Nieuwe onderdelen zijn een lokale tekstconversie, VS Code-opdracht, instellingen en herstel van bestandsnaam en inhoud. Geen modelverkeer of Python in de extensie.
+
+`docs/user/` legt wisselen, zichtbaarheid en herstel uit. `docs/developer/` beschrijft het bestandsformaat, fixtures en verificatie met Robot Framework en Markdown-preview.
