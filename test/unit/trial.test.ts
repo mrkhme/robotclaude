@@ -1,26 +1,21 @@
 import { test, expect, vi } from "vitest";
 import { trial, double, type Trial, type Request } from "../experiment/trial";
-import type { Candidate } from "../../src/source";
+import { resolve } from "node:path";
+import { snapshot } from "../experiment/trial";
 
 const name = "Log In As Customer";
-const source: Candidate = {
-  id: "private-id",
-  kind: "Resource",
-  path: "resources/auth.resource",
-  revision: 1,
-  name,
-  normalized: "loginascustomer",
-  line: 1,
-};
+const fixture = snapshot(
+  resolve(".venv/Scripts/python.exe"),
+  resolve("examples/demo"),
+  "tests/demo.robot",
+  "*** Test Cases ***\nExample\n    Login    argument-secret",
+  2,
+  1,
+);
+const source = fixture.items.find((item) => item.name === name)!;
 function setup() {
   const cancel = new AbortController();
-  const doc = {
-    target: "tests/private.robot",
-    version: 1,
-    text: "*** Test Cases ***\nExample\n    Login    argument-secret",
-    line: 2,
-    items: [source],
-  };
+  const doc = { ...fixture, items: [source] };
   const io: Trial = {
     enabled: () => true,
     trusted: () => true,

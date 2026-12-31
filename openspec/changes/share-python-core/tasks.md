@@ -27,15 +27,15 @@ Volg de eerste open taak en het [meetverslag](../../../docs/research/shared-core
 - [x] 4.1 Bouw het aparte runtimepakket met gecontroleerde herkomst, licenties en hashes. Test expliciete inrichting, weigering, beschadigde bestanden, mislukte upgrade en herstel buiten het project. Controleer dat globale installatie, projectomgeving en persoonlijk profiel gelijk blijven.
 - [x] 4.2 Test processtart in vertrouwde mappen, versiecontrole, invoergrenzen, time-out, annulering, crash, herstart en opruimen bij afsluiten. Bewijs dat onbetrouwbare projecten en Python-zoekpaden geen projectcode starten. Beschrijf het protocol in `docs/developer/architecture.md`.
 - [x] 4.3 Koppel editorbuffers en gedeelde importcontrole. Test onopgeslagen wijzigingen, verwijderde bestanden, twee workspacefolders, configuratiewisseling, standaard uitgeschakelde controle, verwijderpreview en Undo. Vergelijk na opslaan de uitkomsten met de CLI.
-- [ ] 4.4 Werk `docs/user/installation.md` en `docs/user/troubleshooting.md` bij. Herhaal de inrichting zonder ontwikkelmap, controleer status zonder runtime en herstel daarna de passende versie.
+- [x] 4.4 Werk `docs/user/installation.md` en `docs/user/troubleshooting.md` bij. Herhaal de inrichting zonder ontwikkelmap, controleer status zonder runtime en herstel daarna de passende versie.
 
 ## 5. Migreer de overige bestaande editorroutes
 
-- [ ] 5.1 Migreer de resterende catalogus-, zoek- en zichtbaarheidsregels. Test gesloten resources, dubbele namen, indirecte imports, verouderde resultaten en gewijzigde buffers. Werk `docs/developer/fixtures.md` bij met verwachte kandidaten.
-- [ ] 5.2 Migreer aanvullende celherkenning en importplanning. Controleer Quick Fix met actuele RobotCode-diagnoses en completion zonder diagnose voor resource en library. Vergelijk volledige documenten inclusief CRLF, emoji en één Undo. Herhaal `docs/user/auto-import.md` en `docs/user/autocomplete.md`.
-- [ ] 5.3 Migreer de aanvullende regels voor Fix All. Test bronconflicten, Quick Pick, annuleren, gecombineerde diff, bronwijzigingen en Undo. Herhaal het voorbeeld uit `docs/developer/fix-all.md`.
-- [ ] 5.4 Vergelijk alle scenario’s en prestatiemetingen met fase 1. Controleer ontbrekende RobotCode, ontbrekende runtime en ongewijzigde eigen RobotCode-acties. Schakel pas om als alle toepasselijke grenzen zijn gehaald.
-- [ ] 5.5 Verwijder vervangen TypeScript-analyse en overbodige afhankelijkheden. Zoek resterende aanroepen in productie, scripts, tests en de lokale proef van 06. Behoud regressiedekking, controleer de testdubbel zonder modelverkeer en voer `npm run verify` uit.
+- [x] 5.1 Migreer de resterende catalogus-, zoek- en zichtbaarheidsregels. Test gesloten resources, dubbele namen, indirecte imports, verouderde resultaten en gewijzigde buffers. Werk `docs/developer/fixtures.md` bij met verwachte kandidaten.
+- [x] 5.2 Migreer aanvullende celherkenning en importplanning. Controleer Quick Fix met actuele RobotCode-diagnoses en completion zonder diagnose voor resource en library. Vergelijk volledige documenten inclusief CRLF, emoji en één Undo. Herhaal `docs/user/auto-import.md` en `docs/user/autocomplete.md`.
+- [x] 5.3 Migreer de aanvullende regels voor Fix All. Test bronconflicten, Quick Pick, annuleren, gecombineerde diff, bronwijzigingen en Undo. Herhaal het voorbeeld uit `docs/developer/fix-all.md`.
+- [x] 5.4 Vergelijk alle scenario’s en prestatiemetingen met fase 1. Controleer ontbrekende RobotCode, ontbrekende runtime en ongewijzigde eigen RobotCode-acties. Schakel pas om als alle toepasselijke grenzen zijn gehaald.
+- [x] 5.5 Verwijder vervangen TypeScript-analyse en overbodige afhankelijkheden. Zoek resterende aanroepen in productie, scripts, tests en de lokale proef van 06. Behoud regressiedekking, controleer de testdubbel zonder modelverkeer en voer `npm run verify` uit.
 
 ## 6. Migreer roadmap, changes en bestaande documentatie
 

@@ -63,8 +63,10 @@ test("annulering, snel gewijzigde tekst en nieuwe catalogus verwerpen vertraagde
     target: "tests/example.robot",
     generation: 1,
     catalog,
+    call: { name: "Log In", start: 4, end: 10 },
     items: [
       {
+        edit: { label: "a", text: "a", offset: 0 },
         kind: "Resource",
         path: "resources/auth.resource",
         name: "Log In As Customer",
@@ -103,7 +105,15 @@ test("verder typen sluit de nieuwe lijst niet, wijzigingen aan de invoegcontext 
     target: "demo.robot",
     generation: 3,
     catalog: { generation: 3 },
-    items: [{ kind: "Resource", path: "a.resource", name: "Login" }],
+    call: { name: "Log", start: 4, end: 7 },
+    items: [
+      {
+        edit: { label: "a", text: "a", offset: 0 },
+        kind: "Resource",
+        path: "a.resource",
+        name: "Login",
+      },
+    ],
   });
   registerCompletion(
     { subscriptions: [] } as unknown as v.ExtensionContext,

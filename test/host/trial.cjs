@@ -4,7 +4,7 @@ const v = require("vscode"),
   path = require("node:path"),
   assert = require("node:assert/strict");
 const { randomUUID } = require("node:crypto");
-const { trial, double } = require("../../dist/trial.cjs");
+const { trial, double, snapshot: fromCore } = require("../../dist/trial.cjs");
 const root = v.workspace.workspaceFolders[0].uri.fsPath;
 const command = "robotclaude.test.rank";
 const run = v.commands.executeCommand;
@@ -33,26 +33,19 @@ suite("Lokale testdubbel", () => {
     const enabled = () =>
       v.workspace.getConfiguration("robotclaude", doc).get(flag, false);
     const snapshot = () => ({
+      ...fromCore(
+        path.resolve(__dirname, "../../.venv/Scripts/python.exe"),
+        root,
+        "tests/trial.robot",
+        doc.getText(),
+        2,
+        doc.version,
+        { "resources/auth.resource": src.getText() },
+      ),
       target:
         doc.uri.fsPath === v.window.activeTextEditor?.document.uri.fsPath
           ? "tests/trial.robot"
           : "",
-      text: doc.getText(),
-      line: 2,
-      version: doc.version,
-      items: src.getText().includes("Log In As Customer")
-        ? [
-            {
-              name: "Log In As Customer",
-              kind: "Resource",
-              path: "resources/auth.resource",
-              revision: src.version,
-              id: "private",
-              line: 1,
-              normalized: "loginascustomer",
-            },
-          ]
-        : [],
     });
     const events = [];
     const registration = v.commands.registerCommand(command, () =>

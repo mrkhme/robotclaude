@@ -1,6 +1,3 @@
-import { cell } from "./cell";
-import { normalize } from "./search";
-
 type Position = { line: number; character: number };
 type Cell = { start: Position; end: Position };
 type Diagnostic = {
@@ -14,40 +11,6 @@ export function keywordMissing({ code, source }: Diagnostic) {
     source === "robotcode" &&
     (typeof code === "object" ? code.value : code) === "KeywordNotFound"
   );
-}
-
-export function missingCalls(text: string, diagnostics: readonly Diagnostic[]) {
-  const groups = new Map<string, { name: string; lines: number[] }>();
-  const skipped: string[] = [];
-  const ranges = diagnostics
-    .filter(keywordMissing)
-    .map((d) => d.range)
-    .sort(
-      (a, b) =>
-        a.start.line - b.start.line || a.start.character - b.start.character,
-    );
-  for (const { start, end } of ranges) {
-    const line = start.line;
-    const call = cell(text, line);
-    if (
-      !call ||
-      end.line !== line ||
-      start.character !== call.start ||
-      end.character !== call.end
-    ) {
-      skipped.push("Niet ondersteund · regel " + (line + 1));
-      continue;
-    }
-    const key = normalize(call.name);
-    const group = groups.get(key) ?? { name: call.name, lines: [] as number[] };
-    if (group.lines.at(-1) !== line + 1) group.lines.push(line + 1);
-    groups.set(key, group);
-  }
-  return {
-    calls: [...groups.values()],
-    skipped,
-    stamp: JSON.stringify(ranges),
-  };
 }
 
 export function isMissing(

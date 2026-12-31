@@ -1,0 +1,119 @@
+"""Produce editor proposals. The caller validates diagnostics and applies edits."""
+from collections import deque
+import posixpath
+
+from .catalog import dependencies, key, parse
+from .edits import cells, insertion, plan
+from .sources import normalize
+
+
+def actions(catalog, path, text, req):
+    method = req["method"]
+    target = parse(path, text)
+    if method == "catalog":
+        items, reasons = catalog.search(target, prefix=True)
+        return {"items": items, "reasons": reasons}
+    calls = cells(text)
+    position = insertion(text, target)
+    if method == "batch":
+        return batch(catalog, target, position, calls, req["ranges"], req.get("choices", {}))
+    if method not in ("fix", "completion", "trial"):
+        raise ValueError("Onbekende methode")
+    call = calls.get(req["line"])
+    if not call or (method == "completion" and call["end"] != req["character"]):
+        return {"items": [], "reasons": []}
+    query = "" if method == "trial" else call["name"]
+    items, reasons = catalog.search(target, query, method != "fix")
+    safe = [dict(item, edit=edit) for item in items if (edit := plan(target, position, [item]))]
+    return {"items": safe, "call": call, "reasons": reasons}
+
+
+def missing_calls(calls, ranges):
+    requested = {}
+    skipped = []
+    for line, start, end_line, end in sorted(ranges):
+        call = calls.get(line)
+        if not call or end_line != line or start != call["start"] or end != call["end"]:
+            skipped.append("Niet ondersteund · regel " + str(line + 1))
+            continue
+        name = normalize(call["name"])
+        group = requested.setdefault(name, {"name": call["name"], "normalized": name, "lines": [], "items": []})
+        if group["lines"][-1:] != [line + 1]:
+            group["lines"].append(line + 1)
+    return requested, skipped
+
+
+def batch(catalog, target, position, calls, ranges, choices):
+    requested, skipped = missing_calls(calls, ranges)
+    result = {"groups": list(requested.values()), "skipped": skipped}
+    candidates, _ = catalog.search(target, requested=requested)
+    for item in candidates:
+        if plan(target, position, [item]):
+            requested[item["normalized"]]["items"].append(item)
+
+    selected = {}
+    roots = {}
+    for name, group in requested.items():
+        items = group["items"]
+        if not items:
+            group["reason"] = "Geen veilige bron gevonden"
+        elif name not in choices and len(items) == 1:
+            selected[name] = key(items[0]["kind"], items[0]["path"])
+        else:
+            for item in items:
+                if item["id"] == choices.get(name):
+                    selected[name] = key(item["kind"], item["path"])
+                    break
+        if name in selected:
+            roots.setdefault(selected[name], []).append(group)
+    if not roots:
+        return result
+
+    def closure(ids):
+        # Catalog search already established that all edges resolve.
+        queue = deque(ids)
+        scope = {}
+        while queue:
+            identity = queue.popleft()
+            if identity not in scope:
+                scope[identity] = None
+                queue.extend(dependencies(catalog.index[identity]))
+        return scope
+
+    visible = closure(dependencies(target))
+    protected = {normalize(c["name"]) for c in calls.values()} - requested.keys()
+
+    def conflict(scope):
+        for identity in scope:
+            if identity in visible:
+                continue
+            source = catalog.index[identity]
+            namespace = source.path
+            if source.kind == "Resource":
+                namespace = posixpath.splitext(posixpath.basename(namespace))[0]
+            for keyword in source.keywords:
+                if keyword.private:
+                    continue
+                name = normalize(keyword.name)
+                qualified = normalize(namespace) + "." + name
+                if (name in protected or qualified in protected or qualified in requested
+                        or (name in requested and selected.get(name) != identity)):
+                    return keyword.name
+
+    direct = dict(roots)
+    for root, affected in roots.items():
+        scope = closure([root])
+        name = conflict(scope)
+        if name:
+            direct.pop(root, None)
+            for group in affected:
+                group["reason"] = "Conflict met " + name
+        else:
+            for identity in scope:
+                if identity != root:
+                    direct.pop(identity, None)
+    sources = [catalog.index[identity] for identity in direct]
+    edit = plan(target, position, [{"kind": s.kind, "path": s.path} for s in sources])
+    if edit:
+        result["edit"] = edit
+    return result

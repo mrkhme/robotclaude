@@ -27,3 +27,22 @@ Na npm ci meldde de gerichte doctor het ontbrekende flit_core met hersteladvies.
 De [embeddable distributie](https://www.python.org/downloads/release/python-31317/) voor Windows x64 heeft een geldige PSF-handtekening, LICENSE.txt en SHA-256 9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38. De build voegt het ISC-wheel en een begrensd zoekpad toe. De drie gerichte Vitest-proeven met echte interpreter en gesimuleerde dialoog dekten weigering, Workspace Trust, beschadiging, upgrade, herstel, zoekpad, versie, tijdlimiet, invoerlimiet, twee mappen, bufferherstel, procesuitval en herstart. De 24 inventarisregels van profiel, projectomgeving, demo en PATH bleven tijdens de installatieproef gelijk.
 
 Bij de eerste hostproef na Undo bleef een oude buffer in Python staan. De adapter bewaart nu de verzonden revisie tot hij null kan sturen. Status en importcontrole slaagden daarna beide, inclusief preview, bronwijziging, annuleren, CRLF en Undo. Annulering van providerresultaten wordt opnieuw beproefd bij de omschakeling. Herhaal de ontbrekende runtime en het herstel met de geïnstalleerde VSIX.
+
+De geïnstalleerde kandidaat meldde zonder runtime de herstelopdracht. Na inrichting in het testprofiel was de kern actief, ook bij uitgeschakelde RobotCode. De status gaf toen de ontbrekende RobotCode apart aan. De definitieve profielproef volgt bij stap 7.
+
+## 5 · Overgang en verwijdering van TypeScript-analyse
+
+De 25 hostproeven met de nieuwe routes slaagden. De eerste benchmark miste een aanvulling na het aanmaken van een suite. Bij een gewijzigde maprevisie vraagt de adapter één keer opnieuw analyse voor een nog ongewijzigd open doel. Na die wijziging is de ontwikkelbundel in het tijdelijke kandidaatprofiel getest. De [meetgrenzen](performance.md) bleven gelijk. Per cel mediaan / p95 van dertig warme aanvragen in ms.
+
+| Route | Klein | Groot |
+| --- | --- | --- |
+| Quick Fix resource | 11,2 / 17,3 | 9,9 / 24,9 |
+| Quick Fix Collections | 7,9 / 17,8 | 10,3 / 16,5 |
+| Completion resource | 16,9 / 28,6 | 15,1 / 30,2 |
+| Completion Collections | 13,1 / 16,9 | 13,4 / 19,9 |
+| Fix All | 131,8 / 148,8 | 123,6 / 149,4 |
+| Importcontrole | 376,5 / 384,8 | 525,4 / 554,2 |
+
+Koud 6691 en 8232 ms. Host plus kern 258 en 268 MiB. Geen time-outs. Eén completion op de grote fixture duurde 302,7 ms. De p95 bleef binnen de grens. Na de vergelijking zijn tien vervangen TypeScript-modules en de bijbehorende oude domeintests verwijderd. De gevallen staan in python_tests, de editorproeven in test. Er waren geen productieafhankelijkheden in npm om te verwijderen.
+
+De eerste verify na opschoning stopte op opmaak van fixAll.test.ts. Na formatteren slaagden 32 Python-tests, 38 Vitest-tests, negen dry-runs en 25 hostproeven. Ook de afzonderlijke hostproef met testdubbel slaagde. Bij review zijn nog twee randgevallen gerepareerd. Een BOM midden in de invoer mag geen verkeerd bereik opleveren en een uitgesloten doel mag een tweede aanvraag in hetzelfde proces niet afbreken. De gerichte Python- en procesproeven zijn herhaald. Geen modelverkeer. Volgende stap is de documentatie en daarna de volledige pakketproef.

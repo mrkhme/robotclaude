@@ -27,7 +27,15 @@ def main():
             return 2
         if project is None:
             project = Project(req["root"], req["excluded"])
-        result = project.request(req)
+        try:
+            result = project.request(req)
+        except ValueError:
+            if not req.get("target"):
+                raise
+            reason = "Doel uitgesloten, verwijderd of niet leesbaar"
+            result = {"origin": project.origin, "stamp": "", "items": [], "groups": [],
+                      "skipped": [reason], "reasons": [reason],
+                      "errors": [{"code": "target", "path": req["target"], "message": reason}]}
         send({"protocol": 1, "id": req["id"], "revision": req["revision"], "result": result})
 
 

@@ -28,3 +28,37 @@ vernieuwt deze fixture na een bewuste upgrade via `robot.libdoc --specdocformat 
 De fixture bewaart naam, type, scope, versies, initialisatiegegevens, keywordnamen
 en tags. De volledige uitvoer bevat ook lokale bronpaden en blijft tijdelijk.
 Controleer de diff voordat je een gewijzigde catalogus opneemt.
+
+## Kandidaten in de gedeelde kern
+
+Gebruik vanuit de projectroot de geïnstalleerde ontwikkelversie van het [wheel](python.md). Deze proef geeft de catalogusaanvraag van de editor rechtstreeks aan de kern. De CLI controleert daarna het gebruik van imports in de opgeslagen demo.
+
+```powershell
+@'
+from robotclaude.domain import Project
+
+project = Project("examples/demo")
+result = project.request({
+    "method": "catalog",
+    "target": "tests/demo.robot",
+    "libraries": [{"name": "Collections", "libdoc": "Collections.json"}],
+})
+assert not result["errors"]
+for item in result["items"]:
+    if item["name"] in {"Append To List", "Log In As Customer", "Reset Account",
+                        "Start Session", "Check Connection"}:
+        print(item["name"], item["path"])
+'@ | .venv/Scripts/python.exe -I -
+.venv/Scripts/robotclaude.exe check imports examples/demo --format json
+```
+
+Verwacht voor deze selectie vier regels in volgorde.
+
+```text
+Append To List Collections
+Log In As Customer resources/auth.resource
+Reset Account resources/admin.resource
+Reset Account resources/auth.resource
+```
+
+Start Session en Check Connection zijn al bereikbaar en ontbreken in deze lijst. De CLI geeft schema 1, `complete: true`, lege lijsten voor bevindingen en fouten en exitcode 0. Test via `npm run test:python` ook cycli, verborgen definities, een hernoemde bron in een buffer en het intrekken van die buffer. Zie [test_domain_catalog.py](../../python_tests/test_domain_catalog.py) en [test_domain.py](../../python_tests/test_domain.py).

@@ -1,17 +1,14 @@
 import * as v from "vscode";
-import { normalize } from "./search";
-import type { batch } from "./batch";
-
-type Plan = ReturnType<typeof batch>;
-type Group = Plan["groups"][number];
+import type { Batch as Plan, Group } from "./contracts";
 const label = (g: Group) => g.name + " · regel " + g.lines.join(", ");
 
 export async function selectImports(
-  plan: () => Plan,
+  plan: () => Promise<Plan | undefined>,
   choices: Map<string, string | null>,
   skipped: string[],
 ) {
-  const initial = plan();
+  const initial = await plan();
+  if (!initial) return;
   const conflicts = initial.groups.filter((g) => g.items.length > 1);
   if (
     !skipped.length &&
@@ -24,7 +21,7 @@ export async function selectImports(
   while (true) {
     if (index < conflicts.length) {
       const group = conflicts[index];
-      const name = normalize(group.name);
+      const name = group.normalized;
       const options = group.items.map((item) => ({
         label: item.kind + " · " + item.path,
         id: item.id,
@@ -51,11 +48,12 @@ export async function selectImports(
       continue;
     }
 
-    const current = plan();
+    const current = await plan();
+    if (!current) return;
     const notes = [...skipped];
     const rows = [];
     for (const g of current.groups) {
-      const name = normalize(g.name);
+      const name = g.normalized;
       const source =
         g.items.length === 1
           ? g.items[0]
@@ -107,8 +105,9 @@ export async function selectImports(
       index = 0;
       continue;
     }
-    const result = plan();
-    if (result.groups.some((g) => g.reason && selected.has(normalize(g.name))))
+    const result = await plan();
+    if (!result) return;
+    if (result.groups.some((g) => g.reason && selected.has(g.normalized)))
       continue;
     return result;
   }

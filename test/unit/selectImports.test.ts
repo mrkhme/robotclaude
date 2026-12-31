@@ -1,7 +1,5 @@
 import { test, expect, vi, beforeEach } from "vitest";
-import { batch } from "../../src/batch";
 import { selectImports } from "../../src/selectImports";
-import { parse } from "../../src/source";
 const pick = vi.hoisted(() => vi.fn());
 vi.mock("vscode", () => ({
   window: { showQuickPick: pick },
@@ -12,22 +10,37 @@ beforeEach(() => {
 });
 const names = Array.from({ length: 20 }, (_, i) => "Action " + i);
 function run(count: number, conflicts = false) {
-  const source = {
-    kind: "Resource" as const,
-    path: "a.resource",
-    revision: 1,
-    ...parse("*** Keywords ***\n" + names.slice(0, count).join("\n")),
-  };
-  const sources = conflicts
-    ? [source, { ...source, path: "b.resource" }]
-    : [source];
   const choices = new Map<string, string | null>();
-  const calls = names
-    .slice(0, conflicts ? 2 : 20)
-    .map((name, i) => ({ name, lines: [i + 3] }));
+  const groups = names.slice(0, conflicts ? 2 : 20).map((name, i) => ({
+    name,
+    normalized: name,
+    lines: [i + 3],
+    reason: i >= count ? "Geen bron" : undefined,
+    items:
+      i >= count
+        ? []
+        : (conflicts ? ["a", "b"] : ["a"]).map((id) => ({
+            kind: "Resource" as const,
+            id,
+            path: id + ".resource",
+            normalized: name,
+            name,
+            line: i,
+            revision: 1,
+          })),
+  }));
   return selectImports(
-    () =>
-      batch(sources, "demo.robot", "*** Test Cases ***\nTest", calls, choices),
+    async () => ({
+      groups,
+      skipped: [],
+      edit: groups.some((g) => g.items.length && choices.get(g.name) !== null)
+        ? {
+            offset: 0,
+            label: "a.resource",
+            text: "*** Settings ***\nResource    a.resource\n\n",
+          }
+        : undefined,
+    }),
     choices,
     [],
   );

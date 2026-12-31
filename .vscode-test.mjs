@@ -25,5 +25,9 @@ export default {
       ? "test/runner"
       : ".",
   mocha: { timeout: 120000 },
-  env: { PACKAGED: process.env.PACKAGED || "", NO_RC: process.env.NO_RC || "" },
+  env: {
+    NO_CORE: process.env.NO_CORE || "",
+    PACKAGED: process.env.PACKAGED || "",
+    NO_RC: process.env.NO_RC || "",
+  },
 };

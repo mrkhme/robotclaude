@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import tomllib
 
+from .actions import actions
+from .catalog import Catalog, parse
 from .sources import libraries
 from .usage import review
 
@@ -27,7 +29,7 @@ class Project:
         self.buffers = {}
         self.files = {}
         self.errors = []
-        self.ready = False
+        self.catalog = None
 
     def _error(self, code, path, message):
         self.errors.append({"code": code, "path": path, "message": message})
@@ -51,7 +53,7 @@ class Project:
         disk = self._local(name).read_bytes()
         text = self.buffers[name] if name in self.buffers else disk.decode("utf-8")
         digest = hashlib.sha256(disk).hexdigest()
-        if name in self.buffers:
+        if name in self.buffers and text.encode("utf-8") != disk:
             digest += hashlib.sha256(text.encode("utf-8")).hexdigest()
         self.files[name] = (text, digest)
         return text, int(digest[-13:], 16)
@@ -99,6 +101,8 @@ class Project:
         self.libs = list(libraries(config, self._read, self._error))
 
     def _load(self, req):
+        self.catalog = None
+        self.override = req.get("libraries", ())
         self.errors = []
         self.files.clear()
         self._config(req)
@@ -114,7 +118,21 @@ class Project:
                 self._read(name)
             except (OSError, ValueError):
                 self._error("unreadable", name, "Onleesbaar bestand " + name)
-        self.ready = True
+
+    def _editor(self, req):
+        target = req["target"]
+        if not self._allowed(target) or not target.lower().endswith((".robot", ".resource")):
+            raise ValueError("Ongeldig doel")
+        if self.catalog is None:
+            resources = [parse(path, text, int(digest[-13:], 16))
+                         for path, (text, digest) in self.files.items() if path.lower().endswith(".resource")]
+            self.catalog = Catalog(resources + self.libs)
+        if target not in self.files:
+            raise ValueError("Doel niet beschikbaar")
+        result = actions(self.catalog, target, self.files[target][0], req)
+        if "reasons" in result:
+            result["reasons"][:0] = [e["message"] for e in self.errors]
+        return result
 
     def request(self, req):
         method = req["method"]
@@ -125,7 +143,20 @@ class Project:
                     self.buffers.pop(name, None)
                 else:
                     self.buffers[name] = text
-        self._load(req)
+        # Review reads the disk again, including files shadowed by dirty buffers.
+        # Interactive requests reuse the catalog until a source changes.
+        changed = set(req.get("changed", ())) | updates.keys()
+        if (method in ("review", "status") or self.catalog is None
+                or req.get("libraries", ()) != self.override
+                or any(not p.lower().endswith(".robot") for p in changed)):
+            self._load(req)
+        else:
+            for name in changed:
+                self.files.pop(name, None)
+                try:
+                    self._read(name)
+                except (OSError, ValueError):
+                    pass
         errors = self.errors.copy()
         result = {"origin": self.origin, "errors": errors}
         if method == "review":
@@ -134,7 +165,7 @@ class Project:
             result["items"] = list(review(files, self.libs, incomplete, lambda code, path, message:
                                           errors.append({"code": code, "path": path, "message": message})))
         elif method != "status":
-            raise ValueError("Onbekende methode")
+            result.update(self._editor(req))
         evidence = [self.config, errors, sorted((p, digest) for p, (_, digest) in self.files.items())]
         result["stamp"] = hashlib.sha256(json.dumps(evidence, sort_keys=True, default=str).encode()).hexdigest()
         return result

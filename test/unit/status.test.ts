@@ -62,7 +62,7 @@ vi.mock("vscode", () => ({
   window: { showInformationMessage: vi.fn() },
 }));
 
-test("herhaald activeren leest bestaande meldingen en luistert eenmaal per wijziging", () => {
+test("herhaald activeren leest bestaande meldingen en luistert eenmaal per wijziging", async () => {
   for (let i = 0; i < 3; i++) {
     const context = {
       extension: { packageJSON: { version: "1" } },
@@ -74,18 +74,22 @@ test("herhaald activeren leest bestaande meldingen en luistert eenmaal per wijzi
       string,
       () => string,
     ];
-    expect(command[1]()).toContain(i ? "nog niet bevestigd" : "waargenomen");
+    expect(await command[1]()).toContain(
+      i ? "nog niet bevestigd" : "waargenomen",
+    );
     expect(mock.changes.size).toBe(1);
     expect(mock.listeners.size).toBe(1);
     mock.getDiagnostics.mockClear().mockReturnValue([diagnostic]);
     for (const fn of mock.listeners) fn({ uris: ["a"] });
     expect(mock.getDiagnostics).toHaveBeenCalledTimes(i ? 1 : 0);
-    expect(command[1]()).toContain("waargenomen");
+    expect(await command[1]()).toContain("waargenomen");
     for (const listener of context.subscriptions) listener.dispose();
     expect(mock.listeners.size + mock.changes.size).toBe(0);
   }
 });
-vi.mock("../../src/workspace", () => ({ workspaceIndex: vi.fn() }));
+vi.mock("../../src/bridge", () => ({
+  bridge: () => ({ status: async () => "Kern" }),
+}));
 vi.mock("../../src/fixes", () => ({ registerFixes: vi.fn() }));
 vi.mock("../../src/fixAll", () => ({ registerFixAll: vi.fn() }));
 vi.mock("../../src/completion", () => ({ registerCompletion: vi.fn() }));

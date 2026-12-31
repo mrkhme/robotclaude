@@ -52,7 +52,17 @@ test("alleen lokale Robot-documenten, weigering zonder tweede edit", async () =>
     target: "t.robot",
     generation: 2,
     catalog: { generation: 2 },
-    items: [candidate],
+    call: { name: "Missing", start: 4, end: 11 },
+    items: [
+      {
+        ...candidate,
+        edit: {
+          label: "a.resource",
+          offset: 0,
+          text: "Resource    a.resource",
+        },
+      },
+    ],
   });
   registerFixes({ subscriptions: [] } as unknown as v.ExtensionContext, lookup);
   const invoke = mock.registerCommand.mock.calls[0][1];

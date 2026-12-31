@@ -1,49 +1,34 @@
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { expect, test } from "vitest";
 import { rank } from "../experiment/baseline";
-import { parse, type Source } from "../../src/source";
-import { libraries } from "../../src/library";
-import { search } from "../../src/search";
+import { snapshot } from "../experiment/trial";
 
-async function candidates() {
-  const demo = "examples/demo/";
-  const read = (file: string) => readFileSync(demo + file, "utf8");
-  const { sources, reasons } = await libraries(
-    [{ name: "Collections", libdoc: "Collections.json" }],
-    async (file) => read(file),
+function candidates() {
+  const result = snapshot(
+    resolve(".venv/Scripts/python.exe"),
+    resolve("examples/demo"),
+    "tests/demo.robot",
+    "*** Test Cases ***\nExample\n    Login",
+    2,
     1,
   );
-  expect(reasons).toEqual([]);
-  const resources: Source[] = readdirSync(demo + "resources")
-    .filter((file) => file.endsWith(".resource"))
-    .map((file) => {
-      const path = "resources/" + file;
-      return { ...parse(read(path)), path, kind: "Resource", revision: 1 };
-    });
-  const result = search(
-    [...sources, ...resources],
-    "tests/empty.robot",
-    "",
-    "",
-    true,
-  );
-  expect(result.reasons).toEqual([]);
   expect(result.items).toHaveLength(48);
   return result.items;
 }
 
 test("lokale rangschikking blijft begrensd en behoudt de kandidaatidentiteit", async () => {
-  const items = await candidates();
+  const items = candidates();
   expect(rank(" ", items)).toEqual([]);
   expect(rank("unknown", items)).toEqual([]);
   const many = rank("dictionary list", items);
   expect(many).toHaveLength(20);
-  expect(many.every((item) => items.includes(item))).toBe(true);
+  expect(many.every((item) => items.some((i) => i === item))).toBe(true);
   expect(rank("dictionary list", items.reverse())).toEqual(many);
 });
 
 test("vooraf gelabelde lokale vragen, inclusief de juiste bron", async () => {
-  const items = await candidates();
+  const items = candidates();
   const questions: [string, string, string | null, string | null][] =
     JSON.parse(readFileSync("test/experiment/questions.json", "utf8"));
   expect(questions.length).toBeGreaterThanOrEqual(30);

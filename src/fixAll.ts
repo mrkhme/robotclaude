@@ -1,10 +1,9 @@
 import * as v from "vscode";
-import { batch } from "./batch";
 import { selector, writable } from "./fixes";
 import { preview } from "./preview";
 import { selectImports } from "./selectImports";
-import { keywordMissing, missingCalls } from "./status";
-import type { Lookup } from "./workspace";
+import { keywordMissing } from "./status";
+import type { Lookup } from "./bridge";
 
 const command = "robotclaude.fixAll";
 function stop(reason: string) {
@@ -26,21 +25,40 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
   if (expected !== undefined && expected !== version) return stale();
   if (!(await writable(doc)))
     return stop("Controleer RobotCode en de schrijfrechten van het bestand.");
-  const base = await lookup(doc, "");
-  const sources = base?.catalog.sources(base.target);
-  if (!base || !sources)
-    return stop("Geen actuele catalogus voor dit bestand.");
-  const read = () => missingCalls(text, v.languages.getDiagnostics(doc.uri));
-  const { calls, skipped, stamp } = read();
+  const read = () =>
+    v.languages
+      .getDiagnostics(doc.uri)
+      .filter(keywordMissing)
+      .map(({ range: { start, end } }) => [
+        start.line,
+        start.character,
+        end.line,
+        end.character,
+      ]);
+  const ranges = read();
+  const choices = new Map<string, string | null>();
+  const fetchPlan = () =>
+    lookup(doc, {
+      method: "batch",
+      ranges,
+      choices: Object.fromEntries(choices),
+    });
+  const base = await fetchPlan();
+  if (!base)
+    return stop("Geen actuele catalogus. Controleer RobotClaude: Status.");
+  const { skipped } = base;
   const valid = () =>
     !doc.isClosed &&
     doc.version === version &&
     v.window.activeTextEditor?.document === doc &&
     base.catalog.generation === base.generation &&
-    read().stamp === stamp;
+    JSON.stringify(read()) === JSON.stringify(ranges);
   if (!valid()) return stale();
-  const choices = new Map<string, string | null>();
-  const plan = () => batch(sources, base.target, text, calls, choices);
+  const plan = async () => {
+    if (!valid()) return;
+    const result = choices.size ? await fetchPlan() : base;
+    if (result?.stamp === base.stamp && valid()) return result;
+  };
   const selection = await selectImports(plan, choices, skipped);
   if (!selection) return false;
   if (!valid()) return stale();
@@ -59,7 +77,7 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
     return false;
   if (doc.isClosed || doc.version !== version) return stale();
   const editor = await v.window.showTextDocument(doc);
-  const latest = await lookup(doc, "");
+  const latest = await fetchPlan();
   if (
     !latest ||
     latest.catalog !== base.catalog ||
@@ -68,11 +86,9 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
     !valid()
   )
     return stale();
-  const fresh = latest.catalog.sources(latest.target);
   if (
-    !fresh ||
-    JSON.stringify(batch(fresh, latest.target, text, calls, choices)) !==
-      JSON.stringify(selection)
+    latest.stamp !== base.stamp ||
+    JSON.stringify(latest.edit) !== JSON.stringify(selection.edit)
   )
     return stale();
   return (

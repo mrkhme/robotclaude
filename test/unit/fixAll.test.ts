@@ -1,7 +1,6 @@
 import { test, vi, expect } from "vitest";
 import type * as v from "vscode";
 import { registerFixAll } from "../../src/fixAll";
-import { Catalog } from "../../src/catalog";
 const m = vi.hoisted(() => ({
   register: vi.fn(),
   preview: vi.fn(),
@@ -35,15 +34,13 @@ vi.mock("vscode", () => ({
   },
 }));
 test("blokkeer gewijzigde diagnose, doel, alleen-lezen en ontbrekende RobotCode", async () => {
-  const catalog = new Catalog(
-    async () => "*** Keywords ***\nMissing\n    No Operation",
-  );
-  await catalog.update("m.resource");
-  const lookup = async () => ({
-    ...catalog.query("t.robot", m.doc.getText(), ""),
-    target: "t.robot",
+  const catalog = { generation: 1 };
+  const lookup = vi.fn().mockResolvedValue({
     catalog,
-    generation: catalog.generation,
+    generation: 1,
+    groups: [],
+    skipped: [],
+    edit: { offset: 0, text: "Resource    m.resource\n" },
   });
   registerFixAll(
     { subscriptions: [] } as unknown as v.ExtensionContext,

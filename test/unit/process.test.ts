@@ -64,6 +64,16 @@ test("twee mappen, bufferdelta, schijf, uitval, herstart en opruiming", async ()
       ),
     );
     expect(cli).toMatchObject({ complete: true, findings: [] });
+    const invalid = first.request(
+      { method: "catalog", target: "dist/a.robot" },
+      3,
+    );
+    const next = first.request(query, 3);
+    expect(await invalid).toMatchObject({
+      items: [],
+      errors: [{ code: "target" }],
+    });
+    expect(await next).toMatchObject({ items: [] });
     await expect(first.request({ method: "invalid" }, 3)).rejects.toThrow(
       "gestopt",
     );

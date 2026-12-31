@@ -1,16 +1,61 @@
 import { randomUUID } from "node:crypto";
+import { execFileSync } from "node:child_process";
 import { rank } from "./baseline";
-import { plan } from "../../src/plan";
-import { cell } from "../../src/cell";
-import type { Candidate } from "../../src/source";
+import type { Candidate, Edit } from "../../src/contracts";
 
 export type Snapshot = {
   target: string;
   version: number;
   text: string;
   line: number;
-  items: Candidate[];
+  items: (Candidate & { edit: Edit })[];
+  call?: { start: number; end: number; name: string };
+  stamp: string;
 };
+
+// Use the installed wheel in these isolated tests, never a workspace interpreter.
+export function snapshot(
+  python: string,
+  root: string,
+  target: string,
+  text: string,
+  line: number,
+  version: number,
+  buffers: Record<string, string> = {},
+): Snapshot {
+  const req = {
+    protocol: 1,
+    id: 1,
+    revision: version,
+    excluded: [],
+    root,
+    method: "trial",
+    target,
+    line,
+    buffers: { ...buffers, [target]: text },
+    libraries: [{ name: "Collections", libdoc: "Collections.json" }],
+  };
+  const output = execFileSync(
+    python,
+    ["-I", "-B", "-m", "robotclaude.server"],
+    {
+      input: JSON.stringify(req) + "\n",
+      encoding: "utf8",
+      windowsHide: true,
+      timeout: 10000,
+    },
+  );
+  const { result } = JSON.parse(output.split("\n")[1]);
+  return {
+    target,
+    text,
+    line,
+    version,
+    items: result.items,
+    call: result.call,
+    stamp: result.stamp,
+  };
+}
 export type Request = {
   provider: string;
   model: string;
@@ -37,8 +82,8 @@ export async function double(payload: string) {
 }
 
 function preview(s: Snapshot, candidate: Candidate) {
-  const call = cell(s.text, s.line);
-  const edit = plan(s.text, s.target, candidate);
+  const call = s.call;
+  const edit = s.items.find((i) => i.id === candidate.id)?.edit;
   if (!call || !edit) return;
   const offset = s.text
     .split("\n")
@@ -70,6 +115,7 @@ export async function trial(io: Trial, timeout = 10000) {
     const now = io.snapshot();
     return (
       now.target === first.target &&
+      now.stamp === first.stamp &&
       now.version === first.version &&
       now.text === first.text &&
       now.line === first.line &&

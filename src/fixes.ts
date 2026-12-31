@@ -1,8 +1,6 @@
 import * as v from "vscode";
-import { isMissing } from "./status";
-import { cell } from "./cell";
-import { plan } from "./plan";
-import type { Lookup } from "./workspace";
+import { isMissing, keywordMissing } from "./status";
+import type { Lookup } from "./bridge";
 
 export const selector: v.DocumentSelector = ["robot", "resource"].map(
   (ext) => ({
@@ -35,6 +33,7 @@ type Choice = {
   generation: number;
   id: string;
   revision: number;
+  stamp: string;
   name: string;
 };
 const command = "robotclaude.applyImport";
@@ -44,17 +43,19 @@ export function registerFixes(context: v.ExtensionContext, lookup: Lookup) {
     doc: v.TextDocument,
     line: number,
     diagnostics: readonly v.Diagnostic[],
+    token?: v.CancellationToken,
   ) {
     const version = doc.version,
-      uri = doc.uri.toString(),
-      text = doc.getText();
-    const call = cell(text, line);
+      uri = doc.uri.toString();
+    if (!diagnostics.some(keywordMissing) || !(await writable(doc))) return [];
+    const result = await lookup(doc, { method: "fix", line }, token);
+    const call = result?.call;
     if (!call) return [];
     const range = new v.Range(line, call.start, line, call.end);
     const matches = (d: v.Diagnostic) =>
       isMissing(d, uri, doc.uri.toString(), range);
-    if (!diagnostics.some(matches) || !(await writable(doc))) return [];
-    const result = await lookup(doc, call.name);
+    if (!diagnostics.some(matches)) return [];
+
     if (
       !result ||
       doc.version !== version ||
@@ -62,7 +63,7 @@ export function registerFixes(context: v.ExtensionContext, lookup: Lookup) {
     )
       return [];
     return result.items.flatMap((item) => {
-      const edit = plan(text, result.target, item);
+      const edit = item.edit;
       if (!edit) return [];
       const choice: Choice = {
         uri,
@@ -71,6 +72,7 @@ export function registerFixes(context: v.ExtensionContext, lookup: Lookup) {
         generation: result.generation,
         id: item.id,
         revision: item.revision,
+        stamp: result.stamp,
         name: call.name,
       };
       const action = new v.CodeAction(
@@ -87,7 +89,12 @@ export function registerFixes(context: v.ExtensionContext, lookup: Lookup) {
       selector,
       {
         async provideCodeActions(doc, range, ctx, token) {
-          const result = await options(doc, range.start.line, ctx.diagnostics);
+          const result = await options(
+            doc,
+            range.start.line,
+            ctx.diagnostics,
+            token,
+          );
           return token.isCancellationRequested
             ? []
             : result.map((r) => r.action);
@@ -111,6 +118,7 @@ export function registerFixes(context: v.ExtensionContext, lookup: Lookup) {
       );
       const current = choices.find(
         ({ choice }) =>
+          choice.stamp === selected.stamp &&
           choice.id === selected.id &&
           choice.name === selected.name &&
           choice.generation === selected.generation &&

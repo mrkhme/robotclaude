@@ -1,6 +1,6 @@
 # Tijdens het typen een import toevoegen
 
-Open `tests/demo.robot` in het [testprofiel](installation.md) met RobotCode actief. Begin met de oorspronkelijke suite en laat de regel met `Create List` staan. Je kunt de suggestielijst openen voordat er een foutmelding is.
+Open `tests/demo.robot` in het [testprofiel](installation.md) met RobotCode en de [beheerde kern](installation.md) actief. Begin met de oorspronkelijke suite en laat de regel met `Create List` staan. Je kunt de suggestielijst openen voordat er een foutmelding is.
 
 ## Een resource kiezen
 

@@ -1,18 +1,30 @@
 import { bridge } from "./bridge";
 import { registerCompletion } from "./completion";
 import { registerFixes } from "./fixes";
-import { workspaceIndex } from "./workspace";
 import * as v from "vscode";
 import { status } from "./status";
 import { registerReview } from "./review";
 import { registerFixAll } from "./fixAll";
 
 export function activate(context: v.ExtensionContext) {
-  const lookup = workspaceIndex(context);
+  const core = bridge(context);
+  const { lookup } = core;
+  context.subscriptions.push(
+    v.commands.registerCommand("robotclaude.catalog", async () => {
+      const doc = v.window.activeTextEditor?.document;
+      const r = doc && (await lookup(doc, { method: "catalog" }));
+      const message = r
+        ? [...new Set([...r.items.map((i) => i.path), ...r.reasons])].join(
+            " · ",
+          ) || "Geen importeerbare bronnen"
+        : await core.status();
+      void v.window.showInformationMessage(message);
+      return message;
+    }),
+  );
   registerFixes(context, lookup);
   registerFixAll(context, lookup);
   registerCompletion(context, lookup);
-  const core = bridge(context);
   registerReview(context, core);
   let observed = false;
   function refresh() {

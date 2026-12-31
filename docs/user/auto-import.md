@@ -1,5 +1,5 @@
 # Geplakte aanroep herstellen
-Open tests/demo.robot in het [voorbeeldproject](installation.md) met RobotCode actief. Plak na Create List op een nieuwe regel de vier spaties en de aanroep hieronder.
+Open tests/demo.robot in het [voorbeeldproject](installation.md) met RobotCode en de [beheerde kern](installation.md) actief. Plak na Create List op een nieuwe regel de vier spaties en de aanroep hieronder.
 
 ```robotframework
     Log In As Customer
@@ -23,7 +23,7 @@ Als je zowel Log In As Customer als Reset Account plakt, kan auth.resource beide
 
 ## Fix All Missing Imports
 
-Open in 0.7.0 de ongewijzigde demo met [Collections ingesteld](configuration.md). Plak onder Create List de volgende regels.
+Open in 0.8.0 de ongewijzigde demo met [Collections ingesteld](configuration.md). Plak onder Create List de volgende regels.
 
 ```robotframework
     Log In As Customer

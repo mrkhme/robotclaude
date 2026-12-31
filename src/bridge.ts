@@ -144,7 +144,6 @@ export function bridge(context: v.ExtensionContext) {
     if (session) {
       const file = relativeName(folder, uri);
       session.changed.add(file);
-
       session.generation++;
     }
     invalidated.fire();
@@ -164,7 +163,21 @@ export function bridge(context: v.ExtensionContext) {
     if (folder.uri.scheme !== "file") throw Error("Open een lokale map.");
     let s = sessions.get(folder);
     if (!s) sessions.set(folder, (s = new Session(folder, context)));
-    return s.analyze(req, doc, token);
+    const version = doc?.version;
+    const generation = s.generation;
+    const result = await s.analyze(req, doc, token);
+    // A create event can arrive while completing the very first line of a file.
+    if (
+      !result &&
+      doc &&
+      !doc.isClosed &&
+      !s.closed &&
+      !token?.isCancellationRequested &&
+      doc.version === version &&
+      generation !== s.generation
+    )
+      return s.analyze(req, doc, token);
+    return result;
   }
   async function lookup<R extends Request>(
     doc: v.TextDocument,

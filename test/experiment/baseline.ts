@@ -1,4 +1,4 @@
-import type { Candidate } from "../../src/source";
+import type { Candidate } from "../../src/contracts";
 
 function words(text: string) {
   return new Set(text.toLowerCase().match(/[\p{L}\p{N}]+/gu));

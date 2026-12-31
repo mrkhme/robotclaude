@@ -17,6 +17,10 @@ suite("Desktop", () =>
     );
     const message = await v.commands.executeCommand("robotclaude.status");
     console.log(message);
+    assert.match(
+      message,
+      process.env.NO_CORE ? /Runtime installeren/ : /Kern actief/,
+    );
     assert.ok(
       message.startsWith(
         "RobotClaude " + require("../../package.json").version + " geladen.",

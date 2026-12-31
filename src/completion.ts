@@ -1,8 +1,6 @@
 import * as v from "vscode";
-import { prefix } from "./prefix";
-import { plan } from "./plan";
 import { selector, writable } from "./fixes";
-import type { Lookup } from "./workspace";
+import type { Lookup } from "./bridge";
 
 export function registerCompletion(
   context: v.ExtensionContext,
@@ -15,7 +13,9 @@ export function registerCompletion(
       void v.commands.executeCommand("hideSuggestWidget");
     offered = undefined;
   }
-  const watcher = v.workspace.createFileSystemWatcher("**/*.{resource,json}");
+  const watcher = v.workspace.createFileSystemWatcher(
+    "**/*.{resource,json,toml}",
+  );
   context.subscriptions.push(
     watcher,
     watcher.onDidChange(dismiss),
@@ -26,7 +26,7 @@ export function registerCompletion(
       if (e.affectsConfiguration("robotclaude")) dismiss();
     }),
     v.workspace.onDidCloseTextDocument((doc) => {
-      if (doc === offered || /\.(resource|json)$/i.test(doc.fileName))
+      if (doc === offered || /\.(resource|json|toml)$/i.test(doc.fileName))
         dismiss();
     }),
     v.workspace.onDidChangeTextDocument((e) => {
@@ -47,7 +47,7 @@ export function registerCompletion(
       }
       if (
         e.document === offered ||
-        /\.(resource|json)$/i.test(e.document.fileName)
+        /\.(resource|json|toml)$/i.test(e.document.fileName)
       )
         dismiss();
     }),
@@ -60,12 +60,16 @@ export function registerCompletion(
             .get("completion.enabled", true)
         )
           return;
-        const version = doc.version,
-          text = doc.getText();
-        const call = prefix(text, pos.line, pos.character);
-        if (!call || !(await writable(doc))) return;
-        const result = await lookup(doc, call.name, true);
+        const version = doc.version;
+        if (!(await writable(doc))) return;
+        const result = await lookup(
+          doc,
+          { method: "completion", line: pos.line, character: pos.character },
+          token,
+        );
+        const call = result?.call;
         if (
+          !call ||
           !result ||
           result.generation !== result.catalog.generation ||
           token.isCancellationRequested ||
@@ -73,7 +77,7 @@ export function registerCompletion(
         )
           return;
         const items = result.items.flatMap((source) => {
-          const edit = plan(text, result.target, source);
+          const edit = source.edit;
           if (!edit) return [];
           const item = new v.CompletionItem(
             {
