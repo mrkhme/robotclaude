@@ -20,5 +20,9 @@
 ## 4. Oplevering
 
 - [x] 4.1 Werk docs/user/configuration.md, docs/user/cli.md en docs/user/getting-started.md bij. Laat de gebruiker met twee imports en één uitzondering alle standen en Undo reproduceren. Beschrijf de hostproef in docs/developer/testing.md en controleer README, CHANGELOG, voorbeelden en links.
-- [ ] 4.2 Synchroniseer de vier versievermeldingen en draai npm run wheel, npm run runtime, npm run build, npm run test:python, npm run verify en npx --no-install openspec validate --all --strict. Toets docs/research/performance.md en leg resultaten vast.
-- [ ] 4.3 Volg docs/developer/releasing.md na npm run package. Test met pwsh -NoProfile -File scripts/demo.ps1, RobotCode en de CLI op dezelfde demo. Controleer Stop en Start.cmd in de blijvende geïsoleerde omgeving. Noteer pad, broncommit, SHA-256 van VSIX, wheel en runtime en testresultaten in docs/research/.
+- [x] 4.2 Synchroniseer de vier versievermeldingen en draai npm run wheel, npm run runtime, npm run build, npm run test:python, npm run verify en npx --no-install openspec validate --all --strict. Toets docs/research/performance.md en leg resultaten vast.
+- [x] 4.3 Volg docs/developer/releasing.md na npm run package. Test met pwsh -NoProfile -File scripts/demo.ps1, RobotCode en de CLI op dezelfde demo. Controleer Stop en Start.cmd in de blijvende geïsoleerde omgeving. Noteer pad, broncommit, SHA-256 van VSIX, wheel en runtime en testresultaten in docs/research/.
+
+## Pakket en overdracht
+
+[Resultaten en beperkingen](../../../docs/research/auto-remove.md). Alle scenario’s gecontroleerd. Alle gevraagde changes zijn gereed. De AI-change blijft buiten de opdracht.
