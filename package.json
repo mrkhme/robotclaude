@@ -1,6 +1,6 @@
 {
   "name": "robotclaude",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "Lokale hulp voor Robot Framework naast RobotCode",
   "main": "./dist/extension.js",
   "scripts": {
@@ -33,7 +33,7 @@
     "@fission-ai/openspec": "^2.5.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "^24.19.5",
-    "@types/vscode": "1.150.0",
+    "@types/vscode": "1.146.0",
     "@vitest/coverage-v8": "^5.1.2",
     "@vscode/test-cli": "^0.0.16",
     "@vscode/test-electron": "^4.0.0",
@@ -50,7 +50,7 @@
   "displayName": "RobotClaude",
   "repository": "https://github.com/mrkhme/robotclaude.git",
   "engines": {
-    "vscode": "^1.150.0"
+    "vscode": "^1.149.0"
   },
   "files": [
     "dist/extension.js",

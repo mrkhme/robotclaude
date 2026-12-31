@@ -1,4 +1,6 @@
-# RobotClaude 0.9.0 installeren op Windows x64
+# RobotClaude installeren op Windows x64
+
+Voor VS Code 1.149 gebruik je [versie 0.9.1 of hoger](../../INSTALLATIE.md). De VSIX van 0.9.0 vereist minimaal 1.150.0. De onderstaande stappen beschrijven de eerdere testversie.
 
 Voor de bewaarde demo volstaat [Start.cmd](getting-started.md). Die omgeving heeft een eigen profiel met de bijpassende runtime. Laat het profiel van 0.7.0 intact.
 

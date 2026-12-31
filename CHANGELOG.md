@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.9.1 · 31 december 2026
+
+- RobotClaude kan nu ook op VS Code 1.149 worden geïnstalleerd. Gebruik de VSIX en runtime uit [hetzelfde pakket](INSTALLATIE.md).
+
 ## 0.9.0 · 31 december 2026
 
 - 0.9.0 voegt [omkeerbare suiteconversie](docs/user/robot-markdown.md) en `robotclaude convert` toe. De editor toont de diff en wisselt na bevestiging ook de bestandsnaam.
