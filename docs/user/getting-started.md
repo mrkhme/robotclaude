@@ -90,3 +90,7 @@ Example
 ~~~
 
 Kies Ctrl+. op Deep Login. Verwacht onder Settings de regel `Resource    ../resource/n1/s1/login.resource` vanuit de suite en `Resource    ../../resource/n1/s1/login.resource` vanuit de resource. Herstel met Ctrl+Z. Probeer ook Ctrl+Space achter Deep Log en daarna Fix All op de volledige naam. Controleer de diff en herstel steeds met één Undo. Een .robot met alleen geldige resource-inhoud mag eveneens als bron dienen. Suites met tests of taken blijven uitgesloten als bron.
+
+## Zichtbare keywords
+
+Open in de demo tests/demo.robot. Typ op een nieuwe ingesprongen regel Start Ses en druk Ctrl+Space. RobotCode kent Start Session via de bestaande Resource-import. Een geïnstalleerde library zonder import is daarmee nog niet zichtbaar. De [geïsoleerde proef](../developer/keyword-discovery.md) toont dit met Probe Visible en Probe Unused. Sluit de lijst met Escape en herstel je invoer.

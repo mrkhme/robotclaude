@@ -1,0 +1,5 @@
+# RobotCode-proef
+
+Voer na setup ook de eerste twee opdrachten voor de [optionele CLI](../research/robotcode-overlap.md) uit als .venv/overlap ontbreekt. Start vanuit de projectroot tweemaal `node scripts/discovery.cjs`. De [runner](../../scripts/discovery.cjs) maakt per run een eigen profiel onder .vscode-test, kopieert de vastgezette Robot Framework-installatie en zet UnusedProbe 1.0 uitsluitend in de wegwerpomgeving. De ongebruikte module schrijft bij laden een marker. De runner controleert na elke CLI en editor dat die uitblijft. Gebruik deze analyseproef uitsluitend met de gegenereerde vertrouwde fixture.
+
+De [host](../../test/host/discovery.cjs) gebruikt alleen de lege runner en de geïsoleerde extensies. READY meet tot de eerste diagnose vanaf het openen. DISCOVERY geeft per route milliseconden en namen, bij Workspace Symbols ook het bestand. De eerste aanvraag volgt op activering. Vergelijk de herstart met [de matrix](../research/keyword-discovery.md). De tijdelijke map blijft beschikbaar voor inspectie.

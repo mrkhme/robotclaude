@@ -9,3 +9,7 @@ De desktop houdt de selectie, diagnosecontrole, diff en Undo uit [ADR 003](ADR-0
 ## Resourcevalidatie vanaf 0.10.0
 
 Gebruik het vastgezette Robot Framework-wheel ook in de geïsoleerde runtime. Een extensiefilter mist geldige resources en alleen een kopregelcontrole zou ongeldige secties doorlaten. Valideer in resourcecontext op een tekststroom, zonder library-import. Bewaar per project alleen de laatste classificatie per bron en inhoudshash. De parser kost opstarttijd en het archief wordt groter. Bij wijzigingen vervalt de index, ongewijzigde classificaties blijven beschikbaar.
+
+## Bereik van RobotCode 2.9.0
+
+Behoud de publieke editorproviders voor zichtbare namen. De [matrix](../research/keyword-discovery.md) geeft geen garantie voor een actuele volledige index of niet-geïmporteerde libraries. Interne RPC is versiegevoelig en kan code laden. Beperk aanvulling tot ontbrekende importinformatie uit de vertrouwde parser en gecontroleerde metadata, zonder afhankelijkheid van editorcaches.
