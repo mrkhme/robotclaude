@@ -1,5 +1,5 @@
 # RobotClaude
-Lokale hulp bij Robot Framework-imports naast RobotCode in VS Code Desktop. Lokale testversie 0.5.1 voor Windows x64. Na npm ci en npm run setup bouw je het pakket met npm run package. Zie de [ontwikkelomgeving](docs/developer/development-environment.md) voor netwerk en herstel.
+Lokale hulp bij Robot Framework-imports naast RobotCode in VS Code Desktop. Lokale testversie 0.6.0 voor Windows x64. Na npm ci en npm run setup bouw je het pakket met npm run package. Zie de [ontwikkelomgeving](docs/developer/development-environment.md) voor netwerk en herstel.
 
 - [Gebruiken](docs/user/getting-started.md)
 - [Ontwikkelen](docs/developer/getting-started.md)
@@ -15,3 +15,5 @@ Tijdens typen kun je ook een niet-geïmporteerd keyword kiezen. Typ in een keywo
 
 Resources moeten binnen dezelfde projectmap staan; libraries moeten vooraf in de [lokale catalogus](docs/user/configuration.md) zijn ingesteld. De extensie installeert geen libraries en gebruikt geen model. Als een resource direct vóór acceptatie wordt verwijderd, kan de import toch worden ingevoegd voordat VS Code de verwijdering verwerkt; Ctrl+Z herstelt de bewerking.
 De [lokale vergelijking van 36 zoekvragen](docs/research/ai-evaluation.md) is een ontwikkelproef buiten de VSIX. Er is geen modelprovider gekozen.
+
+De [optionele importcontrole](docs/user/configuration.md#importcontrole-vanaf-060) staat standaard uit. Zet `robotclaude.unusedImports.enabled` aan voor meldingen en **RobotClaude: Imports controleren**. Alleen na preview en bevestiging kan één import verdwijnen. Controleer altijd initialisatie en gebruik buiten de projectmap.

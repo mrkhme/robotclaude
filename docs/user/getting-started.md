@@ -22,3 +22,6 @@ Zie [Quick Fix](auto-import.md), [aanvullen](autocomplete.md), [FAQ](faq.md) en 
 
 ## Gegevens en modellen
 Deze versie zoekt lokaal en heeft geen AI-instelling of modelprovider nodig. Er wordt geen vraag of code naar een model gestuurd. De afzonderlijke ontwikkelproef werkt met gesimuleerde keuzes en een lokale testdubbel. De proef staat standaard uit, is alleen via het testsysteem bereikbaar en schakelt de testoptie na afloop uit. Zie de [onderzoeksuitkomst](../research/ai-evaluation.md).
+
+## Importcontrole in 0.6.0
+Gebruik het aparte 0.6.0-profiel voor de [optionele controle en verwijderproef](configuration.md#importcontrole-vanaf-060). De bewaarde MVP 0.5.1 heeft deze instelling nog niet.

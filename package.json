@@ -1,6 +1,6 @@
 {
   "name": "robotclaude",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Lokale hulp voor Robot Framework naast RobotCode",
   "main": "./dist/extension.js",
   "scripts": {
@@ -52,6 +52,11 @@
   "contributes": {
     "commands": [
       {
+        "command": "robotclaude.inspectImports",
+        "title": "RobotClaude: Imports controleren",
+        "enablement": "config.robotclaude.unusedImports.enabled"
+      },
+      {
         "command": "robotclaude.status",
         "title": "RobotClaude: Status"
       },
@@ -63,6 +68,12 @@
     "configuration": {
       "title": "RobotClaude",
       "properties": {
+        "robotclaude.unusedImports.enabled": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Controleer mogelijk ongebruikte imports in deze projectmap. Toon meldingen en bied verwijderen alleen na bevestiging aan."
+        },
         "robotclaude.libraries": {
           "type": "array",
           "scope": "resource",

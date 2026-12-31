@@ -36,3 +36,7 @@ Remove-Item Env:NO_RC, Env:PACKAGED, Env:RC_PROFILE
 ```
 
 De testhost laadt alleen de lege testuitbreiding uit test/runner als ontwikkelpad. RobotClaude moet uit de nieuwe extensions-map komen. Controleer de focusmeldingen en afsluitcodes per run.
+
+## Importcontrole in 0.6.0
+
+Gebruik voor de bovenstaande historische 0.5.1-proef de bronversie ade27e9 met de bijbehorende pakkettests. Vanaf 0.6.0 verwacht de host ook de importcontrole en de nieuwe pakketversie. Herhaal voor 0.6.0 dezelfde procedure met een nieuw profiel en wijs $vsix naar de nieuw gebouwde dist/robotclaude.vsix. Controleer naast de vier combinaties de [verwijderproef](testing.md#importcontrole). Bewaar elke geteste build onder een eigen versie en broncommit.

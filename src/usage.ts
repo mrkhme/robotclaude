@@ -10,6 +10,7 @@ export type Finding = {
 };
 type Edge = Finding & { id: string };
 type Unit = {
+  unknownSection?: boolean;
   imports: Edge[];
   names: string[];
   calls: string[];
@@ -31,8 +32,10 @@ function inspect(file: string, text: string): Unit {
         ) ||
         (section === "setting" && settings) ||
         /^\s/.test(raw)
-      )
+      ) {
+        unit.unknownSection = true;
         unit.reason = "Onbekende of dubbele sectie of variabelen";
+      }
       settings ||= section === "setting";
       continue;
     }
@@ -116,7 +119,7 @@ export function review(
     if (
       unit.imports.some((e) => !e.id.startsWith("lib:") && !files.has(e.id)) ||
       /importresource|^\s*\||^\s*language:|^\s*\.\.\./m.test(normalize(text)) ||
-      /onbekende of dubbele sectie/i.test(unit.reason ?? "")
+      unit.unknownSection
     )
       hiddenConsumer ??= "Mogelijke onbekende gebruiker in " + file;
   }
@@ -164,28 +167,25 @@ export function review(
     if (!unit.imports.length) continue;
     let reason =
       incomplete ?? (file.endsWith(".resource") ? hiddenConsumer : undefined);
+    if (/(^|\/)__init__\.robot$/i.test(file)) reason = "Suite-initialisatie";
     const calls = new Set<string>();
     for (const id of context) {
       const other = units.get(id);
       if (!other) reason ??= "Onbekende bron: " + id;
       else {
         if (other.reason) reason ??= id + " · " + other.reason;
-        for (const call of other.calls) calls.add(call);
+        for (const call of other.calls) {
+          calls.add(call);
+          const plain = call.replace(/^(given|when|then|and|but)/, "");
+          calls.add(plain);
+          for (let i = call.indexOf("."); i >= 0; i = call.indexOf(".", i + 1))
+            calls.add(call.slice(i + 1));
+        }
       }
     }
     for (const { line, text, id } of unit.imports) {
       const used = [...closure(id)].some((dep) =>
-        units
-          .get(dep)
-          ?.names.some(
-            (name) =>
-              calls.has(name) ||
-              [...calls].some(
-                (c) =>
-                  c.endsWith("." + name) ||
-                  (/^(given|when|then|and|but)/.test(c) && c.endsWith(name)),
-              ),
-          ),
+        units.get(dep)?.names.some((name) => calls.has(name)),
       );
       if (reason || !used) findings.push({ file, line, text, reason });
     }

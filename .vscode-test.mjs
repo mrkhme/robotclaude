@@ -8,10 +8,10 @@ export default {
     process.env.npm_lifecycle_event === "test:trial"
       ? "test/host/trial.cjs"
       : process.env.MATRIX
-        ? "test/host/{status,fixes,matrix}.cjs"
+        ? "test/host/{status,fixes,matrix,usage}.cjs"
         : process.env.NO_RC
           ? "test/host/status.cjs"
-          : "test/host/{status,probe,matrix,catalog,fixes}.cjs",
+          : "test/host/{status,probe,matrix,catalog,fixes,usage}.cjs",
   useInstallation: { fromPath: host.code },
   workspaceFolder: workspace,
   launchArgs: [

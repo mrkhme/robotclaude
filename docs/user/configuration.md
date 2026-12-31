@@ -12,3 +12,16 @@ Open examples/demo als projectmap of gebruik de geïsoleerde kopie uit [installa
 Open tests/demo.robot en kies RobotClaude: Catalogus. Verwacht Collections en resources/auth.resource. Bij een onleesbaar pad herstel je Collections.json ten opzichte van de projectmap. Verwijder de instelling om alleen resources te gebruiken. De extensie voert geen Python uit en installeert niets. Gebruik de interpreter waarin de module beschikbaar is.
 
 Alleen lokale Libdoc 4 JSON met module-identiteit, inits zonder vereiste argumenten en keywords met tags is ondersteund. Resources gebruiken gewone Engelstalige koppen en statische paden met /. Onbekende imports kunnen voorstellen blokkeren. Controleer de reden via het cataloguscommando.
+
+## Importcontrole vanaf 0.6.0
+
+Standaard staat de controle uit. Open de demo in het afzonderlijke 0.6.0-profiel met RobotCode. Zoek in VS Code met Ctrl+, naar `@id:robotclaude.unusedImports.enabled`. Vink de instelling onder Werkruimte aan of voeg in de JSON-instellingen `"robotclaude.unusedImports.enabled": true` toe.
+
+1. Open tests/demo.robot. Voeg in Settings onder de bestaande import de regel `Resource    ../resources/auth.resource` toe. Laat de testcase ongewijzigd.
+2. Wacht op **Geen gebruik gevonden** van RobotClaude. Open met Ctrl+Shift+P **RobotClaude: Imports controleren**. Kies een melding om naar de regel te gaan. Openen wijzigt niets.
+3. Druk op de toegevoegde regel Ctrl+. en kies **RobotClaude · Import verwijderen…**. Controleer de regel in de preview. Annuleren is de standaardkeuze. Kies alleen na controle **Verwijderen**. De session.resource-import blijft staan. Eén Ctrl+Z herstelt de toegevoegde regel.
+4. Zet de instelling uit. De meldingen en verwijderactie verdwijnen zonder herstart. Ctrl+. voor ontbrekende imports en Ctrl+Space blijven werken.
+
+De controle telt ook indirecte aanroepen in lokale Engelstalige suites en resources. Voor libraries is de bovenstaande catalogus nodig. Bij **Gebruik niet vast te stellen** zie je de reden en ontbreekt de verwijderactie. Dat kan gebeuren bij dynamische aanroepen, variabelensecties, aliassen of onbekende bronnen. Ook een tekst in een argument kan een melding onderdrukken.
+
+Geen gevonden gebruik garandeert geen veilige verwijdering. Controleer initialisatie en gebruikers buiten de onderzochte map, inclusief uitgesloten bouw- en omgevingsmappen. Bij wijzigingen tijdens de preview kan de actie vervallen. Controleer dan opnieuw.

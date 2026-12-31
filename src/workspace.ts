@@ -3,6 +3,9 @@ import * as path from "node:path";
 import { readFile } from "node:fs/promises";
 import { Catalog, allowed, local } from "./catalog";
 
+export const excluded =
+  "**/{.git,.venv,node_modules,.vscode-test,.tools,.work,dist,out,build,coverage}/**";
+
 export function workspaceIndex(context: v.ExtensionContext) {
   const folders = new Map<string, { catalog: Catalog; ready: Promise<void> }>();
   const relative = (folder: v.WorkspaceFolder, uri: v.Uri) =>
@@ -31,10 +34,7 @@ export function workspaceIndex(context: v.ExtensionContext) {
     const ready = Promise.all([
       configure(folder, catalog),
       v.workspace
-        .findFiles(
-          new v.RelativePattern(folder, "**/*.resource"),
-          "**/{.git,.venv,node_modules,.vscode-test,.tools,.work,dist,out,build,coverage}/**",
-        )
+        .findFiles(new v.RelativePattern(folder, "**/*.resource"), excluded)
         .then((files) =>
           Promise.all(
             files.map((uri) => catalog.update(relative(folder, uri))),

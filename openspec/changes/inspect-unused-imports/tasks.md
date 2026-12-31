@@ -5,11 +5,12 @@
 - [x] 1.2 Implementeer lokale analyse en toets directe, indirecte en onzekere gevallen met npm run test:unit -- usage.
 
 ## 2. Editor
-- [ ] 2.1 Voeg instelling, meldingen en overzicht toe. Controleer aan en uit naast RobotCode in een geïsoleerd profiel.
-- [ ] 2.2 Test preview, afbreken, gewijzigde context, bevestiging en exacte Undo in de host met een Robot-dry-run.
-- [ ] 2.3 Beschrijf het voorbeeld in docs/user/configuration.md en reproductie in docs/developer/testing.md. Controleer README, CHANGELOG, roadmap, ADR en links.
+- [x] 2.1 Voeg instelling, meldingen en overzicht toe. Controleer aan en uit naast RobotCode in een geïsoleerd profiel.
+- [x] 2.2 Test preview, afbreken, gewijzigde context, bevestiging en exacte Undo in de host met een Robot-dry-run.
+- [x] 2.3 Beschrijf het voorbeeld in docs/user/configuration.md en reproductie in docs/developer/testing.md. Controleer README, CHANGELOG, roadmap, ADR en links.
 
 ## 3. Integratie
 - [ ] 3.1 Voer npm run verify, strikte validatie en de geïsoleerde pakketmatrix uit. Vergelijk de bewaarde MVP-hash en noteer uitkomsten.
 
 Analyse · Tien Robot-uitvoeringen en 22 unittests. De editor en pakketcontrole volgen.
+Editor · npm run verify groen met 195 unittests, negen dry-runs en 20 hosttests. De statusmock is uitgebreid. Na een timeout in de volledige reeks zijn schone buffers van verwijderde bestanden uitgesloten. De herhaling slaagde. 131 interne verwijzingen gecontroleerd. Volgende stap is de geïnstalleerde pakketmatrix.

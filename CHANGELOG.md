@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- 0.6.0 voegt optionele importcontrole toe met meldingen, overzicht, preview en Undo. De instelling robotclaude.unusedImports.enabled staat standaard uit.
+
 - Startpagina’s voor gebruikers en ontwikkelaars, OpenSpec-werkwijze en besluitformaat toegevoegd.
 - Lokale build, testprofielen, Robot-voorbeeld en statuscommando toegevoegd.
 - RobotClaude: Status meldt ontbrekende, inactieve, onbeproefde of waargenomen RobotCode-analyse.

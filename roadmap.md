@@ -96,7 +96,7 @@ Release vereist groen `npm run verify`, een gecontroleerde VSIX, vastgelegde mee
 | 7 | Imperatieven voor keywordnamen | Onderzoek een configureerbare lijst met suggesties via een sneltoets en een afzonderlijk instelbare melding bij namen die niet aan de conventie voldoen. |
 | 8 | Robot en Markdown omzetten | Onderzoek conversie tussen `.robot` en `.robot.md` in beide richtingen, inclusief behoud van bestaande Markdown-tekst en detectie van verlies bij omzetting. |
 
-Deze volgorde is voorlopig. Naast 06 is er een [voorstel voor importcontrole](openspec/changes/inspect-unused-imports/proposal.md) bij mogelijkheid 5. Dit voorstel heeft nog geen ontwerp of taken en valt buiten de uitvoeringsreeks 00–06. Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
+Deze volgorde is voorlopig. Naast 06 is er een [voorstel voor importcontrole](openspec/changes/inspect-unused-imports/proposal.md) bij mogelijkheid 5. Deze uitbreiding valt buiten de uitvoeringsreeks 00–06. De importcontrole in 0.6.0 staat standaard uit. Zie [configuratie](docs/user/configuration.md#importcontrole-vanaf-060). Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
 
 ## Projectafspraken
 

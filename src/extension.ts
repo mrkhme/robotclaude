@@ -3,11 +3,13 @@ import { registerFixes } from "./fixes";
 import { workspaceIndex } from "./workspace";
 import * as v from "vscode";
 import { status } from "./status";
+import { registerReview } from "./review";
 
 export function activate(context: v.ExtensionContext) {
   const lookup = workspaceIndex(context);
   registerFixes(context, lookup);
   registerCompletion(context, lookup);
+  registerReview(context);
   let observed = false;
   function refresh() {
     observed = v.languages
