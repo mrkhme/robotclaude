@@ -48,9 +48,9 @@ Volg de eerste open taak en het [meetverslag](../../../docs/research/shared-core
 
 ## 7. Bewijs de oplevering
 
-- [ ] 7.1 Voer doctor, verify, pakketbouw en `npx --no-install openspec validate --all --strict` uit. Controleer VSIX-inhoud, wheel en afzonderlijke runtime op versies, ongewenste bestanden en ontwikkelafhankelijkheden. Leg broncommit, SHA-256 per pakket en resultaten vast in `docs/research/shared-core.md`.
-- [ ] 7.2 Installeer exact die pakketten met RobotCode in een nieuw geïsoleerd profiel buiten Git. Herhaal de acceptatiematrix, CLI-controle, prestatietoets en foutpaden zonder ontwikkelmap. Test terugkeer naar 0.7.0 zonder eerdere versies te wijzigen.
-- [ ] 7.3 Bewaar `%USERPROFILE%\RobotClaude-Test\<versie>-<commit>\` met `Start.cmd`, eigen profiel, extensies, runtime, CLI en demo. Sluit alles af, herstart via dubbelklik en herhaal `docs/user/getting-started.md` inclusief CLI-commando en verwachte uitkomst. Vermeld volledige lokale paden en resterende risico’s bij overdracht. Publiceer niets.
+- [x] 7.1 Voer doctor, verify, pakketbouw en `npx --no-install openspec validate --all --strict` uit. Controleer VSIX-inhoud, wheel en afzonderlijke runtime op versies, ongewenste bestanden en ontwikkelafhankelijkheden. Leg broncommit, SHA-256 per pakket en resultaten vast in `docs/research/shared-core.md`.
+- [x] 7.2 Installeer exact die pakketten met RobotCode in een nieuw geïsoleerd profiel buiten Git. Herhaal de acceptatiematrix, CLI-controle, prestatietoets en foutpaden zonder ontwikkelmap. Test terugkeer naar 0.7.0 zonder eerdere versies te wijzigen.
+- [x] 7.3 Bewaar `%USERPROFILE%\RobotClaude-Test\<versie>-<commit>\` met `Start.cmd`, eigen profiel, extensies, runtime, CLI en demo. Sluit alles af, herstart via dubbelklik en herhaal `docs/user/getting-started.md` inclusief CLI-commando en verwachte uitkomst. Vermeld volledige lokale paden en resterende risico’s bij overdracht. Publiceer niets.
 
 ## Workflow follow-up
 

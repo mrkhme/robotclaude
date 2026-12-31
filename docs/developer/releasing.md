@@ -81,3 +81,14 @@ De testhost laadt alleen de lege testuitbreiding uit test/runner als ontwikkelpa
 ## Importcontrole in 0.6.0
 
 Gebruik voor de bovenstaande historische 0.5.1-proef de bronversie ade27e9 met de bijbehorende pakkettests. Vanaf 0.6.0 verwacht de host ook de importcontrole en de nieuwe pakketversie. Herhaal voor 0.6.0 dezelfde procedure met een nieuw profiel en wijs $vsix naar de nieuw gebouwde dist/robotclaude.vsix. Controleer naast de vier combinaties de [verwijderproef](testing.md#importcontrole). Bewaar elke geteste build onder een eigen versie en broncommit.
+
+## Bewaarde demo na herstart
+
+Sluit het demovenster en voer deze extra proef uitsluitend in het eigen, ongewijzigde testprofiel uit. Gebruik de testmap $p uit de bouwstappen. Laat de host op de voorgrond. De [proef](../../test/host/demo.cjs) gebruikt de vaste testhostinstellingen voor vertrouwde fixtures en wijzigt alleen het geheugen van de editor. Vergelijk de vier regels DEMO met Undo OK, afsluitcode 0 en de oorspronkelijke bestandsinhoud. Een normale start via Start.cmd behoudt Workspace Trust.
+
+```powershell
+$env:RC_PROFILE = $p
+node -e "const h=require('./scripts/host.cjs'),path=require('path');require('@vscode/test-electron').runTests({vscodeExecutablePath:h.code,launchArgs:[...h.args,h.workspace],extensionDevelopmentPath:path.resolve('test/runner'),extensionTestsPath:path.resolve('test/host/demo.cjs')}).catch(()=>process.exitCode=1)"
+Remove-Item Env:RC_PROFILE
+& "$p\CLI.cmd" --format json
+```
