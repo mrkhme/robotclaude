@@ -23,9 +23,9 @@ De VSIX-controle accepteert alleen twee metadatabestanden, manifest, README en `
 
 [demo.ps1](../../scripts/demo.ps1) weigert een bestaande doelmap. Zonder argument gebruikt het de korte hash van HEAD. Bij de eerste bouw kan pip het Robot Framework-wheel voor de lokale cache ophalen met de hash uit requirements.lock. De installatie zelf gebruikt alleen lokale wheels. De RobotCode-interpreter in `python` komt uit het vastgezette NuGet-archief. Het script richt de gecontroleerde extensieruntime apart in onder `data/User/globalStorage`. Het installeert de exacte VSIX, vergelijkt de bundel, test CLI en dry-run en schrijft Start.cmd. De [handmatige installatie](../user/installation.md) test de expliciete toestemming in een ander profiel.
 
-Bewaar de map `$p` buiten Git. Vergelijk `source.txt` en `SHA256SUMS.txt` met de gecontroleerde commit en pakketten. Noteer die gegevens samen met de resultaten in [het pakketverslag](../research/project-graph.md). Een mislukte build blijft een proefversie. Laat eerdere combinaties intact.
+Bewaar de map `$p` buiten Git. Vergelijk `source.txt` en `SHA256SUMS.txt` met de gecontroleerde commit en pakketten. Noteer die gegevens samen met de resultaten in [het pakketverslag](../research/import-workflow.md). Een mislukte build blijft een proefversie. Laat eerdere combinaties intact.
 
-## Test van de geïnstalleerde 0.16.0
+## Test van de geïnstalleerde 0.17.0
 
 Sluit het testvenster en gebruik dezelfde PowerShell-sessie. Houd het testvenster tijdens de hostproeven op de voorgrond. De testhost opent een eigen kopie van de fixture naast de blijvende demo.
 
@@ -84,7 +84,7 @@ Gebruik voor de bovenstaande historische 0.5.1-proef de bronversie ade27e9 met d
 
 ## Bewaarde demo na herstart
 
-Sluit het demovenster en voer deze extra proef uitsluitend in het eigen, ongewijzigde testprofiel uit. Gebruik de testmap $p uit de bouwstappen. Laat de host op de voorgrond. De [proef](../../test/host/demo.cjs) gebruikt de vaste testhostinstellingen voor vertrouwde fixtures en wijzigt alleen het geheugen van de editor. Vergelijk de vier regels DEMO met Undo OK, afsluitcode 0 en de oorspronkelijke bestandsinhoud. Een normale start via Start.cmd behoudt Workspace Trust.
+Sluit het demovenster en voer deze extra proef uitsluitend in het eigen, ongewijzigde testprofiel uit. Gebruik de testmap $p uit de bouwstappen. Laat de host op de voorgrond. De [proef](../../test/host/demo.cjs) gebruikt de vaste testhostinstellingen voor vertrouwde fixtures en wijzigt alleen het geheugen van de editor. Vergelijk de vier regels DEMO met Undo OK, de vier WORKSHOP-regels voor padherstel en aanvullen, afsluitcode 0 en de oorspronkelijke bestandsinhoud. Een normale start via Start.cmd behoudt Workspace Trust.
 
 ```powershell
 $env:RC_PROFILE = $p

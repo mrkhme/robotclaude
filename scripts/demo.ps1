@@ -49,6 +49,7 @@ try {
 } finally {
     $env:RC_PROFILE = $previous
 }
+Copy-Item examples/workshop -Destination "$base/demo/workshop" -Recurse
 $settings = "$base/data/User/settings.json"
 $config = Get-Content $settings -Raw | ConvertFrom-Json
 $config.'python.defaultInterpreterPath' = $python
@@ -74,7 +75,7 @@ set "PYTHONNOUSERSITE=1"
 exit /b %errorlevel%
 '@ | Set-Content "$base/CLI.cmd" -Encoding ascii
 & "$base/CLI.cmd" --format json
-& $python -I -m robot --dryrun --output NONE --report NONE --log NONE "$base/demo/tests/demo.robot"
+& $python -I -m robot --dryrun --output NONE --report NONE --log NONE "$base/demo/tests" "$base/demo/workshop/tests"
 $packages = Get-FileHash "$base/$vsix", "$base/$wheel", "$base/$zip", "$base/runtime.json", "$base/$framework"
 $packages | ForEach-Object { "$($_.Hash)  $([IO.Path]::GetFileName($_.Path))" } |
     Set-Content "$base/SHA256SUMS.txt" -Encoding ascii

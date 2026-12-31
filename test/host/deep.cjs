@@ -92,14 +92,34 @@ suite("Diepe import", () => {
             assert.equal(await run("robotclaude.fixAll"), true);
           }
           if (route === "completion") {
-            ed.selection = new v.Selection(end, end);
+            // Use a prefix so accepting the item always changes the keyword cell.
+            const prefix = end.translate(0, -2);
+            assert.ok(await ed.edit((b) => b.delete(new v.Range(prefix, end))));
+            ed.selection = new v.Selection(prefix, prefix);
+            await waitFor(async () => {
+              const result = await run(
+                "vscode.executeCompletionItemProvider",
+                doc.uri,
+                prefix,
+              );
+              return result.items.some(
+                (i) =>
+                  i.label.label === "Deep Login" &&
+                  i.label.description?.endsWith(source),
+              );
+            });
             await run("editor.action.triggerSuggest");
             await new Promise((r) => setTimeout(r, 900));
             await run("acceptSelectedSuggestion");
+            await waitFor(() => doc.getText() === expected);
           }
           assert.equal(doc.getText(), expected, route);
           await waitFor(() => !missing(doc));
           await run("undo");
+          if (route === "completion") {
+            assert.equal(doc.getText(), original.slice(0, -2));
+            await run("undo");
+          }
           assert.equal(doc.getText(), original);
         }
       });

@@ -1,10 +1,19 @@
 # RobotClaude testen op Windows
 
-Open in Verkenner `%USERPROFILE%\RobotClaude-Test`. Gebruik de map `0.16.0-f18c232` uit [het pakketverslag](../research/project-graph.md). Laat de map op die plek staan. De instellingen verwijzen naar de eigen interpreter. Voor een losse VSIX volg je [installatie](installation.md).
+Open in Verkenner `%USERPROFILE%\RobotClaude-Test`. Gebruik de map `0.17.0-<broncommit>` uit [het pakketverslag](../research/import-workflow.md). Laat de map op die plek staan. De instellingen verwijzen naar de eigen interpreter. Voor een losse VSIX volg je [installatie](installation.md).
 
-Dubbelklik op **Start.cmd**. Dit opent de map `demo` en het bestand `tests/demo.robot` in VS Code Desktop met eigen profiel en extensies. Verschijnt **Restricted Mode**, kies dan in de blauwe balk **Manage** en vertrouw alleen de bekende map `C:\Users\Mark Henneman\RobotClaude-Test\0.16.0-f18c232\demo` via **Trust**. Laat de bovenliggende map buiten de keuze. Zonder mapvertrouwen start de kern niet. Wacht op RobotCode 2.9.0. Controleer met Ctrl+Shift+P → **RobotClaude: Status** of RobotClaude 0.16.0 en de beheerde kern beschikbaar zijn.
+Dubbelklik op **Start.cmd**. Dit opent de map `demo` en het bestand `tests/demo.robot` in VS Code Desktop met eigen profiel en extensies. Verschijnt **Restricted Mode**, kies dan in de blauwe balk **Manage** en vertrouw alleen de bekende map `C:\Users\Mark Henneman\RobotClaude-Test\0.17.0-<broncommit>\demo` via **Trust**. Laat de bovenliggende map buiten de keuze. Zonder mapvertrouwen start de kern niet. Wacht op RobotCode 2.9.0. Controleer met Ctrl+Shift+P → **RobotClaude: Status** of RobotClaude 0.17.0 en de beheerde kern beschikbaar zijn.
 
 Voor RobotCode en de terminal staat in de testmap `python\python.exe` met Python 3.13.17 en Robot Framework 7.5.1. De extensie gebruikt haar eigen kopie van de kern in de profielopslag. Voor Collections gebruiken de editor en de CLI de [standaardcatalogus](configuration.md). De demo heeft geen Collections.json of pyproject.toml nodig.
+
+## Uitgebreide demo
+
+Open `workshop/tests/shop/orders.robot`. Volg de import naar `resources/shop/orders.resource` en vandaar naar `../common/checks.resource`. Ook `workshop/tests/finance.robot` gebruikt die gedeelde controles. De vier tests werken zonder externe diensten.
+
+- Typ onder de laatste stap vier spaties en `Return Or`. Kies via Ctrl+Space **Return Order** en voeg na vier spaties `ORD-303` toe. Verwacht `Resource    ../../resources/shop/returns.resource`. Sluit zonder opslaan.
+- Verander in orders.robot het pad in `../../resources/orders.resource`. Kies **Fix All Missing Imports**. Het segment `shop/` komt terug. Ctrl+Z herstelt het verkeerde pad. Sluit zonder opslaan.
+- Typ op een nieuwe ingesprongen regel `Connect To Data` of `Open Conn`. Zoek in Ctrl+Space naar DatabaseLibrary of SSHLibrary. Controleer de installatie- en importstatus. Escape sluit de lijst. De demo installeert beide libraries niet.
+- In de oorspronkelijke demo gebruikt tests/demo.robot **Check Connection** via session.resource. De indirecte import blijft daarom nodig, ook als session.resource zelf alleen Log aanroept.
 
 ## Vier imports uitproberen
 
@@ -155,4 +164,4 @@ Begin elke proef met deze tekst, kies de stand in de werkruimte, ga terug naar d
 3. Bij `onManualSave` verdwijnt de Resource pas met Ctrl+S.
 4. Bij `onAutoSave` zet je vooraf Auto Save op afterDelay of onFocusChange. Wacht op de opslag of ga naar een ander tabblad.
 
-Collections en de commentaarregel blijven steeds staan. Druk na een automatische verwijdering in de suite één keer op Ctrl+Z om de Resource te herstellen. De volgende automatische opslag laat de herstelde regel staan. Zet beide instellingen en Auto Save na de proef terug.
+Collections en de commentaarregel blijven steeds staan. Druk na een automatische verwijdering in de suite één keer op Ctrl+Z om de Resource te herstellen. Bij immediate kan dezelfde Undo ook de aanroep terugzetten. Probeer de markering ook op de importregel zelf, na vier spaties. De volgende automatische opslag laat de herstelde regel staan. Zet beide instellingen en Auto Save na de proef terug.

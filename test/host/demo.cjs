@@ -102,4 +102,58 @@ exports.run = async () => {
   }
   assert.deepEqual(fs.readFileSync(file), before);
   assert.ok(!doc.isDirty);
+
+  const orders = await v.workspace.openTextDocument(
+    path.join(root, "workshop/tests/shop/orders.robot"),
+  );
+  const shop = await v.window.showTextDocument(orders);
+  const saved = orders.getText();
+  const originalPath = "../../resources/shop/orders.resource";
+  const moved = saved.replace(originalPath, "../../resources/orders.resource");
+  assert.notEqual(moved, saved);
+  assert.ok(
+    await shop.edit((b) =>
+      b.replace(
+        orders.lineAt(1).range,
+        "Resource    ../../resources/orders.resource",
+      ),
+    ),
+  );
+  assert.equal(orders.getText(), moved);
+  await until(() =>
+    v.languages
+      .getDiagnostics(orders.uri)
+      .some((d) => (d.code?.value ?? d.code) === "ResourceNotFound"),
+  );
+  assert.ok(await run("robotclaude.fixAll"));
+  assert.equal(orders.getText(), saved);
+  await run("undo");
+  assert.equal(orders.getText(), moved);
+  await run("undo");
+  assert.equal(orders.getText(), saved);
+  console.log("WORKSHOP padherstel en Undo OK");
+  for (const [prefix, keyword, source] of [
+    ["Return Or", "Return Order", "returns.resource"],
+    ["Connect To Data", "Connect To Database", "DatabaseLibrary"],
+    ["Open Conn", "Open Connection", "SSHLibrary"],
+  ]) {
+    const end = orders.positionAt(saved.trimEnd().length);
+    assert.ok(await shop.edit((edit) => edit.insert(end, "\n    " + prefix)));
+    const position = new v.Position(end.line + 1, 4 + prefix.length);
+    await until(async () => {
+      const result = await run(
+        "vscode.executeCompletionItemProvider",
+        orders.uri,
+        position,
+      );
+      return result.items.some(
+        ({ label }) =>
+          label.label === keyword && label.description?.includes(source),
+      );
+    });
+    await run("undo");
+    assert.equal(orders.getText(), saved);
+    console.log("WORKSHOP", keyword, source, "OK");
+  }
+  assert.ok(!orders.isDirty);
 };

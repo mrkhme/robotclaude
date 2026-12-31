@@ -6,6 +6,8 @@ Werk je met Robot Framework en RobotCode in VS Code? Met RobotClaude voeg je ont
 
 **[⬇️ Download 0.9.1 voor Windows x64](https://github.com/mrkhme/robotclaude/releases/download/v0.9.1/RobotClaude-0.9.1-windows-x64.zip)** · [Installatie](INSTALLATIE.md) · [CLI](#cli) · [Changelog](CHANGELOG.md)
 
+De [lokale versie 0.17.0](docs/user/getting-started.md) bevat extra importsuggesties, direct padherstel en een uitgebreider demoproject. De download hierboven hoort bij de eerdere publieke versie.
+
 ## 🚀 Snel aan de slag in VS Code
 
 Pak de ZIP uit. Gebruik VS Code Desktop vanaf 1.149.0 met RobotCode 2.9.0 en een eigen Python-interpreter met Robot Framework voor RobotCode.

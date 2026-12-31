@@ -1,5 +1,12 @@
 # Wijzigingen
 
+## 0.17.0 · lokaal
+
+- Fix All verwerkt gedeeltelijke resultaten zonder slotvraag en herstelt eenduidig verplaatste resources. Andere voorstellen blijven beschikbaar naast een ontbrekende import.
+- Ctrl+. kan een onzekere enkelregelige import verwijderen. De uitzondering werkt ook achter de import. Direct opruimen sluit waar mogelijk aan op de Undo van de laatste verwijdering.
+- DatabaseLibrary en SSHLibrary verschijnen tijdens typen. De uitgebreidere demo gebruikt de ingebouwde catalogus.
+- De Markdown-preview toont alleen het diagram. De stippelrand vervangt de tekst over bereikbaarheid.
+
 ## 0.16.0 · lokaal
 
 - **Incompatibele wijziging** · Gebruik **Create dependency graph** in plaats van de vier opdrachten voor suiteafhankelijkheden, impact en onderliggende imports. Pas eigen sneltoetsen aan naar `robotclaude.createDependencyGraph`.

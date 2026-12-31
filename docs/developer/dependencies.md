@@ -23,9 +23,9 @@ npm run test:integration
 
 ## Host en uitvoer
 
-[De hosttest](../../test/host/dependencies.cjs) gebruikt gedeelde bronnen, een losse cyclus en een gewijzigde buffer. Controleer dat een opdracht vanuit een suite, resource, map en meervoudige selectie ook de onafhankelijke suites toont. Vervang een import in een buffer door een ontbrekend pad. De Markdown vermeldt de beperking en de bronbestanden op schijf blijven bytegelijk.
+[De hosttest](../../test/host/dependencies.cjs) gebruikt gedeelde bronnen, een losse cyclus en een gewijzigde buffer. Controleer dat een opdracht vanuit een suite, resource, map en meervoudige selectie ook de onafhankelijke suites toont. Vervang een import in een buffer door een ontbrekend pad. VS Code meldt de beperking buiten de Markdown en de bronbestanden op schijf blijven bytegelijk.
 
-Controleer met de [unittests](../../test/unit/dependencies.test.ts) de uitvoerbeveiliging en de verwerking van onbetrouwbare labels. Herhaal de [gebruikersproef](../user/dependencies.md) in een eigen testmap. Controleer het standaardpad, een nieuwe submap, precies één Mermaid-blok, de legenda en de afwezigheid van het absolute projectpad. Voeg eigen tekst aan de uitvoer toe en controleer dat opnieuw genereren die tekst bewaart.
+Controleer met de [unittests](../../test/unit/dependencies.test.ts) de uitvoerbeveiliging en de verwerking van onbetrouwbare labels. Herhaal de [gebruikersproef](../user/dependencies.md) in een eigen testmap. Controleer het standaardpad, een nieuwe submap, precies één Mermaid-blok, de afwezigheid van begeleidende tekst en van het absolute projectpad. Voeg eigen tekst aan de uitvoer toe en controleer dat opnieuw genereren die tekst bewaart.
 
 ## Bewaarde routes
 
