@@ -29,7 +29,12 @@ def main():
             project = Project(req["root"], req["excluded"])
         try:
             result = project.request(req)
-        except ValueError:
+        except ValueError as exc:
+            if req["method"] == "graph":
+                send({"protocol": 1, "id": req["id"], "revision": req["revision"],
+                      "result": {"origin": project.origin, "stamp": "", "nodes": [], "edges": [],
+                                 "suites": 0, "errors": [{"path": "", "message": str(exc)}]}})
+                continue
             if not req.get("target"):
                 raise
             reason = "Doel uitgesloten, verwijderd of niet leesbaar"

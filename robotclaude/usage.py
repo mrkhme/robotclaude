@@ -88,8 +88,9 @@ def inspect(file, text):
     return unit
 
 
-def review(files, libs, incomplete, error):
-    units = {file: inspect(file, text) for file, text in files.items()}
+def review(files, libs, incomplete, error, *, units=None):
+    if units is None:
+        units = {file: inspect(file, text) for file, text in files.items()}
     hidden = ""
     for file, unit in units.items():
         if unit.hidden or any(not e.source.startswith("lib:") and e.source not in files for e in unit.imports):

@@ -95,3 +95,43 @@ test("twee mappen, bufferdelta, schijf, uitval, herstart en opruiming", async ()
     second.dispose();
   }
 });
+test("binaire conversie en graaf via de beheerde JSONL-kern", async () => {
+  const core = new CoreProcess(python, manifest.version);
+  const target = "tests/demo.robot";
+  try {
+    await core.ready;
+    const data = execFileSync(
+      python,
+      ["-I", "-m", "robotclaude.cli", "convert", target],
+      { cwd: root },
+    );
+    expect(
+      await core.request({ ...query, method: "convert", target }, 1),
+    ).toMatchObject({ data: data.toString("base64"), errors: [] });
+    const graph = { ...query, method: "graph" };
+    expect(
+      await core.request(
+        { ...graph, direction: "impact", starts: ["../escape.robot"] },
+        2,
+      ),
+    ).toMatchObject({ stamp: "", edges: [] });
+    expect(
+      await core.request(
+        {
+          ...graph,
+          direction: "impact",
+          starts: ["resources/indirect.resource"],
+        },
+        3,
+      ),
+    ).toMatchObject({ suites: 1 });
+    const request = core.request(
+      { ...graph, buffers: { [target]: "*** Settings ***\n" } },
+      4,
+    );
+    core.dispose();
+    await expect(request).rejects.toThrow("afgesloten");
+  } finally {
+    core.dispose();
+  }
+});

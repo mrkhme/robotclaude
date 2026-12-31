@@ -172,7 +172,7 @@ class Project:
         # Review reads the disk again, including files shadowed by dirty buffers.
         # Interactive requests reuse the catalog until a source changes.
         changed = set(req.get("changed", ())) | updates.keys()
-        if (method in ("review", "status") or self.catalog is None
+        if (method in ("review", "status", "graph") or self.catalog is None
                 or req.get("libraries", ()) != self.override
                 or any(not p.lower().endswith(".robot") for p in changed)):
             self._load(req)
@@ -185,8 +185,13 @@ class Project:
                     pass
         errors = self.errors.copy()
         result = {"origin": self.origin, "errors": errors}
-        if method == "review":
+        if method in ("review", "graph"):
             files = {p: text for p, (text, _) in self.files.items() if p.lower().endswith((".resource", ".robot"))}
+        if method == "graph":
+            from .graph import graph
+
+            result.update(graph(files, self.libs, errors, req))
+        elif method == "review":
             incomplete = errors[0]["message"] if errors else ""
             result["items"] = list(review(files, self.libs, incomplete, lambda code, path, message:
                                           errors.append({"code": code, "path": path, "message": message})))
