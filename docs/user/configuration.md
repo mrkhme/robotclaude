@@ -71,6 +71,18 @@ De CLI en editor gebruiken per sleutel eerst de standaard en daarna de projectwa
 
 Een verborgen sectie verbergt ook haar kop en details. Alle verborgen code blijft leesbaar in de bron en blijft uitvoerbaar. Gebruik dit nooit voor geheimen.
 
+## Projectdiagram
+
+[Create dependency graph](dependencies.md) schrijft standaard `dependency-graph.md` in de hoofdmap van het gekozen project. Stel voor een andere locatie in de werkruimte of per projectmap bijvoorbeeld het volgende in.
+
+```json
+{
+  "robotclaude.dependencyGraph.outputDirectory": "docs/diagrammen"
+}
+```
+
+De opdracht maakt ontbrekende submappen aan en opent `docs/diagrammen/dependency-graph.md`. Gebruik een relatief pad binnen het project, zonder `..`, symbolische koppelingen of junctions. De bestandsnaam ligt vast. Verwijder de instelling om terug te keren naar de hoofdmap. Eerdere bestanden blijven op hun eigen plek.
+
 ## Automatisch verwijderen
 
 Vanaf 0.14.0 kies je per vertrouwde werkmap met RobotCode een waarde voor `robotclaude.unusedImports.autoRemove`. Hiervoor moet `robotclaude.unusedImports.enabled` aan staan.

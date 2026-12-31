@@ -1,24 +1,24 @@
-# Van suite naar import
+# Alle importpaden van een project
 
-Open de vertrouwde demo met [Start.cmd](getting-started.md). Kies via Ctrl+Shift+P **RobotClaude: Suiteafhankelijkheden**. Het diagram toont de actieve projectmap of vraagt welke map je wilt zien. Volg de pijlen van `tests/demo.robot` via `resources/session.resource` naar `resources/indirect.resource`. Een pijl betekent een directe import. Een import bewijst geen uitvoering.
+Open de vertrouwde demo met [Start.cmd](getting-started.md). Druk Ctrl+Shift+P en kies **Create dependency graph**. De opdracht staat ook in het menu **RobotClaude** van de Robot-editor en in het contextmenu van de VS Code-verkenner. De selectie bepaalt alleen de projectmap. Zijn er meerdere projectmappen zonder actieve bron, kies dan één map.
+
+VS Code opent `dependency-graph.md` in de hoofdmap of de [ingestelde submap](configuration.md#projectdiagram). Gebruik Ctrl+Shift+V voor een Markdown-voorbeeld. De weergave hangt af van de Mermaid-ondersteuning en de grootte van het diagram. De volledige tekst blijft doorzoekbaar met Ctrl+F.
 
 ## Twee suites vergelijken
 
-Open voor de tweede proef de map `routes` naast de demo met hetzelfde testprofiel. Vertrouw alleen deze bekende proefmap. Bekijk het overzicht en kies daarna **RobotClaude: Impact van library** en **Collections**. Verwacht twee bekende suites.
+Open de map `routes` naast de demo in hetzelfde testprofiel. Vertrouw alleen deze bekende proefmap. Klik in de verkenner met rechts op `First.robot` en kies **Create dependency graph**. Zoek naar `Bekende suites: 2`. Beide routes komen bij dezelfde bron uit.
 
 - First.robot → links/Steps.resource → Common.resource → Collections
 - Second.robot → rechts/Steps.resource → Common.resource → Collections
 
-Klik op Common.resource om de paden naar de betrokken suites te markeren. Of gebruik **Bron markeren of import openen** en kies met Tab en Enter de gewenste actie. De knop **Open** springt naar de importregel. Na wijzigingen kies je **Ververs**. De analyse verwerkt ook onopgeslagen Robot-tekst.
+Een pijl wijst van importeur naar bron. Het getal bij de pijl is het regelnummer van de import. Volg de pijlen terug om te zien welke suites de bron gebruiken. Een import bewijst geen uitvoering.
 
-Selecteer in Verkenner een map of meerdere bestanden in hetzelfde project en kies **RobotClaude: Impact op suites**. Dezelfde opdracht werkt vanuit de editor. Kies bij First.robot **Onderliggende imports** voor alleen de eerste route. De pijlen houden hun richting. Een suite met twee routes telt één keer.
+Rood met het woord cyclus betekent een terugpad. De grijze stippelrand rond de twee bestanden in los geeft aan dat geen suite de groep bereikt. Bij ontbrekende bronnen kan het bereik onzeker zijn. Schakel desgewenst [importcontrole](configuration.md#importcontrole-vanaf-060) in en voer de opdracht opnieuw uit. Een oranje stippelpijl met **geen gebruik** hoort bij één importregel. Controleer ook initialisatie en externe gebruikers. Bij een cyclus blijft de pijl rood met de gebruikstekst erbij. Het diagram wijzigt geen imports.
 
-## Lezen en bewaren
+## Opnieuw genereren
 
-Rood met het woord cyclus betekent een terugpad. De grijze stippelrand rond de twee bestanden in los geeft aan dat geen suite de groep bereikt. Bij ontbrekende bronnen kan het bereik onzeker zijn. Schakel desgewenst [importcontrole](configuration.md#importcontrole-vanaf-060) in en ververs. Een oranje stippelpijl met **geen gebruik** hoort bij één importregel. Controleer ook initialisatie en externe gebruikers. Bij een cyclus blijft de pijl rood met de gebruikstekst erbij. Het diagram wijzigt geen imports.
+Wijzig in `First.robot` het pad naar `rechts/Steps.resource` zonder op te slaan. Voer de opdracht opnieuw uit. Beide suites wijzen nu naar dezelfde resource. Herstel de wijziging in de suite met Ctrl+Z en maak het diagram opnieuw. De opdracht verwerkt ook onopgeslagen bronnen en laat de Robot-bestanden ongemoeid.
 
-Typ een deel van een pad in het filter en druk Enter. Met de mapknoppen klap je groepen in en uit. Gebruik de zoomknoppen en sleep de achtergrond of gebruik de pijltoetsen in het diagram. **Herstel** toont het hele project. Het aantal bekende suites hoort bij de analyse vóór het tekstfilter.
+Een ongewijzigd diagram wordt bijgewerkt. Bij eigen tekst of onopgeslagen wijzigingen in het doelbestand stopt de opdracht. Verplaats je eigen bestand na het opslaan of kies een andere uitvoermap. Bij een gewijzigde analyse kun je de opdracht opnieuw uitvoeren.
 
-Kies opnieuw **Onderliggende imports** vanuit First.robot. Kies **Markdown opslaan** en een nieuw lokaal bestand met extensie .md. Controleer de eerste keten, legenda en eventuele beperkingen in het Mermaid-blok en de begeleidende tekst. Het bestand bevat de zichtbare selectie zonder zoom of schuifpositie. Controleer de relatieve namen vóór delen. Annuleren laat een bestaand bestand intact. Bij renderproblemen kun je de Mermaid-bron uitklappen.
-
-Voor dezelfde catalogus als in de pakketproef kopieer je in je eigen proefmap Collections.json en pyproject.toml vanuit de demo naar een kopie van routes. Open die kopie als project. Met de importcontrole aan verwacht je **geen gebruik** bij Common.resource regel 2 en **onzeker** bij de twee cyclische imports. Zonder catalogus kan ook de library onzeker zijn. Bijzondere leestekens in diagramlabels verschijnen als een hekje met de hexadecimale tekencode.
+Controleer vóór delen de relatieve paden, namen en meldingen. Bijzondere tekens in labels verschijnen als een hekje met de hexadecimale tekencode.

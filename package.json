@@ -1,12 +1,12 @@
 {
   "name": "robotclaude",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "description": "Lokale hulp voor Robot Framework naast RobotCode",
   "main": "./dist/extension.js",
   "scripts": {
     "setup": "node scripts/python.cjs setup && node scripts/skills.cjs && node scripts/host.cjs setup && npm run runtime && npm run build",
     "doctor": "node scripts/host.cjs doctor && node scripts/python.cjs doctor",
-    "build": "npm run diagram && esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --sourcemap",
+    "build": "esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --sourcemap",
     "watch": "npm run build -- --watch",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src test",
@@ -17,12 +17,11 @@
     "test:preview": "esbuild src/preview.ts --bundle --platform=node --external:vscode --outfile=dist/preview.cjs && vscode-test --grep Preview",
     "test:robot": "node scripts/robot.cjs",
     "verify": "npm run wheel && npm run test:python && npm run runtime && npm run typecheck && npm run lint && npm run format:check && npm run build && npm run test:unit && npm run test:robot && npm run test:integration",
-    "package": "npm run diagram && npm run wheel && node scripts/runtime.cjs && esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --minify && vsce package --no-dependencies --skip-license --out dist/robotclaude.vsix && pwsh -NoProfile -File scripts/check.ps1",
+    "package": "npm run wheel && node scripts/runtime.cjs && esbuild src/extension.ts --bundle --platform=node --external:vscode --outfile=dist/extension.js --minify && vsce package --no-dependencies --skip-license --out dist/robotclaude.vsix && pwsh -NoProfile -File scripts/check.ps1",
     "test:trial": "esbuild test/experiment/trial.ts --bundle --platform=node --outfile=dist/trial.cjs && vscode-test",
     "wheel": "node scripts/python.cjs build",
     "test:python": ".venv\\Scripts\\python.exe -I -m unittest discover -s python_tests",
-    "runtime": "node scripts/runtime.cjs .vscode-test/dev",
-    "diagram": "esbuild src/diagramView.ts --bundle --minify --outfile=dist/diagram.js && node -e \"const fs=require('fs');fs.copyFileSync('node_modules/mermaid/dist/mermaid.min.js','dist/mermaid.min.js');fs.copyFileSync('node_modules/mermaid/LICENSE','dist/mermaid-LICENSE.txt')\""
+    "runtime": "node scripts/runtime.cjs .vscode-test/dev"
   },
   "keywords": [],
   "author": "",
@@ -40,7 +39,6 @@
     "@vscode/vsce": "^4.1.1",
     "esbuild": "^0.28.2",
     "eslint": "^9.39.5",
-    "mermaid": "11.17.2",
     "prettier": "^3.10.3",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.79.0",
@@ -53,10 +51,7 @@
     "vscode": "^1.149.0"
   },
   "files": [
-    "dist/extension.js",
-    "dist/diagram.js",
-    "dist/mermaid.min.js",
-    "dist/mermaid-LICENSE.txt"
+    "dist/extension.js"
   ],
   "contributes": {
     "submenus": [
@@ -90,25 +85,14 @@
           "group": "suite"
         },
         {
-          "command": "robotclaude.impact",
-          "when": "resourceExtname != .md",
-          "group": "diagram"
-        },
-        {
-          "command": "robotclaude.outgoing",
-          "when": "resourceExtname != .md",
+          "command": "robotclaude.createDependencyGraph",
           "group": "diagram"
         }
       ],
       "explorer/context": [
         {
-          "command": "robotclaude.impact",
-          "when": "resourceScheme == file && (explorerResourceIsFolder || resourceExtname =~ /^\\.(robot|resource)$/i)",
-          "group": "robotclaude"
-        },
-        {
-          "command": "robotclaude.outgoing",
-          "when": "resourceScheme == file && (explorerResourceIsFolder || resourceExtname =~ /^\\.(robot|resource)$/i)",
+          "command": "robotclaude.createDependencyGraph",
+          "when": "resourceScheme == file",
           "group": "robotclaude"
         }
       ]
@@ -145,20 +129,8 @@
         "title": "RobotClaude: Robot en Markdown wisselen"
       },
       {
-        "command": "robotclaude.dependencies",
-        "title": "RobotClaude: Suiteafhankelijkheden"
-      },
-      {
-        "command": "robotclaude.impact",
-        "title": "RobotClaude: Impact op suites"
-      },
-      {
-        "command": "robotclaude.outgoing",
-        "title": "RobotClaude: Onderliggende imports"
-      },
-      {
-        "command": "robotclaude.libraryImpact",
-        "title": "RobotClaude: Impact van library"
+        "command": "robotclaude.createDependencyGraph",
+        "title": "RobotClaude: Create dependency graph"
       }
     ],
     "configuration": {
@@ -276,6 +248,12 @@
           "scope": "resource",
           "default": false,
           "description": "Documentation en `[Documentation]` inclusief vervolgregels. Alleen bij nieuwe opmaak."
+        },
+        "robotclaude.dependencyGraph.outputDirectory": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Relatieve uitvoermap voor dependency-graph.md. Laat leeg voor de projectroot."
         }
       }
     }

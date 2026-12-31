@@ -100,8 +100,7 @@ suite("Fix All", () => {
         id,
         "robotclaude.inspectImports",
         "robotclaude.convert",
-        "robotclaude.impact",
-        "robotclaude.outgoing",
+        "robotclaude.createDependencyGraph",
       ],
     );
     const pending = run(id, doc.uri);

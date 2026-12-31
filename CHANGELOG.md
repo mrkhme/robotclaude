@@ -1,5 +1,10 @@
 # Wijzigingen
 
+## 0.16.0 · lokaal
+
+- **Incompatibele wijziging** · Gebruik **Create dependency graph** in plaats van de vier opdrachten voor suiteafhankelijkheden, impact en onderliggende imports. Pas eigen sneltoetsen aan naar `robotclaude.createDependencyGraph`.
+- De opdracht schrijft het hele project naar `dependency-graph.md` en opent het in VS Code. De interactieve viewer en aparte export vervallen. Kies eventueel een [uitvoermap](docs/user/configuration.md#projectdiagram).
+
 ## 0.15.0 · lokaal
 
 - Quick Fix voor verwijderen en Fix All passen de keuze direct toe. Behoud twee keer Undo bij automatisch opruimen na een handmatige verwijdering.

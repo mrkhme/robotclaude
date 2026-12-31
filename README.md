@@ -39,7 +39,7 @@ Druk op **Ctrl+Z** om de import terug te draaien. Kort het keyword in tot `Log I
 | --- | --- |
 | Meerdere imports tegelijk herstellen | Kies [Fix All Missing Imports](docs/user/auto-import.md#fix-all-missing-imports). Eenduidige imports verschijnen direct. Eén Ctrl+Z herstelt alle wijzigingen. |
 | Mogelijk ongebruikte imports vinden | Zet de [optionele importcontrole](docs/user/configuration.md#importcontrole-vanaf-060) aan en kies **RobotClaude: Imports controleren**. |
-| Zien welke suites een resource gebruiken | Open [Suiteafhankelijkheden](docs/user/dependencies.md) en exporteer het diagram naar Markdown. |
+| Zien welke suites een resource gebruiken | Kies [Create dependency graph](docs/user/dependencies.md) om alle importpaden in `dependency-graph.md` te openen. |
 | Een suite als Markdown bekijken | [Wissel tussen Robot en Markdown](docs/user/robot-markdown.md) in de editor of gebruik `robotclaude convert`. |
 
 De [importsuggesties](docs/user/autocomplete.md) gebruiken resources uit je projectmap en libraries uit je [lokale catalogus](docs/user/configuration.md). Ze werken met statische aanroepen in Engelstalige, spatiegescheiden `.robot`- en `.resource`-bestanden. Templates, pipes, BDD en dynamische namen worden overgeslagen.

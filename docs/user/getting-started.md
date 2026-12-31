@@ -39,9 +39,9 @@ Sluit het testvenster en dubbelklik opnieuw op **Start.cmd**. Herhaal de eerste 
 ## Gegevens en modellen
 Deze versie zoekt lokaal en heeft geen AI-instelling of modelprovider nodig. Er wordt geen vraag of code naar een model gestuurd. De afzonderlijke ontwikkelproef werkt met gesimuleerde keuzes en een lokale testdubbel. De proef staat standaard uit, is alleen via het testsysteem bereikbaar en schakelt de testoptie na afloop uit. Zie de [onderzoeksuitkomst](../research/ai-evaluation.md).
 
-## Conversie en impact in 0.9.0
+## Projectdiagram en conversie
 
-Open de ongewijzigde demo. Kies **RobotClaude: Suiteafhankelijkheden** via Ctrl+Shift+P. Volg het pad van demo.robot via session.resource naar indirect.resource. Sluit het diagram. Voor twee suites en een losse cyclus gebruik je het [voorbeeld routes](dependencies.md).
+Open in de ongewijzigde demo `tests/demo.robot`. Druk Ctrl+Shift+P en kies **Create dependency graph**. In de hoofdmap verschijnt `dependency-graph.md` en VS Code opent dit bestand. Volg in het Mermaid-blok de pijlen van `tests/demo.robot` via `resources/session.resource` naar `resources/indirect.resource`. Zoek ook naar de losse `resources/auth.resource`. Sluit het Markdown-bestand en ga terug naar de suite. Voor twee suites en een losse cyclus gebruik je het [voorbeeld routes](dependencies.md).
 
 Voer naast Start.cmd in PowerShell uit om de omzetting te bekijken.
 

@@ -1,37 +1,34 @@
 import { expect, test, vi } from "vitest";
-import { mkdtempSync, readFileSync, unlinkSync, rmdirSync } from "node:fs";
+import {
+  mkdtempSync,
+  readFileSync,
+  unlinkSync,
+  rmSync,
+  symlinkSync,
+  linkSync,
+  writeFileSync,
+  existsSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { registerDependencies } from "../../src/dependencies";
 import { diagram, type Snapshot } from "../../src/diagram";
 const m = vi.hoisted(() => {
-  const folder = { uri: "demo" };
-  const webview = {
-    asWebviewUri: String,
-    onDidReceiveMessage: vi.fn(),
-    postMessage: vi.fn(),
-  };
+  const folder = { uri: { fsPath: "" } };
   return {
-    webview,
     commands: { registerCommand: vi.fn() },
-    Uri: { joinPath: (...parts: string[]) => parts.join("/") },
-    ViewColumn: {},
+    Uri: { file: (fsPath: string) => ({ fsPath }) },
     workspace: {
       isTrusted: true,
-      getWorkspaceFolder: () => folder,
-      workspaceFolders: [folder],
       textDocuments: [],
-      getConfiguration: () => ({ get: () => true }),
-      openTextDocument: vi.fn(() => ({
-        lineCount: 8,
-        lineAt: (i: number) => ({ range: i }),
-      })),
+      workspaceFolders: [folder],
+      getWorkspaceFolder: vi.fn(() => folder),
+      getConfiguration: vi.fn(),
     },
     window: {
-      showSaveDialog: vi.fn(),
       showWarningMessage: vi.fn(),
       showTextDocument: vi.fn(),
-      createWebviewPanel: () => ({ webview, onDidDispose: vi.fn() }),
+      showWorkspaceFolderPick: vi.fn(),
     },
   };
 });
@@ -70,63 +67,77 @@ const graph: Snapshot = {
   ],
 };
 test("labels blijven data en markeringen behouden hun betekenis", () => {
-  const { markdown } = diagram(graph);
+  const markdown = diagram(graph);
   expect(markdown).not.toMatch(/\nclick|https:|<script|%%/);
   expect(markdown).toContain("onbereikbaar");
   expect(markdown).toContain("geen gebruik");
   expect(markdown.match(/\x60\x60\x60/g)).toHaveLength(2);
 });
-test("alleen actuele weergave exporteren en navigeren", async () => {
-  const dir = mkdtempSync(join(tmpdir(), "rc-diagram-"));
-  const file = join(dir, "graph.md");
-  const core: { failure?: Error } = {};
+test("projectkeuze, actualiteit, links en bestaande uitvoer", async () => {
+  const root = mkdtempSync(join(tmpdir(), "rc-graph-"));
+  const other = { uri: { fsPath: join(root, "other") } };
+  const folder = m.workspace.workspaceFolders[0];
+  folder.uri.fsPath = root;
+  m.workspace.workspaceFolders.push(other);
+  m.window.showWorkspaceFolderPick.mockResolvedValue(folder);
+  let directory = "";
+  m.workspace.getConfiguration.mockReturnValue({
+    get: (key: string) =>
+      key.startsWith("dependencyGraph") ? directory : false,
+  });
+  const core = {};
   const result = {
     ...graph,
-    stamp: "abc",
+    stamp: "a",
     core,
     generation: 1,
     catalog: { generation: 1, process: core },
   };
   const query = vi.fn(async () => result);
-  registerDependencies(
-    { extensionUri: "ext", subscriptions: [] } as never,
-    { query, onChange: vi.fn() } as never,
-  );
-  await m.commands.registerCommand.mock.calls[0][1]();
-  const receive = m.webview.onDidReceiveMessage.mock.calls[0][0];
-  const latest = () => m.webview.postMessage.mock.lastCall?.[0];
-  const send = (action: string, index?: number, text?: string) =>
-    receive({ action, index, text, sequence: latest()?.sequence ?? 0 });
-  await send("ready");
-  await send("open", 999);
-  await send("unknown");
-  expect(m.workspace.openTextDocument).not.toHaveBeenCalled();
-  await send("open", 1);
-  expect(m.window.showTextDocument.mock.lastCall?.[1].selection).toBe(4);
-  await send("mark", 1);
-  expect(latest().source).toContain("stroke:#1683ce");
-  await send("reset");
-  await send("filter", 0, ".");
-  await send("export");
-  expect(m.window.showSaveDialog).toHaveBeenCalledOnce();
-  await send("reset");
-  const dest = { fsPath: file, path: file, scheme: "file" };
-  m.window.showSaveDialog.mockResolvedValue(dest);
-  await send("export");
-  const original = readFileSync(file, "utf8");
-  expect(original).toContain("Collections");
-  await send("filter", 0, "Common");
-  await send("export");
-  expect(readFileSync(file, "utf8")).toBe(original);
-  m.window.showWarningMessage.mockResolvedValue("Overschrijven");
-  await send("export");
-  expect(readFileSync(file, "utf8")).not.toContain("Collections");
-  await send("reset");
-  core.failure = Error("stop");
-  await send("export");
-  await send("open", 0);
-  expect(m.workspace.openTextDocument).toHaveBeenCalledOnce();
-  expect(readFileSync(file, "utf8")).not.toContain("Collections");
-  unlinkSync(file);
-  rmdirSync(dir);
+  registerDependencies({ subscriptions: [] } as never, { query } as never);
+  const run = m.commands.registerCommand.mock.calls[0][1];
+  const file = join(root, "dependency-graph.md");
+  try {
+    for (directory of [
+      "../out",
+      "C:\\tmp",
+      "/absolute",
+      "folder/..",
+      "a:stream",
+      "NUL",
+    ]) {
+      expect(await run()).toBeUndefined();
+    }
+    directory = "";
+    query
+      .mockResolvedValueOnce(result)
+      .mockResolvedValueOnce({ ...result, stamp: "b" });
+    expect(await run()).toBeUndefined();
+    expect(existsSync(file)).toBe(false);
+    const first = await run();
+    expect(m.window.showWorkspaceFolderPick).toHaveBeenCalled();
+    expect(query).toHaveBeenCalledWith(folder, {
+      method: "graph",
+      usage: false,
+    });
+    expect(first).toContain("A.robot");
+    expect(readFileSync(file, "utf8")).toBe(first);
+    result.suites = 2;
+    expect(await run(folder.uri)).toContain("Bekende suites: 2");
+    const copy = join(root, "copy.md");
+    linkSync(file, copy);
+    result.suites = 3;
+    expect(await run()).toBeUndefined();
+    unlinkSync(copy);
+    writeFileSync(file, first + "eigen tekst");
+    expect(await run()).toBeUndefined();
+    expect(readFileSync(file, "utf8")).toBe(first + "eigen tekst");
+    symlinkSync(root, join(root, "link"), "junction");
+    directory = "link/nested";
+    expect(await run()).toBeUndefined();
+    expect(existsSync(join(root, "nested"))).toBe(false);
+    expect(m.window.showWarningMessage).toHaveBeenCalled();
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

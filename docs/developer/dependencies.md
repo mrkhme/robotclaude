@@ -7,6 +7,7 @@ npm run wheel
 npm run test:python
 npm run runtime
 npm run build
+npm run test:unit
 npm run test:integration
 ```
 
@@ -16,26 +17,22 @@ npm run test:integration
 
 [De kerntest](../../python_tests/test_graph.py) gebruikt twee suites die via verschillende bestanden met dezelfde naam naar Common.resource en Collections leiden. De losse resource blijft zichtbaar. Vergelijk na omkering van de invoervolgorde de volledige uitvoer. De cyclustest bevat een zelflus, een tweerichtingsverbinding en één inkomende pijl. De iteratieve componentenanalyse laat de gewone inkomende pijl en een keten van 1500 imports ongemarkeerd.
 
-## Selectie en markeringen
+## Volledige projectmap
 
-Gebruik `starts` met één of meer actuele ID’s en `direction` met `impact` voor importeurs of `dependencies` voor doelen. Het resultaat bevat de oorspronkelijke pijlrichting. De test voor impact telt een suite met twee routes eenmaal. Een verdwenen startpunt of pad buiten de graaf geeft een fout. De editor moet daarnaast de projectmap, procesinstantie en revisie controleren.
+[De opdracht](../../src/dependencies.ts) vraagt `graph` aan zonder `starts` of `direction`. Gebruik alleen de projectmap van de selectie. Alleen `usage: true` activeert de bestaande importcontrole. Vergelijk bij opgeslagen invoer de bevindingen met `Project.check()`. De Markdown en CLI tonen regelnummers vanaf één.
 
-De tests voor bereikbaarheid onderscheiden een losse resourcecyclus, een ontbrekende import en een suite die door de selectie verdwijnt. Alleen `usage: true` activeert de bestaande importcontrole met de al geparste bestanden. Vergelijk de opgeslagen invoer met `Project.check()`, het contract van `robotclaude check imports . --format json`. Tel bij iedere pijlregel één op voor de CLI. Een lege bibliotheekinstelling overschrijft de projectcatalogus in de test en maakt de gebruiksconclusie onzeker.
+## Host en uitvoer
 
-## Host en export
+[De hosttest](../../test/host/dependencies.cjs) gebruikt gedeelde bronnen, een losse cyclus en een gewijzigde buffer. Controleer dat een opdracht vanuit een suite, resource, map en meervoudige selectie ook de onafhankelijke suites toont. Vervang een import in een buffer door een ontbrekend pad. De Markdown vermeldt de beperking en de bronbestanden op schijf blijven bytegelijk.
 
-[De hosttest](../../test/host/dependencies.cjs) maakt tijdelijk First.robot en Second.robot aan. First importeert sub/Left.resource en sub/Right.resource, Second alleen Right. Beide resources importeren ../Common.resource met Library Collections. De losse Loop.resource verwijst naar zichzelf. Controleer bij impact van Common, van beide deelbestanden en van de map sub steeds twee suites. Vervang de import in de buffer van Right door Missing.resource. Er blijft één bekende suite met een dekkingswaarschuwing. Alle bestanden op schijf moeten bytegelijk blijven.
-
-Herhaal voor een handmatige export de fixture in een eigen testmap. Kies alleen uitgaande imports van First.robot en exporteer naar een nieuw Markdown-bestand. Controleer in de Mermaid-bron de ketens First → Left → Common → Collections en First → Right → Common → Collections. Second en Loop vallen buiten de selectie. Controleer ook de legenda en de afwezigheid van het absolute projectpad. Annuleer een tweede export en vergelijk de bytes van de eerste export.
+Controleer met de [unittests](../../test/unit/dependencies.test.ts) de uitvoerbeveiliging en de verwerking van onbetrouwbare labels. Herhaal de [gebruikersproef](../user/dependencies.md) in een eigen testmap. Controleer het standaardpad, een nieuwe submap, precies één Mermaid-blok, de legenda en de afwezigheid van het absolute projectpad. Voeg eigen tekst aan de uitvoer toe en controleer dat opnieuw genereren die tekst bewaart.
 
 ## Bewaarde routes
 
-Na de pakketbouw met de testmap in $p draait deze extra proef op de [twee suites](../../examples/routes/First.robot) naast de demo. De test kiest Collections uit de gevonden libraries en controleert de impact van de actieve resource en de losse cyclus. Laat het testvenster op de voorgrond.
+Gebruik de testmap `$p` uit de [pakketbouw](releasing.md). Sluit het demovenster. De extra proef gebruikt de [twee suites](../../examples/routes/First.robot) naast de demo en controleert de gedeelde library en de losse cyclus. Laat het testvenster op de voorgrond.
 
 ```powershell
 $env:RC_PROFILE = $p
 node -e "const h=require('./scripts/host.cjs'),path=require('path');require('@vscode/test-electron').runTests({vscodeExecutablePath:h.code,launchArgs:[...h.args,path.join(h.base,'routes')],extensionDevelopmentPath:path.resolve('test/runner'),extensionTestsPath:path.resolve('test/host/routes.cjs')}).catch(()=>process.exitCode=1)"
 Remove-Item Env:RC_PROFILE
 ```
-
-De [weergavetest](../../test/unit/dependencies.test.ts) gebruikt een testdubbel voor de webview en opslagdialoog. Hij controleert de bronregel, selectie, onbekende berichten, onbetrouwbare tekst, annulering, overschrijfbevestiging en het blokkeren van acties na procesuitval. De echte host wacht op voltooiing van Mermaid en voegt in de laatste proef 200 resources toe. De titel toont alleen de rendertijd.

@@ -14,6 +14,7 @@ suite("Suiteafhankelijkheden", () =>
       "First.robot":
         "Resource    sub/Left.resource\nResource    sub/Right.resource",
       "Second.robot": "Resource    sub/Right.resource",
+      "Independent.robot": "Library    String",
       "sub/Left.resource": "Resource    ../Common.resource",
       "sub/Right.resource": "Resource    ../Common.resource",
       "Common.resource": "Library    Collections",
@@ -27,94 +28,108 @@ suite("Suiteafhankelijkheden", () =>
       source[name] = "*** Settings ***\n" + body + suite + "\n";
       fs.writeFileSync(uri(name).fsPath, source[name], { flag: "wx" });
     }
-    const webview = () => {
-      const tab = v.window.tabGroups.activeTabGroup.activeTab;
-      return tab?.input instanceof v.TabInputWebview && tab;
-    };
-    async function diagram(command, ...names) {
+    const config = v.workspace.getConfiguration("robotclaude", folder.uri);
+    const set = (key, value) =>
+      config.update(key, value, v.ConfigurationTarget.Workspace);
+    const directory = "dependencyGraph.outputDirectory";
+    const output = path.join(folder.uri.fsPath, "dependency-graph.md");
+    const custom = uri("docs/dependency-graph.md").fsPath;
+    assert.ok(!fs.existsSync(output));
+    async function diagram(file, ...names) {
       const selected = names.map(uri);
       const args = names.length ? [selected[0], selected] : [];
-      const result = await run("robotclaude." + command, ...args);
+      const result = await run("robotclaude.createDependencyGraph", ...args);
       assert.equal(typeof result, "string");
-      const tab = await waitFor(
-        () => webview()?.label?.endsWith(" ms") && webview(),
-      );
-      console.log(tab.label);
-      assert.ok(await v.window.tabGroups.close(tab));
+      assert.equal(fs.readFileSync(file, "utf8"), result);
+      const opened = await waitFor(() => {
+        const doc = v.window.activeTextEditor?.document;
+        return doc?.uri.fsPath === file && doc.getText() === result && doc;
+      });
+      assert.equal(opened.isDirty, false);
+      assert.equal(result.match(/Independent\.robot/g)?.length, 1);
+      assert.match(result, /Bekende suites: 3/);
+      assert.match(result, /First\.robot/);
+      assert.match(result, /Second\.robot/);
+      assert.equal(result.match(/^```mermaid/gm)?.length, 1);
       return result;
     }
     const doc = await v.workspace.openTextDocument(uri("sub/Right.resource"));
-    await v.window.showTextDocument(doc);
+    await v.window.showTextDocument(doc, { preview: false });
     try {
       // Let the watcher finish delivering creation events for this snapshot.
       await new Promise((resolve) => setTimeout(resolve, 650));
-      const all = await diagram("dependencies");
-      for (const term of [
-        "mermaid",
-        "First",
-        "Second",
-        "Collections",
-        "Loop",
-        "cyclus",
-      ]) {
+      const all = await diagram(output);
+      for (const term of ["Collections", "Loop", "cyclus"]) {
         assert.ok(all.includes(term), term);
       }
       assert.ok(!all.includes(root));
       assert.doesNotMatch(all, /· (geen gebruik|onzeker) /);
-      const config = v.workspace.getConfiguration("robotclaude", folder.uri);
-      const set = (value) =>
-        config.update(
-          "unusedImports.enabled",
-          value,
-          v.ConfigurationTarget.Workspace,
-        );
       try {
-        await set(true);
+        await set("unusedImports.enabled", true);
+        await set(directory, path.basename(root) + "/docs");
         await new Promise((resolve) => setTimeout(resolve, 700));
-        const on = await diagram("dependencies");
+        const on = await diagram(custom, "First.robot");
         assert.match(on, /· (geen gebruik|onzeker)/);
+        assert.equal(fs.readFileSync(output, "utf8"), all);
       } finally {
-        await set(undefined);
+        await set(directory, undefined);
+        await set("unusedImports.enabled", undefined);
       }
       await new Promise((resolve) => setTimeout(resolve, 700));
-      const shared = await diagram("impact", "Common.resource");
-      assert.match(shared, /Bekende suites: 2/);
-      assert.match(shared, /Left/);
-      assert.match(shared, /Right/);
-      const both = await diagram(
-        "impact",
-        "sub/Left.resource",
-        "sub/Right.resource",
+      assert.equal(await diagram(output, "Common.resource"), all);
+      assert.equal(
+        await diagram(output, "sub/Left.resource", "sub/Right.resource"),
+        all,
       );
-      assert.match(both, /Bekende suites: 2/);
-      assert.match(await diagram("impact", "sub"), /Bekende suites: 2/);
-      const one = await diagram("outgoing", "First.robot");
-      assert.match(one, /Collections/);
-      assert.doesNotMatch(one, /Second/);
-      const editor = await v.window.showTextDocument(doc);
+      assert.equal(await diagram(output, "sub"), all);
+      const editor = await v.window.showTextDocument(doc, { preview: false });
       assert.ok(
         await editor.edit((edit) =>
           edit.replace(doc.lineAt(1).range, "Resource    Missing.resource"),
         ),
       );
-      const changed = await diagram("impact", "Common.resource");
-      assert.match(changed, /Bekende suites: 1/);
+      const changed = await diagram(output, "Common.resource");
       assert.match(changed, /Beperking/);
-      assert.doesNotMatch(changed, /Second/);
+      assert.notEqual(changed, all);
       for (let i = 0; i < 200; i++) {
         const name = "extra" + i + ".resource";
         source[name] = "*** Settings ***\nResource    Common.resource\n";
         fs.writeFileSync(uri(name).fsPath, source[name], { flag: "wx" });
       }
       await new Promise((resolve) => setTimeout(resolve, 1200));
-      const large = await diagram("dependencies");
+      const large = await diagram(output);
       assert.match(large, /extra199/);
+      const markdown = v.window.activeTextEditor;
+      assert.ok(
+        await markdown.edit((edit) =>
+          edit.insert(new v.Position(0, 0), "Mijn notitie\n"),
+        ),
+      );
+      try {
+        assert.equal(
+          await run("robotclaude.createDependencyGraph", uri("sub")),
+          undefined,
+        );
+        assert.equal(markdown.document.getText(), "Mijn notitie\n" + large);
+        assert.equal(fs.readFileSync(output, "utf8"), large);
+      } finally {
+        await v.window.showTextDocument(markdown.document);
+        await run("workbench.action.revertAndCloseActiveEditor");
+      }
       for (const [name, text] of Object.entries(source)) {
         assert.equal(fs.readFileSync(uri(name).fsPath, "utf8"), text);
       }
     } finally {
-      if (webview()) await v.window.tabGroups.close(webview());
-      await v.window.showTextDocument(doc);
+      for (const file of [output, custom]) {
+        const tab = v.window.tabGroups.all
+          .flatMap((group) => group.tabs)
+          .find((tab) => tab.input?.uri?.fsPath === file);
+        if (tab) await v.window.tabGroups.close(tab);
+        if (fs.existsSync(file)) fs.unlinkSync(file);
+      }
+      if (fs.existsSync(path.dirname(custom)))
+        fs.rmdirSync(path.dirname(custom));
+      await v.window.showTextDocument(doc, { preview: false });
       await run("workbench.action.revertAndCloseActiveEditor");
       for (const name of Object.keys(source)) fs.unlinkSync(uri(name).fsPath);
       fs.rmdirSync(uri("sub").fsPath);
