@@ -203,6 +203,7 @@ De nummers hieronder blijven staan voor bestaande verwijzingen. De nummers staan
 | 23a | ☐ | Live viewer in VS Code | Werk het diagram bij als de broncode verandert. Markeer welke bestanden in VS Code openstaan en welk bestand actief is. |
 | 23b | ☐ | Vanuit het diagram naar de bron | Klik in de viewer op een bestand, keyword, testcase of import om het juiste bestand op de bijbehorende regel en kolom te openen. |
 | 23c | ☐ | Fouten en waarschuwingen in het diagram | Toon actuele fouten en waarschuwingen bij suites, testcases, keywords en imports. Laat de gebruiker vanuit een melding naar de exacte bronlocatie springen. |
+| 23d | ☐ | Standaarduitvoermap voor grafen | Wijzig de standaardmap van `.graphs` naar `.rfinsights`. Behoud expliciet ingestelde uitvoermappen. |
 | 24 | ☐ | Call graph | Onderzoek welke keywords een testcase of keyword aanroept. Vergelijk met RobotCode en laat zien hoe je vanaf één testcase de aanroepen door resources tot aan librarykeywords kunt volgen. |
 | 25 | ☐ | Configuratie herstructureren | Groepeer de [instellingen](docs/user/configuration.md) per functie en maak namen, standaardwaarden en toelichtingen consistent. Onderzoek hoe bestaande gebruikers hun instellingen bij een herindeling behouden. |
 | 26 | ☐ | Bestanden die keywords gebruiken | Onderzoek hoe de afhankelijkheidsgraaf bestanden zoals SQL-scripts kan tonen die keywords via een bestandspad gebruiken. Onderscheid deze verwijzingen van imports en onderzoek wat bij variabele paden betrouwbaar te bepalen is zonder projectcode uit te voeren. |
