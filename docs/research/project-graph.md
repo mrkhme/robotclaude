@@ -12,6 +12,31 @@ Mermaid 11.17.2 in een geïsoleerd Edge-profiel renderde zes SVG’s met verbind
 
 De [hosttest](../../integration-tests/host/dependencies.cjs) vergeleek drie niveaus × vijf dieptes × twee formaten en de aparte suite met de CLI. Ook de twee standaardkeuzes met Enter, een gewijzigde bronbuffer en een onopgeslagen doel zijn gecontroleerd. De projectgraaf met 200 extra resources opende in 450 ms. De eerste volledige hostrun verloor focus vóór Undo in de conflicttest. De open buffer van tests/conflict.robot bevatte daardoor twee extra imports tegenover de CLI. De graafvergelijking en de aanvultest voor diepe imports slaagden op een verse fixture. Bij herhaling liep de conflicttest tegen een time-out aan. Na extra wachttijd voor annuleren en herstel van de editorfocus slaagden alle zeven Fix All-tests.
 
+## Pakketproef 0.20.0
+
+Broncommit `3c015a7866fc36467d2e1b64e7461cbbaeb50c66`. Start met `C:\Users\Mark Henneman\RobotClaude-Test\0.20.0-3c015a7\Start.cmd`. De [snelstart](../user/getting-started.md#projectdiagram-en-conversie) gebruikt de meegeleverde demo. De vijf pakketbestanden uit SHA256SUMS.txt zijn afzonderlijk gecontroleerd.
+
+```text
+90D6BD912C93D1047D024B990EE0C5F11701136C72DE8980B70431141ABC12D3  RobotClaude-0.20.0.vsix
+747461489697B2A5F8561E4E381EF0CF7549837F831134DC6B76BD2B6281B900  robotframework_robotclaude-0.20.0-py3-none-any.whl
+99DA05E0F5153B92B7505B9B385A081B7CD42F52AC78544E47F5F31919D34C15  runtime-0.20.0.zip
+```
+
+In een aparte Git-werkmap op de broncommit slaagden npm ci, setup, doctor, de wheel-, runtime- en clientbouw, package en scripts/demo.ps1. De laatste volledige npm run verify met de geïnstalleerde VSIX en RobotCode 2.9.0 slaagde met 112 Python-tests, 43 clienttests, de Robot-proeven en 53 hosttests. De 30 diagramvergelijkingen slaagden ook hier. De projectgraaf met 200 extra resources opende in 599 ms.
+
+Bij de schone checkout waren drie JSON-testbestanden naar CRLF omgezet. De testbestanden zijn teruggezet op LF voor Prettier. Bij een andere uitvoeringsvolgorde liet de Markdown-proef na Undo een niet-ondersteunde suite achter. Dat maakte de importcontrole onvolledig. De test verwijdert nu haar eigen tijdelijke doel na controle. Deze wijzigingen raken alleen de testomgeving. Bij de gerichte herhaling met Markdown vóór markering en importcontrole slaagden alle vijf tests.
+
+Start.cmd opende tweemaal demo.robot in het eigen profiel. Beide vensters zijn normaal afgesloten. Vóór en na de herstart slaagden de geïntegreerde terminal, vier Undo-proeven, vier workshopcontroles en de bytevergelijking met de meegeleverde CLI voor project-files-depth-all.md en tests-demo-keywords-depth-2.md. CLI.cmd gaf geen bevindingen. De routes-proef en de status zonder RobotCode slaagden ook. Gebruik uitsluitend de bij elkaar horende VSIX en runtime uit deze map. Er is niets gepubliceerd.
+
+Twee aparte meetprofielen, per route 30 warme metingen. Tijden in ms, voor de aanbiedingsroutes eerst resource en daarna library. Geheugen omvat de host en de kern. Beide reeksen bleven binnen de [grenzen](performance.md).
+
+| Project | Start | Quick Fix p95 | Aanvullen p95 | Fix All p95 | Controle p95 | MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Klein 1 | 8172 | 15,3 / 18,9 | 21,6 / 17,2 | 19,4 | 387,6 | 290 |
+| Groot 1 | 9811 | 23,6 / 19,3 | 37,5 / 17,6 | 134,5 | 548,0 | 296 |
+| Klein 2 | 8514 | 19,0 / 23,8 | 19,3 / 18,8 | 25,6 | 386,3 | 291 |
+| Groot 2 | 9285 | 38,2 / 24,2 | 7,0 / 11,8 | 126,3 | 450,4 | 302 |
+
 ## Eerste proefversie 0.20.0
 
 De pakketmatrix slaagde voor alle 30 combinaties. De projectgraaf met 200 extra resources opende in 577 ms. De conflicttest gaf bij de eerste herhaling na annuleren false terug (52/53 hosttests). Bij aparte herhaling slaagde de hele Fix All-reeks (7/7). Terminal, Undo, workshop, routes en beide grafen uit de snelstart slaagden, ook de vergelijking op de demo na herstart. De status zonder RobotCode is gecontroleerd.

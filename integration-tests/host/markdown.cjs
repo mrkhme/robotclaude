@@ -201,5 +201,8 @@ suite("Markdown-opdracht", () => {
     await run("undo");
     assert.ok(!fs.existsSync(a));
     assert.equal(fs.readFileSync(b, "utf8"), "\ufeff" + forward.text);
+    // A leftover .robot.md makes subsequent project-wide import checks incomplete.
+    await run("workbench.action.closeActiveEditor");
+    fs.unlinkSync(b);
   });
 });

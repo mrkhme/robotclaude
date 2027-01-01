@@ -2,3 +2,5 @@
 internal/resume/schema.json -text
 vscode/**/*.ts text eol=lf
 integration-tests/**/*.cjs text eol=lf
+integration-tests/**/*.json text eol=lf
+vscode/tests/**/*.json text eol=lf
