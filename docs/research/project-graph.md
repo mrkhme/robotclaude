@@ -1,4 +1,18 @@
-# Projectgraaf in 0.16.0
+# Projectgraaf
+
+## Afbakening 0.20.0
+
+Op 1 januari 2027 opnieuw gecontroleerd met het manifest in .vscode-test/dev en de [overlapproef](dependencies.md) in .venv/overlap. RobotCode 2.9.0 biedt de keywordboom, documentatie en navigatie. De CLI noemt analyze, config en profiles. De optionele analyzer biedt volgens `analyze code --help` tekst, JSON, SARIF, GitHub en GitLab. `robocop list reports` bevat onder andere statistieken, JSON, SARIF en SonarQube. Geen van deze ingangen exporteert voorwaartse importpaden per map, bestand of keyword met dieptelimiet naar Mermaid. Daarom breiden we uitsluitend de bestaande lokale graaf uit en hergebruiken we de importcontrole. De [gedeelde kern](shared-core.md) en het [Python-product](python-product.md) zijn eerder getest.
+
+## Analyseproeven 0.20.0
+
+Het geïnstalleerde wheel leverde zonder editor met `robotclaude graph . --dependencies tests/shopping --level keywords --depth 2 --format mmd` de keten Checkout → Shop → Collections met Pay op de eerste pijl. De [keywordtests](../../python/tests/test_graph_keywords.py) controleren tellingen, aliases en ontbrekende of ambigue bronnen. Een ring van 1500 resources met elk één aanroep naar de opvolger leverde in 2,67 s 1500 gelabelde pijlen.
+
+Mermaid 11.17.2 in een geïsoleerd Edge-profiel renderde zes SVG’s met verbindingen uit de drie niveaus, telkens als Markdown-blok en zelfstandige MMD met markering. De invoer bestond uit examples/routes, gelijknamige geneste bestanden en labels met tellingen en onveilige tekens. De renderer hoort alleen bij de proef.
+
+De [hosttest](../../integration-tests/host/dependencies.cjs) vergeleek drie niveaus × vijf dieptes × twee formaten en de aparte suite met de CLI. Ook de twee standaardkeuzes met Enter, een gewijzigde bronbuffer en een onopgeslagen doel zijn gecontroleerd. De projectgraaf met 200 extra resources opende in 450 ms. De eerste volledige hostrun verloor focus vóór Undo in de conflicttest. De open buffer van tests/conflict.robot bevatte daardoor twee extra imports tegenover de CLI. De graafvergelijking en de aanvultest voor diepe imports slaagden op een verse fixture. Bij herhaling liep de conflicttest tegen een time-out aan. Na extra wachttijd voor annuleren en herstel van de editorfocus slaagden alle zeven Fix All-tests.
+
+## Projectgraaf in 0.16.0
 
 Op Windows met VS Code 1.151.1 heb ik de opdrachten in het geïsoleerde manifest van RobotCode 2.9.0 opnieuw gecontroleerd. De keywordboom, navigatie en documentatie blijven bij RobotCode. In de [proefomgeving](dependencies.md) bevestigden robotcode --version, robotcode analyze code --help en robocop list reports de beschikbare rapporten. De optionele analyzer rapporteert diagnoses in tekst, JSON, SARIF en CI-formaten. Robocop biedt onder meer JSON en SonarQube. Geen van deze ingangen exporteert alle directe projectimports als Mermaid in Markdown.
 

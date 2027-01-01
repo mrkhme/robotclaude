@@ -119,12 +119,18 @@ test("binaire conversie en graaf via de beheerde JSONL-kern", async () => {
       await core.request(
         {
           ...graph,
-          direction: "impact",
-          starts: ["resources/indirect.resource"],
+          direction: "dependencies",
+          starts: [target],
+          level: "keywords",
+          depth: 2,
+          format: "mmd",
         },
         3,
       ),
-    ).toMatchObject({ suites: 1 });
+    ).toMatchObject({
+      suites: 1,
+      markdown: expect.stringMatching(/^%% RobotClaude /),
+    });
     const request = core.request(
       { ...graph, buffers: { [target]: "*** Settings ***\n" } },
       4,

@@ -1,5 +1,11 @@
 # Wijzigingen
 
+## 0.20.0 · lokaal
+
+- Kies voor een project, map of bestand [Folders, Files of Keywords](docs/user/dependencies.md) en bepaal hoeveel importstappen je wilt volgen. Exporteer Mermaid in Markdown of als zelfstandig MMD-bestand. De [CLI](docs/user/cli.md) biedt ook JSON.
+- **Incompatibele wijziging** · `--impact` vervalt. Volg imports met `--dependencies` of laat de selectie weg voor het hele project. Er is geen omgekeerde zoekopdracht meer.
+- **Incompatibele wijziging** · De Explorer en het editormenu gebruiken de gekozen map of het bestand. Kies voor het hele project **Create dependency graph** in het opdrachtenpalet en druk tweemaal Enter. Het standaardpad is nu `.graphs/project-files-depth-all.md`. Bestaande uitvoermappen blijven ingesteld en `dependency-graph.md` blijft staan.
+
 ## 0.19.1 · lokaal
 
 - De CLI weigert een gecombineerde wijziging als noodzakelijke diagnose-invoer ontbreekt of een bereik niet bij de aanroep past. Gebruik [de project-venv](docs/user/cli.md#in-een-project-venv) voor zelfstandig gebruik. De VS Code-client behoudt de eigen runtime.

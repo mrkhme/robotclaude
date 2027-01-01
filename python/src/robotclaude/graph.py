@@ -1,20 +1,62 @@
 """Direct Settings imports over a single Project snapshot."""
-from collections import defaultdict
+from collections import defaultdict, deque
 from pathlib import PurePosixPath
 
 from .sources import CELLS, MODULE
 from .usage import inspect, review
 
 
-def _reachable(starts, routes):
+def _reachable(starts, routes, depth=-1):
     seen = set(starts)
-    pending = list(seen)
+    pending = deque((path, 0) for path in seen)
     while pending:
-        for target in routes[pending.pop()]:
+        path, distance = pending.popleft()
+        if distance == depth:
+            continue
+        for target in routes[path]:
             if target not in seen:
                 seen.add(target)
-                pending.append(target)
+                pending.append((target, distance + 1))
     return seen
+
+
+def _selection(req, nodes, files):
+    if "starts" not in req and "direction" not in req:
+        return set(files)
+    starts = req.get("starts")
+    if req.get("direction") != "dependencies" or not isinstance(starts, list) or not starts:
+        raise ValueError("Selecteer een voorwaartse afhankelijkheid")
+    selected = set()
+    for path in starts:
+        if isinstance(path, str) and path in nodes:
+            selected.add(path)
+            continue
+        if path == ".":
+            selected.update(files)
+            continue
+        if isinstance(path, str) and path and all(part not in ("", ".", "..") for part in path.rstrip("/").split("/")):
+            children = {f for f in files if f.startswith(path.rstrip("/") + "/")}
+            if children:
+                selected.update(children)
+                continue
+        raise ValueError("Selecteer opnieuw een bestaande bron in één projectmap")
+    return selected
+
+
+def _options(req):
+    depth = req.get("depth", -1)
+    limit = req.get("maxKeywordsPerEdge", 5)
+    if (type(depth) is not int or depth not in range(-1, 4)
+            or type(limit) is not int or limit < 1
+            or req.get("level", "files") not in ("files", "folders", "keywords")
+            or req.get("format", "markdown") not in ("markdown", "mmd", "json")
+            or type(req.get("groupByFolder", True)) is not bool):
+        raise ValueError("Ongeldige graafopties, kies diepte -1 tot 3 en een positieve keywordlimiet")
+    for key in ("excludeLibraries", "excludeResources"):
+        values = req.get(key, [])
+        if not isinstance(values, list) or not all(isinstance(v, str) and v for v in values):
+            raise ValueError("Ongeldig uitsluitingsfilter")
+    return depth, limit
 
 
 def _components(nodes, forward, backward):
@@ -73,6 +115,7 @@ def _detail(cells):
 
 
 def graph(files, libs, errors, req):
+    depth, limit = _options(req)
     incomplete = errors[0]["message"] if errors else ""
     nodes = {path: {"id": path, "label": path, "kind": _kind(path)} for path in sorted(files)}
     edges = []
@@ -128,14 +171,22 @@ def graph(files, libs, errors, req):
                 if "reason" in finding:
                     edge["reason"] = finding["reason"]
 
-    if "starts" in req or "direction" in req:
-        starts = req.get("starts")
-        direction = req.get("direction")
-        if (not isinstance(starts, list) or not starts or direction not in ("impact", "dependencies")
-                or any(not isinstance(path, str) or path not in nodes for path in starts)):
-            raise ValueError("Selecteer opnieuw een bestaande bron in één projectmap")
-        visible = _reachable(starts, backward if direction == "impact" else forward)
-        nodes = {path: node for path, node in nodes.items() if path in visible}
-        edges = [edge for edge in edges if edge["from"] in visible and edge["to"] in visible]
+    visible = _reachable(_selection(req, nodes, files), forward, depth)
+    excluded = {"lib:" + name for name in req.get("excludeLibraries", [])}
+    patterns = req.get("excludeResources", [])
+    for path in visible:
+        if nodes[path]["kind"] == "resource" and any(PurePosixPath(path).full_match(p) for p in patterns):
+            excluded.add(path)
+    visible -= excluded
+    if req.get("level") == "keywords":
+        from .graph_keywords import annotate
 
-    return {"nodes": list(nodes.values()), "edges": edges, "suites": len(suites & nodes.keys())}
+        annotate(files, libs, units, edges, limit)
+    result = {"nodes": [n for path, n in nodes.items() if path in visible],
+              "edges": [e for e in edges if e["from"] in visible and e["to"] in visible],
+              "suites": len(suites & visible)}
+    if req.get("level") == "folders":
+        from .diagram import folders
+
+        return folders(result)
+    return result

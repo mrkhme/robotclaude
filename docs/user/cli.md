@@ -4,7 +4,7 @@ Gebruik Windows x64 met Python 3.13. In de [testomgeving](getting-started.md) st
 
 ```powershell
 .\python\python.exe -I -m venv .cli
-.cli\Scripts\python.exe -I -m pip --isolated install --no-index .\robotframework-7.5.1-py3-none-any.whl .\robotframework_robotclaude-0.19.1-py3-none-any.whl
+.cli\Scripts\python.exe -I -m pip --isolated install --no-index .\robotframework-7.5.1-py3-none-any.whl .\robotframework_robotclaude-0.20.0-py3-none-any.whl
 .cli\Scripts\robotclaude.exe --help
 .cli\Scripts\robotclaude.exe check imports .\demo --format json
 $LASTEXITCODE
@@ -17,9 +17,9 @@ Typ robotclaude of robotclaude --help voor dezelfde voorbeelden op stdout. Met -
 Vanuit de projectmap kun je de lokale wheels met je eigen Python 3.13 installeren. Gebruik een nieuwe omgeving of een bestaande, compatibele testomgeving. Het wheel vereist Robot Framework 7.5.1. Controleer eerst je projectversie. Pas zo nodig het pad aan naar de map van het [geteste pakket](getting-started.md).
 
 ```powershell
-$p = 'C:\Users\Mark Henneman\RobotClaude-Test\0.19.1-0963be8'
+$p = 'C:\Users\Mark Henneman\RobotClaude-Test\0.20.0-<korte broncommit>'
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --no-index "$p\robotframework-7.5.1-py3-none-any.whl" "$p\robotframework_robotclaude-0.19.1-py3-none-any.whl"
+.\.venv\Scripts\python.exe -m pip install --no-index "$p\robotframework-7.5.1-py3-none-any.whl" "$p\robotframework_robotclaude-0.20.0-py3-none-any.whl"
 .\.venv\Scripts\Activate.ps1
 Get-Command robotclaude
 robotclaude --version
@@ -86,18 +86,18 @@ Voeg desgewenst `--root MAP` toe voor een andere projectmap. BESTAND is relatief
 
 Alle vier geven JSON op stdout en wijzigen niets. Exitcode 0 geldt ook bij nul treffers. Bekijk `notes` en `reasons` voor beperkingen. Bij gedeeltelijke analyse staan de fouten in `errors` of `issues` en is de exitcode 2. Bij een onbruikbaar doel of foutieve argumenten verschijnt de fout op stderr met exitcode 2.
 
-## Projectgraaf en impact
-
-Voer vanuit de projectmap een van deze opdrachten uit.
+## Projectgraaf
 
     robotclaude graph .
-    robotclaude graph . --usage
-    robotclaude graph . --format json --impact lib:Collections
-    robotclaude graph . --dependencies tests/demo.robot
+    robotclaude graph . --usage --level folders
+    robotclaude graph . --dependencies tests/demo.robot --format json
+    robotclaude graph . --dependencies tests/shopping --level keywords --depth 2 --format mmd
 
-Vervang de punt door de gewenste projectmap. Kies Markdown (standaard) of JSON met --format. Gebruik --usage voor gebruiksmarkeringen, --impact voor gebruikers en --dependencies voor bronnen. Bij meerdere startpunten vermeld je de projectrelatieve paden of library-ID’s na dezelfde optie. Gebruik `--interpreter` met een absoluut pad voor aanvullende pakketmetadata. De opdracht start deze interpreter niet.
+Gebruik het laatste voorbeeld in een project met suites onder tests/shopping. Geef na --dependencies een of meer projectrelatieve bestanden, mappen (inclusief submappen) of library-ID’s zoals lib:Collections. Zonder selectie geldt het project. Vanaf 0.20.0 vervalt --impact. Alleen de voorwaartse richting blijft beschikbaar.
 
-Standaard verschijnt Markdown op stdout, bij onvolledige analyse met meldingen op stderr. JSON bevat `nodes`, `edges`, `suites` en `errors`. De regelnummers in JSON beginnen bij nul, in Mermaid bij één. Exitcode 0 betekent dat de graaf zonder analysefouten is opgebouwd. Een gemarkeerde cyclus is mogelijk. Exitcode 2 betekent onvolledige analyse of verkeerde invoer. Een ongeldige selectie geeft alleen een fout op stderr. Er wordt geen bestand aangemaakt of gewijzigd.
+Kies met --level folders, files (standaard) of keywords. --depth -1 volgt alle imports, 0 blijft binnen de selectie en 1, 2 of 3 begrenst het aantal stappen. Gebruik --no-group-by-folder voor losse bestanden, --exclude-library Collections en --exclude-resource "shared/**/*.resource" voor herhaalbare filters en --max-keywords-per-edge 2 voor maximaal twee namen per pijl (standaard vijf). --usage toont gebruiksmarkeringen. Gebruik --interpreter met een absoluut pad voor aanvullende pakketmetadata. De opdracht start deze interpreter niet.
+
+Kies --format markdown (standaard), mmd voor zelfstandige Mermaid of json voor nodes, edges, suites en errors. Alleen JSON bevat regelnummers, vanaf nul bij bestandsrelaties. De CLI schrijft naar stdout. Alleen met shellomleiding bewaar je de uitvoer. Analysefouten verschijnen op stderr of in JSON. Exitcode 0 betekent een volledige analyse, ook bij cycli. Exitcode 2 betekent een onvolledige analyse of verkeerde invoer. Een ongeldige selectie geeft alleen een fout op stderr.
 
 ## Importvoorstellen en schrijven
 

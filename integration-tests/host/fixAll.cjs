@@ -89,7 +89,7 @@ suite("Fix All", () => {
       (m) => m.submenu === "robotclaude.imports",
     );
     assert.deepEqual(
-      manifest.menus[submenu.submenu].map((m) => m.command),
+      manifest.menus[submenu.submenu].map((m) => m.command ?? m.submenu),
       [
         id,
         "robotclaude.fixAllBroken",
@@ -97,7 +97,7 @@ suite("Fix All", () => {
         "robotclaude.fixAllImports",
         "robotclaude.inspectImports",
         "robotclaude.convert",
-        "robotclaude.createDependencyGraph",
+        "robotclaude.graph",
       ],
     );
     const pending = run(id, doc.uri);
@@ -184,14 +184,22 @@ suite("Fix All", () => {
     const doc = await open("conflict.robot", text, 3);
     const accept = async (next = false) => {
       await pause();
+      await waitFor(() => v.window.state.focused);
       if (next) await run("workbench.action.quickOpenSelectNext");
       await run("workbench.action.acceptSelectedQuickOpenItem");
     };
+    await waitFor(() => v.window.state.focused);
     const escape = run(id);
+    await pause();
     await pause();
     await run("workbench.action.closeQuickOpen");
     assert.equal(await escape, false);
     assert.equal(doc.getText(), text);
+    await run("workbench.action.focusActiveEditorGroup");
+    await waitFor(
+      () =>
+        v.window.state.focused && v.window.activeTextEditor?.document === doc,
+    );
     const retry = run(id);
     await accept();
     await accept();

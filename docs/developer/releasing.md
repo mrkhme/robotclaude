@@ -27,7 +27,34 @@ De VSIX-controle accepteert alleen twee metadatabestanden, manifest, README en `
 
 [demo.ps1](../../scripts/demo.ps1) weigert een bestaande doelmap. Zonder argument gebruikt het de korte hash van HEAD. Bij de eerste runtimebouw leest pip de Robot Framework-regel uit requirements.lock via .tools/robotframework-7.5.1.lock. De demo controleert en gebruikt het al verpakte wheel uit dist/runtime. De installatie zelf gebruikt alleen lokale wheels. De RobotCode-interpreter in `python` komt uit het vastgezette NuGet-archief. Het script richt de gecontroleerde extensieruntime apart in onder `data/User/globalStorage`. Het installeert de exacte VSIX, vergelijkt de bundel, test CLI en dry-run en schrijft Start.cmd. De [handmatige installatie](../user/installation.md) test de expliciete toestemming in een ander profiel.
 
-Bewaar de map `$p` buiten Git. Vergelijk `source.txt` en `SHA256SUMS.txt` met de gecontroleerde commit en pakketten. Noteer die gegevens samen met de resultaten in [het pakketverslag](../research/python-product.md). Een mislukte build blijft een proefversie. Laat eerdere combinaties intact.
+Bewaar de map `$p` buiten Git. Vergelijk `source.txt` en `SHA256SUMS.txt` met de gecontroleerde commit en pakketten. Noteer die gegevens samen met de resultaten in [het pakketverslag](../research/project-graph.md). Een mislukte build blijft een proefversie. Laat eerdere combinaties intact.
+
+## Diagrammen vergelijken in 0.20.0
+
+Gebruik de [hosttest](../../integration-tests/host/dependencies.cjs) in `npm run test:integration`. Vergelijk per opgeslagen fixture Folders, Files en Keywords op dieptes -1, 0, 1, 2 en 3 in zowel MD als MMD. Kies voor diepte 0 een map. Gebruik aan beide kanten hetzelfde project, startpad, dezelfde interpreter, catalogus, importcontrole, filters en limiet. Vergelijk de UTF-8-uitvoer van de CLI inclusief integriteitsmarkering byte voor byte met het geopende bestand. Controleer wijzigingen in onopgeslagen buffers daarna apart.
+
+Herhaal de [twee demostappen](../user/getting-started.md#projectdiagram-en-conversie) met `$p\Start.cmd` en de standaardinstellingen. Voer vanuit de projectroot met PowerShell 7.4 of nieuwer de volgende vergelijking uit. Omleiding van native uitvoer bewaart vanaf die versie de oorspronkelijke bytes.
+
+```powershell
+$cli = "$p\python\Scripts\robotclaude.exe"
+$interpreter = "$p\python\python.exe"
+Push-Location "$p\demo"
+try {
+    & $cli graph . --usage --interpreter $interpreter > "$p\cli-project.md"
+    if ($LASTEXITCODE -ne 0) { throw "Projectgraaf mislukt" }
+    & $cli graph . --dependencies tests/demo.robot --level keywords --depth 2 --usage --interpreter $interpreter > "$p\cli-suite.md"
+    if ($LASTEXITCODE -ne 0) { throw "Suitegraaf mislukt" }
+    foreach ($pair in @(@("project", "project-files-depth-all"), @("suite", "tests-demo-keywords-depth-2"))) {
+        $expected = Get-FileHash "$p\cli-$($pair[0]).md" -ErrorAction Stop
+        $actual = Get-FileHash ".graphs/$($pair[1]).md" -ErrorAction Stop
+        if ($actual.Hash -ne $expected.Hash) { throw "Verschil bij $($pair[1])" }
+    }
+} finally {
+    Pop-Location
+}
+```
+
+Controleer ook de [bewaarde routes](dependencies.md#bewaarde-routes). Sluit de terminal en het testvenster, wacht tot het geïsoleerde proces is gestopt en herhaal de vergelijking na Start.cmd. Noteer de uitkomst en de [prestatiemetingen](../research/performance.md) bij de broncommit.
 
 ## Start en herstart in 0.18.0
 

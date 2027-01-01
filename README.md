@@ -6,7 +6,7 @@ Werk je met Robot Framework en RobotCode in VS Code? Met RobotClaude voeg je ont
 
 **[⬇️ Download 0.9.1 voor Windows x64](https://github.com/mrkhme/robotclaude/releases/download/v0.9.1/RobotClaude-0.9.1-windows-x64.zip)** · [Installatie](INSTALLATIE.md) · [CLI](#cli) · [Changelog](CHANGELOG.md)
 
-De [lokale versie 0.19.1](docs/user/getting-started.md) levert een zelfstandig Python-wheel en een VS Code-client. De download hierboven hoort bij de eerdere publieke versie.
+De [lokale versie 0.20.0](docs/user/getting-started.md) levert een zelfstandig Python-wheel en een VS Code-client. De download hierboven hoort bij de eerdere publieke versie.
 
 ## 🚀 Snel aan de slag in VS Code
 
@@ -41,7 +41,7 @@ Druk op **Ctrl+Z** om de import terug te draaien. Kort het keyword in tot `Log I
 | --- | --- |
 | Meerdere imports tegelijk herstellen | Kies Fix All Imports voor alle fasen of [Fix All Missing Imports](docs/user/auto-import.md#fix-all-missing-imports). Eenduidige imports verschijnen direct. Eén Ctrl+Z herstelt alle wijzigingen. |
 | Mogelijk ongebruikte imports vinden | De [importcontrole](docs/user/configuration.md#importcontrole-vanaf-060) staat standaard aan. Kies **RobotClaude: Imports controleren**. |
-| Zien welke suites een resource gebruiken | Kies [Create dependency graph](docs/user/dependencies.md) om alle importpaden in `dependency-graph.md` te openen. |
+| Imports van één suite volgen | Rechtsklik in de lokale versie 0.20.0 op de suite en kies [Create dependency graph](docs/user/dependencies.md) → **Keywords** → **2 Up to 2 steps**. |
 | Een suite als Markdown bekijken | [Wissel tussen Robot en Markdown](docs/user/robot-markdown.md) in de editor of gebruik `robotclaude convert`. |
 
 De [importsuggesties](docs/user/autocomplete.md) gebruiken resources uit je projectmap en libraries uit je [lokale catalogus](docs/user/configuration.md). Ze werken met statische aanroepen in Engelstalige, spatiegescheiden `.robot`- en `.resource`-bestanden. Templates, pipes, BDD en dynamische namen worden overgeslagen.
@@ -50,7 +50,7 @@ De [importsuggesties](docs/user/autocomplete.md) gebruiken resources uit je proj
 
 ## 💻 CLI in PowerShell
 
-In de lokale demo van 0.19.1 toont de geïntegreerde terminal met **robotclaude** alle [CLI-opdrachten](docs/user/cli.md). Probeer **robotclaude graph .** voor Mermaid of **robotclaude references "Open Brow"** voor librarybronnen. Importherstel schrijft alleen met **--apply**. Voor ontbrekende aanroepen zijn actuele RobotCode-diagnoses nodig.
+In de lokale demo van 0.20.0 toont de geïntegreerde terminal met `robotclaude` alle [CLI-opdrachten](docs/user/cli.md). Probeer `robotclaude graph . --dependencies tests/demo.robot --level keywords --depth 2` voor de importpaden van één suite of `robotclaude references "Open Brow"` voor librarybronnen. Importherstel schrijft alleen met **--apply**. Voor ontbrekende aanroepen zijn actuele RobotCode-diagnoses nodig.
 
 Gebruik je de publieke ZIP van 0.9.1? Open PowerShell in de uitgepakte map naast de VSIX. Met de meegeleverde runtime kun je de demo direct controleren, ook zonder VS Code of eigen Python-installatie.
 

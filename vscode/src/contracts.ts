@@ -60,7 +60,14 @@ export type Request = {
   automatic?: boolean | "immediate";
   usage?: boolean;
   starts?: string[];
-  direction?: "impact" | "dependencies";
+  direction?: "dependencies";
+  level?: "files" | "folders" | "keywords";
+  format?: "markdown" | "mmd";
+  depth?: number;
+  groupByFolder?: boolean;
+  excludeLibraries?: string[];
+  excludeResources?: string[];
+  maxKeywordsPerEdge?: number;
   options?: Record<string, unknown>;
   line?: number;
   character?: number;
@@ -73,18 +80,20 @@ export type Request = {
 };
 export type Graph = {
   markdown: string;
+  identity: string;
   nodes: {
     id: string;
-    kind: "suite" | "init" | "resource" | "library";
+    kind: "suite" | "init" | "resource" | "library" | "folder";
     label: string;
     reach?: "unreachable" | "unknown";
   }[];
   edges: {
     from: string;
     to: string;
-    line: number;
+    line?: number;
+    keywords?: string[];
     cycle: boolean;
-    detail: string;
+    detail?: string;
     usage?: "no_usage_found" | "unknown";
     reason?: string;
   }[];

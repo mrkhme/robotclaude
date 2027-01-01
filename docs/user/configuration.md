@@ -84,15 +84,32 @@ Een verborgen sectie verbergt ook haar kop en details. Alle verborgen code blijf
 
 ## Projectdiagram
 
-[Create dependency graph](dependencies.md) schrijft standaard `dependency-graph.md` in de hoofdmap van het gekozen project. Stel voor een andere locatie in de werkruimte of per projectmap bijvoorbeeld het volgende in.
+[Create dependency graph](dependencies.md) opent standaard `.graphs/project-files-depth-all.md` na tweemaal Enter in het opdrachtenpalet. De volgende instellingen staan onder `robotclaude.dependencyGraph`.
+
+| Instelling | Standaard | Effect |
+| --- | --- | --- |
+| `outputDirectory` | `.graphs` | Relatieve uitvoermap. Gebruik `""` voor de projectroot. Ontbrekende submappen worden aangemaakt. |
+| `outputFormat` | `MD` | Kies `MD` voor Markdown met één Mermaid-blok of `MMD` voor zelfstandige Mermaid-tekst. |
+| `timestamp` | `false` | Met `true` krijgt elk diagram een eigen naam met lokale datum en tijd (`YYYY-MM-DD_HHmmss`). Binnen dezelfde seconde onderscheidt een volgnummer de bestanden. |
+| `groupByFolder` | `true` | Toon geneste mapkaders in Files en Keywords. |
+| `excludeLibraries` | `[]` | Verberg libraries op naam. |
+| `excludeResources` | `[]` | Verberg resources met globpatronen vanaf de projectroot. |
+| `maxKeywordsPerEdge` | `5` | Toon per pijl hoogstens dit aantal verschillende keywordnamen. Gebruik een positief geheel getal. |
+
+Probeer in de werkruimte of per projectmap bijvoorbeeld deze combinatie.
 
 ```json
 {
-  "robotclaude.dependencyGraph.outputDirectory": "docs/diagrammen"
+  "robotclaude.dependencyGraph.outputDirectory": "docs/diagrammen",
+  "robotclaude.dependencyGraph.outputFormat": "MMD",
+  "robotclaude.dependencyGraph.groupByFolder": false,
+  "robotclaude.dependencyGraph.excludeLibraries": ["Collections"],
+  "robotclaude.dependencyGraph.excludeResources": ["resources/auth*.resource"],
+  "robotclaude.dependencyGraph.maxKeywordsPerEdge": 2
 }
 ```
 
-De opdracht maakt ontbrekende submappen aan en opent `docs/diagrammen/dependency-graph.md`. Gebruik een relatief pad binnen het project, zonder `..`, symbolische koppelingen of junctions. De bestandsnaam ligt vast. Verwijder de instelling om terug te keren naar de hoofdmap. Eerdere bestanden blijven op hun eigen plek.
+Met de standaardkeuzes in het palet opent nu `docs/diagrammen/project-files-depth-all.mmd`. De filters verbergen ook de aansluitende pijlen. De afstanden en de projectbrede importcontrole blijven gelijk. Gebruik een pad binnen het project zonder `..`, symbolische koppelingen of junctions. Een eerder ingestelde uitvoermap blijft gelden. Verwijder de instelling om terug te keren naar `.graphs`.
 
 ## Automatisch verwijderen
 

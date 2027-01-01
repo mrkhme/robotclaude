@@ -1,8 +1,8 @@
 # RobotClaude testen op Windows
 
-Open in Verkenner `%USERPROFILE%\RobotClaude-Test`. Gebruik de map `0.19.1-0963be8` uit [het pakketverslag](../research/python-product.md#pakketproef-0191). Laat de map op die plek staan. De instellingen verwijzen naar de eigen interpreter. Voor een losse VSIX volg je [installatie](installation.md).
+Open in Verkenner `%USERPROFILE%\RobotClaude-Test`. Gebruik de map `0.20.0-<korte broncommit>` uit [het pakketverslag](../research/project-graph.md). Laat de map op die plek staan. De instellingen verwijzen naar de eigen interpreter. Voor een losse VSIX volg je [installatie](installation.md).
 
-Dubbelklik op **Start.cmd**. Dit opent de map `demo` en het bestand `tests/demo.robot` in VS Code Desktop met eigen profiel en extensies. Verschijnt **Restricted Mode**, kies dan in de blauwe balk **Manage** en vertrouw alleen de bekende map `C:\Users\Mark Henneman\RobotClaude-Test\0.19.1-0963be8\demo` via **Trust**. Laat de bovenliggende map buiten de keuze. Zonder mapvertrouwen start de kern niet. Wacht op RobotCode 2.9.0. Controleer met Ctrl+Shift+P → **RobotClaude: Status** of RobotClaude 0.19.1 en de beheerde kern beschikbaar zijn.
+Dubbelklik op **Start.cmd**. Dit opent de map `demo` en het bestand `tests/demo.robot` in VS Code Desktop met eigen profiel en extensies. Verschijnt **Restricted Mode**, kies dan in de blauwe balk **Manage** en vertrouw alleen de bekende map `demo` naast Start.cmd via **Trust**. Laat de bovenliggende map buiten de keuze. Zonder mapvertrouwen start de kern niet. Wacht op RobotCode 2.9.0. Controleer met Ctrl+Shift+P → **RobotClaude: Status** of RobotClaude 0.20.0 en de beheerde kern beschikbaar zijn.
 
 Voor RobotCode en de terminal staat in de testmap `python\python.exe` met Python 3.13.17 en Robot Framework 7.5.1. De extensie gebruikt haar eigen kopie van de kern in de profielopslag. Voor Collections gebruiken de editor en de CLI de [standaardcatalogus](configuration.md). De demo heeft geen Collections.json of pyproject.toml nodig.
 
@@ -18,7 +18,7 @@ Open in de demo via Terminal → New Terminal een nieuwe PowerShell. Voer onders
     robotclaude check imports .
     $LASTEXITCODE
 
-De werkmap is demo. Get-Command wijst naar C:\Users\Mark Henneman\RobotClaude-Test\0.19.1-0963be8\python\Scripts\robotclaude.exe. Verwacht tweemaal dezelfde voorbeelden, versie 0.19.1, geen importmeldingen en exitcode 0. Sluit de terminal en het venster en herhaal na Start.cmd. CLI.cmd blijft beschikbaar voor de vaste importcontrole. Zie de [CLI-handleiding](cli.md) voor voorstellen en de vereiste RobotCode-invoer.
+De werkmap is demo. Get-Command wijst naar `python\Scripts\robotclaude.exe` in de testmap naast Start.cmd. Verwacht tweemaal dezelfde voorbeelden, versie 0.20.0, geen importmeldingen en exitcode 0. Sluit de terminal en het venster en herhaal na Start.cmd. CLI.cmd blijft beschikbaar voor de vaste importcontrole. Zie de [CLI-handleiding](cli.md) voor voorstellen en de vereiste RobotCode-invoer.
 
 ## Uitgebreide demo
 
@@ -75,7 +75,9 @@ Deze versie zoekt lokaal en heeft geen AI-instelling of modelprovider nodig. Er 
 
 ## Projectdiagram en conversie
 
-Open in de ongewijzigde demo `tests/demo.robot`. Druk Ctrl+Shift+P en kies **Create dependency graph**. In de hoofdmap verschijnt `dependency-graph.md` en VS Code opent dit bestand. Volg in het Mermaid-blok de pijlen van `tests/demo.robot` via `resources/session.resource` naar `resources/indirect.resource`. Zoek ook naar de losse `resources/auth.resource`. Sluit het Markdown-bestand en ga terug naar de suite. Voor twee suites en een losse cyclus gebruik je het [voorbeeld routes](dependencies.md).
+1. Open in de ongewijzigde demo `tests/demo.robot`. Druk Ctrl+Shift+P en kies **Create dependency graph**. Druk tweemaal Enter voor **Files** en **-1 All dependencies**. VS Code opent `.graphs/project-files-depth-all.md`. Zoek in het Mermaid-blok naar **demo**, **session**, **indirect** en de losse resource **auth**.
+2. Rechtsklik in de Explorer op `tests/demo.robot`. Kies **Create dependency graph → Keywords → 2 Up to 2 steps**. VS Code opent `.graphs/tests-demo-keywords-depth-2.md`. Verwacht **demo → session → indirect** met **Start Session** op de eerste pijl. De suite roept **Check Connection** indirect aan. Dat keyword komt dus niet op de pijl van session naar indirect. De losse resource auth en de workshop ontbreken.
+3. Voer in de geïntegreerde terminal vanuit `demo` de opdracht `robotclaude graph . --dependencies tests/demo.robot --level keywords --depth 2 --usage` uit. Vergelijk de tekst met het tweede diagram. Voeg `--exclude-resource resources/indirect.resource` toe om alleen demo en session te zien. Voor twee suites en een losse cyclus gebruik je het [voorbeeld routes](dependencies.md).
 
 Voer naast Start.cmd in PowerShell uit om de omzetting te bekijken.
 

@@ -51,24 +51,39 @@ class GraphTests(unittest.TestCase):
         self.assertNotIn("secret", str(result) + str(errors))
         self.assertNotIn("password", str(result) + str(errors))
 
-    def test_impact(self):
-        files = dict(SHARED)
-        files["Common.resource"] += "\nResource    a/Common.resource"
-        files["a.robot"] += "\nResource    b/Common.resource"
-        result = graph(files, [], [], {"starts": ["lib:Collections"], "direction": "impact"})
-        self.assertEqual(result["suites"], 2)
-        self.assertEqual(len(result["edges"]), 7)
-        self.assertFalse(any(e["from"] == "lib:Collections" for e in result["edges"]))
+    def test_selection(self):
+        with self.assertRaises(ValueError):
+            graph(SHARED, [], [], {"starts": ["lib:Collections"], "direction": "impact"})
         sub = graph(SHARED, [], [], {"starts": ["a.robot"], "direction": "dependencies"})
         self.assertEqual(sub["suites"], 1)
         self.assertEqual(len(sub["edges"]), 3)
         self.assertNotIn("b.robot", str(sub))
-        both = graph(SHARED, [], [], {"starts": ["a/Common.resource", "b/Common.resource"], "direction": "impact"})
-        self.assertEqual(both["suites"], 2)
-        self.assertEqual(len(both["edges"]), 2)
+        both = graph(SHARED, [], [], {"starts": ["a/Common.resource", "b/Common.resource"], "direction": "dependencies"})
+        self.assertEqual(both["suites"], 0)
+        self.assertEqual(len(both["edges"]), 3)
         for starts in ([], "a.robot", ["a.robot", "../outside.robot"], [None], ["lib:Missing"]):
             with self.assertRaises(ValueError):
-                graph(SHARED, [], [], {"starts": starts, "direction": "impact"})
+                graph(SHARED, [], [], {"starts": starts, "direction": "dependencies"})
+
+    def test_depth(self):
+        names = ["a/A.resource", "a/sub/B.resource", "C.resource", "D.resource", "E.resource", "F.resource"]
+        files = dict(zip(names, [SETTINGS + "Resource    " + path for path in
+                                 ("sub/B.resource", "../../C.resource", "D.resource", "E.resource", "F.resource", "C.resource")]))
+        files["another.resource"] = ""
+        req = {"starts": ["a"], "direction": "dependencies"}
+        for depth, count in [(0, 2), (1, 3), (2, 4), (3, 5), (-1, 6)]:
+            result = graph(files, [], [], dict(req, depth=depth))
+            self.assertEqual({n["id"] for n in result["nodes"]}, set(names[:count]))
+            self.assertEqual(len(result["edges"]), count if depth == -1 else count-1)
+        req.update(starts=["a.robot"], excludeResources=["a/**/*.resource"])
+        result = graph(SHARED, [], [], dict(req, depth=2))
+        self.assertEqual([n["id"] for n in result["nodes"]], ["Common.resource", "a.robot"])
+        self.assertFalse(result["edges"])
+        self.assertNotIn("lib:", str(graph(SHARED, [], [], dict(req, excludeLibraries=["Collections"]))))
+        for options in ({"depth": True}, {"depth": 4}, {"depth": -2}, {"level": "impact"}, {"format": "html"},
+                        {"maxKeywordsPerEdge": 0}, {"maxKeywordsPerEdge": 1.2}, {"excludeLibraries": "bad"}):
+            with self.assertRaises(ValueError):
+                graph(SHARED, [], [], options)
 
     def test_reach_before_filters(self):
         req = {"starts": ["Common.resource"], "direction": "dependencies"}
@@ -83,7 +98,7 @@ class GraphTests(unittest.TestCase):
         self.assertTrue(all(e["cycle"] and e["usage"] == "unknown" and e["reason"] for e in result["edges"]))
         cycle["s.robot"] = SETTINGS + "Resource    missing.resource"
         errors = []
-        result = graph(cycle, [], errors, {"starts": ["a.resource"], "direction": "impact"})
+        result = graph(cycle, [], errors, {"starts": ["a.resource"], "direction": "dependencies"})
         self.assertTrue(errors)
         self.assertEqual(result["suites"], 0)
         self.assertTrue(all(n["reach"] == "unknown" for n in result["nodes"]))
@@ -108,13 +123,13 @@ class SnapshotTests(unittest.TestCase):
         (self.root / "outside").mkdir()
         (self.root / "outside/hidden.robot").touch()
         (self.root / "readme.robot.md").touch()
-        req = {"method": "graph", "starts": ["lib:Collections"], "direction": "impact"}
+        req = {"method": "graph", "starts": ["b.robot", "Common.resource"], "direction": "dependencies"}
         before = self.project.request(req)
         self.assertEqual(before["errors"][0]["path"], "readme.robot.md")
-        self.assertEqual(before["suites"], 2)
+        self.assertEqual(len(before["edges"]), 3)
         after = self.project.request(dict(req, buffers={"b/Common.resource": "", "../bad.robot": "",
                                                         "outside/hidden.robot": ""}))
-        self.assertEqual(after["suites"], 1)
+        self.assertEqual(len(after["edges"]), 2)
         self.assertNotEqual(before["stamp"], after["stamp"])
         self.assertEqual(self.project.request(dict(req, buffers={"b/Common.resource": None})), before)
         (self.root / "Common.resource").unlink()

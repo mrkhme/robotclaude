@@ -181,4 +181,49 @@ exports.run = async () => {
     console.log("WORKSHOP", keyword, source, "OK");
   }
   assert.ok(!orders.isDirty);
+  await v.window.showTextDocument(doc);
+  const project = run("robotclaude.createDependencyGraph");
+  for (let i = 0; i < 2; i++) {
+    await wait(500);
+    await run("workbench.action.acceptSelectedQuickOpenItem");
+  }
+  const all = await project;
+  const single = await run("robotclaude.graph.keywords.2", doc.uri);
+  assert.match(single, /Start Session/);
+  assert.doesNotMatch(single, /auth"]|workshop/);
+  for (const [name, graph, options] of [
+    ["project-files-depth-all", all, []],
+    [
+      "tests-demo-keywords-depth-2",
+      single,
+      [
+        "--dependencies",
+        "tests/demo.robot",
+        "--level",
+        "keywords",
+        "--depth",
+        "2",
+      ],
+    ],
+  ]) {
+    const python = path.resolve(root, "../python");
+    const expected = require("node:child_process").execFileSync(
+      path.join(python, "Scripts", "robotclaude.exe"),
+      [
+        "graph",
+        ".",
+        "--usage",
+        "--interpreter",
+        path.join(python, "python.exe"),
+        ...options,
+      ],
+      { cwd: root, windowsHide: true },
+    );
+    assert.equal(graph, expected.toString());
+    assert.deepEqual(
+      fs.readFileSync(path.join(root, ".graphs", name + ".md")),
+      expected,
+    );
+    console.log("GRAPH", name, "CLI OK");
+  }
 };

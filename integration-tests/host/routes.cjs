@@ -6,18 +6,23 @@ const run = v.commands.executeCommand;
 exports.run = async () => {
   const folder = v.workspace.workspaceFolders[0];
   const common = v.Uri.joinPath(folder.uri, "Common.resource");
-  const output = v.Uri.joinPath(folder.uri, "dependency-graph.md");
+  const output = v.Uri.joinPath(
+    folder.uri,
+    ".graphs",
+    "project-files-depth-all.md",
+  );
   const doc = await v.workspace.openTextDocument(common);
   await v.window.showTextDocument(doc, { preview: false });
   assert.match(await run("robotclaude.status"), /Kern actief/);
-  const all = await run("robotclaude.createDependencyGraph", common);
+  const all = await run("robotclaude.graph.files.all", folder.uri);
   assert.doesNotMatch(all, /Bekende suites|onbereikbaar/);
-  assert.match(all, /First\.robot/);
-  assert.match(all, /Second\.robot/);
-  assert.match(all, /Common\.resource/);
+  assert.match(all, /suite · First/);
+  assert.match(all, /suite · Second/);
+  assert.match(all, /resource · Common/);
   assert.match(all, /Collections/);
-  assert.match(all, /los\/A.resource/);
-  assert.match(all, /los\/B.resource/);
+  assert.match(all, /subgraph .*\["los"\]/);
+  assert.match(all, /resource · A"/);
+  assert.match(all, /resource · B"/);
   assert.match(all, /cyclus/);
   assert.equal(fs.readFileSync(output.fsPath, "utf8"), all);
   assert.equal(v.window.activeTextEditor.document.uri.fsPath, output.fsPath);

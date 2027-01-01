@@ -1,6 +1,6 @@
 {
   "name": "robotclaude",
-  "version": "0.19.1",
+  "version": "0.20.0",
   "description": "Lokale hulp voor Robot Framework naast RobotCode",
   "main": "./dist/extension.js",
   "keywords": [],
@@ -21,6 +21,22 @@
       {
         "id": "robotclaude.imports",
         "label": "RobotClaude"
+      },
+      {
+        "id": "robotclaude.graph",
+        "label": "Create dependency graph"
+      },
+      {
+        "id": "robotclaude.graph.folders",
+        "label": "Folders"
+      },
+      {
+        "id": "robotclaude.graph.files",
+        "label": "Files"
+      },
+      {
+        "id": "robotclaude.graph.keywords",
+        "label": "Keywords"
       }
     ],
     "menus": {
@@ -63,15 +79,158 @@
           "group": "suite"
         },
         {
-          "command": "robotclaude.createDependencyGraph",
-          "group": "diagram"
+          "submenu": "robotclaude.graph",
+          "group": "diagram",
+          "when": "resourceExtname != .md"
         }
       ],
       "explorer/context": [
         {
-          "command": "robotclaude.createDependencyGraph",
-          "when": "resourceScheme == file",
-          "group": "robotclaude"
+          "submenu": "robotclaude.graph",
+          "group": "robotclaude",
+          "when": "resourceScheme == file && (explorerResourceIsFolder || resourceFilename =~ /\\.(robot|resource)$/i)"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "robotclaude.graph.folders.all",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.folders.0",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.folders.1",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.folders.2",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.folders.3",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.files.all",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.files.0",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.files.1",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.files.2",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.files.3",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.keywords.all",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.keywords.0",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.keywords.1",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.keywords.2",
+          "when": "false"
+        },
+        {
+          "command": "robotclaude.graph.keywords.3",
+          "when": "false"
+        }
+      ],
+      "robotclaude.graph": [
+        {
+          "submenu": "robotclaude.graph.folders",
+          "group": "levels@1"
+        },
+        {
+          "submenu": "robotclaude.graph.files",
+          "group": "levels@2"
+        },
+        {
+          "submenu": "robotclaude.graph.keywords",
+          "group": "levels@3"
+        }
+      ],
+      "robotclaude.graph.folders": [
+        {
+          "command": "robotclaude.graph.folders.all",
+          "group": "depth@1"
+        },
+        {
+          "command": "robotclaude.graph.folders.0",
+          "group": "depth@2"
+        },
+        {
+          "command": "robotclaude.graph.folders.1",
+          "group": "depth@3"
+        },
+        {
+          "command": "robotclaude.graph.folders.2",
+          "group": "depth@4"
+        },
+        {
+          "command": "robotclaude.graph.folders.3",
+          "group": "depth@5"
+        }
+      ],
+      "robotclaude.graph.files": [
+        {
+          "command": "robotclaude.graph.files.all",
+          "group": "depth@1"
+        },
+        {
+          "command": "robotclaude.graph.files.0",
+          "group": "depth@2"
+        },
+        {
+          "command": "robotclaude.graph.files.1",
+          "group": "depth@3"
+        },
+        {
+          "command": "robotclaude.graph.files.2",
+          "group": "depth@4"
+        },
+        {
+          "command": "robotclaude.graph.files.3",
+          "group": "depth@5"
+        }
+      ],
+      "robotclaude.graph.keywords": [
+        {
+          "command": "robotclaude.graph.keywords.all",
+          "group": "depth@1"
+        },
+        {
+          "command": "robotclaude.graph.keywords.0",
+          "group": "depth@2"
+        },
+        {
+          "command": "robotclaude.graph.keywords.1",
+          "group": "depth@3"
+        },
+        {
+          "command": "robotclaude.graph.keywords.2",
+          "group": "depth@4"
+        },
+        {
+          "command": "robotclaude.graph.keywords.3",
+          "group": "depth@5"
         }
       ]
     },
@@ -124,6 +283,69 @@
       {
         "command": "robotclaude.createDependencyGraph",
         "title": "RobotClaude: Create dependency graph"
+      },
+      {
+        "command": "robotclaude.graph.folders.all",
+        "title": "-1 All dependencies"
+      },
+      {
+        "command": "robotclaude.graph.folders.0",
+        "title": "0 Within selection",
+        "enablement": "explorerResourceIsFolder"
+      },
+      {
+        "command": "robotclaude.graph.folders.1",
+        "title": "1 Direct dependencies"
+      },
+      {
+        "command": "robotclaude.graph.folders.2",
+        "title": "2 Up to 2 steps"
+      },
+      {
+        "command": "robotclaude.graph.folders.3",
+        "title": "3 Up to 3 steps"
+      },
+      {
+        "command": "robotclaude.graph.files.all",
+        "title": "-1 All dependencies"
+      },
+      {
+        "command": "robotclaude.graph.files.0",
+        "title": "0 Within selection",
+        "enablement": "explorerResourceIsFolder"
+      },
+      {
+        "command": "robotclaude.graph.files.1",
+        "title": "1 Direct dependencies"
+      },
+      {
+        "command": "robotclaude.graph.files.2",
+        "title": "2 Up to 2 steps"
+      },
+      {
+        "command": "robotclaude.graph.files.3",
+        "title": "3 Up to 3 steps"
+      },
+      {
+        "command": "robotclaude.graph.keywords.all",
+        "title": "-1 All dependencies"
+      },
+      {
+        "command": "robotclaude.graph.keywords.0",
+        "title": "0 Within selection",
+        "enablement": "explorerResourceIsFolder"
+      },
+      {
+        "command": "robotclaude.graph.keywords.1",
+        "title": "1 Direct dependencies"
+      },
+      {
+        "command": "robotclaude.graph.keywords.2",
+        "title": "2 Up to 2 steps"
+      },
+      {
+        "command": "robotclaude.graph.keywords.3",
+        "title": "3 Up to 3 steps"
       }
     ],
     "configuration": {
@@ -254,9 +476,58 @@
         },
         "robotclaude.dependencyGraph.outputDirectory": {
           "type": "string",
-          "default": "",
+          "default": ".graphs",
           "scope": "resource",
-          "description": "Relatieve uitvoermap voor dependency-graph.md. Laat leeg voor de projectroot."
+          "description": "Relatieve uitvoermap. Laat leeg voor de projectroot."
+        },
+        "robotclaude.dependencyGraph.outputFormat": {
+          "type": "string",
+          "default": "MD",
+          "scope": "resource",
+          "description": "Bestandsformaat voor de graaf.",
+          "enum": [
+            "MD",
+            "MMD"
+          ]
+        },
+        "robotclaude.dependencyGraph.timestamp": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Bewaar elke generatie met lokale datum en tijd."
+        },
+        "robotclaude.dependencyGraph.groupByFolder": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Groepeer bestanden in geneste mapkaders."
+        },
+        "robotclaude.dependencyGraph.excludeLibraries": {
+          "type": "array",
+          "default": [],
+          "scope": "resource",
+          "description": "Verberg deze librarynamen.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "robotclaude.dependencyGraph.excludeResources": {
+          "type": "array",
+          "default": [],
+          "scope": "resource",
+          "description": "Verberg resources met deze projectrelatieve globpatronen.",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "robotclaude.dependencyGraph.maxKeywordsPerEdge": {
+          "type": "integer",
+          "default": 5,
+          "scope": "resource",
+          "description": "Maximaal aantal keywordnamen per pijl.",
+          "minimum": 1
         }
       }
     }

@@ -234,7 +234,10 @@ class Project:
             from .diagram import markdown
 
             result.update(graph(files, self.libs, errors, req))
-            result["markdown"] = markdown(result)
+            scope = sorted(set(req.get("starts", [])))
+            target = [scope, req.get("level", "files"), req.get("depth", -1), req.get("format", "markdown")]
+            result["identity"] = hashlib.sha256(json.dumps(target).encode()).hexdigest()
+            result["markdown"] = markdown(result, req)
         elif method == "review":
             incomplete = errors[0]["message"] if errors else ""
             target = req.get("target")

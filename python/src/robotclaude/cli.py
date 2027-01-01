@@ -21,7 +21,7 @@ def main():
   robotclaude check imports . --format json
   robotclaude fix imports tests/demo.robot --diagnostics meldingen.json --dry-run
   robotclaude convert tests/demo.robot
-  robotclaude graph . --impact lib:Collections
+  robotclaude graph . --dependencies tests --level keywords --depth 2
 
 Alleen fix imports --apply schrijft bestanden. Gebruik OPDRACHT --help voor opties.""")
     parser.add_argument("--version", action="version", version=__version__)

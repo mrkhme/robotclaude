@@ -17,13 +17,13 @@ npm run test:integration
 
 [De kerntest](../../python/tests/test_graph.py) gebruikt twee suites die via verschillende bestanden met dezelfde naam naar Common.resource en Collections leiden. De losse resource blijft zichtbaar. Vergelijk na omkering van de invoervolgorde de volledige uitvoer. De cyclustest bevat een zelflus, een tweerichtingsverbinding en één inkomende pijl. De iteratieve componentenanalyse laat de gewone inkomende pijl en een keten van 1500 imports ongemarkeerd.
 
-## Volledige projectmap
+## Selectie en diepte
 
-[De opdracht](../../vscode/src/dependencies.ts) vraagt `graph` aan zonder `starts` of `direction`. Gebruik alleen de projectmap van de selectie. Alleen `usage: true` activeert de bestaande importcontrole. Vergelijk bij opgeslagen invoer de bevindingen met `Project.check()`. De Markdown en CLI tonen regelnummers vanaf één.
+[De opdracht](../../vscode/src/dependencies.ts) gebruikt de projectmap van de aangeklikte URI. De paletopdracht neemt het hele actieve project. Controleer bij een geselecteerde map dat ook geneste resources afstand nul krijgen. Meet diepte op de bestanden, vóór filters en mapgroepering. Vergelijk bij `usage: true` de bevindingen op opgeslagen invoer met `Project.check()`. Gebruik hiervoor de JSON-uitvoer op niveau Files. De Mermaid-labels bevatten geen regelnummers.
 
 ## Host en uitvoer
 
-[De hosttest](../../integration-tests/host/dependencies.cjs) gebruikt gedeelde bronnen, een losse cyclus en een gewijzigde buffer. Controleer dat een opdracht vanuit een suite, resource, map en meervoudige selectie ook de onafhankelijke suites toont. Vervang een import in een buffer door een ontbrekend pad. VS Code meldt de beperking buiten de Markdown en de bronbestanden op schijf blijven bytegelijk.
+[De hosttest](../../integration-tests/host/dependencies.cjs) gebruikt gedeelde bronnen, een losse cyclus en een gewijzigde buffer. Vergelijk de [uitvoermatrix](releasing.md#diagrammen-vergelijken-in-0200) vóór bufferwijzigingen. Controleer dat een onafhankelijke suite buiten een gerichte selectie wegblijft en in de projectgraaf verschijnt. Vervang een import in een buffer door een ontbrekend pad. VS Code meldt de beperking buiten het diagram en de bronbestanden op schijf blijven bytegelijk.
 
 Controleer met de [Python-tests](../../python/tests/test_diagram.py) en [clienttest](../../vscode/tests/unit/dependencies.test.ts) de uitvoerbeveiliging en de verwerking van onbetrouwbare labels. Herhaal de [gebruikersproef](../user/dependencies.md) in een eigen testmap. Controleer het standaardpad, een nieuwe submap, precies één Mermaid-blok, de afwezigheid van begeleidende tekst en van het absolute projectpad. Voeg eigen tekst aan de uitvoer toe en controleer dat opnieuw genereren die tekst bewaart.
 
