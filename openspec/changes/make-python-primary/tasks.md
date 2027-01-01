@@ -28,17 +28,17 @@ Voer 3.6 bij elke functie uit vóór verwijdering van bestaande controles.
 ## 4. Dunne editorclient
 
 - [x] 4.1 Koppel elke geïnventariseerde functie aan dezelfde Python-implementatie via het lokale proces. Verwijder dubbele beslisregels en exportlogica. Controleer het protocol en foutgedrag bij een onjuiste runtime en een onvertrouwde map.
-- [ ] 4.2 Vergelijk alle resultaten uit stap 1 op gelijke opgeslagen invoer in integration-tests/. Test apart lokale buffers, gewijzigde diagnoses, annuleren, selecties, één Undo en herstel na procesuitval. Leg verschillen en prestatiegrenzen vast.
-- [ ] 4.3 Richt scripts/demo.ps1 en het geïsoleerde terminalprofiel in. Test Get-Command robotclaude, hulp, versie en check imports . in de geïntegreerde terminal vóór en na herstart. Beschrijf startpad en uitkomsten in docs/user/getting-started.md en docs/developer/releasing.md.
+- [x] 4.2 Vergelijk alle resultaten uit stap 1 op gelijke opgeslagen invoer in integration-tests/. Test apart lokale buffers, gewijzigde diagnoses, annuleren, selecties, één Undo en herstel na procesuitval. Leg verschillen en prestatiegrenzen vast.
+- [x] 4.3 Richt scripts/demo.ps1 en het geïsoleerde terminalprofiel in. Test Get-Command robotclaude, hulp, versie en check imports . in de geïntegreerde terminal vóór en na herstart. Beschrijf startpad en uitkomsten in docs/user/getting-started.md en docs/developer/releasing.md.
 
 - [x] 4.4 Behoud in vscode/tests de controles voor menu’s, instellingen, Quick Picks, buffers, runtime en Undo. Test het procesprotocol aan beide kanten. Controleer de inventaris uit 1.4 op ontbrekende scenario’s en documenteer de verdeling en testcommando’s in docs/developer/testing.md.
 
 ## 5. Gezamenlijke acceptatie
 
 - [x] 5.1 Controleer README, CHANGELOG, ADR 007, voorbeelden, verwijzingen en de aansluiting van unify-import-fixes. Controleer dat elk zelfstandig onderdeel aantoonbaar via de CLI werkt.
-- [ ] 5.2 Bouw met npm run wheel, npm run runtime en npm run build. Draai npm run test:python, npm run verify en npx --no-install openspec validate --all --strict. Vergelijk met docs/research/performance.md.
-- [ ] 5.3 Voer npm run package en pwsh -NoProfile -File scripts/demo.ps1 uit vanaf een schone broncommit. Bewaar de geïsoleerde versie onder %USERPROFILE%\RobotClaude-Test\<versie>-<commit>\. Test pakket en CLI op dezelfde demo, Stop en herstart met Start.cmd. Leg broncommit, SHA-256 van wheel, runtime en VSIX, bevindingen en exacte startinstructie vast.
+- [x] 5.2 Bouw met npm run wheel, npm run runtime en npm run build. Draai npm run test:python, npm run verify en npx --no-install openspec validate --all --strict. Vergelijk met docs/research/performance.md.
+- [x] 5.3 Voer npm run package en pwsh -NoProfile -File scripts/demo.ps1 uit vanaf een schone broncommit. Bewaar de geïsoleerde versie onder %USERPROFILE%\RobotClaude-Test\<versie>-<commit>\. Test pakket en CLI op dezelfde demo, Stop en herstart met Start.cmd. Leg broncommit, SHA-256 van wheel, runtime en VSIX, bevindingen en exacte startinstructie vast.
 
 ## Overdracht
 
-Zie [inventaris](../../../docs/research/python-product.md) en [diagnosegrens](../../../docs/research/robotcode-overlap.md). Producten gescheiden. CLI en client gekoppeld. Vervolg met host-, terminal- en pakketproeven. Automatisch verzamelen van diagnoses via analyze is onveilig. Publiceren valt buiten deze change.
+Alle 20 taken uitgevoerd. Zie [pakketproef en testverdeling](../../../docs/research/python-product.md), [diagnosegrens](../../../docs/research/robotcode-overlap.md) en [startstappen](../../../docs/user/getting-started.md). Automatische diagnoseverzameling via analyze blijft uitgesloten. Bij ontbrekende publieke diagnoses meldt de CLI de beperking. De eerste time-out na Undo is beschreven bij de geslaagde herhaling. Publiceren valt buiten deze change. Vervolg met unify-import-fixes.

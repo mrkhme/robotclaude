@@ -135,3 +135,16 @@ Bij het draaien van de volledige ontwikkeltests in de minimale wheelomgeving ont
 De eerste matrix eindigde met 47 geslaagde controles en één ontbrekende actie. De vergelijking vroeg na Undo meteen een actie op zodra er twee diagnoses stonden. Dat aantal kon nog van de vorige versie zijn. De hosttest wacht nu ook op de actuele provideractie en op heranalyse vóór Undo. Met dezelfde VSIX slaagden vervolgens alle 48 matrixproeven. Ze omvatten bij de vier importroutes de volledige tekst, RobotCode-heranalyse, dry-run en herstel met één Undo. Bij het apart gestarte PARITY-profiel kwamen catalogus, status, aanvullende suggesties, externe bronnen en de importcontrole overeen.
 
 De statusproeven zonder RobotCode en zonder runtime slaagden. De tweede gaf installatieadvies. Het routesvoorbeeld bevatte beide suites, de gedeelde library en de losse cyclus. Vier conversies van de geïnstalleerde demo op een tijdelijke kopie kwamen overeen met de CLI en slaagden voor dry-run.
+
+### Prestaties en herstart
+
+De [prestatieproef](performance.md) gebruikt dertig warme metingen per route. Tijden in ms, geheugen in MiB voor host en Python samen. De eerste grote proef stopte in de voorbereiding van de volgende meting. Na Undo was de tekst gelijk, maar de verwachte actieve editor met twee KeywordNotFound-meldingen werd binnen 30 seconden niet waargenomen. De precieze oorzaak is niet vastgesteld. Een herhaling van de volledige grote fixture in een vers profiel met dezelfde VSIX, meetcode en grenzen slaagde. Beide onderstaande reeksen zijn compleet zonder time-outs.
+
+| Project | Koude start | Fix R p95 | Fix L p95 | Aanvullen R p95 | Aanvullen L p95 | Fix All p95 | Controle p95 | MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Klein | 7325 | 23,4 | 22,9 | 20,7 | 20,9 | 19,6 | 401,1 | 291 |
+| Groot | 6195 | 5,3 | 15,0 | 9,7 | 6,7 | 52,3 | 455,3 | 303 |
+
+Alle grenzen gehaald. Een losse warme aanvulling voor een library duurde 115,3 ms in het grote project. De grens van 60 ms geldt voor p95.
+
+Start.cmd is tweemaal uitgevoerd met tussentijds sluiten en controle van het beëindigde proces. Beide keren verscheen tests/demo.robot met de eigen demo-, profiel- en extensiemappen en Restricted Mode. Vertrouw zelf alleen de bekende demo. De afzonderlijke vertrouwde testhost gebruikte vóór en na die herstart hetzelfde geïnstalleerde profiel. In beide nieuwe geïntegreerde terminals slaagden Get-Command, hulp met en zonder argumenten, versie en check imports . zonder activatie, expliciet CLI-pad of meegegeven werkmap. De vier Resource- en Library-acties met Undo, het padherstel in orders.robot en drie workshopaanvullingen slaagden beide keren. Na herstart gaf CLI.cmd opnieuw exit 0. De voorbeeldbestanden en de vijf controlesommen bleven gelijk. Er is niets gepubliceerd.

@@ -2,7 +2,7 @@
 
 ## Context
 
-In `robotclaude/actions.py` keert de batch direct terug na een geslaagde padcorrectie. In `src/fixAll.ts` is `repairAll` een alternatieve route. `src/selectImports.ts` toont alleen paden, terwijl `robotclaude/repair.py` al unieke namen telt. De kern signaleert conflicten die de normale keuzelijst nu niet uitlegt.
+In `python/src/robotclaude/actions.py` keert de batch direct terug na een geslaagde padcorrectie. In `vscode/src/fixAll.ts` is `repairAll` een alternatieve route. `vscode/src/selectImports.ts` toont alleen paden, terwijl `python/src/robotclaude/repair.py` al unieke namen telt. De kern signaleert conflicten die de normale keuzelijst nu niet uitlegt.
 
 ## Goals / Non-Goals
 

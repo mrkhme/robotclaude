@@ -1,8 +1,8 @@
 # RobotClaude | Roadmap
 
-**Status** · [Direct opruimen van Browser](docs/research/auto-remove.md#pakketproef-0171) is getest in 0.17.1. [Importherstel en uitgebreide demo](docs/research/import-workflow.md) zijn getest in 0.17.0. De [projectgraaf](docs/research/project-graph.md) is getest in 0.16.0. De [importreeks](#importreeks-na-090) en [automatisch verwijderen](docs/research/auto-remove.md) zijn getest tot en met 0.14.0. [Item 12](docs/research/shared-core.md) verbindt editor en CLI in 0.8.0. De pakketproef is geslaagd. 8a/b en 11a–d zijn getest in de lokale versie 0.9.0. Zie [conversie](docs/research/robot-markdown.md) en [diagrammen](docs/research/dependencies.md). 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
+**Status** · [Python-product en VS Code-client](docs/research/python-product.md) getest in 0.18.0. [Direct opruimen van Browser](docs/research/auto-remove.md#pakketproef-0171) is getest in 0.17.1. [Importherstel en uitgebreide demo](docs/research/import-workflow.md) zijn getest in 0.17.0. De [projectgraaf](docs/research/project-graph.md) is getest in 0.16.0. De [importreeks](#importreeks-na-090) en [automatisch verwijderen](docs/research/auto-remove.md) zijn getest tot en met 0.14.0. [Item 12](docs/research/shared-core.md) verbindt editor en CLI in 0.8.0. De pakketproef is geslaagd. 8a/b en 11a–d zijn getest in de lokale versie 0.9.0. Zie [conversie](docs/research/robot-markdown.md) en [diagrammen](docs/research/dependencies.md). 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
 
-**Eerstvolgende stap** · [Stap 11](#vervolg-na-0140) toetst de [Python-CLI en client](docs/research/python-product.md) uit [ADR 007](docs/decisions/ADR-007-python-product.md) samen.
+**Eerstvolgende stap** · [Stap 12](#vervolg-na-0140) combineert de importacties via [unify-import-fixes](openspec/changes/unify-import-fixes/proposal.md).
 
 ## Doel
 
@@ -32,7 +32,7 @@ Het stopbesluit voor 06 blijft gelden. Controleer bij hervatten [AGENTS.md](AGEN
 | 8 | ✅ | [`stabilize-import-workflow`](openspec/changes/archive/2026-12-31-stabilize-import-workflow/proposal.md) | Importherstel, catalogus, Undo, diagram en uitgebreide demo. [Pakketproef 0.17.0](docs/research/import-workflow.md). |
 | 9 | ✅ | [`make-python-primary` · fase 1](openspec/changes/make-python-primary/tasks.md) | Inventariseer de functies en scheid Python en VS Code in één repository. Bouw wheel en VSIX afzonderlijk. |
 | 10 | ✅ | [`make-python-primary` · fase 2](openspec/changes/make-python-primary/proposal.md) | Maak de bestaande zelfstandige functies beschikbaar via de Python-CLI en test zonder editor. |
-| 11 | ☐ | [`make-python-primary` · fase 3](openspec/changes/make-python-primary/design.md) | Beperk VS Code tot clienttaken. Vergelijk beide routes en test `robotclaude` zonder pad in de lokale demoterminal vóór en na herstart. |
+| 11 | ✅ | [`make-python-primary` · fase 3](openspec/changes/make-python-primary/design.md) | Beperk VS Code tot clienttaken. Vergelijk beide routes en test `robotclaude` zonder pad in de lokale demoterminal vóór en na herstart. |
 | 12 | ☐ | [`unify-import-fixes`](openspec/changes/unify-import-fixes/proposal.md) | Vier Fix All-opdrachten, eerst via de CLI en daarna in de editor met één Undo. |
 | 13 | ☐ | Nog te plannen · item 19 | Publiceer het geteste wheel op PyPI. |
 | 14 | ☐ | Nog te plannen · item 20 | Installeer vanaf PyPI in een schone testomgeving en vergelijk de CLI met de editor. |
