@@ -26,6 +26,7 @@ Het stopbesluit voor 06 blijft gelden. Controleer bij hervatten [AGENTS.md](AGEN
 | 6 | ✅ | [`streamline-import-actions`](openspec/changes/archive/2026-12-31-streamline-import-actions/proposal.md) | Directe importacties, betrouwbare uitzonderingen, gerichte meldingen en externe keywords tijdens typen. [Getest in 0.15.0](docs/research/import-actions.md). |
 | 7 | ✅ | [`create-project-dependency-graph`](openspec/changes/archive/2026-12-31-create-project-dependency-graph/proposal.md) | [Create dependency graph](docs/user/dependencies.md) schrijft het hele project naar Markdown met Mermaid. |
 | 8 | ✅ | [`stabilize-import-workflow`](openspec/changes/archive/2026-12-31-stabilize-import-workflow/proposal.md) | Importherstel, catalogus, Undo, diagram en uitgebreide demo. [Pakketproef 0.17.0](docs/research/import-workflow.md). |
+| 9 | ☐ | [`unify-import-fixes`](openspec/changes/unify-import-fixes/proposal.md) | Vier Fix All-opdrachten met bronkeuze bij twijfel. Herstel, aanvullen en opruimen in één bewerking met één Undo. |
 
 ### Importreeks na 0.9.0
 
