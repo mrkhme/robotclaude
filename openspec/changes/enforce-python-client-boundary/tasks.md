@@ -20,10 +20,10 @@
 
 ## 4. Oplevering
 
-- [ ] 4.1 Controleer alle vijf versieplaatsen. Bouw wheel, runtime en client met de npm-scripts. Draai npm run test:python en npm run verify. Toets docs/research/performance.md en noteer resultaten en resterende risico’s in docs/research/python-product.md.
-- [ ] 4.2 Volg docs/developer/releasing.md vanaf een schone broncommit met npm run package en pwsh -NoProfile -File scripts/demo.ps1. Test CLI en VSIX met RobotCode op dezelfde demo, Stop en herstart via %USERPROFILE%\RobotClaude-Test\<versie>-<commit>\Start.cmd. Noteer volledig pad, broncommit en SHA-256 van VSIX, wheel en runtime.
-- [ ] 4.3 Herhaal de gebruikersstappen, koppel elk scenario aan bewijs en valideer met npx --no-install openspec validate --all --strict. Synchroniseer en archiveer pas na volledige verificatie.
+- [x] 4.1 Controleer alle vijf versieplaatsen. Bouw wheel, runtime en client met de npm-scripts. Draai npm run test:python en npm run verify. Toets docs/research/performance.md en noteer resultaten en resterende risico’s in docs/research/python-product.md.
+- [x] 4.2 Volg docs/developer/releasing.md vanaf een schone broncommit met npm run package en pwsh -NoProfile -File scripts/demo.ps1. Test CLI en VSIX met RobotCode op dezelfde demo, Stop en herstart via %USERPROFILE%\RobotClaude-Test\<versie>-<commit>\Start.cmd. Noteer volledig pad, broncommit en SHA-256 van VSIX, wheel en runtime.
+- [x] 4.3 Herhaal de gebruikersstappen, koppel elk scenario aan bewijs en valideer met npx --no-install openspec validate --all --strict. Synchroniseer en archiveer pas na volledige verificatie.
 
 ## Overdracht
 
-De zelfstandige venv-proef, npm run verify (101 Python, 42 TypeScript, 53 host) en PARITY zijn geslaagd. Zie [bewijs en beperkingen](../../../docs/research/python-product.md). Ga verder met de pakketproef en prestatiecontrole bij 4.1. Publicatie en installatie vanaf PyPI vallen onder stappen 13 en 14.
+Alle taken zijn uitgevoerd. Zie [scenariobewijs](../../../docs/research/python-product.md#beslissingen-en-bewijs-voor-stap-12a) en [pakketproef 0.19.1](../../../docs/research/python-product.md#pakketproef-0191) voor versies, hashes, controles en de beperking van de handmatige start in Restricted Mode. De CLI vereist actuele meldingen voor aanvullen. De volgende stap is 13, publicatie op PyPI. Er is niets gepubliceerd.

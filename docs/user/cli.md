@@ -14,10 +14,10 @@ Typ robotclaude of robotclaude --help voor dezelfde voorbeelden op stdout. Met -
 
 ## In een project-venv
 
-Vanuit de projectmap kun je de lokale wheels met je eigen Python 3.13 installeren. Gebruik een nieuwe omgeving of een bestaande, compatibele testomgeving. Het wheel vereist Robot Framework 7.5.1. Controleer eerst je projectversie. Vervang de voorbeeldmap door de map van het [geteste pakket](getting-started.md).
+Vanuit de projectmap kun je de lokale wheels met je eigen Python 3.13 installeren. Gebruik een nieuwe omgeving of een bestaande, compatibele testomgeving. Het wheel vereist Robot Framework 7.5.1. Controleer eerst je projectversie. Pas zo nodig het pad aan naar de map van het [geteste pakket](getting-started.md).
 
 ```powershell
-$p = 'C:\pad\naar\testpakket'
+$p = 'C:\Users\Mark Henneman\RobotClaude-Test\0.19.1-0963be8'
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --no-index "$p\robotframework-7.5.1-py3-none-any.whl" "$p\robotframework_robotclaude-0.19.1-py3-none-any.whl"
 .\.venv\Scripts\Activate.ps1

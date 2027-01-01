@@ -1,8 +1,8 @@
 # RobotClaude testen op Windows
 
-Open in Verkenner `%USERPROFILE%\RobotClaude-Test`. Gebruik de map `0.19.0-21c1ebd` uit [het pakketverslag](../research/fix-all.md#pakketproef-0190). Laat de map op die plek staan. De instellingen verwijzen naar de eigen interpreter. Voor een losse VSIX volg je [installatie](installation.md).
+Open in Verkenner `%USERPROFILE%\RobotClaude-Test`. Gebruik de map `0.19.1-0963be8` uit [het pakketverslag](../research/python-product.md#pakketproef-0191). Laat de map op die plek staan. De instellingen verwijzen naar de eigen interpreter. Voor een losse VSIX volg je [installatie](installation.md).
 
-Dubbelklik op **Start.cmd**. Dit opent de map `demo` en het bestand `tests/demo.robot` in VS Code Desktop met eigen profiel en extensies. Verschijnt **Restricted Mode**, kies dan in de blauwe balk **Manage** en vertrouw alleen de bekende map `C:\Users\Mark Henneman\RobotClaude-Test\0.19.0-21c1ebd\demo` via **Trust**. Laat de bovenliggende map buiten de keuze. Zonder mapvertrouwen start de kern niet. Wacht op RobotCode 2.9.0. Controleer met Ctrl+Shift+P → **RobotClaude: Status** of RobotClaude 0.19.0 en de beheerde kern beschikbaar zijn.
+Dubbelklik op **Start.cmd**. Dit opent de map `demo` en het bestand `tests/demo.robot` in VS Code Desktop met eigen profiel en extensies. Verschijnt **Restricted Mode**, kies dan in de blauwe balk **Manage** en vertrouw alleen de bekende map `C:\Users\Mark Henneman\RobotClaude-Test\0.19.1-0963be8\demo` via **Trust**. Laat de bovenliggende map buiten de keuze. Zonder mapvertrouwen start de kern niet. Wacht op RobotCode 2.9.0. Controleer met Ctrl+Shift+P → **RobotClaude: Status** of RobotClaude 0.19.1 en de beheerde kern beschikbaar zijn.
 
 Voor RobotCode en de terminal staat in de testmap `python\python.exe` met Python 3.13.17 en Robot Framework 7.5.1. De extensie gebruikt haar eigen kopie van de kern in de profielopslag. Voor Collections gebruiken de editor en de CLI de [standaardcatalogus](configuration.md). De demo heeft geen Collections.json of pyproject.toml nodig.
 
@@ -18,7 +18,7 @@ Open in de demo via Terminal → New Terminal een nieuwe PowerShell. Voer onders
     robotclaude check imports .
     $LASTEXITCODE
 
-De werkmap is demo. Get-Command wijst naar C:\Users\Mark Henneman\RobotClaude-Test\0.19.0-21c1ebd\python\Scripts\robotclaude.exe. Verwacht tweemaal dezelfde voorbeelden, versie 0.18.0, geen importmeldingen en exitcode 0. Sluit de terminal en het venster en herhaal na Start.cmd. CLI.cmd blijft beschikbaar voor de vaste importcontrole. Zie de [CLI-handleiding](cli.md) voor voorstellen en de vereiste RobotCode-invoer.
+De werkmap is demo. Get-Command wijst naar C:\Users\Mark Henneman\RobotClaude-Test\0.19.1-0963be8\python\Scripts\robotclaude.exe. Verwacht tweemaal dezelfde voorbeelden, versie 0.19.1, geen importmeldingen en exitcode 0. Sluit de terminal en het venster en herhaal na Start.cmd. CLI.cmd blijft beschikbaar voor de vaste importcontrole. Zie de [CLI-handleiding](cli.md) voor voorstellen en de vereiste RobotCode-invoer.
 
 ## Uitgebreide demo
 
@@ -66,7 +66,7 @@ $LASTEXITCODE
 
 Verwacht **Geen importmeldingen gevonden.**, daarna `{"complete":true,"errors":[],"findings":[],"schemaVersion":1}` en code 0. De opdracht voert `robotclaude check imports` uit op de opgeslagen demo.
 
-Voor een zichtbare bevinding voeg je direct onder de bestaande Resource-regel `Resource    ../resources/auth.resource` toe. Laat de testcase ongewijzigd. Zet de [importcontrole](configuration.md) aan. De editor meldt na verwerking dat geen gebruik is gevonden. Vóór opslaan blijft de CLI stil over die regel. Sla op met Ctrl+S en herhaal de JSON-opdracht. Verwacht `no_usage_found` op regel 3 van `tests/demo.robot` en code 1. Verwijder alleen de toegevoegde regel, sla op en controleer opnieuw op code 0. Zet de optionele controle weer uit.
+Voor een zichtbare bevinding voeg je direct onder de bestaande Resource-regel `Resource    ../resources/auth.resource` toe. Laat de testcase ongewijzigd. Zet de [importcontrole](configuration.md) aan. De editor meldt na verwerking dat geen gebruik is gevonden. Vóór opslaan blijft de CLI stil over die regel. Sla op met Ctrl+S en herhaal de JSON-opdracht. Verwacht `no_usage_found` op regel 3 van `tests/demo.robot` en code 1. Verwijder alleen de toegevoegde regel, sla op en controleer opnieuw op code 0. Herstel de oorspronkelijke instelling voor importcontrole.
 
 Sluit het testvenster en dubbelklik opnieuw op **Start.cmd**. Herhaal de eerste Quick Fix, Ctrl+Z en de terminalcontrole. Zie ook [Fix All](auto-import.md#fix-all-missing-imports), [aanvullen](autocomplete.md), [CLI](cli.md), [FAQ](faq.md) en [problemen oplossen](troubleshooting.md).
 

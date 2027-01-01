@@ -176,3 +176,24 @@ Een lege lijst met meldingen liet bij All eerder een onafhankelijke verwijdering
 | Veroudering of uitval | fixAll.test.ts, selectImports.test.ts, repair.cjs en automatic.cjs controleren uitval, annuleren, teruggekeerde paden en Auto Save. |
 
 De functionele TypeScript-tests zijn behouden. De procesproef simuleert de late melding reproduceerbaar. De duur van een onderstreping in de editor blijft afhankelijk van RobotCode.
+
+## Pakketproef 0.19.1
+
+Broncommit 0963be85b29a5cd4578f84f2396217e19e48a045. Start via `C:\Users\Mark Henneman\RobotClaude-Test\0.19.1-0963be8\Start.cmd`. Windows x64, VS Code 1.151.1, RobotCode 2.9.0, Python 3.13.17 en Robot Framework 7.5.1.
+
+SHA-256
+
+    E80D93EF75E4516229D0F2B675B2D18750D06F1B31A743B62205851C21E1B8A1  RobotClaude-0.19.1.vsix
+    5306D5BCDB533C594EEDBEBAD6712DBD0E51D8A4C455CC40AF9A36F5F6FB9BDC  robotframework_robotclaude-0.19.1-py3-none-any.whl
+    FD11F56198A1613B1C8045A68F8CBB673623737740492028B8BEAB36422DAC92  runtime-0.19.1.zip
+
+De vijf versies en de vijf controlesommen zijn gecontroleerd. npm run verify slaagde met 101 Python-tests, 42 TypeScript-tests, vier Robot-proeven en 53 hosttests. De offline project-venv en PARITY slaagden. De geïnstalleerde VSIX doorstond 52 hosttests, waaronder de vier MVP-combinaties, en de afzonderlijke vergelijkingsproef met project-venv. De vijf demotests slaagden in dry-run. Zonder RobotCode bleef de kern actief. Zonder runtime in een apart profiel verscheen installatieadvies. Alle prestatiegrenzen zijn gehaald. De CLI heeft voor ontbrekende aanroepen nog steeds expliciete diagnose-invoer nodig. Een late melding kan een nieuwe poging vereisen. Er is niets gepubliceerd.
+
+Start.cmd opende tweemaal tests/demo.robot met een eigen profiel. Beide vensters zijn normaal gesloten. De map bleef in Restricted Mode. De editorproeven gebruikten de geïsoleerde testhost. De CLI draaide in PowerShell met de map en PATH uit de terminalinstellingen, buiten de geïntegreerde terminal. Beide hulpvormen waren gelijk en check imports . gaf complete true zonder bevindingen. Bij de schrijfproef op een kopie gaven alle vier varianten de verwachte tekst.
+
+[Prestatiegrenzen](performance.md) met 30 warme metingen per route, tijden in ms.
+
+| Project | Start | Quick Fix p95 per bron | Completion p95 per bron | Fix All p95 | Controle p95 | Host en kern (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| small | 4746 | 4.4 / 8.7 | 7.1 / 12.4 | 14.3 | 379.1 | 289 |
+| large | 5597 | 11.1 / 10.2 | 9.1 / 13.8 | 93.9 | 445.4 | 295 |
