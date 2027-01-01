@@ -4,7 +4,7 @@
 
 **Voorbereiding van de alpha** · [Versieonderzoek](openspec/changes/archive/2027-01-01-investigate-version-compatibility/tasks.md) afgerond. [Resultaten en herhaalstappen](docs/research/version-compatibility.md). Herhaal de matrix met de uiteindelijke pakketversie vóór verruiming van de ondersteuning.
 
-**Eerstvolgende stap** · [Stap 13](#vervolg-na-0140) betreft publicatie van het geteste wheel op PyPI.
+**Eerstvolgende stap voor de alpha** · Onderzoek in [13a](#publicatie-van-de-alpha) hoe de CLI naast bestaande projectomgevingen werkt. Rond de lopende graafwijziging en de bijbehorende pakketproef af vóór de eerste releasekandidaat.
 
 ## Doel
 
@@ -37,12 +37,33 @@ Het stopbesluit voor 06 blijft gelden. Controleer bij hervatten [AGENTS.md](AGEN
 | 11 | ✅ | [`make-python-primary` · fase 3](openspec/changes/archive/2027-01-01-make-python-primary/design.md) | Beperk VS Code tot clienttaken. Vergelijk beide routes en test `robotclaude` zonder pad in de lokale demoterminal vóór en na herstart. |
 | 12 | ✅ | [`unify-import-fixes`](openspec/changes/archive/2027-01-01-unify-import-fixes/proposal.md) | Vier Fix All-opdrachten, eerst via de CLI en daarna in de editor met één Undo. |
 | 12a | ✅ | [`enforce-python-client-boundary`](openspec/changes/archive/2027-01-01-enforce-python-client-boundary/proposal.md) | Test het lokale wheel in een project-venv en vergelijk alle vier de herstelvoorstellen met de minimale VS Code-client. |
-| 13 | ☐ | Nog te plannen · item 19 | Publiceer het geteste wheel op PyPI. |
-| 14 | ☐ | Nog te plannen · item 20 | Installeer vanaf PyPI in een schone testomgeving en vergelijk de CLI met de editor. |
-| 15 | ☐ | Nog te plannen · item 21 | Publiceer de extensie in de VS Code Marketplace en test de installatie. |
+| 13 | ☐ | [13a–13i](#publicatie-van-de-alpha) · item 19 | Bereid de eerste Python-alpha voor en publiceer de geteste pakketten op PyPI. |
+| 14 | ☐ | [Installatieproef](#publicatie-van-de-alpha) · item 20 | Installeer vanaf PyPI in een schone testomgeving en vergelijk de CLI met de editor. |
+| 15 | ☐ | [15a–15d](#publicatie-van-de-alpha) · item 21 | Test de VSIX, publiceer een Marketplace-pre-release en verzamel feedback van de eerste gebruikers. |
 | 16 | ☐ | [`add-keyword-explorer`](openspec/changes/add-keyword-explorer/proposal.md) · item 22 | Toon importeerbare keywords en redenen voor ontbrekende suggesties. Lever eerst de leesbare CLI en daarna een doorzoekbare VS Code-zijbalk. |
 
 Stappen 9–11 vormen samen één change. De itemnummers uit [Na de MVP](#na-de-mvp) blijven stabiel voor bestaande verwijzingen.
+
+### Publicatie van de alpha
+
+Begin met de zelfstandige Python-CLI. De eerste testgroep is klein, maar de pakketten op PyPI en de Marketplace zijn openbaar. Leg vóór elke publicatie vast welke bestanden en versie zijn goedgekeurd. De onderstaande stappen zijn nog te plannen in OpenSpec.
+
+| Stap | Klaar | Onderdeel | Wanneer gereed |
+| --- | :---: | --- | --- |
+| 13a | ☐ | Installatie en compatibiliteit | Test de CLI in een eigen venv en via pipx. Bepaal de ondersteunde Python-versies en test projecten met RF 7.3.2, 7.4.2 en 7.5.1 naast de geïsoleerde kern. Controleer librarydetectie, keywordcatalogus en Markdown. Leg beperkingen vast en toon aan dat projectpakketten en lockfiles gelijk blijven. |
+| 13b | ☐ | Naam en migratie | Kies de productnaam. Robot Framework Insights is kandidaat. Controleer naamgebruik, PyPI, GitHub en Marketplace. Leg pakketnaam, Python-module, CLI, uitgever, extensie-ID en instellingen vast. Test migratie van bestaande configuratie en documenteer de overstap vanaf RobotClaude. |
+| 13c | ☐ | Licentie | Beslis over Apache-2.0 als opvolger van ISC. Controleer rechten op bijdragen en licenties van meegeleverde code, libraries en Python-runtime. Verifieer LICENSE, eventuele NOTICE en metadata in de distributies. |
+| 13d | ☐ | Engels en lokalisatie | Maak CLI-help, meldingen, rapporten, opdrachten, menu’s en instellingen Engelstalig. Bereid vertalingen voor met een Engelse terugvaltaal. Test de tekst in CLI en editor en behoud machineleesbare uitvoer en bestaande configuratiesleutels of migreer ze expliciet. |
+| 13e | ☐ | Publieke documentatie | Schrijf een Engelse README, Quick Start, demo, CLI-voorbeelden, compatibiliteitstabel, bekende beperkingen, changelog en bijdragehandleiding. Laat een tester installatie, gebruik, bijwerken en verwijderen volgen. Vermeld hoe de tester problemen veilig kan melden. |
+| 13f | ☐ | Logo en presentatie | Werk na de naamkeuze het idee van een robothoofd met verbonden knooppunten uit. Controleer herkenbaarheid op klein formaat en op lichte en donkere achtergronden. Bereid iconen en schermafbeeldingen voor beide productpagina’s voor. |
+| 13g | ☐ | Versies en releaseproces | Leg de koppeling vast tussen Python-alpha’s, numerieke VS Code-pre-releases en de meegeleverde kern. Pas versiecontroles en projectafspraken samen aan. Test de releaseworkflow met GitHub Actions, PyPI Trusted Publishing en een afzonderlijke goedkeuring voor publicatie. |
+| 13h | ☐ | Python-pakketproef | Vul Engelse pakketmetadata, projectlinks en classifiers aan. Bouw wheel en bronpakket uit dezelfde commit, controleer de inhoud en test installatie uit beide. Oefen via TestPyPI in een schone omgeving. Bewaar de geteste bestanden, SHA-256 en testresultaten. |
+| 13i | ☐ | PyPI-alpha | Publiceer na goedkeuring exact de geteste bestanden. Controleer projectpagina, alpha-aanduiding, versie en SHA-256 van beide downloads. |
+| 14 | ☐ | Proef vanaf PyPI | Installeer de alpha met de gedocumenteerde opdracht in een schone omgeving zonder checkout. Test de CLI zonder editor en vergelijk daarna importcontrole, herstelvoorstellen en grafen met de lokale editor op dezelfde demo. Controleer bijwerken en verwijderen. |
+| 15a | ☐ | Editorcompatibiliteit | Herhaal de [versiematrix](docs/research/version-compatibility.md) met de releasekandidaat. Controleer de gebruikte API’s en test dezelfde VSIX op VS Code 1.131.0 en 1.151.1 met RobotCode 2.7.0, 2.8.0 en 2.9.0. Pas minimumversie, pakketcontroles en status pas aan op basis van het bewijs. |
+| 15b | ☐ | Marketplace en VSIX | Verifieer uitgeversaccount, extensie-ID, platform, Engelstalige productpagina en installatie van de runtime. Volg de [pakketprocedure](docs/developer/releasing.md) met de definitieve VSIX. Bewaar broncommit, hashes, testprofiel en herstartbare demo. |
+| 15c | ☐ | Marketplace-pre-release | Publiceer na stap 14 en goedkeuring de geteste VSIX via het pre-releasekanaal. Installeer vanuit de Marketplace in een schoon profiel met RobotCode. Controleer status, Ctrl+., Ctrl+Space, Settings, Undo, herstart en verwijderen. |
+| 15d | ☐ | Kleine testgroep | Bereid een korte uitnodiging met installatieopdrachten, demo en feedbackroute voor. Verzamel gebruikte versies, installatieproblemen en reproduceerbare bevindingen. Prioriteer fixes en beslis over de volgende alpha of bèta. |
 
 ### Importreeks na 0.9.0
 
@@ -174,9 +195,9 @@ De nummers hieronder blijven staan voor bestaande verwijzingen. De nummers staan
 | 16 | ☐ | Onveilig opgeslagen inloggegevens herkennen | Onderzoek lokale controles op bijvoorbeeld wachtwoorden, tokens en sleutels in broncode, configuratie en testdata. Meld locatie en risico zonder geheime waarden in uitvoer, logs of AI-context op te nemen. |
 | 17 | ☐ | Ongebruikte libraries in `pyproject.toml` | Vergelijk gedeclareerde pakketten en libraryconfiguratie met directe en indirecte imports. Houd rekening met afwijkende importnamen, dynamisch gebruik en ontwikkelhulpmiddelen. Meld vermoedens met onderbouwing en laat het manifest intact. Vergelijk met [robotframework-find-unused](https://github.com/Lakitna/robotframework-find-unused). |
 | 18 | ☐ | Insights-overzicht in de VS Code-extensie | Bundel de inzichten uit items 13–17 in één overzicht. Onderzoek filters per type bevinding, doorklikken naar de bron en zichtbaarheid van de laatste analyse en eventuele beperkingen. Houd gevoelige waarden buiten beeld. |
-| 19 | ☐ | Publiceren op PyPI | Publiceer het geteste wheel van `robotframework-robotclaude` op PyPI en controleer de versie en SHA-256 van het gepubliceerde bestand. |
-| 20 | ☐ | CLI installeren in de testomgeving | Installeer de versie uit item 19 vanaf PyPI in een schone, geïsoleerde testomgeving. Voer `robotclaude check imports` uit op de demo en vergelijk de resultaten met die van de extensie. |
-| 21 | ☐ | Publiceren in de VS Code Marketplace | Publiceer na de geslaagde CLI-proef de geteste extensie in de Visual Studio Marketplace. Controleer de installatie vanuit de Marketplace met RobotCode en dezelfde demo in een schoon VS Code-profiel. |
+| 19 | ☐ | [Publiceren op PyPI](#publicatie-van-de-alpha) | Bereid de Python-alpha voor en publiceer het geteste wheel en bronpakket volgens 13a–13i. |
+| 20 | ☐ | [CLI installeren in de testomgeving](#publicatie-van-de-alpha) | Controleer de installatie vanaf PyPI en vergelijk CLI en editor volgens stap 14. |
+| 21 | ☐ | [Publiceren in de VS Code Marketplace](#publicatie-van-de-alpha) | Test en publiceer de pre-release en verzamel feedback volgens 15a–15d. |
 | 22 | ☐ | [Keyword Explorer](openspec/changes/add-keyword-explorer/proposal.md) | Zoek met `robotclaude keywords` of in de zijbalk op keyword. Bekijk bronnen, installatiestatus en problemen per bestand. Behoud JSON voor scripts. |
 | 23 | ☐ | Interactieve afhankelijkheidsgraaf in HTML | Onderzoek een lokale HTML-export waarin je mappen en resources kunt tonen of verbergen en van detailniveau kunt wisselen. Bekijk onder meer Mermaid.js. Behoud de Markdown-export. |
 | 24 | ☐ | Call graph | Onderzoek welke keywords een testcase of keyword aanroept. Vergelijk met RobotCode en laat zien hoe je vanaf één testcase de aanroepen door resources tot aan librarykeywords kunt volgen. |
