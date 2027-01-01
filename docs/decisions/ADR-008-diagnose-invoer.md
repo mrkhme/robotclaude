@@ -56,7 +56,7 @@ Heroverweeg automatische verzameling pas bij bewijs voor veilige analyse zonder 
 
 ## Toetsing bij uitvoering
 
-De [vervolgchange van stap 12a](../../openspec/changes/enforce-python-client-boundary/proposal.md) borgt na stap 12 het gebruik vanuit een project-venv en de vergelijking met de client.
+De [vervolgchange van stap 12a](../../openspec/changes/archive/2027-01-01-enforce-python-client-boundary/proposal.md) borgt na stap 12 het gebruik vanuit een project-venv en de vergelijking met de client.
 
 Zie de [afgeronde taken](../../openspec/changes/archive/2027-01-01-unify-import-fixes/tasks.md) vanaf 1.1. De [proeven met de Python-kern](../research/python-product.md) vullen de [pakketproef van stap 12](../research/fix-all.md#pakketproef-0190) aan.
 

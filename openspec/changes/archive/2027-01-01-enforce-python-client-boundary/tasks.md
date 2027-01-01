@@ -26,4 +26,4 @@
 
 ## Overdracht
 
-Alle taken zijn uitgevoerd. Zie [scenariobewijs](../../../docs/research/python-product.md#beslissingen-en-bewijs-voor-stap-12a) en [pakketproef 0.19.1](../../../docs/research/python-product.md#pakketproef-0191) voor versies, hashes, controles en de beperking van de handmatige start in Restricted Mode. De CLI vereist actuele meldingen voor aanvullen. De volgende stap is 13, publicatie op PyPI. Er is niets gepubliceerd.
+Alle taken zijn uitgevoerd. Zie [scenariobewijs](../../../../docs/research/python-product.md#beslissingen-en-bewijs-voor-stap-12a) en [pakketproef 0.19.1](../../../../docs/research/python-product.md#pakketproef-0191) voor versies, hashes, controles en de beperking van de handmatige start in Restricted Mode. De CLI vereist actuele meldingen voor aanvullen. De volgende stap is 13, publicatie op PyPI. Er is niets gepubliceerd.
