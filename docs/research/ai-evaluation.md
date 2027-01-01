@@ -4,7 +4,7 @@
 
 ## Nulmeting
 
-De [36 vooraf gelabelde vragen](../../test/experiment/questions.json) zijn synthetisch. Er zijn zes vragen per groep voor letterlijke namen, synoniemen, Nederlandse omschrijvingen, typefouten, gelijknamige bronnen en ontbrekende matches. Dit is geen goedkeuring voor overdracht. De referentie vereist de juiste naam én bron.
+De [36 vooraf gelabelde vragen](../../vscode/tests/experiment/questions.json) zijn synthetisch. Er zijn zes vragen per groep voor letterlijke namen, synoniemen, Nederlandse omschrijvingen, typefouten, gelijknamige bronnen en ontbrekende matches. Dit is geen goedkeuring voor overdracht. De referentie vereist de juiste naam én bron.
 
 De lokale zoekfunctie vergelijkt verzamelingen van woorden uit vraag en naam zonder hoofdletterverschil. De score is tweemaal het aantal gedeelde woorden gedeeld door de som van de twee aantallen woorden. Alleen positieve scores tellen mee. De kandidaat-ID bepaalt de volgorde bij gelijke scores. Maximaal twintig resultaten uit 48 kandidaten uit de demo en Collections.
 

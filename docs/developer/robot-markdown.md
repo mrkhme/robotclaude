@@ -3,10 +3,10 @@
 Draai in de projectroot na installatie van het actuele wheel in .venv de volgende proef.
 
 ```powershell
-.venv/Scripts/python.exe -I -m unittest discover -s python_tests -p test_markdown.py -v
+.venv/Scripts/python.exe -I -m unittest discover -s python/tests -p test_markdown.py -v
 ```
 
-[De fixtures](../../python_tests/test_markdown.py) worden uitsluitend in tijdelijke mappen uitgevoerd. De test vergelijkt voor login.robot het uitvoeringsmodel via TestSuite.from_file_system en to_dict zonder bronpad en regelnummers. Elke variant krijgt een dry-run zonder rapporten. Verwacht één geslaagde test per variant. De productiecode voert geen suite uit.
+[De fixtures](../../python/tests/test_markdown.py) worden uitsluitend in tijdelijke mappen uitgevoerd. De test vergelijkt voor login.robot het uitvoeringsmodel via TestSuite.from_file_system en to_dict zonder bronpad en regelnummers. Elke variant krijgt een dry-run zonder rapporten. Verwacht één geslaagde test per variant. De productiecode voert geen suite uit.
 
 | Proef | Dekking |
 | --- | --- |
@@ -32,6 +32,6 @@ Voer na de versiegebonden installatie uit in PowerShell vanuit de bronmap. De pr
 
 ```powershell
 $env:RC_PROFILE="$HOME\RobotClaude-Test\0.9.0-e9f7f9e"
-node -e "const h=require('./scripts/host.cjs'),path=require('path'),fs=require('fs'),dir=fs.mkdtempSync(path.join(h.base,'conversion-'));fs.cpSync(h.workspace,dir,{recursive:true});require('@vscode/test-electron').runTests({vscodeExecutablePath:h.code,launchArgs:[...h.args,dir],extensionDevelopmentPath:path.resolve('test/runner'),extensionTestsPath:path.resolve('test/host/demoConversion.cjs')}).catch(()=>process.exitCode=1)"
+node -e "const h=require('./scripts/host.cjs'),path=require('path'),fs=require('fs'),dir=fs.mkdtempSync(path.join(h.base,'conversion-'));fs.cpSync(h.workspace,dir,{recursive:true});require('@vscode/test-electron').runTests({vscodeExecutablePath:h.code,launchArgs:[...h.args,dir],extensionDevelopmentPath:path.resolve('integration-tests/runner'),extensionTestsPath:path.resolve('integration-tests/host/demoConversion.cjs')}).catch(()=>process.exitCode=1)"
 Remove-Item Env:RC_PROFILE
 ```

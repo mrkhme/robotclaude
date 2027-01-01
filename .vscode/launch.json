@@ -7,12 +7,12 @@
       "request": "launch",
       "preLaunchTask": "RobotClaude build",
       "args": [
-        "--extensionDevelopmentPath=${workspaceFolder}",
+        "--extensionDevelopmentPath=${workspaceFolder}/vscode",
         "--user-data-dir=${workspaceFolder}/.vscode-test/dev/data",
         "--extensions-dir=${workspaceFolder}/.vscode-test/dev/extensions",
         "${workspaceFolder}/.vscode-test/dev/demo"
       ],
-      "outFiles": ["${workspaceFolder}/dist/*.js"]
+      "outFiles": ["${workspaceFolder}/vscode/dist/*.js"]
     }
   ]
 }

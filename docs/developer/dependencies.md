@@ -13,19 +13,19 @@ npm run test:integration
 
 ## Eén inventaris
 
-[Project](../../robotclaude/domain.py) verwerkt bufferwijzigingen en verwijderingen. Een JSONL-aanvraag met `method: "graph"` levert knopen, directe pijlen, het aantal bekende suites, dekkingsmeldingen en de stempel van die momentopname. De [graaf](../../robotclaude/graph.py) leest geen bestanden. De knoop-ID is een relatief pad of `lib:` met de statische modulenaam. De regel van een pijl telt vanaf nul. De pijl bevat het aantal constructorargumenten en waar mogelijk de alias. Waarden kunnen geheimen of absolute paden bevatten en blijven daarom in de bron. De library-installatie is ongeverifieerd.
+[Project](../../python/src/robotclaude/domain.py) verwerkt bufferwijzigingen en verwijderingen. Een JSONL-aanvraag met `method: "graph"` levert knopen, directe pijlen, het aantal bekende suites, dekkingsmeldingen en de stempel van die momentopname. De [graaf](../../python/src/robotclaude/graph.py) leest geen bestanden. De knoop-ID is een relatief pad of `lib:` met de statische modulenaam. De regel van een pijl telt vanaf nul. De pijl bevat het aantal constructorargumenten en waar mogelijk de alias. Waarden kunnen geheimen of absolute paden bevatten en blijven daarom in de bron. De library-installatie is ongeverifieerd.
 
-[De kerntest](../../python_tests/test_graph.py) gebruikt twee suites die via verschillende bestanden met dezelfde naam naar Common.resource en Collections leiden. De losse resource blijft zichtbaar. Vergelijk na omkering van de invoervolgorde de volledige uitvoer. De cyclustest bevat een zelflus, een tweerichtingsverbinding en één inkomende pijl. De iteratieve componentenanalyse laat de gewone inkomende pijl en een keten van 1500 imports ongemarkeerd.
+[De kerntest](../../python/tests/test_graph.py) gebruikt twee suites die via verschillende bestanden met dezelfde naam naar Common.resource en Collections leiden. De losse resource blijft zichtbaar. Vergelijk na omkering van de invoervolgorde de volledige uitvoer. De cyclustest bevat een zelflus, een tweerichtingsverbinding en één inkomende pijl. De iteratieve componentenanalyse laat de gewone inkomende pijl en een keten van 1500 imports ongemarkeerd.
 
 ## Volledige projectmap
 
-[De opdracht](../../src/dependencies.ts) vraagt `graph` aan zonder `starts` of `direction`. Gebruik alleen de projectmap van de selectie. Alleen `usage: true` activeert de bestaande importcontrole. Vergelijk bij opgeslagen invoer de bevindingen met `Project.check()`. De Markdown en CLI tonen regelnummers vanaf één.
+[De opdracht](../../vscode/src/dependencies.ts) vraagt `graph` aan zonder `starts` of `direction`. Gebruik alleen de projectmap van de selectie. Alleen `usage: true` activeert de bestaande importcontrole. Vergelijk bij opgeslagen invoer de bevindingen met `Project.check()`. De Markdown en CLI tonen regelnummers vanaf één.
 
 ## Host en uitvoer
 
-[De hosttest](../../test/host/dependencies.cjs) gebruikt gedeelde bronnen, een losse cyclus en een gewijzigde buffer. Controleer dat een opdracht vanuit een suite, resource, map en meervoudige selectie ook de onafhankelijke suites toont. Vervang een import in een buffer door een ontbrekend pad. VS Code meldt de beperking buiten de Markdown en de bronbestanden op schijf blijven bytegelijk.
+[De hosttest](../../integration-tests/host/dependencies.cjs) gebruikt gedeelde bronnen, een losse cyclus en een gewijzigde buffer. Controleer dat een opdracht vanuit een suite, resource, map en meervoudige selectie ook de onafhankelijke suites toont. Vervang een import in een buffer door een ontbrekend pad. VS Code meldt de beperking buiten de Markdown en de bronbestanden op schijf blijven bytegelijk.
 
-Controleer met de [unittests](../../test/unit/dependencies.test.ts) de uitvoerbeveiliging en de verwerking van onbetrouwbare labels. Herhaal de [gebruikersproef](../user/dependencies.md) in een eigen testmap. Controleer het standaardpad, een nieuwe submap, precies één Mermaid-blok, de afwezigheid van begeleidende tekst en van het absolute projectpad. Voeg eigen tekst aan de uitvoer toe en controleer dat opnieuw genereren die tekst bewaart.
+Controleer met de [unittests](../../vscode/tests/unit/dependencies.test.ts) de uitvoerbeveiliging en de verwerking van onbetrouwbare labels. Herhaal de [gebruikersproef](../user/dependencies.md) in een eigen testmap. Controleer het standaardpad, een nieuwe submap, precies één Mermaid-blok, de afwezigheid van begeleidende tekst en van het absolute projectpad. Voeg eigen tekst aan de uitvoer toe en controleer dat opnieuw genereren die tekst bewaart.
 
 ## Bewaarde routes
 
@@ -33,6 +33,6 @@ Gebruik de testmap `$p` uit de [pakketbouw](releasing.md). Sluit het demovenster
 
 ```powershell
 $env:RC_PROFILE = $p
-node -e "const h=require('./scripts/host.cjs'),path=require('path');require('@vscode/test-electron').runTests({vscodeExecutablePath:h.code,launchArgs:[...h.args,path.join(h.base,'routes')],extensionDevelopmentPath:path.resolve('test/runner'),extensionTestsPath:path.resolve('test/host/routes.cjs')}).catch(()=>process.exitCode=1)"
+node -e "const h=require('./scripts/host.cjs'),path=require('path');require('@vscode/test-electron').runTests({vscodeExecutablePath:h.code,launchArgs:[...h.args,path.join(h.base,'routes')],extensionDevelopmentPath:path.resolve('integration-tests/runner'),extensionTestsPath:path.resolve('integration-tests/host/routes.cjs')}).catch(()=>process.exitCode=1)"
 Remove-Item Env:RC_PROFILE
 ```

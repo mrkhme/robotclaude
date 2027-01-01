@@ -18,7 +18,7 @@ De tweede generatie gaf byte-identieke bestanden. De geïsoleerde host toonde Ne
 
 ## Uitbreiding in 0.17.0
 
-De offline catalogus bevat nu ook DatabaseLibrary en SSHLibrary. De generator produceerde twee keer dezelfde vijf SHA-256-waarden. De [kerntest](../../python_tests/test_references.py) controleert de catalogus en de aanvullingen voor `Open` → `Open Connection` en `Connect To D` → `Connect To Database`. Een Library-regel importeert de gekozen module in Robot Framework. Het toevoegen van die regel installeert geen Python-pakket. De suggestie toont beide statussen apart. De [RobotCode-vergelijking](keyword-discovery.md) geldt ook voor deze twee ontbrekende pakketten.
+De offline catalogus bevat nu ook DatabaseLibrary en SSHLibrary. De generator produceerde twee keer dezelfde vijf SHA-256-waarden. De [kerntest](../../python/tests/test_references.py) controleert de catalogus en de aanvullingen voor `Open` → `Open Connection` en `Connect To D` → `Connect To Database`. Een Library-regel importeert de gekozen module in Robot Framework. Het toevoegen van die regel installeert geen Python-pakket. De suggestie toont beide statussen apart. De [RobotCode-vergelijking](keyword-discovery.md) geldt ook voor deze twee ontbrekende pakketten.
 
 ## Pakketproef 0.13.0
 

@@ -60,7 +60,7 @@ try {
     inits,
     keywords: keywords.map(({ name, tags }) => ({ name, tags })),
   };
-  const catalog = path.resolve("test/fixtures/Collections.json");
+  const catalog = path.resolve("integration-tests/fixtures/Collections.json");
   if (process.argv[2] === "--catalog") {
     fs.writeFileSync(catalog, JSON.stringify(metadata, null, 2) + "\n");
   }

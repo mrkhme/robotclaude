@@ -62,7 +62,7 @@ foreach ($id in @("robotclaude.robotclaude@$version", 'd-biehl.robotcode@2.9.0')
     if ($installed -notcontains $id) { throw "Ontbreekt in testprofiel: $id" }
 }
 $bundle = "$base/extensions/robotclaude.robotclaude-$version/dist/extension.js"
-if ((Get-FileHash $bundle).Hash -ne (Get-FileHash dist/extension.js).Hash) {
+if ((Get-FileHash $bundle).Hash -ne (Get-FileHash vscode/dist/extension.js).Hash) {
     throw 'De geïnstalleerde bundel wijkt af. Controleer de pakketbouw.'
 }
 @'

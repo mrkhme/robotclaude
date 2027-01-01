@@ -40,4 +40,4 @@ with ZipFile(wheel) as archive:
                            if exported is None or method in exported})
         print(name, len(keywords))
         lines.extend([f'    "{name}": (', *(f'        "{kw}",' for kw in keywords), "    ),"])
-    Path("robotclaude/standard.py").write_text("\n".join(lines + ["}", ""]), encoding="utf8")
+    Path("python/src/robotclaude/standard.py").write_text("\n".join(lines + ["}", ""]), encoding="utf8")

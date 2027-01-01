@@ -2,9 +2,9 @@ import { expect, test } from "vitest";
 import { resolve } from "node:path";
 import { execFileSync } from "node:child_process";
 import { CoreProcess } from "../../src/process";
-import * as manifest from "../../dist/runtime.json";
-const python = resolve(__dirname, "../../dist/runtime/python.exe");
-const root = resolve(__dirname, "../../examples/demo");
+import * as manifest from "../../../dist/runtime.json";
+const python = resolve(__dirname, "../../../dist/runtime/python.exe");
+const root = resolve(__dirname, "../../../examples/demo");
 const query = { root, excluded: [], method: "review" };
 test("versie, time-out en invoergrens", async () => {
   await expect(new CoreProcess(python, "verkeerd").ready).rejects.toThrow(

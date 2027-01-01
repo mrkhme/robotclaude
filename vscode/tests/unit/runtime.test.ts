@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import * as fs from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import * as manifest from "../../dist/runtime.json";
+import * as manifest from "../../../dist/runtime.json";
 import { runtime } from "../../src/runtime";
 import { managedPython } from "../../src/runtimeInstall";
 
@@ -21,7 +21,7 @@ test("alleen expliciete lokale inrichting, afwijzing, herstel en mislukte upgrad
   const temp = await fs.mkdtemp(join(tmpdir(), "Runtime proef ü-"));
   const storage = join(temp, "profiel", "opslag");
   const context = { globalStorageUri: { fsPath: storage } } as ExtensionContext;
-  const source = resolve(__dirname, "../../dist/runtime");
+  const source = resolve(__dirname, "../../../dist/runtime");
   const uri = (fsPath: string) => ({ scheme: "file", fsPath });
   try {
     await expect(runtime(context, true)).rejects.toThrow("niet-vertrouwde");

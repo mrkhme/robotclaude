@@ -39,7 +39,7 @@ async function main() {
     const resources = path.join(folder, "resources");
     fs.cpSync("examples/demo/resources", resources, { recursive: true });
     fs.copyFileSync(
-      "test/fixtures/Collections.json",
+      "integration-tests/fixtures/Collections.json",
       path.join(folder, "Collections.json"),
     );
     fs.mkdirSync(path.join(folder, "tests"));
@@ -55,8 +55,8 @@ async function main() {
     await runTests({
       vscodeExecutablePath: code,
       launchArgs: [...args, folder],
-      extensionDevelopmentPath: path.resolve("test/runner"),
-      extensionTestsPath: path.resolve("test/host/performance.cjs"),
+      extensionDevelopmentPath: path.resolve("integration-tests/runner"),
+      extensionTestsPath: path.resolve("integration-tests/host/performance.cjs"),
     });
   }
 }

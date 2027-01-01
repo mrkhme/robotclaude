@@ -31,7 +31,7 @@ Na annuleren liep de eerste gerichte proef vast bij een onmiddellijke herstart. 
 | Volledige dekking | De [demostappen](../user/auto-import.md#fix-all-missing-imports) leverden direct de twee verwachte regels. Opslaan alleen voegde niets toe. RobotCode meldde daarna bij bevestiging geen van beide namen meer. De resultaatkopie slaagde voor de dry-run. |
 | Conflicten en indirect gebruik | De resourceproef koos auth.resource voor Reset Account. Unitproeven controleren beide volgordes van indirect gebruik, het overslaan en herzien van een keuze en behoud van bestaande en gekwalificeerde aanroepen. |
 | Gedeeltelijk en leeg | In de host bleven van vier meldingen twee onbekende namen over. De unitproef met 18 van 20 controleert beide regelnummers. Nul treffers en alles uitvinken leveren geen edit op. |
-| Herstel en actualiteit | De [hosttests](../../test/host/fixAll.cjs) vergelijken de volledige tekst na bevestigen en één Undo. Escape en bronverwijdering na verwerking van het event voorkwamen de edit. Testdubbels blokkeren een gewijzigde diagnose, doelversie, ontbrekende RobotCode en een alleen-lezen doel. |
+| Herstel en actualiteit | De [hosttests](../../integration-tests/host/fixAll.cjs) vergelijken de volledige tekst na bevestigen en één Undo. Escape en bronverwijdering na verwerking van het event voorkwamen de edit. Testdubbels blokkeren een gewijzigde diagnose, doelversie, ontbrekende RobotCode en een alleen-lezen doel. |
 
 De analyse blijft beperkt tot ondersteunde statische aanroepen en de actuele meldingen. Een bestandsevent dat nog niet is verwerkt kan de hercontrole voor zijn. Er is geen garantie voor dynamisch gebruik of een meting voor zeer grote suites.
 

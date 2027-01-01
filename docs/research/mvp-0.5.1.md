@@ -35,7 +35,7 @@ De naam van de testcase bij aanvullen is Example. Zonder bestaande Settings ontb
 | Ctrl+Space | `Log In As` | `Log In As Customer` | `Resource    ../resources/auth.resource` |
 | Ctrl+Space | `Append To    ${items}    ok` | `Append To List    ${items}    ok` | `Library    Collections` |
 
-Zie [Quick Fix](../../test/host/fixes.cjs), [suggestielijst](../../test/host/matrix.cjs) en [herhaalprocedure](../developer/releasing.md).
+Zie [Quick Fix](../../integration-tests/host/fixes.cjs), [suggestielijst](../../integration-tests/host/matrix.cjs) en [herhaalprocedure](../developer/releasing.md).
 
 ## Uitkomsten
 

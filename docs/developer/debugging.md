@@ -4,8 +4,8 @@ Sluit een bestaande testhost. Volg de [setup](development-environment.md) en kie
 
 ## Van editor naar kern
 
-1. Zet een breakpoint bij de statusopdracht in `src/extension.ts`. Vraag de status opnieuw op. Controleer de actieve map en de aangeroepen methode in `src/bridge.ts`.
-2. Vergelijk de velden in `src/contracts.ts` met het bericht in `src/process.ts`. Het antwoord uit `robotclaude/server.py` hoort bij hetzelfde aanvraagnummer en dezelfde revisie. Pauzeren tijdens de aanvraag kan de time-out laten verlopen. Start in dat geval de opdracht opnieuw.
+1. Zet een breakpoint bij de statusopdracht in `vscode/src/extension.ts`. Vraag de status opnieuw op. Controleer de actieve map en de aangeroepen methode in `vscode/src/bridge.ts`.
+2. Vergelijk de velden in `vscode/src/contracts.ts` met het bericht in `vscode/src/process.ts`. Het antwoord uit `python/src/robotclaude/server.py` hoort bij hetzelfde aanvraagnummer en dezelfde revisie. Pauzeren tijdens de aanvraag kan de time-out laten verlopen. Start in dat geval de opdracht opnieuw.
 3. Onderzoek invoer en uitkomst los van de editor met de [catalogusproef](fixtures.md#kandidaten-in-de-gedeelde-kern). Houd stdout van het kernproces vrij voor JSONL. Schrijf geen projecttekst naar logs.
 
 ## Bij een afwijking

@@ -22,7 +22,7 @@ Verwacht vier regels met OK. Bij een afwijkende uitkomst staan de Robot-meldinge
 in de testuitvoer. Controleer eerst of je de beginsuite en resources lokaal hebt
 gewijzigd. Verplaats eigen experimenten naar een kopie.
 
-De test vergelijkt ook [Collections.json](../../test/fixtures/Collections.json)
+De test vergelijkt ook [Collections.json](../../integration-tests/fixtures/Collections.json)
 met de geïnstalleerde standaardlibrary. `node scripts/robot.cjs --catalog`
 vernieuwt deze fixture na een bewuste upgrade via `robot.libdoc --specdocformat RAW`.
 De fixture bewaart naam, type, scope, versies, initialisatiegegevens, keywordnamen
@@ -61,4 +61,4 @@ Reset Account resources/admin.resource
 Reset Account resources/auth.resource
 ```
 
-Start Session en Check Connection zijn al bereikbaar en ontbreken in deze lijst. De CLI geeft schema 1, `complete: true`, lege lijsten voor bevindingen en fouten en exitcode 0. Test via `npm run test:python` ook cycli, verborgen definities, een hernoemde bron in een buffer en het intrekken van die buffer. Zie [test_domain_catalog.py](../../python_tests/test_domain_catalog.py) en [test_domain.py](../../python_tests/test_domain.py).
+Start Session en Check Connection zijn al bereikbaar en ontbreken in deze lijst. De CLI geeft schema 1, `complete: true`, lege lijsten voor bevindingen en fouten en exitcode 0. Test via `npm run test:python` ook cycli, verborgen definities, een hernoemde bron in een buffer en het intrekken van die buffer. Zie [test_domain_catalog.py](../../python/tests/test_domain_catalog.py) en [test_domain.py](../../python/tests/test_domain.py).

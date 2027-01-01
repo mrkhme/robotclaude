@@ -1,7 +1,7 @@
 import * as v from "vscode";
 import * as path from "node:path";
 import { realpath } from "node:fs/promises";
-import * as manifest from "../dist/runtime.json";
+import * as manifest from "../../dist/runtime.json";
 import { managedPython } from "./runtimeInstall";
 
 async function physical(dir: string): Promise<string> {

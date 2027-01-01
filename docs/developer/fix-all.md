@@ -9,10 +9,10 @@ Controleer de ene geslaagde Preview-test tegen de [verwachte tekst en uitkomsten
 Voer na de [Python-build](python.md) de volgende proef uit vanuit de projectroot.
 
 ```powershell
-.venv/Scripts/python.exe -I -m unittest discover -s python_tests -p test_domain_batch.py -v
+.venv/Scripts/python.exe -I -m unittest discover -s python/tests -p test_domain_batch.py -v
 ```
 
-Controleer de vijf gevallen in [test_domain_batch.py](../../python_tests/test_domain_batch.py). De editor geeft actuele bereiken van RobotCode en bronkeuzes via `src/bridge.ts` door. In `robotclaude/actions.py` controleert de kern ieder bereik tegen de cel en bepaalt het voorstel. `robotclaude/edits.py` bewaakt de invoegpositie en opmaak.
+Controleer de vijf gevallen in [test_domain_batch.py](../../python/tests/test_domain_batch.py). De editor geeft actuele bereiken van RobotCode en bronkeuzes via `vscode/src/bridge.ts` door. In `python/src/robotclaude/actions.py` controleert de kern ieder bereik tegen de cel en bepaalt het voorstel. `python/src/robotclaude/edits.py` bewaakt de invoegpositie en opmaak.
 
 Vergelijk Reset Account met Log In As Customer. De analyse groepeert exacte cellen op genormaliseerde naam en bewaart alle regelnummers. Ze toetst elke gekozen bron inclusief indirecte definities aan de oorspronkelijke aanroepen en geweigerde keuzes. Bij admin.resource valt auth.resource af. Bij auth.resource volstaat één regel voor beide aanroepen. Start Session dekt Check Connection ook bij omgekeerde aanroepvolgorde. De test vergelijkt de volledige tekst inclusief commentaar en regeleinden.
 

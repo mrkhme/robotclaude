@@ -7,7 +7,7 @@ suite("Desktop", () =>
     console.log(v.version, process.version, ext.extensionPath);
     assert.equal(
       ext.extensionPath.toLowerCase() !==
-        require("node:path").resolve(__dirname, "../..").toLowerCase(),
+        require("node:path").resolve(__dirname, "../../vscode").toLowerCase(),
       Boolean(process.env.PACKAGED),
     );
     const missing = process.env.NO_RC === "1";

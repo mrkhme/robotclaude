@@ -119,8 +119,8 @@ async function main() {
     await runTests({
       vscodeExecutablePath: h.code,
       launchArgs: [...h.args, root],
-      extensionDevelopmentPath: path.resolve("test/runner"),
-      extensionTestsPath: path.resolve("test/host/discovery.cjs"),
+      extensionDevelopmentPath: path.resolve("integration-tests/runner"),
+      extensionTestsPath: path.resolve("integration-tests/host/discovery.cjs"),
     });
     if (fs.existsSync(marker)) throw Error("Proeflibrary geladen");
   }

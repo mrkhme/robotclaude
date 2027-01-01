@@ -8,6 +8,8 @@
 /.venv/
 /.vscode-test/
 /dist/
+/vscode/dist/
+/vscode/README.md
 /coverage/
 *.vsix
 *.vsixmanifest

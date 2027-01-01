@@ -31,7 +31,7 @@ test("lokale rangschikking blijft begrensd en behoudt de kandidaatidentiteit", a
 test("vooraf gelabelde lokale vragen, inclusief de juiste bron", async () => {
   const items = candidates();
   const questions: [string, string, string | null, string | null][] =
-    JSON.parse(readFileSync("test/experiment/questions.json", "utf8"));
+    JSON.parse(readFileSync("vscode/tests/experiment/questions.json", "utf8"));
   expect(questions.length).toBeGreaterThanOrEqual(30);
   expect(new Set(questions.map((q) => q[1])).size).toBe(questions.length);
   const stats = {

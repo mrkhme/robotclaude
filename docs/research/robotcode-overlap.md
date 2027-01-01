@@ -38,7 +38,7 @@ De help van analyze code vermeldt laden van libraries en variabelebestanden. Roe
 
 ## Opslaan en ongebruikte imports in 0.14.0
 
-Met VS Code 1.151.1 en RobotCode 2.9.0 gaf `vscode.executeCodeActionProvider` voor Source op de Resource-regel van een geïsoleerde suite geen acties. Na handmatig opslaan bleven de ongebruikte Resource en Collections staan. Zie de hosttest in [automatic.cjs](../../test/host/automatic.cjs).
+Met VS Code 1.151.1 en RobotCode 2.9.0 gaf `vscode.executeCodeActionProvider` voor Source op de Resource-regel van een geïsoleerde suite geen acties. Na handmatig opslaan bleven de ongebruikte Resource en Collections staan. Zie de hosttest in [automatic.cjs](../../integration-tests/host/automatic.cjs).
 
 In de geïsoleerde CLI-proef met alleen No Operation gaf `robotcode --root . analyze code --collect-unused tests/idle.robot` nul fouten, waarschuwingen en informatieberichten (exit 0). `robocop check --skip-gitignore tests/idle.robot` meldde alleen DOC03, SPC03 en DOC02 (exit 1). De basis-CLI bood alleen config en profiles in deze proef. Voor deze combinatie vonden we geen publieke opruimactie. RobotClaude hergebruikt de bestaande importcontrole en de opslagreden van VS Code. RobotCode blijft verantwoordelijk voor de eigen diagnoses.
 

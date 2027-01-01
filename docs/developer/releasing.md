@@ -1,6 +1,10 @@
 # Lokaal pakket
 
-Werk vanuit een schone broncommit op Windows x64. Houd de versie in package.json, package-lock.json, pyproject.toml en robotclaude/__init__.py gelijk. Controleer CHANGELOG. Publiceer niets.
+Werk vanuit een schone broncommit op Windows x64. Houd de versie in package.json, package-lock.json, pyproject.toml en python/src/robotclaude/__init__.py gelijk. Controleer CHANGELOG. Publiceer niets.
+
+## Afzonderlijke bouw
+
+Bouw vanuit python/ met Python 3.13 en flit_core 3.12.0 via python -m flit_core.wheel. De installatie van het wheel vereist Robot Framework 7.5.1. Vanuit de hoofdmap controleert npm run wheel ook de productversies en installeert het wheel in .venv. npm run runtime maakt het manifest en de lokale runtime. Met dat manifest bouwt npm run build alleen de client naar vscode/dist/extension.js. npm run package herhaalt de gedeelde bouw, verpakt vanuit vscode/ en controleert dist/robotclaude.vsix.
 
 ## Bouw en installatie
 
@@ -76,7 +80,7 @@ npm run test:integration
 Remove-Item Env:NO_RC, Env:PACKAGED, Env:RC_PROFILE
 ```
 
-De testhost laadt alleen de lege testuitbreiding uit test/runner als ontwikkelpad. RobotClaude moet uit de nieuwe extensions-map komen. Controleer de focusmeldingen en afsluitcodes per run.
+De testhost laadt alleen de lege testuitbreiding uit integration-tests/runner als ontwikkelpad. RobotClaude moet uit de nieuwe extensions-map komen. Controleer de focusmeldingen en afsluitcodes per run.
 
 ## Importcontrole in 0.6.0
 
@@ -84,11 +88,11 @@ Gebruik voor de bovenstaande historische 0.5.1-proef de bronversie ade27e9 met d
 
 ## Bewaarde demo na herstart
 
-Sluit het demovenster en voer deze extra proef uitsluitend in het eigen, ongewijzigde testprofiel uit. Gebruik de testmap $p uit de bouwstappen. Laat de host op de voorgrond. De [proef](../../test/host/demo.cjs) gebruikt de vaste testhostinstellingen voor vertrouwde fixtures en wijzigt alleen het geheugen van de editor. Vergelijk de vier regels DEMO met Undo OK, de vier WORKSHOP-regels voor padherstel en aanvullen, afsluitcode 0 en de oorspronkelijke bestandsinhoud. Een normale start via Start.cmd behoudt Workspace Trust.
+Sluit het demovenster en voer deze extra proef uitsluitend in het eigen, ongewijzigde testprofiel uit. Gebruik de testmap $p uit de bouwstappen. Laat de host op de voorgrond. De [proef](../../integration-tests/host/demo.cjs) gebruikt de vaste testhostinstellingen voor vertrouwde fixtures en wijzigt alleen het geheugen van de editor. Vergelijk de vier regels DEMO met Undo OK, de vier WORKSHOP-regels voor padherstel en aanvullen, afsluitcode 0 en de oorspronkelijke bestandsinhoud. Een normale start via Start.cmd behoudt Workspace Trust.
 
 ```powershell
 $env:RC_PROFILE = $p
-node -e "const h=require('./scripts/host.cjs'),path=require('path');require('@vscode/test-electron').runTests({vscodeExecutablePath:h.code,launchArgs:[...h.args,h.workspace],extensionDevelopmentPath:path.resolve('test/runner'),extensionTestsPath:path.resolve('test/host/demo.cjs')}).catch(()=>process.exitCode=1)"
+node -e "const h=require('./scripts/host.cjs'),path=require('path');require('@vscode/test-electron').runTests({vscodeExecutablePath:h.code,launchArgs:[...h.args,h.workspace],extensionDevelopmentPath:path.resolve('integration-tests/runner'),extensionTestsPath:path.resolve('integration-tests/host/demo.cjs')}).catch(()=>process.exitCode=1)"
 Remove-Item Env:RC_PROFILE
 & "$p\CLI.cmd" --format json
 ```

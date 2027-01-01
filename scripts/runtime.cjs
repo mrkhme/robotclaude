@@ -5,6 +5,7 @@ const { execFileSync } = require("node:child_process");
 const { createHash } = require("node:crypto");
 
 const version = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
+fs.copyFileSync("README.md", "vscode/README.md");
 const wheel = `robotframework_robotclaude-${version}-py3-none-any.whl`;
 const archive = "python-3.13.17-embed-amd64.zip";
 const cache = path.resolve(".tools", archive);
@@ -84,7 +85,7 @@ try {
 if (process.argv[2]) {
   const installer = path.join(dist, "installer.cjs");
   require("esbuild").buildSync({
-    entryPoints: ["src/runtimeInstall.ts"],
+    entryPoints: ["vscode/src/runtimeInstall.ts"],
     bundle: true,
     platform: "node",
     outfile: installer,

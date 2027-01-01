@@ -8,6 +8,6 @@ export const trialRoot = mkdtempSync(join(tmpdir(), "robotclaude-trial-"));
 afterAll(() => rmSync(trialRoot, { recursive: true, force: true }));
 cpSync("examples/demo", trialRoot, { recursive: true });
 copyFileSync(
-  "test/fixtures/Collections.json",
+  "integration-tests/fixtures/Collections.json",
   join(trialRoot, "Collections.json"),
 );

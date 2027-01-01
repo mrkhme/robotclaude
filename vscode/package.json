@@ -1,0 +1,243 @@
+{
+  "name": "robotclaude",
+  "version": "0.18.0",
+  "description": "Lokale hulp voor Robot Framework naast RobotCode",
+  "main": "./dist/extension.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "publisher": "robotclaude",
+  "displayName": "RobotClaude",
+  "repository": "https://github.com/mrkhme/robotclaude.git",
+  "engines": {
+    "vscode": "^1.149.0"
+  },
+  "files": [
+    "dist/extension.js"
+  ],
+  "contributes": {
+    "submenus": [
+      {
+        "id": "robotclaude.imports",
+        "label": "RobotClaude"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "submenu": "robotclaude.imports",
+          "when": "resourceScheme == file && resourceFilename =~ /\\.(robot|resource|robot\\.md)$/i",
+          "group": "1_modification@90"
+        }
+      ],
+      "robotclaude.imports": [
+        {
+          "command": "robotclaude.fixAll",
+          "group": "imports@1",
+          "when": "editorLangId == robotframework && resourceExtname != .md"
+        },
+        {
+          "command": "robotclaude.inspectImports",
+          "group": "imports@2",
+          "when": "editorLangId == robotframework && resourceExtname != .md"
+        },
+        {
+          "command": "robotclaude.convert",
+          "when": "resourceFilename =~ /\\.robot(\\.md)?$/i",
+          "group": "suite"
+        },
+        {
+          "command": "robotclaude.createDependencyGraph",
+          "group": "diagram"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "robotclaude.createDependencyGraph",
+          "when": "resourceScheme == file",
+          "group": "robotclaude"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "robotclaude.fixAll",
+        "category": "RobotClaude",
+        "title": "Fix All Missing Imports"
+      },
+      {
+        "command": "robotclaude.inspectImports",
+        "title": "RobotClaude: Imports controleren",
+        "enablement": "config.robotclaude.unusedImports.enabled"
+      },
+      {
+        "command": "robotclaude.status",
+        "title": "RobotClaude: Status"
+      },
+      {
+        "command": "robotclaude.refreshCatalog",
+        "title": "RobotClaude: Catalogus vernieuwen"
+      },
+      {
+        "command": "robotclaude.catalog",
+        "title": "RobotClaude: Catalogus"
+      },
+      {
+        "command": "robotclaude.installRuntime",
+        "title": "RobotClaude: Runtime installeren"
+      },
+      {
+        "command": "robotclaude.convert",
+        "title": "RobotClaude: Robot en Markdown wisselen"
+      },
+      {
+        "command": "robotclaude.createDependencyGraph",
+        "title": "RobotClaude: Create dependency graph"
+      }
+    ],
+    "configuration": {
+      "title": "RobotClaude",
+      "properties": {
+        "robotclaude.unusedImports.enabled": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Controleer mogelijk ongebruikte imports in deze projectmap. Toon meldingen en bied direct verwijderen via Quick Fix aan."
+        },
+        "robotclaude.unusedImports.autoRemove": {
+          "type": "string",
+          "scope": "resource",
+          "default": "off",
+          "enum": [
+            "off",
+            "immediate",
+            "onAutoSave",
+            "onManualSave"
+          ],
+          "enumDescriptions": [
+            "Alleen handmatig via Quick Fix.",
+            "Na het laatste gebruik en een korte typestop.",
+            "Bij automatisch opslaan na vertraging of focusverlies.",
+            "Bij handmatig opslaan."
+          ],
+          "description": "Vereist importcontrole. Automatisch verwijderen gebeurt zonder bevestiging. Initialisatie of gebruik buiten de werkmap kan nodig zijn."
+        },
+        "robotclaude.libraries": {
+          "type": "array",
+          "scope": "resource",
+          "default": [],
+          "description": "Lokale Libdoc-bestanden per module.",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "libdoc"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "libdoc": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "robotclaude.completion.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Toon suggesties met een import in de keywordcel."
+        },
+        "robotclaude.markdown.generateTitle": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": true,
+          "description": "Bestandsnaam zonder suite-extensie. Alleen bij nieuwe opmaak."
+        },
+        "robotclaude.markdown.generateSectionHeadings": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": true,
+          "description": "Kop per zichtbare sectie. Alleen bij nieuwe opmaak."
+        },
+        "robotclaude.markdown.generateTestHeadings": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": true,
+          "description": "Kop per zichtbare test of taak. Alleen bij nieuwe opmaak."
+        },
+        "robotclaude.markdown.generateKeywordHeadings": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": true,
+          "description": "Kop per zichtbaar keyword. Alleen bij nieuwe opmaak."
+        },
+        "robotclaude.markdown.generateTableOfContents": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": false,
+          "description": "Links naar gegenereerde zichtbare koppen. Alleen bij nieuwe opmaak."
+        },
+        "robotclaude.markdown.hideSettings": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": true,
+          "description": "Hele Settings-sectie. Alleen bij nieuwe opmaak."
+        },
+        "robotclaude.markdown.hideVariables": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": false,
+          "description": "Hele Variables-sectie. Alleen bij nieuwe opmaak."
+        },
+        "robotclaude.markdown.hideKeywords": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": false,
+          "description": "Hele Keywords-sectie. Alleen bij nieuwe opmaak."
+        },
+        "robotclaude.markdown.hideTags": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": false,
+          "description": "Tags inclusief vervolgregels. Alleen bij nieuwe opmaak."
+        },
+        "robotclaude.markdown.hideSetupTeardown": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": false,
+          "description": "Setup en teardown inclusief vervolgregels. Alleen bij nieuwe opmaak."
+        },
+        "robotclaude.markdown.hideTechnicalHeaders": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": true,
+          "description": "Robot-sectieregels zoals `*** Test Cases ***`. Alleen bij nieuwe opmaak."
+        },
+        "robotclaude.markdown.hideDocumentation": {
+          "type": "boolean",
+          "scope": "resource",
+          "default": false,
+          "description": "Documentation en `[Documentation]` inclusief vervolgregels. Alleen bij nieuwe opmaak."
+        },
+        "robotclaude.dependencyGraph.outputDirectory": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "description": "Relatieve uitvoermap voor dependency-graph.md. Laat leeg voor de projectroot."
+        }
+      }
+    }
+  },
+  "activationEvents": [
+    "onLanguage:robotframework"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Alleen status, geen installatie of analyse."
+    }
+  }
+}

@@ -76,5 +76,5 @@ for module, (filename, digest) in ARCHIVES.items():
     data = dict(module=module, package=package.replace("_", "-"), version=version,
                 **{"wheel" if path.suffix == ".whl" else "sdist": digest}, names=names, license=license_text)
     raw = (json.dumps(data, ensure_ascii=False, indent=2)+"\n").encode("utf8")
-    (Path("robotclaude") / (module+".json")).write_bytes(raw)
+    (Path("python/src/robotclaude") / (module+".json")).write_bytes(raw)
     print(module, version, len(names), sha256(raw).hexdigest())

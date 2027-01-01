@@ -9,9 +9,9 @@
 
 ## 2. Productmappen en bouw
 
-- [ ] 2.1 Verplaats Python-bronnen, manifest en tests naar python/. Pas pakketbouw en importpaden aan. Test het wheel buiten de checkout in een schone omgeving zonder editor of Node.
-- [ ] 2.2 Verplaats extensie, manifest en editortests naar vscode/ en gezamenlijke proeven naar integration-tests/. Controleer lockfile, rootcommando’s, CI, testhost, runtime, VSIX-inhoud en versiegelijkheid na een nieuwe installatie.
-- [ ] 2.3 Werk AGENTS.md, docs/developer/architecture.md en docs/developer/releasing.md bij met de werkelijke paden en reproduceerbare afzonderlijke bouwstappen.
+- [x] 2.1 Verplaats Python-bronnen, manifest en tests naar python/. Pas pakketbouw en importpaden aan. Test het wheel buiten de checkout in een schone omgeving zonder editor of Node.
+- [x] 2.2 Verplaats extensie, manifest en editortests naar vscode/ en gezamenlijke proeven naar integration-tests/. Controleer lockfile, rootcommando’s, CI, testhost, runtime, VSIX-inhoud en versiegelijkheid na een nieuwe installatie.
+- [x] 2.3 Werk AGENTS.md, docs/developer/architecture.md en docs/developer/releasing.md bij met de werkelijke paden en reproduceerbare afzonderlijke bouwstappen.
 
 ## 3. CLI en kern per functie
 
@@ -41,4 +41,4 @@ Voer 3.6 bij elke functie uit vóór verwijdering van bestaande controles.
 
 ## Overdracht
 
-Zie [inventaris](../../../docs/research/python-product.md) en [diagnosegrens](../../../docs/research/robotcode-overlap.md). Vervolg met de productscheiding. Automatisch verzamelen van diagnoses via analyze is onveilig. Publiceren valt buiten deze change.
+Zie [inventaris](../../../docs/research/python-product.md) en [diagnosegrens](../../../docs/research/robotcode-overlap.md). Producten gescheiden. Vervolg met de CLI en vergelijkingsproeven. Automatisch verzamelen van diagnoses via analyze is onveilig. Publiceren valt buiten deze change.

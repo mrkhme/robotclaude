@@ -90,3 +90,9 @@ De regelnummers horen bij 96d84e5. Een geparametriseerde registratie omvat alle 
 | test/unit/trial.test.ts | 89 · test.each([ | Experiment 06 |
 | test/unit/trial.test.ts | 125 · test.each(["target", "source", "revision", "cancel", "selection"])( | Experiment 06 |
 | test/unit/trial.test.ts | 140 · namen zijn data, maximaal twintig kandidaten en vijf antwoorden | Experiment 06 |
+
+## Productscheiding
+
+Versie 0.18.0. Na de verhuizing zijn npm ci, setup, doctor, typecheck, de unittests en package met vijf VSIX-bestanden geslaagd. De console-ingang is buiten de checkout in een lege venv met alleen pip, het eigen wheel en Robot Framework 7.5.1 getest. Met alleen Scripts en System32 op PATH gaven --version, check imports . --format json en graph . op een demokopie respectievelijk 0.18.0, de ongewijzigde referentie en Mermaid. Voor CI blijft check imports het contract. Er is geen repositoryworkflow onder .github/workflows.
+
+De referentiehost gaf 47 geslaagde proeven. Eén conversieaanroep viel samen met het opnieuw installeren van de CLI en vond robotclaude.exe niet. Herhaal in de gezamenlijke controle met ongewijzigde installatie. De host bevestigde ook ResourceNotFound en KeywordNotFound samen in deep-login.robot.

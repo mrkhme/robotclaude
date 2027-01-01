@@ -7,5 +7,5 @@
     "skipLibCheck": true,
     "types": ["node", "vscode", "mocha"]
   },
-  "include": ["src", "test"]
+  "include": ["vscode/src", "vscode/tests"]
 }
