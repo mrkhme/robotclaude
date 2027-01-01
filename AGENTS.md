@@ -23,7 +23,12 @@ Als de gebruiker alle changes in één opdracht wil uitvoeren, geldt de opdracht
 
 Item 12 gaat vooraf aan 8 en 11. Controleer [het bewijs](docs/research/shared-core.md) en [de actieve voorstellen](docs/research/plannen.md). De beperking op Python gold voor de historische MVP. Ondersteund zijn Windows x64, VS Code 1.151.1, RobotCode 2.9.0, Python 3.13.17 en Robot Framework 7.5.1. Wijzig de versie tegelijk in package.json, lockfile, pyproject.toml en robotclaude/__init__.py.
 
-Houd aanvullende analyse in het wheel robotframework-robotclaude. Gebruik Project.check voor de alleen-lezen CLI en Project.request voor het lokale proces per vertrouwde map. Laat de editor alleen buffers, diagnoses, gebruikerskeuzes, diff, bewerkingen en Undo beheren. Start geen projectcode, laad geen onderzochte libraries en installeer niets in de projectomgeving van de gebruiker. Bewaar de testversie 0.7.0 als geheel.
+**Bindende architectuurafspraak · [ADR 007](docs/decisions/ADR-007-python-product.md)**
+RobotClaude is een zelfstandig Python-product. Houd één repository met twee afzonderlijk te bouwen producten. De [migratie](openspec/changes/make-python-primary/proposal.md) brengt het wheel en de CLI onder in `python/` en de extensie in `vscode/`. Gebruik tot de verplaatsing de bestaande paden.
+
+- Implementeer elke zelfstandige functie eerst in `robotframework-robotclaude`. Lever en test de publieke `robotclaude`-opdracht zonder VS Code vóór de editorintegratie. Dit omvat ook beslisregels, wijzigingsvoorstellen en deelbare uitvoer.
+- Laat CLI en lokaal proces per vertrouwde map dezelfde Python-functies gebruiken. Behoud `Project.check` voor alleen-lezen importcontrole en `Project.request` voor editorverzoeken. Schrijven vanuit de CLI vereist een expliciete schrijfopdracht en actuele validatie.
+- Beperk TypeScript tot editorintegratie, runtimebeheer, presentatie, buffers, publieke diagnoses, gebruikerskeuzes, diff, bewerkingen en Undo. Dupliceer geen functionele logica. Start geen projectcode, laad geen onderzochte libraries en installeer niets in de projectomgeving van de gebruiker. Bewaar de testversie 0.7.0 als geheel.
 
 Na kernwijzigingen bouw je met `npm run wheel`, `npm run runtime` en `npm run build`. Draai `npm run test:python` en `npm run verify`. Volg na `npm run package` de [pakketprocedure](docs/developer/releasing.md) inclusief `pwsh -NoProfile -File scripts/demo.ps1`, de CLI op dezelfde demo, Stop en herstart via Start.cmd. Leg de hashes vast voor VSIX, wheel en runtime. Controleer de [prestatiegrenzen](docs/research/performance.md).
 
@@ -31,7 +36,7 @@ Na kernwijzigingen bouw je met `npm run wheel`, `npm run runtime` en `npm run bu
 
 - Dupliceer nooit functionaliteit van RobotCode. Controleer bij voorstellen, refactors en vóór implementatie de ondersteunde RobotCode-versies, inclusief optionele CLI-onderdelen en editorfuncties. Leg met bron of proef vast wat RobotCode al doet. Hergebruik publieke interfaces of verwijs naar RobotCode. Bouw bij gedeeltelijke overlap uitsluitend het ontbrekende gedrag. Een lokaal ontbrekend pakket of een ontbrekende publieke API rechtvaardigt geen kopie.
 
-- Werk bij voorkeur in het Nederlands. RobotClaude is een VS Code-desktopextensie voor Robot Framework die naast RobotCode werkt. Beide MVP-routes gebruiken dezelfde lokale bronnen en importregels.
+- Werk bij voorkeur in het Nederlands. RobotClaude is een Python-product voor Robot Framework met een VS Code-client die naast RobotCode werkt. Beide MVP-routes gebruiken dezelfde lokale bronnen en importregels.
 - Installeer projectspecifieke Node-pakketten in deze repo, Python-afhankelijkheden in `.venv` en skills in `.agents/skills`. Wijzig geen globale configuratie of persoonlijk VS Code-profiel. Gebruik de lokale CLI en de scripts die daadwerkelijk in package.json staan.
 - Geen modelverkeer voor de MVP. Houd ontwikkelhulpmiddelen buiten de VSIX. Behoud gebruikerswerk, opmaak en Undo. Test met geïsoleerde fixtures.
 
@@ -71,6 +76,8 @@ Controleer `git status -sb`, de staged diff, de huidige branch en de upstream. H
 3. Werk na verplaatsing de roadmaplinks en teruglinks bij. Controleer de gewijzigde hoofdstructuur, de archiefmap en alle verwijzingen. Voer `npx --no-install openspec validate --all --strict` opnieuw uit. Commit de bijgewerkte hoofdspecificaties, archiefverplaatsing en links samen als `chore(openspec): archiveer <naam>` en push volgens bovenstaande stappen. Meld de volgende stap in de roadmap.
 
 ## Definition of Done
+
+- [ ] Elke zelfstandige functie heeft een gedocumenteerde CLI-aanroep en een geslaagde proef zonder VS Code. Vergelijk bij editorintegratie de resultaten op gelijke invoer. Motiveer uitsluitend editorspecifieke interacties. Ontbrekende CLI-dekking blijft open.
 
 - [ ] Voor functionele wijzigingen is de vergelijking met RobotCode vastgelegd in `docs/research/`. Controleer ook bestaande overlap bij een refactor.
 - [ ] Lever bij elke functionele oplevering een blijvend beschikbare testomgeving buiten Git in `%USERPROFILE%\RobotClaude-Test\<versie>-<commit>\`. Bescherm eerdere versies. Controleer na afsluiten dat `Start.cmd` de geteste VSIX en RobotCode met eigen profiel, extensiemap en demo opnieuw opent zonder het persoonlijke profiel te wijzigen. Lever de benodigde runtime mee en controleer bij CLI-functionaliteit dezelfde demo ook vanuit de terminal. Vermeld volledig startpad, teststappen en verwacht resultaat in de overdracht en documenteer de proef in `docs/user/getting-started.md`.

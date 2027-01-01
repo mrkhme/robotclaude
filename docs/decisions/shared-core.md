@@ -1,5 +1,7 @@
 # ADR 005 · Gedeelde lokale analyse
 
+[ADR 007](ADR-007-python-product.md) breidt dit besluit uit met verplichte zelfstandige CLI-toegang tot alle functionele mogelijkheden.
+
 Besluit voor 0.8.0 op Windows x64. [ADR 001](ADR-001-desktop.md) blijft gelden voor de desktoptest. De ontwikkelomgeving dient voor de bouw. Een gebruiker kiest expliciet een gecontroleerd lokaal runtimepakket in eigen extensieopslag. Starten vanuit de projectomgeving zou projectcode en wisselende versies binnenhalen. Een interpreter in de VSIX vergroot iedere update en doorbreekt de pakketcontrole.
 
 De [bronkeuze van ADR 002](ADR-002-bronnen.md) blijft gelden zolang de [RobotCode-proef](../research/robotcode-compatibility.md) onvoldoende dekking toont. Verplaats de aanvullende index naar één Python-proces per vertrouwde map. Gebruik hetzelfde wheel rechtstreeks voor CI. Twee implementaties vragen dubbele regressiecontrole. Een proces per toetsaanslag herhaalt de opstartkosten. Daar staat bij een blijvend proces geheugen per map en beheer van wijzigingen, versies en herstel tegenover.

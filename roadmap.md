@@ -2,7 +2,11 @@
 
 **Status** · [Direct opruimen van Browser](docs/research/auto-remove.md#pakketproef-0171) is getest in 0.17.1. [Importherstel en uitgebreide demo](docs/research/import-workflow.md) zijn getest in 0.17.0. De [projectgraaf](docs/research/project-graph.md) is getest in 0.16.0. De [importreeks](#importreeks-na-090) en [automatisch verwijderen](docs/research/auto-remove.md) zijn getest tot en met 0.14.0. [Item 12](docs/research/shared-core.md) verbindt editor en CLI in 0.8.0. De pakketproef is geslaagd. 8a/b en 11a–d zijn getest in de lokale versie 0.9.0. Zie [conversie](docs/research/robot-markdown.md) en [diagrammen](docs/research/dependencies.md). 00–05 gereed. [MVP 0.5.1](docs/research/mvp-0.5.1.md) lokaal getest. 06 lokaal onderzocht. [Stopbesluit](docs/research/ai-evaluation.md) vóór echte aanvragen. Alleen de providerproef blijft open binnen 00–06. Na de MVP zijn de importcontrole en [Fix All in 0.7.0](docs/research/fix-all.md) lokaal getest.
 
+**Eerstvolgende stap** · [Stap 9](#vervolg-na-0140) begint met de productgrenzen uit [ADR 007](docs/decisions/ADR-007-python-product.md). De eerdere gedeelde analyse is beschikbaar. Volledige CLI-dekking staat nog open.
+
 ## Doel
+
+RobotClaude is een zelfstandig Python-product. Elke zelfstandige functie komt eerst beschikbaar via de CLI. De VS Code-extensie gebruikt dezelfde Python-logica.
 
 Een Robot Framework-ontwikkelaar kan een bestaand keyword gebruiken zonder eerst uit te zoeken welk bestand of welke library het levert. RobotClaude vult RobotCode aan. Het laat de ontwikkelaar kiezen welke bron wordt geïmporteerd en wijzigt alleen het actieve document. Alle kernfuncties werken lokaal, zonder model, API-sleutel of account.
 
@@ -26,7 +30,15 @@ Het stopbesluit voor 06 blijft gelden. Controleer bij hervatten [AGENTS.md](AGEN
 | 6 | ✅ | [`streamline-import-actions`](openspec/changes/archive/2026-12-31-streamline-import-actions/proposal.md) | Directe importacties, betrouwbare uitzonderingen, gerichte meldingen en externe keywords tijdens typen. [Getest in 0.15.0](docs/research/import-actions.md). |
 | 7 | ✅ | [`create-project-dependency-graph`](openspec/changes/archive/2026-12-31-create-project-dependency-graph/proposal.md) | [Create dependency graph](docs/user/dependencies.md) schrijft het hele project naar Markdown met Mermaid. |
 | 8 | ✅ | [`stabilize-import-workflow`](openspec/changes/archive/2026-12-31-stabilize-import-workflow/proposal.md) | Importherstel, catalogus, Undo, diagram en uitgebreide demo. [Pakketproef 0.17.0](docs/research/import-workflow.md). |
-| 9 | ☐ | [`unify-import-fixes`](openspec/changes/unify-import-fixes/proposal.md) | Vier Fix All-opdrachten met bronkeuze bij twijfel. Herstel, aanvullen en opruimen in één bewerking met één Undo. |
+| 9 | ☐ | [`make-python-primary` · fase 1](openspec/changes/make-python-primary/tasks.md) | Inventariseer de functies en scheid Python en VS Code in één repository. Bouw wheel en VSIX afzonderlijk. |
+| 10 | ☐ | [`make-python-primary` · fase 2](openspec/changes/make-python-primary/proposal.md) | Maak de bestaande zelfstandige functies beschikbaar via de Python-CLI en test zonder editor. |
+| 11 | ☐ | [`make-python-primary` · fase 3](openspec/changes/make-python-primary/design.md) | Beperk VS Code tot clienttaken. Vergelijk beide routes en test `robotclaude` zonder pad in de lokale demoterminal vóór en na herstart. |
+| 12 | ☐ | [`unify-import-fixes`](openspec/changes/unify-import-fixes/proposal.md) | Vier Fix All-opdrachten, eerst via de CLI en daarna in de editor met één Undo. |
+| 13 | ☐ | Nog te plannen · item 19 | Publiceer het geteste wheel op PyPI. |
+| 14 | ☐ | Nog te plannen · item 20 | Installeer vanaf PyPI in een schone testomgeving en vergelijk de CLI met de editor. |
+| 15 | ☐ | Nog te plannen · item 21 | Publiceer de extensie in de VS Code Marketplace en test de installatie. |
+
+Stappen 9–11 vormen samen één change. De itemnummers uit [Na de MVP](#na-de-mvp) blijven stabiel voor bestaande verwijzingen.
 
 ### Importreeks na 0.9.0
 

@@ -1,5 +1,14 @@
 ## ADDED Requirements
 
+### Requirement: Vier varianten via de CLI
+
+RobotClaude MUST de vier varianten zelfstandig via de CLI leveren met dezelfde voorstellen als in de editor bij gelijke invoer en keuzes.
+
+#### Scenario: Opgeslagen demo
+- **WHEN** de gebruiker robotclaude fix imports op de demo uitvoert zonder filter of met --missing, --broken of --unused
+- **THEN** komt het voorstel overeen met respectievelijk All, Missing, Broken of Unused en blijven bestanden zonder --apply intact
+- **AND** bij --apply worden alleen veilige en volledig bepaalde wijzigingen uitgevoerd
+
 ### Requirement: Vier opdrachten voor het actieve bestand
 
 RobotClaude MUST via het opdrachtenpalet en het submenu RobotClaude vier opdrachten aanbieden voor het actieve schrijfbare lokale .robot- of .resource-bestand in een vertrouwde map.

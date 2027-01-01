@@ -18,6 +18,8 @@
 - [ ] 3.3 Beoordeel ongebruikte imports na het voorgestelde herstel. Test indirect gebruik, uitzonderingscommentaar, onzekere analyse en de vier afzonderlijke resultaten op dezelfde fixture in python_tests/.
 - [ ] 3.4 Documenteer behouden en verwijderde regels in docs/user/configuration.md en de bijbehorende fixtures in docs/developer/resource-repair.md.
 
+- [ ] 3.5 Test vóór editorintegratie de vier CLI-varianten op dezelfde opgeslagen demo zonder VS Code. Vergelijk voorstellen en --apply op kopieën, inclusief bronkeuze en conflicten. Documenteer voorbeelden in docs/user/cli.md.
+
 ## 4. Editor en gebruikersproef
 
 - [ ] 4.1 Registreer de vier opdrachten in package.json en src/fixAll.ts met behoud van robotclaude.fixAll. Test palet, submenu, uitgeschakelde achtergrondcontrole en de eenmalige analyse in de geïsoleerde host.
@@ -29,7 +31,7 @@
 ## 5. Integratie en pakketproef
 
 - [ ] 5.1 Controleer gelijke versies in de vier manifesten en bouw met npm run wheel, npm run runtime en npm run build. Draai npm run test:python en npm run verify. Leg metingen tegen docs/research/performance.md en resterende risico’s vast in docs/research/fix-all.md.
-- [ ] 5.2 Volg docs/developer/releasing.md vanaf een schone broncommit met npm run package en pwsh -NoProfile -File scripts/demo.ps1. Test de VSIX met RobotCode en de alleen-lezen CLI op dezelfde demo. Controleer Stop en herstart via %USERPROFILE%\RobotClaude-Test\<versie>-<commit>\Start.cmd. Noteer startpad, broncommit, SHA-256 van VSIX, wheel en runtime en resultaten.
+- [ ] 5.2 Volg docs/developer/releasing.md vanaf een schone broncommit met npm run package en pwsh -NoProfile -File scripts/demo.ps1. Test de VSIX met RobotCode en de CLI op dezelfde demo, met schrijfproeven op kopieën. Controleer Stop en herstart via %USERPROFILE%\RobotClaude-Test\<versie>-<commit>\Start.cmd. Noteer startpad, broncommit, SHA-256 van VSIX, wheel en runtime en resultaten.
 - [ ] 5.3 Herhaal de gebruikersproef, toets alle scenario’s en draai npx --no-install openspec validate --all --strict. Noteer de bewijsplaatsen en eventueel nog open werk.
 
 ## Overdracht

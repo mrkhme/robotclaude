@@ -9,5 +9,7 @@ De bestaande editorafspraken uit 001–004 blijven van kracht. Besluit 005 besch
 | [003 · Optionele importcontrole](ADR-003-importcontrole.md) | Indirect gebruik, onzekerheid en bevestiging vóór verwijderen |
 | [004 · Eén gezamenlijk importvoorstel](ADR-004-fix-all.md) | Bronconflicten, alleen-lezen diff en herstel met één Undo |
 | [005 · Gedeelde lokale analyse](shared-core.md) | Wheel, beheerde runtime, proces per vertrouwde map en terugweg |
+| [006 · Robot en Markdown](robot-markdown.md) | Conversie van suites in de editor |
+| [007 · Zelfstandig Python-product](ADR-007-python-product.md) | Python en publieke CLI eerst, VS Code als client in dezelfde repository |
 
-Geef een volgend besluit een oplopend nummer, bijvoorbeeld `ADR-006-onderwerp.md`. Beschrijf status, datum, vraag, alternatieven, keuze en gevolgen. Verwijs naar meetbewijs en leg bij herziening de koppeling tussen voorganger en opvolger in beide richtingen.
+Geef een volgend besluit een oplopend nummer. Beschrijf status, datum, vraag, alternatieven, keuze en gevolgen. Verwijs naar meetbewijs en leg bij herziening de koppeling tussen voorganger en opvolger in beide richtingen.

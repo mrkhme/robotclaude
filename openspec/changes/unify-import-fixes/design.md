@@ -6,7 +6,9 @@ In `robotclaude/actions.py` keert de batch direct terug na een geslaagde padcorr
 
 ## Goals / Non-Goals
 
-Behoud `robotclaude.fixAll` als Missing en behoud de losse Ctrl+.-acties. Geen nieuwe configuratie, netwerkverkeer, installatie, uitvoering van projectcode of schrijvende CLI. De analyse blijft binnen de vertrouwde werkmap.
+Behoud `robotclaude.fixAll` als Missing en behoud de losse Ctrl+.-acties. Geen nieuwe configuratie, netwerkverkeer, installatie of uitvoering van projectcode. De analyse blijft binnen de vertrouwde werkmap. Bestandspaden in dit plan verwijzen naar de situatie vóór de migratie. Gebruik daarna de overeenkomstige productmappen.
+
+Gebruik het herstelcontract uit [make-python-primary](../make-python-primary/design.md). Laat `robotclaude fix imports <pad>` alle fasen plannen en beperk met `--missing`, `--broken` of `--unused` tot één variant. Hergebruik de gedeelde Python-functie voor de editor.
 
 ## Decisions
 
