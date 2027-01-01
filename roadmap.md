@@ -30,9 +30,9 @@ Het stopbesluit voor 06 blijft gelden. Controleer bij hervatten [AGENTS.md](AGEN
 | 6 | ✅ | [`streamline-import-actions`](openspec/changes/archive/2026-12-31-streamline-import-actions/proposal.md) | Directe importacties, betrouwbare uitzonderingen, gerichte meldingen en externe keywords tijdens typen. [Getest in 0.15.0](docs/research/import-actions.md). |
 | 7 | ✅ | [`create-project-dependency-graph`](openspec/changes/archive/2026-12-31-create-project-dependency-graph/proposal.md) | [Create dependency graph](docs/user/dependencies.md) schrijft het hele project naar Markdown met Mermaid. |
 | 8 | ✅ | [`stabilize-import-workflow`](openspec/changes/archive/2026-12-31-stabilize-import-workflow/proposal.md) | Importherstel, catalogus, Undo, diagram en uitgebreide demo. [Pakketproef 0.17.0](docs/research/import-workflow.md). |
-| 9 | ✅ | [`make-python-primary` · fase 1](openspec/changes/make-python-primary/tasks.md) | Inventariseer de functies en scheid Python en VS Code in één repository. Bouw wheel en VSIX afzonderlijk. |
-| 10 | ✅ | [`make-python-primary` · fase 2](openspec/changes/make-python-primary/proposal.md) | Maak de bestaande zelfstandige functies beschikbaar via de Python-CLI en test zonder editor. |
-| 11 | ✅ | [`make-python-primary` · fase 3](openspec/changes/make-python-primary/design.md) | Beperk VS Code tot clienttaken. Vergelijk beide routes en test `robotclaude` zonder pad in de lokale demoterminal vóór en na herstart. |
+| 9 | ✅ | [`make-python-primary` · fase 1](openspec/changes/archive/2027-01-01-make-python-primary/tasks.md) | Inventariseer de functies en scheid Python en VS Code in één repository. Bouw wheel en VSIX afzonderlijk. |
+| 10 | ✅ | [`make-python-primary` · fase 2](openspec/changes/archive/2027-01-01-make-python-primary/proposal.md) | Maak de bestaande zelfstandige functies beschikbaar via de Python-CLI en test zonder editor. |
+| 11 | ✅ | [`make-python-primary` · fase 3](openspec/changes/archive/2027-01-01-make-python-primary/design.md) | Beperk VS Code tot clienttaken. Vergelijk beide routes en test `robotclaude` zonder pad in de lokale demoterminal vóór en na herstart. |
 | 12 | ☐ | [`unify-import-fixes`](openspec/changes/unify-import-fixes/proposal.md) | Vier Fix All-opdrachten, eerst via de CLI en daarna in de editor met één Undo. |
 | 13 | ☐ | Nog te plannen · item 19 | Publiceer het geteste wheel op PyPI. |
 | 14 | ☐ | Nog te plannen · item 20 | Installeer vanaf PyPI in een schone testomgeving en vergelijk de CLI met de editor. |

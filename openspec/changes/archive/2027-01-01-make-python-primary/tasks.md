@@ -41,4 +41,4 @@ Voer 3.6 bij elke functie uit vóór verwijdering van bestaande controles.
 
 ## Overdracht
 
-Alle 20 taken uitgevoerd. Zie [pakketproef en testverdeling](../../../docs/research/python-product.md), [diagnosegrens](../../../docs/research/robotcode-overlap.md) en [startstappen](../../../docs/user/getting-started.md). Automatische diagnoseverzameling via analyze blijft uitgesloten. Bij ontbrekende publieke diagnoses meldt de CLI de beperking. De eerste time-out na Undo is beschreven bij de geslaagde herhaling. Publiceren valt buiten deze change. Vervolg met unify-import-fixes.
+Alle 20 taken uitgevoerd. Zie [pakketproef en testverdeling](../../../../docs/research/python-product.md), [diagnosegrens](../../../../docs/research/robotcode-overlap.md) en [startstappen](../../../../docs/user/getting-started.md). Automatische diagnoseverzameling via analyze blijft uitgesloten. Bij ontbrekende publieke diagnoses meldt de CLI de beperking. De eerste time-out na Undo is beschreven bij de geslaagde herhaling. Publiceren valt buiten deze change. Vervolg met unify-import-fixes.
