@@ -176,6 +176,7 @@ De nummers hieronder blijven staan voor bestaande verwijzingen. De nummers staan
 | 20 | ☐ | CLI installeren in de testomgeving | Installeer de versie uit item 19 vanaf PyPI in een schone, geïsoleerde testomgeving. Voer `robotclaude check imports` uit op de demo en vergelijk de resultaten met die van de extensie. |
 | 21 | ☐ | Publiceren in de VS Code Marketplace | Publiceer na de geslaagde CLI-proef de geteste extensie in de Visual Studio Marketplace. Controleer de installatie vanuit de Marketplace met RobotCode en dezelfde demo in een schoon VS Code-profiel. |
 | 22 | ☐ | [Keyword Explorer](openspec/changes/add-keyword-explorer/proposal.md) | Zoek met `robotclaude keywords` of in de zijbalk op keyword. Bekijk bronnen, installatiestatus en problemen per bestand. Behoud JSON voor scripts. |
+| 23 | ☐ | Interactieve afhankelijkheidsgraaf in HTML | Onderzoek een lokale HTML-export waarin je mappen en resources kunt tonen of verbergen en van detailniveau kunt wisselen. Bekijk onder meer Mermaid.js. Behoud de Markdown-export. |
 
 Voor mogelijkheid 5 is de [importcontrole](openspec/changes/archive/2026-12-31-inspect-unused-imports/proposal.md) afgerond en [getest](docs/research/import-usage.md). Deze uitbreiding valt buiten de uitvoeringsreeks 00–06. De importcontrole in 0.6.0 staat standaard uit. Zie [configuratie](docs/user/configuration.md#importcontrole-vanaf-060). Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
 
