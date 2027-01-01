@@ -6,8 +6,7 @@ Na een verplaatsing kan Fix All nu stoppen na één padcorrectie. Wie ook ontbre
 
 ## What Changes
 
-- **BREAKING** Zonder expliciete instellingen markeert RobotClaude ongebruikte imports standaard en verwijdert ze na het verdwijnen van de laatste aanroep met `immediate`. Eerder stonden beide functies standaard uit.
-
+- Markeer ongebruikte imports standaard. Automatisch verwijderen blijft standaard op `off`.
 - Behoud **Fix All Missing Imports** inclusief bestaand padherstel. Verwerk passende nieuwe imports meteen mee.
 - **Fix All Broken Imports** herstelt kapotte importregels en verwijdert aantoonbaar verdwenen statische resources zonder vervanging, ook als keywords onbekend blijven. Verwijder een ontbrekende library alleen bij bewezen afwezigheid van gebruik.
 - **Fix All Unused Imports** verwijdert aantoonbaar ongebruikte imports uit het actieve bestand.

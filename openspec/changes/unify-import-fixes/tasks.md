@@ -24,7 +24,7 @@
 - [ ] 4.2 Valideer het volledige voorstel opnieuw vóór één bewerking. Test gewijzigde buffers, teruggekeerde bestanden, annulering, commentaar, CRLF, Undo en aansluitende Auto Save in test/host/.
 - [ ] 4.3 Beschrijf de vier resultaten en één Undo in docs/user/getting-started.md en de hostproef in docs/developer/testing.md. Controleer README, CHANGELOG, voorbeelden, interne links en eventuele besluiten in docs/decisions/.
 
-- [ ] 4.4 Wijzig de standaardwaarden in package.json en bijbehorende terugvalwaarden naar `true` en `immediate`. Test in een schoon profiel markering bij openen, behoud bij toevoegen en herstel binnen de typestop, verwijdering na de laatste aanroep en Undo. Test bestaande voorkeuren `false`, `off`, beide opslagmodi en ongeldige waarden. Controleer de demo en documenteer de wijziging en uitschakelopties in docs/user/configuration.md en CHANGELOG.md.
+- [ ] 4.4 Zet in package.json en de terugvalwaarden alleen `unusedImports.enabled` standaard aan. Houd `unusedImports.autoRemove` op `off`. Test in een schoon profiel dat ongebruikte imports bij openen en na de laatste aanroep gemarkeerd blijven zonder verwijdering na de typestop, Auto Save of handmatig opslaan. Test expliciete voorkeuren `false`, `immediate`, beide opslagmodi en ongeldige waarden. Controleer de demo en documenteer beide standaardwaarden in docs/user/configuration.md en CHANGELOG.md.
 
 ## 5. Integratie en pakketproef
 
