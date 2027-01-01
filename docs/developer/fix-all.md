@@ -21,3 +21,7 @@ Vergelijk Reset Account met Log In As Customer. De analyse groepeert exacte cell
 Voer `npm run build` en `npm run test:integration -- --grep "Fix All"` uit. De tests gebruiken de geregistreerde codeactie, opdracht en menugegevens uit het geladen manifest. Controleer de zichtbare ingangen handmatig met de [demostappen](../user/auto-import.md#fix-all-missing-imports). Verwacht dezelfde twee extra regels en herstel met één Undo, ook met de importcontrole aan. De gedeeltelijke proef houdt twee onbekende namen over. De resourceproef selecteert auth.resource via de tweede Quick Pick-optie. Na verwijdering van een bron en verwerking van het bestandsevent moet de selectie vervallen.
 
 Volg de [pakketprocedure](releasing.md) met een nieuw profiel, de VSIX en de bijpassende beheerde runtime. Vergelijk met het [bewaarde resultaat van 0.7.0](../research/fix-all.md). Controleer de [beslissing over de preview](../decisions/ADR-004-fix-all.md).
+
+## Conflictproef
+
+Maak auth.resource met Login en Logout en admin.resource met Login. Roep Login, Log_In, Logout en Append To List aan. Controleer bij Fix All Missing Imports de scores 1/3 en 2/3, kies admin en controleer dat Login en beide paden verschijnen. Herzie naar auth of behoud admin en Collections zonder auth. Eén Undo herstelt de suite. Zie python/tests/test_domain_batch.py voor dezelfde telling zonder Collections.

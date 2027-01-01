@@ -9,9 +9,9 @@ export function registerCompletion(
   let offered: v.TextDocument | undefined;
   let cursor: v.Position | undefined;
   function dismiss() {
-    if (offered && v.window.activeTextEditor?.document === offered)
-      void v.commands.executeCommand("hideSuggestWidget");
+    const active = offered && v.window.activeTextEditor?.document === offered;
     offered = undefined;
+    if (active) return v.commands.executeCommand("hideSuggestWidget");
   }
   const watcher = v.workspace.createFileSystemWatcher(
     "**/*.{resource,robot,json,toml}",
@@ -129,6 +129,9 @@ export function registerCompletion(
         if (items.length) {
           offered = doc;
           cursor = pos;
+        } else if (doc === offered && cursor?.isEqual(pos)) {
+          // A background review can observe a deletion before the file watcher.
+          await dismiss();
         }
         return new v.CompletionList(items, true);
       },

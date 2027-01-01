@@ -100,3 +100,16 @@ robotclaude fix imports suite.robot --diagnostics diagnostics.json --line 3 --ch
 - `--interpreter` bepaalt de lokale metadata zoals bij `status`. Gebruik desgewenst `--stamp` met de eerder getoonde `proposal.stamp`, bijvoorbeeld voor verwijdering. Met `--diagnostics` is de stempelcontrole al verplicht.
 - Standaard en met `--dry-run` volgt alleen JSON op stdout. `files` bevat per doel `path`, `applied` en waar beschikbaar `proposal` of `error`. Exit 0 staat voor een voorstel of geslaagde toepassing per doel, 1 voor een ontbrekend veilig voorstel of vereiste keuze en 2 voor invoer-, actualiteits- of schrijffouten. Argumentfouten verschijnen op stderr.
 - Alleen `--apply` schrijft. Voor elk opgegeven doel volgt vóór de atomaire vervanging een nieuwe analyse van de huidige schijfinhoud. De stempelcontrole accepteert eerdere eigen bewerkingen binnen de opdracht uitsluitend als de geschreven bytes nog kloppen en het voorstel voor het volgende bestand gelijk blijft. Een fout draait eerdere successen niet terug. Tussen de laatste controle en de vervanging blijft een kort racevenster met externe schrijvers.
+
+## Vier herstelvarianten vanaf 0.19.0
+
+Gebruik vanuit de projectmap de eerder beschreven actuele meldingen. Bekijk eerst het voorstel en herhaal de gekozen opdracht met `--apply` op een kopie.
+
+```powershell
+robotclaude fix imports suite.robot --diagnostics diagnostics.json --missing
+robotclaude fix imports suite.robot --diagnostics diagnostics.json --broken
+robotclaude fix imports suite.robot --unused
+robotclaude fix imports suite.robot --diagnostics diagnostics.json
+```
+
+Missing herstelt paden en vult aan. Broken corrigeert alleen kapotte regels en kan verdwenen bronnen verwijderen. Unused ruimt alleen bewezen ongebruikte geldige imports op. Zonder filter combineert All die fasen. Controleer daarom bij bestaande scripts of je `--missing` wilt meegeven. Bij een conflict vermeldt `groups[].reason` de botsende naam en paden. Herzie de keuze of gebruik `--choose "Login="` om over te slaan. Met `--replace "2="` blijft de kapotte regel beschermd.

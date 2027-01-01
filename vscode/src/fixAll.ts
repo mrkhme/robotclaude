@@ -1,18 +1,30 @@
 import * as v from "vscode";
 import { selector, writable } from "./fixes";
-import { diagnostics, repairAll, missingResource } from "./repair";
+import { diagnostics, selectRepairs, missingResource } from "./repair";
 import { selectImports } from "./selectImports";
 import { keywordMissing } from "./status";
+import { applyFixAll } from "./review";
 import type { Lookup } from "./bridge";
 
 const command = "robotclaude.fixAll";
+const variants = [
+  [command, "missing"],
+  ["robotclaude.fixAllBroken", "broken"],
+  ["robotclaude.fixAllUnused", "unused"],
+  ["robotclaude.fixAllImports", "all"],
+] as const;
 function stop(reason: string) {
   void v.window.showInformationMessage("RobotClaude · " + reason);
   return false;
 }
 const stale = () => stop("Het voorstel is verlopen. Start Fix All opnieuw.");
 
-async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
+async function fixAll(
+  lookup: Lookup,
+  variant: (typeof variants)[number][1],
+  requested?: v.Uri,
+  expected?: number,
+) {
   const doc = v.window.activeTextEditor?.document;
   if (
     !doc ||
@@ -26,9 +38,13 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
     return stop("Controleer RobotCode en de schrijfrechten van het bestand.");
   const snapshot = diagnostics(doc);
   const choices = new Map<string, string | null>();
-  const fetchPlan = () =>
+  let selected: Record<string, string[]> = {};
+  const fetchPlan = (refresh = false) =>
     lookup(doc, {
       method: "batch",
+      variant,
+      selected,
+      ...(refresh ? { refresh: true } : {}),
       ...snapshot,
       choices: Object.fromEntries(choices),
     });
@@ -43,20 +59,26 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
     base.catalog.generation === base.generation &&
     JSON.stringify(diagnostics(doc)) === JSON.stringify(snapshot);
   if (!valid()) return stale();
+  const repairs = await selectRepairs(base);
+  if (!valid()) return stale();
+  if (!repairs) return false;
+  selected = repairs;
   const plan = async () => {
     if (!valid()) return;
-    const result = choices.size ? await fetchPlan() : base;
+    const result = choices.size || base.rows.length ? await fetchPlan() : base;
     if (result?.stamp === base.stamp && valid()) return result;
   };
-  if (base.repair) return repairAll(doc, lookup);
   const selection = await selectImports(plan, choices);
-  if (!selection) return false;
   if (!valid()) return stale();
-  if (!selection.edit) return false;
+  if (!selection) return false;
+  if (!selection.edit)
+    return selection.reasons.length
+      ? stop(selection.reasons.join(" · "))
+      : false;
   const { offset, length = 0, text: insert } = selection.edit;
   const editor = v.window.activeTextEditor;
   if (!editor || !valid()) return stale();
-  const latest = await fetchPlan();
+  const latest = await fetchPlan(true);
   if (
     !latest ||
     latest.catalog !== base.catalog ||
@@ -67,11 +89,12 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
     return stale();
   if (
     latest.stamp !== base.stamp ||
+    JSON.stringify(latest.reasons) !== JSON.stringify(selection.reasons) ||
     JSON.stringify(latest.edit) !== JSON.stringify(selection.edit)
   )
     return stale();
   return (
-    (await editor.edit((b) =>
+    (await applyFixAll(editor, (b) =>
       b.replace(
         new v.Range(doc.positionAt(offset), doc.positionAt(offset + length)),
         insert,
@@ -106,13 +129,12 @@ export function registerFixAll(context: v.ExtensionContext, lookup: Lookup) {
       },
       { providedCodeActionKinds: [v.CodeActionKind.QuickFix] },
     ),
-    v.commands.registerCommand(
-      command,
-      async (uri?: v.Uri, version?: number) => {
+    ...variants.map(([id, variant]) =>
+      v.commands.registerCommand(id, async (uri?: v.Uri, version?: number) => {
         if (busy) return stop("Rond de openstaande importkeuze eerst af.");
         busy = true;
         try {
-          return await fixAll(lookup, uri, version);
+          return await fixAll(lookup, variant, uri, version);
         } catch {
           return stop(
             "Herstel mislukt. Controleer het bestand en probeer opnieuw.",
@@ -120,7 +142,7 @@ export function registerFixAll(context: v.ExtensionContext, lookup: Lookup) {
         } finally {
           busy = false;
         }
-      },
+      }),
     ),
   );
 }

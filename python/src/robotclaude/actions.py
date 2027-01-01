@@ -1,4 +1,4 @@
-"""Produce editor proposals. The caller validates diagnostics and applies edits."""
+"""Shared proposals for the CLI and editor. Only the caller applies edits."""
 from collections import deque
 import posixpath
 
@@ -7,26 +7,19 @@ from .edits import cells, insertion, plan
 from .sources import normalize
 
 
-def actions(catalog, path, text, req, external=None):
+def actions(catalog, path, text, req, external=None, project=None):
     method = req["method"]
     target = parse(path, text)
     if method == "catalog":
         items, reasons = catalog.search(target, prefix=True)
         return {"items": items, "reasons": reasons}
     calls = cells(text)
-    position = insertion(text, target)
     if method == "repair":
         from .repair import repair
         return repair(catalog, target, text, calls, req)
     if method == "batch":
-        if target.resources and position:
-            from .repair import moved_resource
-            edit = moved_resource(catalog, target, text, calls, position)
-            if edit:
-                return {"groups": [], "skipped": [], "edit": edit}
-        if req.get("broken"):
-            return {"groups": [], "skipped": [], "repair": True}
-        return batch(catalog, target, position, calls, req["ranges"], req.get("choices", {}))
+        return combined(catalog, target, text, calls, req, project)
+    position = insertion(text, target)
     if method not in ("fix", "completion", "trial"):
         raise ValueError("Onbekende methode")
     call = calls.get(req["line"])
@@ -65,12 +58,29 @@ def closure(catalog, ids):
     return scope
 
 
+def coverage(groups, names):
+    covered = groups.keys() & names
+    details = [g["name"] + " (regel " + ", ".join(map(str, g["lines"])) + ")"
+               for n, g in groups.items() if n in covered]
+    return covered, f"{len(covered)}/{len(groups)} · " + ", ".join(details)
+
+
 def batch(catalog, target, position, calls, ranges, choices):
     requested, skipped = missing_calls(calls, ranges)
     result = {"groups": list(requested.values()), "skipped": skipped}
     candidates, _ = catalog.search(target, requested=requested)
+    scores = {}
+    providers = {}
+    for item in candidates:
+        providers.setdefault(key(item["kind"], item["path"]), set()).add(item["normalized"])
     for item in candidates:
         if plan(target, position, [item]):
+            identity = key(item["kind"], item["path"])
+            if identity not in scores:
+                scope = closure(catalog, [identity])
+                names = {name for source in scope for name in providers.get(source, ())}
+                scores[identity] = coverage(requested, names)[1]
+            item["detail"] = scores[identity]
             requested[item["normalized"]]["items"].append(item)
 
     selected = {}
@@ -94,7 +104,7 @@ def batch(catalog, target, position, calls, ranges, choices):
     visible = closure(catalog, dependencies(target))
     protected = {normalize(c["name"]) for c in calls.values()} - requested.keys()
 
-    def conflict(scope):
+    def conflict(root, scope):
         for identity in scope:
             if identity in visible:
                 continue
@@ -109,16 +119,21 @@ def batch(catalog, target, position, calls, ranges, choices):
                 qualified = normalize(namespace) + "." + name
                 if (name in protected or qualified in protected or qualified in requested
                         or (name in requested and selected.get(name) != identity)):
-                    return keyword.name
+                    other = catalog.index.get(selected.get(name))
+                    paths = [catalog.index[root].path]
+                    if other and other.path not in paths:
+                        paths.append(other.path)
+                    return keyword.name + " · " + " en ".join(paths)
 
     direct = dict(roots)
     for root, affected in roots.items():
         scope = closure(catalog, [root])
-        name = conflict(scope)
+        name = conflict(root, scope)
         if name:
             direct.pop(root, None)
             for group in affected:
                 group["reason"] = "Conflict met " + name
+                group["conflict"] = True
         else:
             for identity in scope:
                 if identity != root:
@@ -127,4 +142,60 @@ def batch(catalog, target, position, calls, ranges, choices):
     edit = plan(target, position, [{"kind": s.kind, "path": s.path} for s in sources])
     if edit:
         result["edit"] = edit
+    return result
+
+
+def replacement(text, edit):
+    data = text.encode("utf-16-le")
+    start = edit["offset"] * 2
+    end = start + edit.get("length", 0) * 2
+    return (data[:start] + edit["text"].encode("utf-16-le") + data[end:]).decode("utf-16-le")
+
+
+def combined(catalog, target, text, calls, req, project):
+    from .edits import utf16
+    from .repair import mask_dynamic, repair_batch
+    from .usage import review
+
+    variant = req.get("variant", "missing")
+    if variant not in ("missing", "broken", "unused", "all"):
+        raise ValueError("Onbekende herstelopdracht")
+    result = dict(groups=[], skipped=[], rows=[], options=[], reasons=[])
+    after = text
+    if variant != "unused" and (target.resources or target.libraries or req.get("broken")):
+        result.update(repair_batch(catalog, target, text, calls, req, project))
+        after = result.pop("after")
+        if result["reasons"] or any(str(row["line"]) not in req.get("selected", {}) for row in result["rows"]):
+            return result
+    if variant in ("missing", "all") and req["ranges"]:
+        # Diagnostics still address the original document. Only Settings have changed.
+        masked = mask_dynamic(after)
+        temporary = parse(target.path, masked)
+        additions = batch(catalog, temporary, insertion(masked, temporary), calls,
+                          req["ranges"], req.get("choices", {}))
+        result.update(additions)
+        if "edit" in additions:
+            after = replacement(after, additions["edit"])
+    if variant in ("unused", "all") and project and not project.errors:
+        files = {p: t for p, (t, _) in project.files.items() if p.lower().endswith((".robot", ".resource"))}
+        files[target.path] = after
+        items = review(files, project.libs, "", lambda *_: None, target=target.path)
+        unused = {i["line"] for i in items if i["file"] == target.path and not i.get("reason")
+                  and not i.get("continued") and i["text"] not in result.get("protected", [])}
+        if unused:
+            after = "\n".join(row for n, row in enumerate(after.split("\n")) if n not in unused)
+            result["unused"] = sorted(unused)
+    # Keep the original insertion when it alone describes the complete change.
+    if after == text:
+        result.pop("edit", None)
+    elif "edit" not in result or replacement(text, result["edit"]) != after:
+        start = 0
+        while start < min(len(text), len(after)) and text[start] == after[start]:
+            start += 1
+        end, stop = len(text), len(after)
+        while min(end, stop) > start and text[end-1] == after[stop-1]:
+            end -= 1
+            stop -= 1
+        result["edit"] = dict(offset=utf16(text[:start]), length=utf16(text[start:end]),
+                              text=after[start:stop], label=result.get("label", "Imports"))
     return result

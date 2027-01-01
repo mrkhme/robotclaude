@@ -36,6 +36,10 @@ Open de ongewijzigde demo met de [standaardcatalogus](configuration.md). Plak on
 
 Voeg voor een tweede proef ook `    Reset Account` en `    Unknown One` toe. Kies in Quick Pick de bron voor Reset Account of sla de naam over. Controleer de [gevolgen van je keuze](#gezamenlijke-bronkeuze). De gekozen imports verschijnen direct. Unknown One blijft ongewijzigd. Escape annuleert tijdens de bronkeuze.
 
-Heeft een verplaatste resource dezelfde bestandsnaam en een passende definitie, dan kan Fix All eerst het oude pad vervangen. Voer de opdracht voor andere ontbrekende imports zo nodig nogmaals uit.
+Heeft een verplaatste resource dezelfde bestandsnaam en een passende definitie, dan kan Fix All eerst het oude pad vervangen. Ontbrekende imports worden in dezelfde bewerking meegenomen.
 
 Fix All gebruikt actuele RobotCode-meldingen en dezelfde ondersteunde cellen als de individuele actie. Bij gewijzigde bronnen of diagnoses start je opnieuw. Controleer zelf dynamische aanroepen en gebruik buiten deze statische analyse.
+
+## Dekking en conflicten
+
+Bij twee aanroepen van Login en één van Logout telt Login eenmaal. Levert auth beide namen en admin alleen Login, dan toont de keuzelijst 2/2 en 1/2. Kies je admin, dan maakt auth voor Logout ook Login zichtbaar. Herzie de keuze of laat de botsende toevoeging weg. Onafhankelijke imports blijven mogelijk. Escape annuleert alles.

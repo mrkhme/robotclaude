@@ -1,5 +1,12 @@
 # Fix All Missing Imports
 
+## Beginsituatie van stap 12 op 1 januari 2027
+
+De geïsoleerde ontwikkelhost met RobotClaude 0.18.0, VS Code 1.151.1 en RobotCode 2.9.0 reproduceerde beide tekortkomingen in 11 seconden. De twee controles toetsten het oude gedrag. Gebruik een schone kopie van de demo en de versie van [fixAll.cjs](../../integration-tests/host/fixAll.cjs) en [repair.cjs](../../integration-tests/host/repair.cjs) uit commit `edc3a14`. De extra gevallen draaiden in tijdelijke kopieën van die hosttests.
+
+1. Open vanuit de Fix All-proef een nieuwe suite onder `tests` met één test die eerst `Reset Account` en daarna `Log In As Customer` aanroept. Wacht op twee KeywordNotFound-meldingen, vraag de catalogus op en kies de eerste kandidaat in Fix All Missing Imports. De opdracht gaf `true` en voegde alleen `../resources/admin.resource` toe. De lijst in `selectImports.ts` toonde geen dekking. Na de keuze ontbrak uitleg dat auth ook Reset Account levert en dus botst met admin.
+2. Open vanuit de padherstelproef een nieuwe suite onder `tests` met `Resource    old/auth.resource` en de stappen `Log In As Customer` en `Start Session`. Wacht op ResourceNotFound en beide KeywordNotFound-meldingen. Vraag de catalogus op en voer dezelfde opdracht uit. De opdracht gaf `true` en wijzigde alleen het pad naar `../resources/auth.resource`. Na heranalyse resteerde één KeywordNotFound. De vroege terugkeer na `moved_resource` in `actions.py` sloeg de aanvulling met `../resources/session.resource` over.
+
 ## Previewproef op 31 december 2026
 
 Windows, VS Code 1.151.1, RobotCode 2.9.0, Python 3.13.17, Robot Framework 7.5.1. [Herhaalprocedure](../developer/fix-all.md).
@@ -36,3 +43,15 @@ Na annuleren liep de eerste gerichte proef vast bij een onmiddellijke herstart. 
 De analyse blijft beperkt tot ondersteunde statische aanroepen en de actuele meldingen. Een bestandsevent dat nog niet is verwerkt kan de hercontrole voor zijn. Er is geen garantie voor dynamisch gebruik of een meting voor zeer grote suites.
 
 De geïnstalleerde 0.7.0 in het nieuwe profiel buiten de repository slaagde voor 23 van 23 pakketproeven. Dat omvat de vier MVP-combinaties, importcontrole en alle vijf Fix All-proeven. De afzonderlijke statusproef met uitgeschakelde RobotCode slaagde. In de bestaande completionproef met verwijdering vóór het bestandsevent volgde een volledige bewerking met herstel via één Undo.
+
+## CLI-proef 0.19.0 vóór editorintegratie
+
+De lokale robotclaude.exe las in een tijdelijke map steeds dezelfde suite met een verplaatste auth.resource, String, Login en Append To List en gestempelde fixturemeldingen voor beide aanroepen. Alle vier dry-runs lieten de bytes intact. Met --apply herstelde Missing het pad en voegde Collections toe, Broken herstelde alleen het pad, Unused behield alles wegens de onzekere importketen (exit 1) en All herstelde het pad, voegde Collections toe en verwijderde String. De eerste 87 Python-tests slaagden, inclusief keuze, conflict, CRLF en een tweede proef van Unused met geldige bronnen.
+
+## Host en grensgevallen in 0.19.0
+
+In de eerste ontwikkelrun blokkeerde een ongerelateerde .robot.md-melding de toepassing van een geldige toevoeging. De client vergelijkt nu ook de redenen bij hercontrole en toont de melding bij een ontbrekende bewerking. De kern blokkeert verwijderen bij een onvolledig project. In de tweede run slaagden de vier varianten bij uitgeschakelde achtergrondcontrole, de bronkeuze inclusief herzien en afbreken, Undo en Auto Save na Fix All.
+
+In beide runs faalde de proef met een geopende suggestielijst na bronverwijdering. Een achtergrondcontrole kan de verdwijning voor het bestandsevent zien. De provider sluit daarom ook een eerder aangeboden lijst wanneer dezelfde positie geen eigen kandidaten meer oplevert. De regressieproeven voor opruimen behandelen een Unicode-regelscheiding in commentaar, mogelijke Setup- en BDD-aanroepen en een .robot-bron met afwijkend hoofdlettergebruik.
+
+De volgende run herstelde de completionproeven. De importcontrole vroeg een actie op voordat de nieuwe LibraryNotFound was verwerkt. De achtergebleven buffer verstoorde ook de diagramvergelijking. Na wachten op de melding en gegarandeerd sluiten van de fixture slaagde npm run verify met 98 Python-tests, 42 clienttests, vier Robot-proeven en 53 hosttests.

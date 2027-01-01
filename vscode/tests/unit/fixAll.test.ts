@@ -38,6 +38,9 @@ test("blokkeer gewijzigde diagnose, doel, alleen-lezen en ontbrekende RobotCode"
     generation: 1,
     groups: [],
     skipped: [],
+    rows: [],
+    options: [],
+    reasons: [],
     edit: { offset: 0, text: "Resource    m.resource\n" },
   };
   const lookup = vi.fn().mockResolvedValue(response);

@@ -19,18 +19,29 @@ Alleen lokale Libdoc 4 JSON met module-identiteit, inits zonder vereiste argumen
 
 ## Importcontrole vanaf 0.6.0
 
-Standaard staat de controle uit. Open de demo in het afzonderlijke testprofiel met RobotCode. Zoek in VS Code met Ctrl+, naar `@id:robotclaude.unusedImports.enabled`. Vink de instelling onder Werkruimte aan of voeg in de JSON-instellingen `"robotclaude.unusedImports.enabled": true` toe.
+Vanaf 0.19.0 staat `robotclaude.unusedImports.enabled` standaard aan. RobotClaude markeert ongebruikte imports en laat ze staan, ook na de laatste aanroep, Auto Save en Ctrl+S. Automatisch verwijderen staat standaard op `off`. Eerder ingestelde waarden blijven gelden. Als je bijvoorbeeld al `immediate` had gekozen zonder de controle expliciet uit te zetten, wordt die keuze nu actief.
+
+Open de demo in het afzonderlijke testprofiel met RobotCode. Zoek met Ctrl+, naar `@id:robotclaude.unusedImports.enabled`. Gebruik voor de proef de standaardwaarden.
 
 1. Open tests/demo.robot. Voeg in Settings onder de bestaande import de regel `Resource    ../resources/auth.resource` toe. Laat de testcase ongewijzigd.
 2. Wacht op **Geen gebruik gevonden** van RobotClaude. Open met Ctrl+Shift+P **RobotClaude: Imports controleren**. Kies een melding om naar de regel te gaan. Openen wijzigt niets.
 3. Druk op de toegevoegde regel Ctrl+. en kies **RobotClaude · Import verwijderen**. De regel verdwijnt direct. De session.resource-import blijft staan. Eén Ctrl+Z herstelt de toegevoegde regel.
-4. Zet de instelling uit. De meldingen en verwijderactie verdwijnen zonder herstart. Ctrl+. voor ontbrekende imports en Ctrl+Space blijven werken.
+4. Zet de instelling uit met `"robotclaude.unusedImports.enabled": false`. De meldingen, losse verwijderactie en automatische verwijdering verdwijnen zonder herstart. Ctrl+. voor ontbrekende imports en Ctrl+Space blijven werken. Herstel na de proef de oorspronkelijke instelling.
 
 De controle telt ook indirecte aanroepen in lokale Engelstalige suites en resources. Voor libraries geldt de ingebouwde of expliciete catalogus. Bij twijfel zie je de reden alleen via **Imports controleren**. Ctrl+. op een enkelregelige import biedt dan **Import verwijderen (gebruik onzeker)**. Controleer eerst zelf of je de import nodig hebt. Dat kan gebeuren bij dynamische aanroepen, variabelensecties, aliassen of onbekende bronnen. Ook een tekst in een argument kan een melding onderdrukken.
 
 Geen gevonden gebruik garandeert geen veilige verwijdering. Controleer initialisatie en gebruikers buiten de onderzochte map, inclusief uitgesloten bouw- en omgevingsmappen. Bij wijzigingen na het openen van Quick Fix kan de actie vervallen. Controleer dan opnieuw.
 
-Vanaf 0.7.0 staat **Imports controleren** ook in het submenu RobotClaude van de editor. De schakelaar geldt alleen voor die controle. [Fix All Missing Imports](auto-import.md#fix-all-missing-imports) werkt ook wanneer deze uitstaat.
+### Gezamenlijk herstel
+
+Met uitgeschakelde achtergrondcontrole werken alle vier de Fix All-opdrachten. Ze analyseren het actieve bestand eenmalig en veranderen je instellingen niet. Eén Ctrl+Z herstelt de hele bewerking.
+
+- [Fix All Missing Imports](auto-import.md#fix-all-missing-imports) herstelt paden en voegt ontbrekende imports toe. Het verwijdert geen regels.
+- **Fix All Broken Imports** geeft vervanging voorrang. Een aantoonbaar verdwenen statische resource binnen het project zonder vervanging mag verdwijnen, ook als aanroepen onbekend blijven. Die aanroepen blijven staan. Een ontbrekende library mag alleen weg als volledige keywordgegevens ook indirect gebruik uitsluiten. Een ontbrekende catalogusvermelding bewijst geen afwezigheid.
+- **Fix All Unused Imports** verwijdert alleen aantoonbaar ongebruikte geldige Resource- en Library-regels. Indirect gebruikte, onzekere en uitgezonderde imports blijven staan.
+- **Fix All Imports** beoordeelt eerst kapotte regels, vult daarna ontbrekende imports aan en controleert ten slotte het gebruik in de voorgestelde situatie.
+
+Een overgeslagen vervanging, dynamisch pad, onleesbare bron of pad buiten het project blijft ongemoeid. Als een bron tijdens de keuze verandert, start je de opdracht opnieuw.
 
 ## Gedeelde catalogus vanaf 0.8.0
 
@@ -89,7 +100,7 @@ Vanaf 0.14.0 kies je per vertrouwde werkmap met RobotCode een waarde voor `robot
 
 | Waarde | Effect |
 | --- | --- |
-| `off` (standaard) | Alleen handmatig via Quick Fix. |
+| `off` (standaard) | Alleen handmatig via Quick Fix of Fix All. |
 | `immediate` | Na 650 ms rust verdwijnt een eerder gebruikte import als de laatste aantoonbare aanroep weg is. Een nieuwe import blijft staan. |
 | `onManualSave` | Ctrl+S verwijdert alle geschikte imports in het opgeslagen bestand. |
 | `onAutoSave` | Alleen bij automatische opslag door VS Code, bijvoorbeeld na vertraging of focusverlies. |

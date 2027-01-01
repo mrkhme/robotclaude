@@ -39,8 +39,8 @@ Druk op **Ctrl+Z** om de import terug te draaien. Kort het keyword in tot `Log I
 
 | Je wilt… | Probeer dit |
 | --- | --- |
-| Meerdere imports tegelijk herstellen | Kies [Fix All Missing Imports](docs/user/auto-import.md#fix-all-missing-imports). Eenduidige imports verschijnen direct. Eén Ctrl+Z herstelt alle wijzigingen. |
-| Mogelijk ongebruikte imports vinden | Zet de [optionele importcontrole](docs/user/configuration.md#importcontrole-vanaf-060) aan en kies **RobotClaude: Imports controleren**. |
+| Meerdere imports tegelijk herstellen | Kies Fix All Imports voor alle fasen of [Fix All Missing Imports](docs/user/auto-import.md#fix-all-missing-imports). Eenduidige imports verschijnen direct. Eén Ctrl+Z herstelt alle wijzigingen. |
+| Mogelijk ongebruikte imports vinden | De [importcontrole](docs/user/configuration.md#importcontrole-vanaf-060) staat standaard aan. Kies **RobotClaude: Imports controleren**. |
 | Zien welke suites een resource gebruiken | Kies [Create dependency graph](docs/user/dependencies.md) om alle importpaden in `dependency-graph.md` te openen. |
 | Een suite als Markdown bekijken | [Wissel tussen Robot en Markdown](docs/user/robot-markdown.md) in de editor of gebruik `robotclaude convert`. |
 

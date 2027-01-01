@@ -1,6 +1,6 @@
 {
   "name": "robotclaude",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "description": "Lokale hulp voor Robot Framework naast RobotCode",
   "main": "./dist/extension.js",
   "keywords": [],
@@ -38,8 +38,23 @@
           "when": "editorLangId == robotframework && resourceExtname != .md"
         },
         {
-          "command": "robotclaude.inspectImports",
+          "command": "robotclaude.fixAllBroken",
           "group": "imports@2",
+          "when": "editorLangId == robotframework && resourceExtname != .md"
+        },
+        {
+          "command": "robotclaude.fixAllUnused",
+          "group": "imports@3",
+          "when": "editorLangId == robotframework && resourceExtname != .md"
+        },
+        {
+          "command": "robotclaude.fixAllImports",
+          "group": "imports@4",
+          "when": "editorLangId == robotframework && resourceExtname != .md"
+        },
+        {
+          "command": "robotclaude.inspectImports",
+          "group": "imports@5",
           "when": "editorLangId == robotframework && resourceExtname != .md"
         },
         {
@@ -65,6 +80,21 @@
         "command": "robotclaude.fixAll",
         "category": "RobotClaude",
         "title": "Fix All Missing Imports"
+      },
+      {
+        "command": "robotclaude.fixAllBroken",
+        "category": "RobotClaude",
+        "title": "Fix All Broken Imports"
+      },
+      {
+        "command": "robotclaude.fixAllUnused",
+        "category": "RobotClaude",
+        "title": "Fix All Unused Imports"
+      },
+      {
+        "command": "robotclaude.fixAllImports",
+        "category": "RobotClaude",
+        "title": "Fix All Imports"
       },
       {
         "command": "robotclaude.inspectImports",
@@ -101,7 +131,7 @@
       "properties": {
         "robotclaude.unusedImports.enabled": {
           "type": "boolean",
-          "default": false,
+          "default": true,
           "scope": "resource",
           "description": "Controleer mogelijk ongebruikte imports in deze projectmap. Toon meldingen en bied direct verwijderen via Quick Fix aan."
         },
@@ -116,7 +146,7 @@
             "onManualSave"
           ],
           "enumDescriptions": [
-            "Alleen handmatig via Quick Fix.",
+            "Alleen handmatig via Quick Fix of Fix All.",
             "Na het laatste gebruik en een korte typestop.",
             "Bij automatisch opslaan na vertraging of focusverlies.",
             "Bij handmatig opslaan."

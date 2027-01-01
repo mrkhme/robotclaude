@@ -51,3 +51,7 @@ Test in 0.15.0 met `npm run test:integration -- --grep "Referenties|Importcontro
 Draai na npm run setup en npm run wheel de Python-tests met npm run test:python. Alleen de tests van de Markdown-uitvoer gebruiken markdown-it-py en mdurl uit de ontwikkellock. Die pakketten zijn geen installatievereiste voor de CLI. Ze gebruiken het geïnstalleerde wheel, tijdelijke projecten met CRLF en Unicode en de gedeelde voorbeelden. test_source_cli vergelijkt het publieke commando met JSONL. test_fix_cli controleert onder meer projectgrenzen, veroudering, meervoudige doelen en schrijffouten. test_diagram vergelijkt uitvoerbytes en filters. De [scenariolijst](../research/python-product.md) verwijst naar de testverdeling per functie.
 
 Gebruik npm run runtime, npm run build en npm run test:unit voor de client en het procesprotocol. Start daarna npm run test:integration en de aparte PARITY-proef hierboven. Geef de geïsoleerde host focus. integration-tests/host bevat de gezamenlijke fixtures voor editor en terminal. De map vscode/tests/experiment bevat alleen het eerdere lokale onderzoek uit 06.
+
+## Vier importopdrachten
+
+Voer na de wheel-, runtime- en clientbouw `npm run test:integration` uit. De suites Fix All, Padherstel en Automatisch opruimen testen de [vier uitkomsten](../user/getting-started.md#vier-importopdrachten-vanaf-0190), Escape, Auto Save, vervallen keuzes, teruggaan bij een conflict en Undo. De proef in fixAll.cjs schakelt achtergrondcontrole tijdelijk uit. Vergelijk de volledige tekst, inclusief ongewijzigde aanroepen.

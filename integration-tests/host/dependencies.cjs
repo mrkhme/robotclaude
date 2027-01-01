@@ -85,19 +85,19 @@ suite("Suiteafhankelijkheden", () =>
       // Let the watcher finish delivering creation events for this snapshot.
       await new Promise((resolve) => setTimeout(resolve, 650));
       const all = await diagram(output);
-      assert.equal(saved(), all);
+      assert.equal(saved("--usage"), all);
       for (const term of ["Collections", "Loop", "cyclus"]) {
         assert.ok(all.includes(term), term);
       }
       assert.ok(!all.includes(root));
-      assert.doesNotMatch(all, /· (geen gebruik|onzeker) /);
+      assert.match(all, /· (geen gebruik|onzeker)/);
       try {
-        await set("unusedImports.enabled", true);
+        await set("unusedImports.enabled", false);
         await set(directory, path.basename(root) + "/docs");
         await new Promise((resolve) => setTimeout(resolve, 700));
-        const on = await diagram(custom, "First.robot");
-        assert.equal(saved("--usage"), on);
-        assert.match(on, /· (geen gebruik|onzeker)/);
+        const off = await diagram(custom, "First.robot");
+        assert.equal(saved(), off);
+        assert.doesNotMatch(off, /· (geen gebruik|onzeker)/);
         assert.equal(fs.readFileSync(output, "utf8"), all);
       } finally {
         await set(directory, undefined);
@@ -119,7 +119,7 @@ suite("Suiteafhankelijkheden", () =>
       const changed = await diagram(output, "Common.resource");
       assert.doesNotMatch(changed, /Beperking/);
       assert.notEqual(changed, all);
-      assert.equal(saved(), all);
+      assert.equal(saved("--usage"), all);
       for (let i = 0; i < 200; i++) {
         const name = "extra" + i + ".resource";
         source[name] = "*** Settings ***\nResource    Common.resource\n";

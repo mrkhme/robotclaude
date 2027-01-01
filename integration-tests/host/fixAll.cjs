@@ -91,6 +91,9 @@ suite("Fix All", () => {
       manifest.menus[submenu.submenu].map((m) => m.command),
       [
         id,
+        "robotclaude.fixAllBroken",
+        "robotclaude.fixAllUnused",
+        "robotclaude.fixAllImports",
         "robotclaude.inspectImports",
         "robotclaude.convert",
         "robotclaude.createDependencyGraph",
@@ -130,6 +133,67 @@ suite("Fix All", () => {
       await config.update(setting, previous, v.ConfigurationTarget.Workspace);
       fs.writeFileSync(file, original);
     }
+  });
+  test("vier opdrachten, eenmalige controle en Undo", async () => {
+    const setting = "unusedImports.enabled";
+    const old = config.inspect(setting).workspaceValue;
+    const moved = "Resource    old/auth.resource\n";
+    const idle = "Library    String\n";
+    const body = start + calls;
+    try {
+      await config.update(setting, false, v.ConfigurationTarget.Workspace);
+      for (const [suffix, before, expected] of [
+        ["", moved + idle, auth + idle + lib],
+        ["Broken", moved + idle, auth + idle],
+        ["Unused", auth + idle, auth],
+        ["Imports", moved + idle, auth + lib],
+      ]) {
+        const text = head + before + body;
+        const doc = await open(
+          "variants" + suffix + ".robot",
+          text,
+          before.startsWith(moved) ? 2 : 1,
+        );
+        assert.equal(await run(id + suffix), true, suffix);
+        assert.equal(doc.getText(), head + expected + body, suffix);
+        await waitFor(
+          () => missing(doc).length === (expected.includes(lib) ? 0 : 1),
+        );
+        await run("undo");
+        assert.equal(doc.getText(), text);
+      }
+    } finally {
+      await config.update(setting, old, v.ConfigurationTarget.Workspace);
+    }
+  });
+  test("conflict herzien, overslaan of annuleren", async () => {
+    const text = start + "    Reset Account\n" + calls;
+    const doc = await open("conflict.robot", text, 3);
+    const accept = async (next = false) => {
+      await pause();
+      if (next) await run("workbench.action.quickOpenSelectNext");
+      await run("workbench.action.acceptSelectedQuickOpenItem");
+    };
+    const escape = run(id);
+    await pause();
+    await run("workbench.action.closeQuickOpen");
+    assert.equal(await escape, false);
+    assert.equal(doc.getText(), text);
+    const retry = run(id);
+    await accept();
+    await accept();
+    await accept(true);
+    await applied(retry, doc, head + auth + lib + "\n" + text, 0);
+    await waitFor(() => missing(doc).length === 3);
+    const skip = run(id);
+    await accept();
+    await accept(true);
+    await applied(
+      skip,
+      doc,
+      head + "Resource    ../resources/admin.resource\n" + lib + "\n" + text,
+      1,
+    );
   });
   test("bron verdwijnt tijdens selectie", async () => {
     const source = path.join(root, "resources/disappear.resource");

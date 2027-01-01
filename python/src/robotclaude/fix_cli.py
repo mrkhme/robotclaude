@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
+from .actions import replacement
 from .domain import Project
 from .sources import normalize
 
@@ -12,8 +13,9 @@ from .sources import normalize
 def register(commands):
     fix = commands.add_parser("fix", help="Importvoorstellen en expliciet herstel")
     imports = fix.add_subparsers(required=True).add_parser(
-        "imports", help="Toon voorstellen voor opgeslagen bestanden",
-        description="Gebruik projectrelatieve paden vanuit de huidige map. JSON op stdout.",
+        "imports", help="Herstel, aanvulling en opruiming voor opgeslagen bestanden",
+        description="Zonder filter worden ook overbodige en verdwenen imports beoordeeld. "
+                    "Gebruik projectrelatieve paden vanuit de huidige map. JSON op stdout.",
         epilog="robotclaude fix imports tests/a.robot --diagnostics meldingen.json --dry-run\n"
                "robotclaude fix imports tests/a.robot --remove 2 --apply")
     imports.add_argument("files", nargs="+", help="Een of meer .robot- of .resource-bestanden")
@@ -24,7 +26,11 @@ def register(commands):
                          help="Kies een projectpad of librarynaam per keyword")
     mode = imports.add_mutually_exclusive_group()
     mode.add_argument("--line", type=int, help="Alleen de ontbrekende aanroep op deze regel (vanaf 1)")
-    mode.add_argument("--replace", action="append", metavar="REGEL=ID",
+    for variant, help_text in (("missing", "Herstel paden en vul ontbrekende imports aan"),
+                               ("broken", "Herstel alleen kapotte regels"),
+                               ("unused", "Verwijder alleen aantoonbaar ongebruikte imports")):
+        mode.add_argument("--" + variant, action="store_const", dest="variant", const=variant, help=help_text)
+    imports.add_argument("--replace", action="append", metavar="REGEL=ID",
                       help="Kies een vervanging per ontbrekende Resource-regel (vanaf 1, herhaalbaar)")
     mode.add_argument("--remove", type=int, help="Verwijder alleen deze ongebruikte importregel (vanaf 1)")
     write = imports.add_mutually_exclusive_group()
@@ -60,13 +66,6 @@ def diagnostics(project, args, name):
     return data["stamp"], ranges, broken
 
 
-def replacement(text, edit):
-    data = text.encode("utf-16-le")
-    start = edit["offset"] * 2
-    end = start + edit.get("length", 0) * 2
-    return (data[:start] + edit["text"].encode("utf-16-le") + data[end:]).decode("utf-16-le")
-
-
 def proposal(args, name, written=None):
     project = Project(Path.cwd())
 
@@ -82,6 +81,8 @@ def proposal(args, name, written=None):
     if path.stat().st_nlink != 1:
         raise ValueError("Bestand met meerdere koppelingen")
     req = dict(target=name, interpreter=args.interpreter)
+    if args.replace and (args.remove is not None or args.line is not None or args.variant == "unused"):
+        raise ValueError("Gebruik --replace bij padherstel")
     if args.remove is not None:
         if args.choose or args.diagnostics:
             raise ValueError("Gebruik --remove afzonderlijk")
@@ -104,7 +105,16 @@ def proposal(args, name, written=None):
             raise ValueError("Geen unieke RobotCode KeywordNotFound op deze regel")
         req.update(method="fix", line=args.line - 1)
     else:
-        req.update(method="batch", ranges=ranges, broken=broken)
+        selected = {}
+        for pair in args.replace or []:
+            line, sep, identity = pair.partition("=")
+            if not sep or int(line) - 1 not in {r[0] for r in broken}:
+                raise ValueError("Geen ontbrekend pad voor --replace")
+            ids = selected.setdefault(str(int(line) - 1), [])
+            if identity:
+                ids.append(identity)
+        req.update(method="batch", ranges=ranges, broken=broken, selected=selected,
+                   variant=args.variant or "all")
     result = query(req)
     if stamp is not None and stamp != result["stamp"]:
         raise ValueError("Bronnen of configuratie gewijzigd sinds de RobotCode-meldingen")
@@ -127,30 +137,23 @@ def proposal(args, name, written=None):
             return result, None
         result["edit"] = items[0]["edit"]
         return result, replacement(text, result["edit"])
-    if args.replace or result.get("repair"):
-        if args.choose or not broken:
-            raise ValueError("Gebruik --replace met RobotCode ResourceNotFound")
-        selected = {}
-        for pair in args.replace or []:
-            line, _, identity = pair.partition("=")
-            if not identity or int(line) - 1 not in {r[0] for r in broken}:
-                raise ValueError("Geen ontbrekend pad voor --replace")
-            selected.setdefault(str(int(line) - 1), []).append(identity)
-        result = query(dict(req, method="repair", selected=selected))
-        return result, result.get("after")
-
-    if not stamp and not result.get("edit"):
+    if result["reasons"]:
+        raise ValueError(" · ".join(result["reasons"]))
+    if any(str(row["line"]) not in selected for row in result["rows"]):
+        result["skipped"].append("Kies per pad met --replace REGEL=ID of sla over met REGEL=.")
+        return result, None
+    if not stamp and not result.get("edit") and args.variant not in ("unused", "broken"):
         raise ValueError("Actuele RobotCode KeywordNotFound of ResourceNotFound ontbreekt. "
                          "Gebruik --diagnostics. RobotCode analyze kan projectcode laden en wordt niet gestart.")
     choices = {}
     groups = {g["normalized"]: g for g in result["groups"]}
     for pair in args.choose:
-        keyword, _, source = pair.partition("=")
+        keyword, sep, source = pair.partition("=")
         key = normalize(keyword)
         matches = [i for i in groups.get(key, {}).get("items", []) if i["path"] == source]
-        if len(matches) != 1 or key in choices:
+        if not sep or key not in groups or (source and len(matches) != 1) or key in choices:
             raise ValueError("Ongeldige of dubbele bronkeuze voor " + keyword)
-        choices[key] = matches[0]["id"]
+        choices[key] = matches[0]["id"] if source else None
     if choices:
         result = query(dict(req, choices=choices))
         if result["stamp"] != stamp:
@@ -159,7 +162,10 @@ def proposal(args, name, written=None):
         result["skipped"].append("Meerdere bronnen. Gebruik --choose NAAM=PAD.")
     if result["skipped"] or not result.get("edit"):
         return result, None
-    return result, replacement(text, result["edit"])
+    after = replacement(text, result["edit"])
+    if args.replace:
+        result["after"] = after
+    return result, after
 
 
 def apply(args, name, result, after, written):

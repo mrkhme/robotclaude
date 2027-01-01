@@ -1,6 +1,6 @@
 {
   "name": "robotclaude",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "private": true,
   "scripts": {
     "setup": "node scripts/python.cjs setup && node scripts/skills.cjs && node scripts/host.cjs setup && npm run runtime && npm run build",

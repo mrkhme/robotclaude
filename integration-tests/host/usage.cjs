@@ -44,10 +44,8 @@ suite("Importcontrole", () =>
         )
       ).find((a) => a.command?.command === "robotclaude.removeImport")?.command;
     const apply = (c) => run(c.command, ...c.arguments);
-    assert.equal(config.get(setting), false);
-    assert.deepEqual(diagnostics(), []);
+    assert.equal(config.get(setting), true);
     try {
-      await toggle(true);
       const warning = await waitFor(() => diagnostics()[0]);
       assert.equal(warning.code, "ImportUnused", warning.message);
       assert.match(warning.message, /Initialisatie/);
@@ -109,14 +107,25 @@ suite("Importcontrole", () =>
       assert.equal(doc.getText(), original.replace(row, library));
       const broken = "Library    Browser";
       await editor.edit((b) => b.replace(doc.lineAt(2).range, broken));
+      await waitFor(() =>
+        v.languages
+          .getDiagnostics(doc.uri)
+          .some(
+            (d) =>
+              d.source === "robotcode" &&
+              (d.code?.value ?? d.code) === "LibraryNotFound" &&
+              d.range.start.line === 2,
+          ),
+      );
       const removeBroken = await waitFor(action);
       assert.deepEqual(diagnostics(), []);
       assert.equal(await apply(removeBroken), true);
       assert.equal(doc.getText(), original.replace(row + "\r\n", ""));
       await run("undo");
       assert.equal(doc.getText(), original.replace(row, broken));
-      await run("workbench.action.revertAndCloseActiveEditor");
     } finally {
+      if (v.window.activeTextEditor?.document === doc)
+        await run("workbench.action.revertAndCloseActiveEditor");
       await run("workbench.action.closeQuickOpen");
       await toggle(undefined);
       await config.update(

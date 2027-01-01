@@ -27,3 +27,7 @@ Gebruik de exacte ResourceNotFound-cel en tel unieke, actuele KeywordNotFound-na
 ## Wijziging in 0.15.0
 
 De expliciete opdracht of laatste bronselectie geeft toestemming tot toepassen. Een tweede dialoog en een aparte diff vervallen voor imports, ook bij padherstel. Controle van document, diagnoses en bronnen blijft verplicht. Voor Markdown-conversie blijft een preview nodig omdat ook de bestandsnaam verandert.
+
+## Vier varianten vanaf 0.19.0
+
+De [vier opdrachten](../user/configuration.md#gezamenlijk-herstel) delen één tijdelijke beoordeling van Settings. Een reeks losse editoropdrachten zou tussentijdse tekst, verouderde meldingen en meerdere Undo-stappen opleveren. De kern herberekent het voorstel na bronkeuzes. De editor verwerpt het bij gewijzigde invoer en beschermt de eigen bewerking tegen automatisch opruimen bij de eerstvolgende opslag.

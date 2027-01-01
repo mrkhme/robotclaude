@@ -155,17 +155,42 @@ Typ in tests/demo.robot op een nieuwe ingesprongen regel `New Brow`. Druk zo nod
 
 Met **RobotClaude: Catalogus** controleer je de pakketnaam, referentieversie, herkomst en lokale status. Bij een onbekende interpreter blijft de installatie onbekend. Lokale gegevens gaan voor. Probeer ook Open Browser voor gelijknamige treffers. Quick Fix en Fix All gebruiken alleen bevestigde bronnen. RobotClaude installeert niets.
 
+## Vier importopdrachten vanaf 0.19.0
+
+Maak in de geïsoleerde demo `tests/varianten.robot` met de volgende inhoud. De standaardcatalogus en de meegeleverde interpreter volstaan.
+
+```robotframework
+*** Settings ***
+Resource    old/auth.resource
+Library    String
+
+*** Test Cases ***
+Example
+    Log In As Customer
+    ${items}=    Create List
+    Append To List    ${items}    ok
+```
+
+Wacht na elke stap op RobotCode. Kies via rechtsklik → RobotClaude telkens één opdracht en herstel de begintekst met één Ctrl+Z.
+
+- **Fix All Missing Imports** wijzigt het pad in `../resources/auth.resource` en voegt `Library    Collections` toe. String blijft staan.
+- **Fix All Broken Imports** wijzigt alleen het pad.
+- **Fix All Imports** herstelt het pad, voegt Collections toe en verwijdert String.
+- **Fix All Unused Imports** laat bij het kapotte pad alles staan. Corrigeer eerst het pad en herhaal. Alleen String verdwijnt.
+
+Sluit het testbestand zonder wijzigingen te bewaren.
+
 ## Automatisch opruimen
 
 ### New Browser verwijderen in 0.17.1
 
-Zet in de werkruimte `robotclaude.unusedImports.enabled` aan en kies `immediate` voor `robotclaude.unusedImports.autoRemove`. Open `tests/demo.robot` en typ onder de laatste stap op een nieuwe regel vier spaties en `New Brow`. Kies met Ctrl+Space **New Browser** uit Browser. Onder Settings verschijnt `Library    Browser`. Het pakket ontbreekt in deze demo, dus RobotCode kan een fout melden.
+Controleer in de werkruimte of `robotclaude.unusedImports.enabled` aan staat en kies `immediate` voor `robotclaude.unusedImports.autoRemove`. Open `tests/demo.robot` en typ onder de laatste stap op een nieuwe regel vier spaties en `New Brow`. Kies met Ctrl+Space **New Browser** uit Browser. Onder Settings verschijnt `Library    Browser`. Het pakket ontbreekt in deze demo, dus RobotCode kan een fout melden.
 
 Wacht een seconde. Selecteer alleen de nieuwe aanroep en wis die met Delete. Na ongeveer een seconde verdwijnt alleen de Browser-import. Ctrl+Z herstelt de import en waar mogelijk de aanroep. Sluit zonder opslaan en herstel de instellingen.
 
 ### Overige standen
 
-Open vanaf 0.14.0 met Start.cmd de geïsoleerde demo. Zet in de werkruimte Auto Save uit, schakel `robotclaude.unusedImports.enabled` in en zet `robotclaude.unusedImports.autoRemove` op `off`. Sla dit op als `tests/idle.robot`.
+Open vanaf 0.14.0 met Start.cmd de geïsoleerde demo. Zet in de werkruimte Auto Save uit, controleer of `robotclaude.unusedImports.enabled` aan staat en zet `robotclaude.unusedImports.autoRemove` op `off`. Sla dit op als `tests/idle.robot`.
 
 ```robotframework
 *** Settings ***

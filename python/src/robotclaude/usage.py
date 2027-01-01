@@ -112,10 +112,12 @@ def review(files, libs, incomplete, error, *, units=None, target=None, proof=Non
     # A case mismatch on Windows can still name an existing file.
     known = {path.casefold() for path in files}
     hidden = ""
+    ambiguous = set()
     for file, unit in units.items():
-        if unit.hidden or any(e.identity == "Resource ?" or
-                              (e.source not in files and e.source.casefold() in known)
-                              for e in unit.imports):
+        aliases = {e.source.casefold() for e in unit.imports
+                   if e.source not in files and e.source.casefold() in known}
+        ambiguous.update(aliases)
+        if unit.hidden or aliases or any(e.identity == "Resource ?" for e in unit.imports):
             hidden = hidden or "Mogelijke onbekende gebruiker in " + file
         if unit.reason and not unit.imports:
             error("unsupported", file, unit.reason)
@@ -149,7 +151,7 @@ def review(files, libs, incomplete, error, *, units=None, target=None, proof=Non
             if file in files and units[file].imports:
                 contexts.setdefault(file, set()).update(scope)
     for file in sorted(contexts):
-        reason = incomplete or (hidden if file.lower().endswith(".resource") else "")
+        reason = incomplete or (hidden if file.lower().endswith(".resource") or file.casefold() in ambiguous else "")
         if posixpath.basename(file).lower() == "__init__.robot":
             reason = "Suite-initialisatie"
         calls = set()

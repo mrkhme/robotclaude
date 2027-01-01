@@ -92,7 +92,7 @@ async function createGraph(bridge: Bridge, uri?: v.Uri) {
   if (!folder) return;
   const config = v.workspace.getConfiguration("robotclaude", folder.uri);
   const directory = config.get<string>("dependencyGraph.outputDirectory", "");
-  const usage = config.get<boolean>("unusedImports.enabled", false);
+  const usage = config.get<boolean>("unusedImports.enabled", true) === true;
   const query = () => bridge.query(folder, { method: "graph", usage });
   const stale = "Project of kern gewijzigd. Maak de projectgraaf opnieuw.";
   const base = await query();

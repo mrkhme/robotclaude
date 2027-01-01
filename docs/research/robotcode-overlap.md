@@ -1,5 +1,18 @@
 # Reikwijdte van RobotCode 2.9.0 op Windows x64
 
+## Afbakening van stap 12 op 1 januari 2027
+
+De [twee editorproeven met 0.18.0](fix-all.md#beginsituatie-van-stap-12-op-1-januari-2027) gebruikten publieke diagnoses en `vscode.executeCodeActionProvider`. In de opdrachten van het geïsoleerde RobotCode-manifest stond geen opdracht met fix, import of repair in de opdracht-ID. De basis-CLI weigerde `analyze` met exit 2. Bij herhaling van de onderstaande CLI-proef met `--collect-unused` telde de optionele analyzer zeven bestanden, vier fouten, vier waarschuwingen en twee informatieve meldingen (exit 7). Robocop eindigde met exit 1.
+
+| Opdracht | Waarneming en aanvulling |
+| --- | --- |
+| Missing | RobotCode bood Create Keyword voor Reset Account en meldde onbekende aanroepen. RobotClaude kiest met de gebruiker bestaande bronnen en toont dekking en conflicten. |
+| Broken | RobotCode meldde ResourceNotFound in beide interfaces. De twee Herstel Resource-acties op de padcel kwamen van RobotClaude. Een passende vervanging of veilige verwijdering blijft een aanvullende beslissing. |
+| Unused | De analyzer meldde ongebruikte definities. Robocop meldde DUP04 en DUP05 bij dubbele imports en alleen DOC03, SPC03 en DOC02 in idle.robot. Gebruik de bestaande RobotClaude-controle per importregel. |
+| All | De onderzochte routes boden geen gezamenlijke correctie van de drie soorten importproblemen. Hergebruik de meldingen en bereken één voorstel in Python. |
+
+## Oorspronkelijke vergelijking
+
 31 december 2026. Alleen deze versie is onderzocht. De [editorproef](robotcode-compatibility.md) gebruikt VS Code 1.151.1, de [pakketproef](fix-all.md) daarnaast RobotClaude 0.7.0. De CLI-proef hieronder draait apart met Python 3.13.17 en Robot Framework 7.5.1. Meet opnieuw bij een andere versie.
 
 ## Herhaalbare CLI-proef op vertrouwde invoer

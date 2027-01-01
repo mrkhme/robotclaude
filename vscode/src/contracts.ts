@@ -30,11 +30,14 @@ export type Group = {
   name: string;
   normalized: string;
   lines: number[];
-  items: Candidate[];
+  items: (Candidate & { detail?: string })[];
   reason?: string;
+  conflict?: boolean;
 };
 export type Batch = {
-  repair?: boolean;
+  rows: { line: number; old: string }[];
+  options: { id: string; path: string; kind: string; detail: string }[];
+  reasons: string[];
   groups: Group[];
   edit?: Edit;
   skipped: string[];
@@ -60,6 +63,8 @@ export type Request = {
   options?: Record<string, unknown>;
   line?: number;
   character?: number;
+  variant?: "missing" | "broken" | "unused" | "all";
+  refresh?: boolean;
   broken?: number[][];
   selected?: Record<string, string[]>;
   ranges?: number[][];

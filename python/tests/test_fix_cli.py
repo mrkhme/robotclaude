@@ -95,6 +95,47 @@ class ImportCLI(TestCase):
         self.cli("--apply")
         self.assertEqual(self.suite.read_bytes(), text.replace("oud.resource", "other/oud.resource").encode())
 
+    def test_four_variants_same_suite(self):
+        folder = self.root / "new"
+        folder.mkdir()
+        self.source.rename(folder / "a.resource")
+        old = "Resource    a.resource\r\n"
+        new = old.replace("a.resource", "new/a.resource")
+        gone = "Resource    gone.resource\r\n"
+        idle = "Library    String\r\n"
+        lib = "Library    Collections\r\n"
+        body = BODY + "    Append To List\r\n"
+        # Usage cannot be proven while a broken dependency remains. For the
+        # Unused-only case use the same suite with both broken paths restored.
+        for flag, expected in [("--missing", new + gone + idle + lib),
+                               ("--broken", new + idle), ("--unused", old + gone),
+                               ("", new + lib)]:
+            if flag == "--unused":
+                self.source.write_text(SOURCE)
+                (self.root / "gone.resource").write_text("*** Keywords ***\nKeep\n    No Operation\n")
+                body += "    Keep\r\n"
+            else:
+                self.source.unlink(missing_ok=True)
+                (self.root / "gone.resource").unlink(missing_ok=True)
+                body = BODY + "    Append To List\r\n"
+            data = (HEADER + old + gone + idle + body).encode()
+            self.suite.write_bytes(data)
+            rows = [{"source": "robotcode", "code": "KeywordNotFound", "range": [7, 4, 7, 18]}]
+            stamp = Project(self.root).request({"method": "status"})["stamp"]
+            (self.root / DIAG[-1]).write_text(json.dumps({"stamp": stamp, "files": {self.suite.name: rows}}))
+            options = [*DIAG] + ([flag] if flag else [])
+            proposal, = self.cli(*options, "--dry-run")
+            self.assertEqual(self.suite.read_bytes(), data)
+            applied, = self.cli(*options, "--apply")
+            self.assertEqual(applied, dict(proposal, applied=True))
+            self.assertEqual(self.suite.read_bytes(), (HEADER + expected + body).encode(), flag)
+
+    def test_unused_unicode_separator_in_comment(self):
+        header = "# hello\u2028world\r\n" + HEADER + "Resource    a.resource\r\n"
+        self.suite.write_bytes((header + "Library    String\r\n" + BODY).encode())
+        self.cli("--unused", "--apply")
+        self.assertEqual(self.suite.read_bytes(), (header + BODY).encode())
+
     def test_remove_and_partial_results(self):
         row = "Resource    a.resource\r\n"
         for body in (BODY, BODY.replace("First", "Run Keyword    ${name}")):

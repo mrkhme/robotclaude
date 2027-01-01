@@ -14,7 +14,22 @@ const message = (f: Finding) =>
 const config = (folder: v.WorkspaceFolder) =>
   v.workspace.getConfiguration("robotclaude", folder.uri);
 const enabled = (folder: v.WorkspaceFolder) =>
-  folder.uri.scheme === "file" && config(folder).get(setting) === true;
+  folder.uri.scheme === "file" && config(folder).get(setting, true) === true;
+
+const applyingFixAll = new WeakSet<v.TextDocument>();
+export async function applyFixAll(
+  editor: v.TextEditor,
+  edit: (builder: v.TextEditorEdit) => void,
+) {
+  const doc = editor.document;
+  applyingFixAll.add(doc);
+  try {
+    return await editor.edit(edit);
+  } finally {
+    applyingFixAll.delete(doc);
+  }
+}
+
 type Snapshot = {
   items: Finding[];
   stamp: string;
@@ -341,7 +356,9 @@ export function registerAutomatic(context: v.ExtensionContext, core: Bridge) {
     v.workspace.onDidChangeWorkspaceFolders(() => schedule(false)),
     v.workspace.onDidChangeTextDocument((e) => {
       if (!e.contentChanges.length) return;
-      if (e.reason) protectedDocs.add(e.document);
+      // Fix All and Undo must survive the following Auto Save unchanged.
+      if (e.reason || applyingFixAll.has(e.document))
+        protectedDocs.add(e.document);
       else protectedDocs.delete(e.document);
       if (e.document === v.window.activeTextEditor?.document)
         schedule(

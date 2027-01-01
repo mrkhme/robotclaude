@@ -1,5 +1,13 @@
 # Wijzigingen
 
+## 0.19.0 · lokaal
+
+- Fix All Imports combineert padherstel, aanvullen en opruimen met één Undo. Missing, Broken en Unused voeren gerichte stappen uit. Quick Pick toont dekking en conflicten.
+- Zonder filter beoordeelt `robotclaude fix imports` nu ook verwijderingen. Gebruik `--missing` voor padherstel en aanvullen zonder verwijdering. Schrijven vereist `--apply`.
+
+- De [importcontrole](docs/user/configuration.md#importcontrole-vanaf-060) markeert ongebruikte imports standaard (`robotclaude.unusedImports.enabled: true`). Automatisch verwijderen blijft standaard uit (`robotclaude.unusedImports.autoRemove: off`). Expliciete instellingen blijven gelden, ook een eerder gekozen opslagmodus of `immediate`.
+- Gebruik **Fix All Imports** voor gezamenlijk herstel met één Undo of kies afzonderlijk Missing, Broken of Unused. De bronkeuze toont dekking en legt conflicten uit. De CLI biedt dezelfde varianten met `robotclaude fix imports` en de opties `--missing`, `--broken` en `--unused`. Alleen `--apply` schrijft.
+
 ## 0.18.0 · lokaal
 
 - Gebruik het Python-wheel zelfstandig voor status, catalogus, aanvullingen, referenties, impact en Mermaid. De CLI en de editor delen de berekeningen.

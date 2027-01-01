@@ -13,7 +13,9 @@ Open de map `routes` naast de demo in hetzelfde testprofiel. Vertrouw alleen dez
 
 Een pijl wijst van importeur naar bron. Het getal bij de pijl is het regelnummer van de import. Volg de pijlen terug om te zien welke suites de bron gebruiken. Een import bewijst geen uitvoering.
 
-Rood met het woord cyclus betekent een terugpad. De grijze stippelrand rond de twee bestanden in los geeft aan dat geen suite de groep bereikt. Bij ontbrekende bronnen kan het bereik onzeker zijn. Schakel desgewenst [importcontrole](configuration.md#importcontrole-vanaf-060) in en voer de opdracht opnieuw uit. Een oranje stippelpijl met **geen gebruik** hoort bij één importregel. Controleer ook initialisatie en externe gebruikers. Bij een cyclus blijft de pijl rood met de gebruikstekst erbij. Het diagram wijzigt geen imports.
+Rood met het woord cyclus betekent een terugpad. De grijze stippelrand rond de twee bestanden in los geeft aan dat geen suite de groep bereikt. Bij ontbrekende bronnen kan het bereik onzeker zijn.
+
+Vanaf 0.19.0 staat de [importcontrole](configuration.md#importcontrole-vanaf-060) standaard aan. Een oranje stippelpijl met **geen gebruik** hoort bij één importregel. Controleer ook initialisatie en externe gebruikers. Bij een cyclus blijft de pijl rood met de gebruikstekst erbij. Voor dezelfde markeringen in de terminal gebruik je `robotclaude graph . --usage`. Het diagram wijzigt geen imports.
 
 ## Opnieuw genereren
 

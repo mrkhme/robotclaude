@@ -33,6 +33,9 @@ function run(count: number, conflicts = false) {
     async () => ({
       groups,
       skipped: [],
+      rows: [],
+      options: [],
+      reasons: [],
       edit: groups.some((g) => g.items.length && choices.get(g.name) !== null)
         ? {
             offset: 0,

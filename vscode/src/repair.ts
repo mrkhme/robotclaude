@@ -120,15 +120,7 @@ export function registerRepair(context: v.ExtensionContext, lookup: Lookup) {
   );
 }
 
-export async function repairAll(doc: v.TextDocument, lookup: Lookup) {
-  const state = snapshot(doc, "");
-  const base = await request(doc, lookup);
-  if (!base || !current(doc, state)) return false;
-  const stop = (reason: string) => {
-    void v.window.showInformationMessage("RobotClaude · " + reason);
-    return false;
-  };
-  if (!base.options.some((o) => o.kind === "Resource")) return false;
+export async function selectRepairs(base: import("./contracts").Batch) {
   const selected: Record<string, string[]> = {};
   for (const row of base.rows) {
     const chosen = await v.window.showQuickPick(
@@ -147,31 +139,10 @@ export async function repairAll(doc: v.TextDocument, lookup: Lookup) {
           "Selecteer vervangende resources en eventuele extra imports met Spatie. Enter bevestigt.",
       },
     );
-    if (!chosen || !current(doc, state)) return false;
-    if (chosen.some((c) => !c.id) || !chosen.length) continue;
-    selected[row.line] = chosen.map((c) => c.id);
+    if (!chosen) return;
+    selected[row.line] = chosen.some((c) => !c.id)
+      ? []
+      : chosen.map((c) => c.id);
   }
-  const proposal = await request(doc, lookup, selected);
-  if (!proposal || proposal.stamp !== base.stamp || !current(doc, state))
-    return false;
-  if (!proposal.after)
-    return stop(proposal.reasons.join(" · ") || "Geen vervanging gekozen");
-  const editor = v.window.activeTextEditor;
-  if (!editor || editor.document !== doc || !current(doc, state)) return false;
-  if (!(await writable(doc))) return false;
-  const latest = await request(doc, lookup, selected);
-  if (
-    !latest ||
-    latest.stamp !== base.stamp ||
-    latest.after !== proposal.after ||
-    !current(doc, state) ||
-    editor !== v.window.activeTextEditor
-  )
-    return false;
-  return editor.edit((b) =>
-    b.replace(
-      new v.Range(doc.positionAt(0), doc.positionAt(doc.getText().length)),
-      proposal.after!,
-    ),
-  );
+  return selected;
 }

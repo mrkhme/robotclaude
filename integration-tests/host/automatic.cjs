@@ -57,6 +57,73 @@ suite("Automatisch opruimen", () => {
   suiteTeardown(async () => {
     for (const [key, value, c] of old) await set(key, value, c);
   });
+  test("standaard markeren zonder verwijderen bij typen en opslaan", async () => {
+    const enabled = "unusedImports.enabled";
+    for (const [key, value] of [
+      [enabled, true],
+      [setting, "off"],
+    ]) {
+      const option = v.workspace
+        .getConfiguration("robotclaude", folder.uri)
+        .inspect(key);
+      assert.equal(option.defaultValue, value);
+      assert.equal(option.globalValue, undefined);
+      assert.equal(option.workspaceValue, undefined);
+      assert.equal(option.workspaceFolderValue, undefined);
+    }
+    const idle = head + auth + lib + body;
+    const editor = await open("default-review", idle + call);
+    const doc = editor.document;
+    const marked = (line) =>
+      v.languages
+        .getDiagnostics(doc.uri)
+        .some(
+          (d) =>
+            d.source === "RobotClaude" &&
+            d.code === "ImportUnused" &&
+            d.range.start.line === line,
+        );
+    await waitFor(() => marked(2));
+    assert.ok(!marked(1));
+    assert.equal(doc.getText(), idle + call);
+    await set("autoSaveDelay", 1500, files);
+    await set("autoSave", "afterDelay", files);
+    try {
+      assert.ok(
+        await editor.edit((b) =>
+          b.delete(
+            new v.Range(
+              doc.positionAt(idle.length),
+              doc.positionAt(doc.getText().length),
+            ),
+          ),
+        ),
+      );
+      await waitFor(() => marked(1) && marked(2));
+      await waitFor(() => !doc.isDirty);
+      assert.equal(fs.readFileSync(doc.fileName, "utf8"), idle);
+    } finally {
+      await set("autoSave", "off", files);
+    }
+    const note = "# bewaard\r\n";
+    assert.ok(
+      await editor.edit((b) => b.insert(doc.positionAt(idle.length), note)),
+    );
+    assert.ok(await doc.save());
+    assert.equal(fs.readFileSync(doc.fileName, "utf8"), idle + note);
+    await waitFor(() => marked(1) && marked(2));
+    try {
+      await set(setting, "onSaveUnknown");
+      assert.ok(
+        await editor.edit((b) => b.insert(doc.positionAt(idle.length), note)),
+      );
+      await time();
+      assert.ok(await doc.save());
+      assert.equal(fs.readFileSync(doc.fileName, "utf8"), idle + note + note);
+    } finally {
+      await set(setting, undefined);
+    }
+  });
   test("direct, resterend gebruik, intrekken en Undo", async () => {
     assert.equal(cfg.get(setting), "off");
     const start = head + auth + body;
@@ -75,6 +142,7 @@ suite("Automatisch opruimen", () => {
         ),
       );
     };
+    await set("unusedImports.enabled", false);
     await set(setting, "immediate");
     await replace(start);
     await time();
@@ -246,6 +314,35 @@ suite("Automatisch opruimen", () => {
     await waitFor(() => !doc.isDirty);
     assert.ok(doc.getText().includes(auth));
     await set("autoSave", "off", files);
+  });
+  test("Auto Save na Fix All behoudt een ongebruikte import", async () => {
+    await set("unusedImports.enabled", true);
+    await set(setting, "onAutoSave");
+    await set("autoSaveDelay", 1500, files);
+    await set("autoSave", "afterDelay", files);
+    try {
+      const original = head + lib + body + call;
+      const doc = (await open("fix-save", original)).document;
+      await waitFor(() =>
+        v.languages
+          .getDiagnostics(doc.uri)
+          .some(
+            (d) =>
+              d.source === "robotcode" &&
+              (d.code?.value ?? d.code) === "KeywordNotFound",
+          ),
+      );
+      assert.ok(await run("robotclaude.fixAll"));
+      await waitFor(() => !doc.isDirty);
+      assert.equal(
+        fs.readFileSync(doc.fileName, "utf8"),
+        head + lib + auth + body + call,
+      );
+      await run("undo");
+      assert.equal(doc.getText(), original);
+    } finally {
+      await set("autoSave", "off", files);
+    }
   });
   test("focusverlies", async () => {
     await set("unusedImports.enabled", true);

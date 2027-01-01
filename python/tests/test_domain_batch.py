@@ -135,3 +135,15 @@ class BatchTests(TestCase):
             self.assertEqual(run(names, text=convert(intro + tail))[1],
                              convert(intro + "# bewaar\n\n" + HEADER + AUTH + "\n" + LIBRARY + "\n\n" + body(names)))
             self.assertIsNone(run(names, text=convert(HEADER + first[len(intro):] + tail))[1])
+
+    def test_distinct_coverage_and_conflict_paths(self):
+        names = ["Login", "Log_In", "Logout"]
+        sources = [resource("admin", ["Login"]), resource("auth", ["Login"], ["other.resource"]),
+                   resource("other", ["Logout"])]
+        groups, _ = run(names, sources=sources)
+        self.assertEqual([i["detail"][:3] for i in groups[0]["items"]], ["1/2", "2/2"])
+        groups, _ = run(names, sources=[resource("auth", names[::2]), sources[0]])
+        groups, _ = run(names, {"login": groups[0]["items"][0]["id"]},
+                        sources=[resource("auth", names[::2]), sources[0]])
+        self.assertIn("admin.resource", groups[1]["reason"])
+        self.assertIn("auth.resource", groups[1]["reason"])

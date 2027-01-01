@@ -145,7 +145,7 @@ class Project:
             from .references import references
             return references(prefix, self.environment, self.libs)["hits"]
 
-        result = actions(self.catalog, target, self.files[target][0], req, external)
+        result = actions(self.catalog, target, self.files[target][0], req, external, self)
         if "reasons" in result:
             result["reasons"][:0] = [e["message"] for e in self.errors]
         return result
@@ -195,7 +195,7 @@ class Project:
         changed = set(req.get("changed", ())) | updates.keys()
         # A file can disappear during Quick Pick before VS Code delivers the watcher event.
         if (method in ("review", "status", "graph") or self.catalog is None
-                or (method == "batch" and req.get("choices"))
+                or (method == "batch" and (req.get("choices") or req.get("selected") or req.get("variant") in ("all", "unused", "broken")))
                 or self.explicit_only != (method == "trial")
                 or req.get("libraries", ()) != self.override
                 or any(not p.lower().endswith(".robot") for p in changed)):
