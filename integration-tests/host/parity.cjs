@@ -34,6 +34,87 @@ suite("Gedeelde kern", () =>
     const demo = path.join(root, "tests", "demo.robot");
     const before = fs.readFileSync(demo);
     const inspect = () => command("robotclaude.status");
+    function source(...args) {
+      const p = spawnSync(
+        cli,
+        [...args, "--root", root, "--interpreter", python],
+        {
+          encoding: "utf8",
+          windowsHide: true,
+        },
+      );
+      if (p.error) throw p.error;
+      assert.equal(p.status, 0, p.stderr || p.stdout);
+      assert.equal(p.stderr, "");
+      return JSON.parse(p.stdout);
+    }
+    async function compareSources() {
+      const status = source("status");
+      const message = await inspect();
+      assert.ok(message.includes("libraries via " + status.origin));
+      for (const note of status.notes) assert.ok(message.includes(note), note);
+      const target = "tests/demo.robot";
+      const catalog = source("catalog", target);
+      assert.equal(catalog.stamp, status.stamp);
+      const labels = new Set([
+        ...catalog.items.map((i) => i.path),
+        ...catalog.reasons,
+        ...catalog.notes,
+      ]);
+      assert.equal(
+        await command("robotclaude.catalog"),
+        [...labels].join(" · "),
+      );
+      const start = doc.lineCount;
+      const end = doc.lineAt(start - 1).range.end;
+      assert.ok(
+        await ed.edit((b) => b.insert(end, "\n    Reset Acc\n    New Brow")),
+      );
+      assert.ok(await doc.save());
+      for (const line of [start, start + 1]) {
+        const pos = doc.lineAt(line).range.end;
+        const result = source(
+          "suggest",
+          target,
+          String(line + 1),
+          String(pos.character + 1),
+        );
+        assert.equal(result.items.length, line === start ? 2 : 1);
+        const list = await waitFor(async () => {
+          const result = await command(
+            "vscode.executeCompletionItemProvider",
+            doc.uri,
+            pos,
+          );
+          return (
+            result.items.some((i) => i.additionalTextEdits?.length) && result
+          );
+        });
+        for (const item of result.items) {
+          const candidate = list.items.find(
+            (i) =>
+              i.label.label === item.name &&
+              i.label.description?.includes(item.edit.label),
+          );
+          assert.ok(candidate, item.path);
+          const [edit] = candidate.additionalTextEdits;
+          assert.equal(edit.newText, item.edit.text);
+          assert.equal(doc.offsetAt(edit.range.start), item.edit.offset);
+          assert.ok(edit.range.isEmpty);
+          if (item.reference) {
+            const [hit] = source("references", item.name).hits;
+            assert.deepEqual(item.reference, hit);
+            assert.ok(candidate.label.description.includes(hit.status));
+            assert.ok(
+              candidate.detail.includes(hit.package + " " + hit.version),
+            );
+          }
+        }
+      }
+      await command("undo");
+      assert.ok(await doc.save());
+      assert.deepEqual(fs.readFileSync(demo), before);
+    }
     function report(code) {
       const p = spawnSync(cli, ["check", "imports", root, "--format", "json"], {
         encoding: "utf8",
@@ -58,14 +139,26 @@ suite("Gedeelde kern", () =>
     try {
       await cfg.update("libraries", undefined, v.ConfigurationTarget.Workspace);
       await waitFor(async () => (await inspect()).includes("pyproject.toml"));
-      await cfg.update("libraries", [], v.ConfigurationTarget.Workspace);
+      await cfg.update(
+        "libraries",
+        [{ name: "Fixture.Collections", libdoc: "Collections.json" }],
+        v.ConfigurationTarget.Workspace,
+      );
       await waitFor(async () => (await inspect()).includes("via VS Code"));
-      assert.doesNotMatch(await command("robotclaude.catalog"), /Collections/);
+      assert.match(
+        await command("robotclaude.catalog"),
+        /Fixture\.Collections/,
+      );
       await cfg.update("libraries", undefined, v.ConfigurationTarget.Workspace);
       await waitFor(async () =>
         (await command("robotclaude.catalog")).includes("Collections"),
       );
       assert.deepEqual(report(0).findings, []);
+      assert.doesNotMatch(
+        await command("robotclaude.catalog"),
+        /Fixture\.Collections/,
+      );
+      await compareSources();
       await cfg.update(control, true, v.ConfigurationTarget.Workspace);
       assert.ok(
         await ed.edit((b) =>

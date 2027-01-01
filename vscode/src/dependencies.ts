@@ -10,11 +10,16 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import type { Bridge } from "./bridge";
-import { diagram } from "./diagram";
 
-function generated(body: string) {
-  const hash = createHash("sha256").update(body).digest("hex");
-  return "<!-- RobotClaude " + hash + " -->\n" + body;
+function valid(markdown: string) {
+  const marker = /^<!-- RobotClaude ([a-f0-9]{64}) -->\n/.exec(markdown);
+  return (
+    marker &&
+    marker[1] ===
+      createHash("sha256")
+        .update(markdown.slice(marker[0].length))
+        .digest("hex")
+  );
 }
 
 function save(root: string, directory: string, markdown: string) {
@@ -51,8 +56,7 @@ function save(root: string, directory: string, markdown: string) {
   } else {
     if (!stat.isFile() || stat.nlink !== 1) throw Error(conflict);
     const old = readFileSync(file, "utf8");
-    if (old !== generated(old.slice(old.indexOf("\n") + 1)))
-      throw Error(conflict);
+    if (!valid(old)) throw Error(conflict);
     if (old !== markdown) {
       const temp = join(path, randomUUID() + ".tmp");
       writeFileSync(temp, markdown, { flag: "wx" });
@@ -94,7 +98,8 @@ async function createGraph(bridge: Bridge, uri?: v.Uri) {
   const base = await query();
   if (!base?.stamp || base.core.failure)
     throw Error(base?.errors[0]?.message || stale);
-  const markdown = generated(diagram(base));
+  const { markdown } = base;
+  if (!valid(markdown)) throw Error("Ongeldige projectgraaf ontvangen.");
   const next = await query();
   if (
     !v.workspace.isTrusted ||

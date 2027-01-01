@@ -9,7 +9,7 @@ export function missingResource(d: v.Diagnostic) {
     (typeof d.code === "object" ? d.code.value : d.code) === "ResourceNotFound"
   );
 }
-function diagnostics(doc: v.TextDocument) {
+export function diagnostics(doc: v.TextDocument) {
   const all = v.languages.getDiagnostics(doc.uri);
   const ranges = (check: (d: v.Diagnostic) => boolean) =>
     all
@@ -133,12 +133,11 @@ export async function repairAll(doc: v.TextDocument, lookup: Lookup) {
   for (const row of base.rows) {
     const chosen = await v.window.showQuickPick(
       [
-        { label: "Overslaan", id: "", kindName: "" },
+        { label: "Overslaan", id: "" },
         ...base.options.map((o) => ({
           label: o.kind + " · " + o.path,
           description: o.detail,
           id: o.id,
-          kindName: o.kind,
         })),
       ],
       {
@@ -150,12 +149,7 @@ export async function repairAll(doc: v.TextDocument, lookup: Lookup) {
     );
     if (!chosen || !current(doc, state)) return false;
     if (chosen.some((c) => !c.id) || !chosen.length) continue;
-    selected[row.line] = chosen
-      .sort(
-        (a, b) =>
-          Number(a.kindName === "Library") - Number(b.kindName === "Library"),
-      )
-      .map((c) => c.id);
+    selected[row.line] = chosen.map((c) => c.id);
   }
   const proposal = await request(doc, lookup, selected);
   if (!proposal || proposal.stamp !== base.stamp || !current(doc, state))

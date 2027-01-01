@@ -1,6 +1,6 @@
 import * as v from "vscode";
 import { selector, writable } from "./fixes";
-import { repairAll, missingResource } from "./repair";
+import { diagnostics, repairAll, missingResource } from "./repair";
 import { selectImports } from "./selectImports";
 import { keywordMissing } from "./status";
 import type { Lookup } from "./bridge";
@@ -24,22 +24,12 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
   if (expected !== undefined && expected !== version) return stale();
   if (!(await writable(doc)))
     return stop("Controleer RobotCode en de schrijfrechten van het bestand.");
-  const read = () =>
-    v.languages
-      .getDiagnostics(doc.uri)
-      .filter(keywordMissing)
-      .map(({ range: { start, end } }) => [
-        start.line,
-        start.character,
-        end.line,
-        end.character,
-      ]);
-  const ranges = read();
+  const snapshot = diagnostics(doc);
   const choices = new Map<string, string | null>();
   const fetchPlan = () =>
     lookup(doc, {
       method: "batch",
-      ranges,
+      ...snapshot,
       choices: Object.fromEntries(choices),
     });
   const base = await fetchPlan();
@@ -51,18 +41,14 @@ async function fixAll(lookup: Lookup, requested?: v.Uri, expected?: number) {
     doc.version === version &&
     v.window.activeTextEditor?.document === doc &&
     base.catalog.generation === base.generation &&
-    JSON.stringify(read()) === JSON.stringify(ranges);
+    JSON.stringify(diagnostics(doc)) === JSON.stringify(snapshot);
   if (!valid()) return stale();
   const plan = async () => {
     if (!valid()) return;
     const result = choices.size ? await fetchPlan() : base;
     if (result?.stamp === base.stamp && valid()) return result;
   };
-  if (
-    !base.edit?.length &&
-    v.languages.getDiagnostics(doc.uri).some(missingResource)
-  )
-    return repairAll(doc, lookup);
+  if (base.repair) return repairAll(doc, lookup);
   const selection = await selectImports(plan, choices);
   if (!selection) return false;
   if (!valid()) return stale();

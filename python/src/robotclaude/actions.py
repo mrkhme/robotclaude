@@ -24,6 +24,8 @@ def actions(catalog, path, text, req, external=None):
             edit = moved_resource(catalog, target, text, calls, position)
             if edit:
                 return {"groups": [], "skipped": [], "edit": edit}
+        if req.get("broken"):
+            return {"groups": [], "skipped": [], "repair": True}
         return batch(catalog, target, position, calls, req["ranges"], req.get("choices", {}))
     if method not in ("fix", "completion", "trial"):
         raise ValueError("Onbekende methode")

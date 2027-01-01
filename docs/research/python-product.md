@@ -35,7 +35,7 @@ De regelnummers horen bij 96d84e5. Een geparametriseerde registratie omvat alle 
 | test/host/catalog.cjs | 7 · catalogus en buffers | Host, publiek gedrag en editorresultaat |
 | test/host/catalog.cjs | 72 · Collections zonder configuratie en vernieuwen | Host, publiek gedrag en editorresultaat |
 | test/host/catalog.cjs | 108 · offline aanvullen zonder installatie | Host, publiek gedrag en editorresultaat |
-| test/host/deep.cjs | 28 · file + " " + bad | Host, publiek gedrag en editorresultaat |
+| test/host/deep.cjs | 28 · diepe suite en resource, zonder probleem, ontbrekende resource of library | Host, publiek gedrag en editorresultaat |
 | test/host/deep.cjs | 128 · Fix All herstelt een verplaatste resource in een resource | Host, publiek gedrag en editorresultaat |
 | test/host/dependencies.cjs | 9 · gedeelde bron, map, multiselectie, gewijzigde buffer en ontbrekend doel | Host, publiek gedrag en editorresultaat |
 | test/host/fixAll.cjs | 58 · Ctrl+. en opdrachtenpalet, volledige suite, direct toepassen en Undo | Host, publiek gedrag en editorresultaat |
@@ -43,7 +43,7 @@ De regelnummers horen bij 96d84e5. Een geparametriseerde registratie omvat alle 
 | test/host/fixAll.cjs | 82 · bronkeuze, submenu en resource | Host, publiek gedrag en editorresultaat |
 | test/host/fixAll.cjs | 105 · ongewijzigde demo bij opslaan en herstel met importcontrole aan | Host, publiek gedrag en editorresultaat |
 | test/host/fixAll.cjs | 134 · bron verdwijnt tijdens selectie | Host, publiek gedrag en editorresultaat |
-| test/host/fixes.cjs | 126 · file | Host, publiek gedrag en editorresultaat |
+| test/host/fixes.cjs | 126 · login, Collections, dubbele naam en kindresource | Host, publiek gedrag en editorresultaat |
 | test/host/fixes.cjs | 215 · verouderde actie en onbekende naam | Host, publiek gedrag en editorresultaat |
 | test/host/markdown.cjs | 11 · bestandsproef | Host, publiek gedrag en editorresultaat |
 | test/host/markdown.cjs | 96 · preview, instellingen, afbreken en conflicten | Host, publiek gedrag en editorresultaat |
@@ -55,11 +55,11 @@ De regelnummers horen bij 96d84e5. Een geparametriseerde registratie omvat alle 
 | test/host/matrix.cjs | 278 · onopgeslagen bronwijziging sluit een geopende suggestielijst | Host, publiek gedrag en editorresultaat |
 | test/host/matrix.cjs | 319 · verwijderde bron vóór het bestandsevent en Undo | Host, publiek gedrag en editorresultaat |
 | test/host/matrix.cjs | 361 · meet warme completion met en zonder RobotClaude | Host, publiek gedrag en editorresultaat |
-| test/host/matrix.cjs | 419 · file | Host, publiek gedrag en editorresultaat |
+| test/host/matrix.cjs | 419 · Resource en Library, nieuwe en bestaande Settings | Host, publiek gedrag en editorresultaat |
 | test/host/parity.cjs | 16 · projectinstelling, buffer, opslaan, CLI en herstel | Host, publiek gedrag en editorresultaat |
 | test/host/preview.cjs | 9 · annuleren, sluiten, wisselen, bevestigen en Undo | Host, publiek gedrag en editorresultaat |
 | test/host/probe.cjs | 31 · Proef | Host, publiek gedrag en editorresultaat |
-| test/host/repair.cjs | 51 · diagnose  | Host, publiek gedrag en editorresultaat |
+| test/host/repair.cjs | 51 · diagnose in suite en resource | Host, publiek gedrag en editorresultaat |
 | test/host/repair.cjs | 102 · splitsing | Host, publiek gedrag en editorresultaat |
 | test/host/status.cjs | 4 · Status | Host, publiek gedrag en editorresultaat |
 | test/host/trial.cjs | 13 · expliciete opdracht, weigering, toestemming en aparte diff | Host, publiek gedrag en editorresultaat |
@@ -85,14 +85,27 @@ De regelnummers horen bij 96d84e5. Een geparametriseerde registratie omvat alle 
 | test/unit/status.test.ts | 28 · status onderscheidt beschikbaarheid en waargenomen analyse | Client, interactie en bewerking |
 | test/unit/status.test.ts | 65 · herhaald activeren leest bestaande meldingen en luistert eenmaal per wijziging | Client, interactie en bewerking |
 | test/unit/trial.test.ts | 35 · lokale selectie, exacte minimale preview en aparte bevestiging van beide wijzigingen | Experiment 06 |
-| test/unit/trial.test.ts | 58 · test.each(["off", "untrusted", "empty", "refuse", "revoked"] as const)( | Experiment 06 |
+| test/unit/trial.test.ts | 58 · geen aanvraag bij uitgeschakeld, onvertrouwd, leeg, geweigerd en ingetrokken | Experiment 06 |
 | test/unit/trial.test.ts | 76 · eenmalig akkoord en tijdelijke ID | Experiment 06 |
-| test/unit/trial.test.ts | 89 · test.each([ | Experiment 06 |
-| test/unit/trial.test.ts | 125 · test.each(["target", "source", "revision", "cancel", "selection"])( | Experiment 06 |
+| test/unit/trial.test.ts | 89 · ongeldige, dubbele, te lange, lege of te veel antwoorden, fout, timeout en annulering | Experiment 06 |
+| test/unit/trial.test.ts | 125 · gewijzigde bron, doel, revisie, annulering en selectie | Experiment 06 |
 | test/unit/trial.test.ts | 140 · namen zijn data, maximaal twintig kandidaten en vijf antwoorden | Experiment 06 |
 
 ## Productscheiding
 
-Versie 0.18.0. Na de verhuizing zijn npm ci, setup, doctor, typecheck, de unittests en package met vijf VSIX-bestanden geslaagd. De console-ingang is buiten de checkout in een lege venv met alleen pip, het eigen wheel en Robot Framework 7.5.1 getest. Met alleen Scripts en System32 op PATH gaven --version, check imports . --format json en graph . op een demokopie respectievelijk 0.18.0, de ongewijzigde referentie en Mermaid. Voor CI blijft check imports het contract. Er is geen repositoryworkflow onder .github/workflows.
+Versie 0.18.0. Na de verhuizing zijn npm ci, setup, doctor, typecheck, de unittests en package met vijf VSIX-bestanden geslaagd. De zelfstandige bouw via python -I -m flit_core.wheel python --outdir .work/independent slaagde ook. De console-ingang is buiten de checkout in een lege venv met alleen pip, het eigen wheel en Robot Framework 7.5.1 getest. Met alleen Scripts en System32 op PATH gaven --version, check imports . --format json en graph . op een demokopie respectievelijk 0.18.0, de ongewijzigde referentie en Mermaid. Ook de onafhankelijke flit_core-build is in een tweede lege venv geïnstalleerd. Status, catalogus, suggesties, referenties, graaf, controle en conversie op de demokopie gaven exit 0. Met fix imports unused.robot --remove 2 --apply verdween exact de ongebruikte Collections-regel uit een extra suite. Voor CI blijft check imports het contract. Er is geen repositoryworkflow onder .github/workflows.
 
 De referentiehost gaf 47 geslaagde proeven. Eén conversieaanroep viel samen met het opnieuw installeren van de CLI en vond robotclaude.exe niet. Herhaal in de gezamenlijke controle met ongewijzigde installatie. De host bevestigde ook ResourceNotFound en KeywordNotFound samen in deep-login.robot.
+
+## Migratie van tests en resultaten
+
+De 85 Python-tests en 42 clienttests slaagden met de nieuwe mappen en het geïnstalleerde wheel. Slechts één functionele TypeScript-test verdween. De [graafvergelijking](graph-migration.md) koppelt de labeltest aan de vooraf geslaagde Python-vervanging met identieke invoer. De beveiliging van het uitvoerpad blijft bij de client. Voor de andere scenario’s blijven de oorspronkelijke controles bestaan.
+
+- [Catalogus en suggesties](source-migration.md) koppelt status, buffers, beide completionroutes en referenties aan Python. De aparte PARITY-hostproef slaagde met de geïnstalleerde CLI. Bij de configuratiewissel onderscheidt Fixture.Collections de expliciete bron van de standaardlibrary die ook zonder configuratie beschikbaar is.
+- [Herstel](fix-migration.md) koppelt individuele acties, Fix All, Quick Pick, padherstel en verwijderen aan tests. De automatische selectie uit review.ts staat in Project.request. Removal.test_automatic_proposal controleert de eerder gebruikte regel, gewijzigd project en opslag. Het moment, de actieve versie, timelimiet en Undo blijven clienttaken.
+- test_markdown.test_installed_cli_and_editor vergelijkt bytes bij conversie in beide richtingen. De oorspronkelijke hostproeven voor bestandsconflicten, bevestiging en Undo blijven integraal. De diepe imports vallen tevens onder test_domain_catalog. De CLI-controle blijft gedekt door test_cli en test_removal.
+- De JSONL-vergelijking in test_source_cli en process.test.ts dekt de server en client. bridge.test.ts en runtime.test.ts bewaken vertrouwen, versies, integriteit, stoppen en herstart. De oude scripts zonder Mocha-registratie zijn bewaard onder integration-tests/host. demo en demoConversion toetsen de installatie en conversie, routes de volledige graaf en performance de grenswaarden. discovery en symbols blijven onderzoeksproeven voor RobotCode.
+
+De [volgende change](../../openspec/changes/unify-import-fixes/proposal.md) blijft apart. De huidige batch herstelt een unieke verplaatsing of verwerkt bestaande diagnosekeuzes. De vier gecombineerde opdrachten en standaardmarkering uit het vervolg zijn geen onderdeel van 0.18.0. Voor de terugweg komt de SHA-256 van de bewaarde 0.7.0-VSIX overeen met [het oorspronkelijke verslag](fix-all.md).
+
+npm run verify slaagde met 85 Python-tests, 42 clienttests, vier Robot Framework-controles en 49 hosttests. De conversie met één Undo slaagde bij de herhaling. De vergelijkingen bevestigden dezelfde Resource- en Library-bewerkingen, padvervanging en Mermaid op schijf. Een gewijzigde buffer verandert alleen het editorresultaat tot opslaan. De strikte OpenSpec-controle gaf 18 van 18. Pakket en prestatietoets volgen vanaf de broncommit.

@@ -237,6 +237,7 @@ export function registerAutomatic(context: v.ExtensionContext, core: Bridge) {
         folder,
         {
           method: "review",
+          prior,
           automatic: expected === "immediate" ? "immediate" : true,
         },
         doc,
@@ -244,15 +245,7 @@ export function registerAutomatic(context: v.ExtensionContext, core: Bridge) {
     const snapshot = await read();
     const proof = snapshot?.proof;
     if (!valid() || !proof || !snapshot) return;
-    const file = relativeName(folder, doc.uri);
-
-    const candidates = snapshot.items.filter(
-      (i) =>
-        i.file === file &&
-        !i.reason &&
-        (expected !== "immediate" ||
-          (prior?.context === proof.context && prior.used.includes(i.text))),
-    );
+    const candidates = snapshot.removals ?? [];
     if (!candidates.length) return { proof, changes: [] };
     const fresh = await read();
     if (
@@ -269,12 +262,8 @@ export function registerAutomatic(context: v.ExtensionContext, core: Bridge) {
       const line = doc.lineAt(item.line);
       if (
         line.text !== item.text ||
-        !fresh.items.some(
-          (i) =>
-            i.file === file &&
-            i.line === item.line &&
-            i.text === item.text &&
-            !i.reason,
+        !fresh.removals?.some(
+          (i) => i.line === item.line && i.text === item.text,
         )
       )
         return;

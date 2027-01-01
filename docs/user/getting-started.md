@@ -6,6 +6,20 @@ Dubbelklik op **Start.cmd**. Dit opent de map `demo` en het bestand `tests/demo.
 
 Voor RobotCode en de terminal staat in de testmap `python\python.exe` met Python 3.13.17 en Robot Framework 7.5.1. De extensie gebruikt haar eigen kopie van de kern in de profielopslag. Voor Collections gebruiken de editor en de CLI de [standaardcatalogus](configuration.md). De demo heeft geen Collections.json of pyproject.toml nodig.
 
+## Nieuwe terminal vanaf 0.18.0
+
+Open in de demo via Terminal → New Terminal een nieuwe PowerShell. Voer onderstaande opdrachten uit zonder een omgeving te activeren.
+
+    Get-Location
+    Get-Command robotclaude
+    robotclaude
+    robotclaude --help
+    robotclaude --version
+    robotclaude check imports .
+    $LASTEXITCODE
+
+De werkmap is demo. De opdracht verwijst naar python\Scripts\robotclaude.exe naast die map. Verwacht tweemaal dezelfde voorbeelden, versie 0.18.0, geen importmeldingen en exitcode 0. Sluit de terminal en het venster en herhaal na Start.cmd. CLI.cmd blijft beschikbaar voor de vaste importcontrole. Zie de [CLI-handleiding](cli.md) voor voorstellen en de vereiste RobotCode-invoer.
+
 ## Uitgebreide demo
 
 Open `workshop/tests/shop/orders.robot`. Volg de import naar `resources/shop/orders.resource` en vandaar naar `../common/checks.resource`. Ook `workshop/tests/finance.robot` gebruikt die gedeelde controles. De vier tests werken zonder externe diensten.

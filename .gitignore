@@ -8,6 +8,7 @@
 /.venv/
 /.vscode-test/
 /dist/
+/python/dist/
 /vscode/dist/
 /vscode/README.md
 /coverage/

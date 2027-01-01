@@ -1,4 +1,4 @@
-"""Alleen-lezen controle van opgeslagen bestanden."""
+"""Lokale hulp voor opgeslagen Robot Framework-projecten."""
 
 import argparse
 import json
@@ -10,16 +10,36 @@ from . import __version__
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    parser = argparse.ArgumentParser(prog="robotclaude", description=__doc__)
+    sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    parser = argparse.ArgumentParser(prog="robotclaude", description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""Voorbeelden vanuit de projectmap
+  robotclaude status
+  robotclaude catalog tests/demo.robot
+  robotclaude suggest tests/demo.robot 6 18
+  robotclaude references "Open Brow"
+  robotclaude check imports . --format json
+  robotclaude fix imports tests/demo.robot --diagnostics meldingen.json --dry-run
+  robotclaude convert tests/demo.robot
+  robotclaude graph . --impact lib:Collections
+
+Alleen fix imports --apply schrijft bestanden. Gebruik OPDRACHT --help voor opties.""")
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(required=True)
-    convert = commands.add_parser("convert", help="Geef de omgezette suite op stdout")
+    from . import source_cli, graph_cli, fix_cli
+    for module in (source_cli, graph_cli, fix_cli):
+        module.register(commands)
+    convert = commands.add_parser("convert", help="Geef de omgezette suite op stdout",
+                                  epilog="Voorbeeld: robotclaude convert tests/demo.robot")
     convert.add_argument("suite")
-    check = commands.add_parser("check", help="Project controleren")
-    imports = check.add_subparsers(required=True).add_parser("imports", help="Gebruik van imports")
+    check = commands.add_parser("check", help="Project controleren", epilog="robotclaude check imports .")
+    imports = check.add_subparsers(required=True).add_parser("imports", help="Gebruik van imports",
+        epilog="Voorbeeld: robotclaude check imports . --format json")
     imports.add_argument("map", type=Path)
     imports.add_argument("--format", choices=("text", "json"), default="text")
-    args = parser.parse_args()
+    args = parser.parse_args(sys.argv[1:] or ["--help"])
+    if hasattr(args, "run"):
+        return args.run(args)
     from .domain import Project
 
     if hasattr(args, "suite"):

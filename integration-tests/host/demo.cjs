@@ -15,6 +15,31 @@ async function until(check) {
 }
 exports.run = async () => {
   const root = v.workspace.workspaceFolders[0].uri.fsPath;
+  const version = v.extensions.getExtension("robotclaude.robotclaude")
+    .packageJSON.version;
+  const terminal = v.window.createTerminal({
+    name: "RobotClaude CLI-proef",
+    shellPath: "pwsh.exe",
+    shellArgs: [
+      "-NoProfile",
+      "-File",
+      path.join(__dirname, "terminal.ps1"),
+      version,
+      root,
+    ],
+  });
+  try {
+    const status = await until(() => terminal.exitStatus);
+    assert.equal(status.code, 0, "Geïntegreerde terminal, zie terminal.ps1");
+    console.log(
+      "TERMINAL",
+      root,
+      version,
+      "Get-Command, hulp, versie en importcontrole OK",
+    );
+  } finally {
+    terminal.dispose();
+  }
   const file = path.join(root, "tests", "demo.robot");
   const before = fs.readFileSync(file);
   const doc = await v.workspace.openTextDocument(file);

@@ -38,10 +38,16 @@ Gebruik na setup `.venv\Scripts\robotclaude.exe check imports examples/demo --fo
 
 ### Vergelijking met de editor
 
-Draai na verify in PowerShell `$env:PARITY='1'`, `npm run test:integration` en `Remove-Item Env:PARITY`. De [hostproef](../../integration-tests/host/parity.cjs) zet de gedeelde catalogus in een verse demokopie, overschrijft die in VS Code met een lege lijst en herstelt de projectwaarde. Bij een onopgeslagen ongebruikte import is alleen de editorwaarschuwing zichtbaar. Na opslaan geeft de CLI exit 1 op dezelfde regel. Undo en opslaan herstellen de originele bytes en exit 0. Herhaal met RC_PROFILE en PACKAGED uit de [pakketprocedure](releasing.md).
+Draai na verify in PowerShell `$env:PARITY='1'`, `npm run test:integration` en `Remove-Item Env:PARITY`. De [hostproef](../../integration-tests/host/parity.cjs) zet de gedeelde catalogus in een verse demokopie, overschrijft die in VS Code met Fixture.Collections en herstelt de projectwaarde. Bij een onopgeslagen ongebruikte import is alleen de editorwaarschuwing zichtbaar. Na opslaan geeft de CLI exit 1 op dezelfde regel. Undo en opslaan herstellen de originele bytes en exit 0. Herhaal met RC_PROFILE en PACKAGED uit de [pakketprocedure](releasing.md).
 
 ## Opslagproef
 
 Draai na de build `npm run test:integration -- --grep "Automatisch opruimen"`. De suite in integration-tests/host/automatic.cjs draait via usage.cjs vóór de fixtures met onvolledige importgrafen. Ze vergelijkt buffer en schijf bij handmatige opslag, vertraging en focusverlies, controleert CRLF, uitzondering en Undo en herstelt de werkruimte-instellingen. De unittests simuleren mapwissels en trage antwoorden. De Python-tests vergelijken CLI, diagram en editorbewijs. De hostproef “offline Browser” accepteert New Browser met Ctrl+Space, wist de enige stap en controleert de volledige buffer na opruimen en Undo.
 
 Test in 0.15.0 met `npm run test:integration -- --grep "Referenties|Importcontrole|Automatisch opruimen|Fix All|splitsing"`. De geïnstalleerde demo controleert Collections zonder projectconfiguratie. Alleen de tijdelijke testfixtures en prestatieproef gebruiken de expliciete Libdoc. De normale completionproef accepteert New Browser en controleert de Library-regel en Undo zonder installatie.
+
+## Productgrenzen vanaf 0.18.0
+
+Draai na npm run wheel de Python-tests met npm run test:python. Ze gebruiken het geïnstalleerde wheel, tijdelijke projecten met CRLF en Unicode en de gedeelde voorbeelden. test_source_cli vergelijkt het publieke commando met JSONL. test_fix_cli controleert onder meer projectgrenzen, veroudering, meervoudige doelen en schrijffouten. test_diagram vergelijkt uitvoerbytes en filters. De [scenariolijst](../research/python-product.md) verwijst naar de testverdeling per functie.
+
+Gebruik npm run runtime, npm run build en npm run test:unit voor de client en het procesprotocol. Start daarna npm run test:integration en de aparte PARITY-proef hierboven. Geef de geïsoleerde host focus. integration-tests/host bevat de gezamenlijke fixtures voor editor en terminal. De map vscode/tests/experiment bevat alleen het eerdere lokale onderzoek uit 06.

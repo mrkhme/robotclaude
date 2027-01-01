@@ -1,6 +1,6 @@
 # ADR 007 · RobotClaude als zelfstandig Python-product
 
-**Aanvaard op 1 januari 2027.** De afspraak geldt vanaf nu. De [migratie](../../openspec/changes/make-python-primary/proposal.md) staat open.
+**Aanvaard op 1 januari 2027.** De afspraak geldt vanaf nu. De [migratie](../../openspec/changes/make-python-primary/proposal.md) scheidt de bouw en deelt beslisregels via Project.request. De [vergelijking](../research/python-product.md) beschrijft de dekking en de vereiste publieke diagnoses.
 
 ## Vraag
 

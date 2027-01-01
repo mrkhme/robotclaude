@@ -31,7 +31,7 @@ Gebruik gesloten Robot- of RobotFramework-blokken op het hoogste niveau met back
 Voer na de versiegebonden installatie uit in PowerShell vanuit de bronmap. De proef maakt een nieuwe kopie naast de demo, bewerkt alleen de kopie en vergelijkt na elke wisseling met de geïnstalleerde CLI. Controleer vier regels DEMO conversion en afsluitcode 0.
 
 ```powershell
-$env:RC_PROFILE="$HOME\RobotClaude-Test\0.9.0-e9f7f9e"
+$env:RC_PROFILE = $p  # testmap uit de pakketbouw
 node -e "const h=require('./scripts/host.cjs'),path=require('path'),fs=require('fs'),dir=fs.mkdtempSync(path.join(h.base,'conversion-'));fs.cpSync(h.workspace,dir,{recursive:true});require('@vscode/test-electron').runTests({vscodeExecutablePath:h.code,launchArgs:[...h.args,dir],extensionDevelopmentPath:path.resolve('integration-tests/runner'),extensionTestsPath:path.resolve('integration-tests/host/demoConversion.cjs')}).catch(()=>process.exitCode=1)"
 Remove-Item Env:RC_PROFILE
 ```

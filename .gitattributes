@@ -1,2 +1,4 @@
 *.sh text eol=lf
 internal/resume/schema.json -text
+vscode/**/*.ts text eol=lf
+integration-tests/**/*.cjs text eol=lf

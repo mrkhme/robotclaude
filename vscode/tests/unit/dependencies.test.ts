@@ -12,7 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { registerDependencies } from "../../src/dependencies";
-import { diagram, type Snapshot } from "../../src/diagram";
+import { createHash } from "node:crypto";
 const m = vi.hoisted(() => {
   const folder = { uri: { fsPath: "" } };
   return {
@@ -33,47 +33,16 @@ const m = vi.hoisted(() => {
   };
 });
 vi.mock("vscode", () => m);
-const graph: Snapshot = {
-  suites: 1,
-  errors: [],
-  nodes: [
-    { id: "A.robot", kind: "suite", label: "A.robot" },
-    { id: "Common.resource", kind: "resource", label: "Common.resource" },
-    { id: "lib:Collections", kind: "library", label: "Collections" },
-    {
-      id: "Other",
-      kind: "resource",
-      label:
-        '"]\nclick n1 "https://example.org"\n%%{init}\n<script>\x60\x60\x60',
-      reach: "unreachable",
-    },
-  ],
-  edges: [
-    {
-      from: "A.robot",
-      to: "Common.resource",
-      line: 1,
-      cycle: false,
-      detail: "",
-    },
-    {
-      from: "Common.resource",
-      to: "lib:Collections",
-      line: 4,
-      cycle: false,
-      detail: "",
-      usage: "no_usage_found",
-    },
-  ],
-};
-test("labels blijven data en markeringen behouden hun betekenis", () => {
-  const markdown = diagram(graph);
-  expect(markdown).not.toMatch(/\nclick|https:|<script|%%/);
-  expect(markdown).not.toContain("onbereikbaar");
-  expect(markdown).toContain("stroke-dasharray");
-  expect(markdown).toContain("geen gebruik");
-  expect(markdown.match(/\x60\x60\x60/g)).toHaveLength(2);
-});
+function reply(name: string) {
+  const body = "flowchart LR\n" + name + "\n";
+  return (
+    "<!-- RobotClaude " +
+    createHash("sha256").update(body).digest("hex") +
+    " -->\n" +
+    body
+  );
+}
+
 test("projectkeuze, actualiteit, links en bestaande uitvoer", async () => {
   const root = mkdtempSync(join(tmpdir(), "rc-graph-"));
   const other = { uri: { fsPath: join(root, "other") } };
@@ -88,7 +57,8 @@ test("projectkeuze, actualiteit, links en bestaande uitvoer", async () => {
   });
   const core = {};
   const result = {
-    ...graph,
+    markdown: reply("A.robot"),
+    errors: [],
     stamp: "a",
     core,
     generation: 1,
@@ -115,6 +85,9 @@ test("projectkeuze, actualiteit, links en bestaande uitvoer", async () => {
       .mockResolvedValueOnce({ ...result, stamp: "b" });
     expect(await run()).toBeUndefined();
     expect(existsSync(file)).toBe(false);
+    query.mockResolvedValueOnce({ ...result, markdown: "beschadigd" });
+    expect(await run()).toBeUndefined();
+    expect(existsSync(file)).toBe(false);
     const first = await run();
     expect(m.window.showWorkspaceFolderPick).toHaveBeenCalled();
     expect(query).toHaveBeenCalledWith(folder, {
@@ -123,11 +96,11 @@ test("projectkeuze, actualiteit, links en bestaande uitvoer", async () => {
     });
     expect(first).toContain("A.robot");
     expect(readFileSync(file, "utf8")).toBe(first);
-    result.nodes = result.nodes.slice(0, 3);
+    result.markdown = reply("B.robot");
     expect(await run(folder.uri)).not.toBe(first);
     const copy = join(root, "copy.md");
     linkSync(file, copy);
-    result.suites = 3;
+    result.markdown = reply("C.robot");
     expect(await run()).toBeUndefined();
     unlinkSync(copy);
     writeFileSync(file, first + "eigen tekst");

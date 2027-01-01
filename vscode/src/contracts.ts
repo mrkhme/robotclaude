@@ -33,7 +33,12 @@ export type Group = {
   items: Candidate[];
   reason?: string;
 };
-export type Batch = { groups: Group[]; edit?: Edit; skipped: string[] };
+export type Batch = {
+  repair?: boolean;
+  groups: Group[];
+  edit?: Edit;
+  skipped: string[];
+};
 export type Request = {
   method:
     | "references"
@@ -47,6 +52,7 @@ export type Request = {
     | "convert"
     | "graph";
   prefix?: string;
+  prior?: { context: string; used: string[] };
   automatic?: boolean | "immediate";
   usage?: boolean;
   starts?: string[];
@@ -60,6 +66,7 @@ export type Request = {
   choices?: Record<string, string | null>;
 };
 export type Graph = {
+  markdown: string;
   nodes: {
     id: string;
     kind: "suite" | "init" | "resource" | "library";
@@ -108,7 +115,11 @@ export type Reply<R extends Request> = Common &
         : R["method"] extends "convert"
           ? { data: string; sourceHash: string }
           : R["method"] extends "review"
-            ? { items: Finding[]; proof?: { context: string; used: string[] } }
+            ? {
+                items: Finding[];
+                removals?: Finding[];
+                proof?: { context: string; used: string[] };
+              }
             : R["method"] extends "batch"
               ? Batch
               : {

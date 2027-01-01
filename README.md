@@ -6,7 +6,7 @@ Werk je met Robot Framework en RobotCode in VS Code? Met RobotClaude voeg je ont
 
 **[⬇️ Download 0.9.1 voor Windows x64](https://github.com/mrkhme/robotclaude/releases/download/v0.9.1/RobotClaude-0.9.1-windows-x64.zip)** · [Installatie](INSTALLATIE.md) · [CLI](#cli) · [Changelog](CHANGELOG.md)
 
-De [lokale versie 0.17.1](docs/user/getting-started.md) ruimt ook offline imports zoals Browser op na het laatste gebruik. De download hierboven hoort bij de eerdere publieke versie.
+De [lokale versie 0.18.0](docs/user/getting-started.md) levert een zelfstandig Python-wheel en een VS Code-client. De download hierboven hoort bij de eerdere publieke versie.
 
 ## 🚀 Snel aan de slag in VS Code
 
@@ -50,7 +50,9 @@ De [importsuggesties](docs/user/autocomplete.md) gebruiken resources uit je proj
 
 ## 💻 CLI in PowerShell
 
-Open PowerShell in de uitgepakte map naast de VSIX. Met de meegeleverde runtime kun je de demo direct controleren, ook zonder VS Code of eigen Python-installatie.
+In de lokale demo van 0.18.0 toont de geïntegreerde terminal met **robotclaude** alle [CLI-opdrachten](docs/user/cli.md). Probeer **robotclaude graph .** voor Mermaid of **robotclaude references "Open Brow"** voor librarybronnen. Importherstel schrijft alleen met **--apply**. Voor ontbrekende aanroepen zijn actuele RobotCode-diagnoses nodig.
+
+Gebruik je de publieke ZIP van 0.9.1? Open PowerShell in de uitgepakte map naast de VSIX. Met de meegeleverde runtime kun je de demo direct controleren, ook zonder VS Code of eigen Python-installatie.
 
 ```powershell
 .\runtime\python.exe -I -m robotclaude.cli check imports .\demo --format json

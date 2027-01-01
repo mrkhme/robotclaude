@@ -1,5 +1,11 @@
 # Wijzigingen
 
+## 0.18.0 · lokaal
+
+- Gebruik het Python-wheel zelfstandig voor status, catalogus, aanvullingen, referenties, impact en Mermaid. De CLI en de editor delen de berekeningen.
+- Bekijk importvoorstellen met fix imports. Alleen --apply schrijft na hercontrole. Voor acties die RobotCode-diagnoses vereisen, lever je die expliciet aan.
+- Open een terminal in het nieuwe demoprofiel en typ robotclaude voor hulp. De globale PATH blijft gelijk.
+
 ## 0.17.1 · lokaal
 
 - Met importcontrole en `immediate` verdwijnt ook `Library    Browser` na de laatste aanroep uit de offline catalogus. Een lege testcase na het wissen blokkeert dit niet meer.

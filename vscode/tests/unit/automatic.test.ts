@@ -53,7 +53,9 @@ test("mapisolatie, timeout en intrekken tijdens opslag", async () => {
       catalog: { generation: 1 },
       generation: 1,
       errors: [],
-      items: [{ file: "test.robot", line: 0, text: "Library    Collections" }],
+      removals: [
+        { file: "test.robot", line: 0, text: "Library    Collections" },
+      ],
     };
     m.query
       .mockImplementationOnce(

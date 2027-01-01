@@ -132,6 +132,19 @@ class Removal(TestCase):
         (self.root / "Browser.py").touch()
         self.assertNotIn("proof", read("    New Browser\n"))
 
+    def test_automatic_proposal(self):
+        self.suite.write_text(HEAD + IMPORT + LIB + BODY + "    First\n")
+        req = dict(self.req, automatic="immediate")
+        prior = self.project.request(req)["proof"]
+        req["buffers"] = {self.suite.name: HEAD + IMPORT + LIB + BODY}
+        self.assertEqual(self.project.request(req)["removals"], [])
+        req["prior"] = prior
+        removed, = self.project.request(req)["removals"]
+        self.assertEqual(removed["text"], IMPORT.strip())
+        self.source.write_text(self.source.read_text() + "\n")
+        self.assertEqual(self.project.request(req)["removals"], [])
+        self.assertEqual(len(self.project.request(dict(req, automatic=True))["removals"]), 2)
+
     def test_proof(self):
         self.suite.write_text(HEAD+IMPORT+BODY)
         def read(tail):

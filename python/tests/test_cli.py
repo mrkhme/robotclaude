@@ -15,6 +15,25 @@ class CliTest(unittest.TestCase):
         self.suite = self.root / "é.robot"
         self.exe = Path(sys.executable).with_name("robotclaude.exe")
 
+    def test_help_and_version(self):
+        from robotclaude import __version__
+
+        def call(*args):
+            result = subprocess.run([self.exe, *args], cwd=self.root, capture_output=True, timeout=10)
+            self.assertEqual((0, b""), (result.returncode, result.stderr))
+            return result.stdout.decode()
+
+        help_text = call()
+        self.assertEqual(help_text, call("--help"))
+        for command in ("check imports", "convert", "graph", "suggest", "references",
+                        "catalog", "status", "fix imports"):
+            self.assertIn("robotclaude " + command, help_text)
+            self.assertIn("robotclaude " + command, call(*command.split(), "--help"))
+        self.assertEqual(__version__, call("--version").strip())
+        bad = subprocess.run([self.exe, "onbekend"], cwd=self.root, capture_output=True)
+        self.assertEqual((2, b""), (bad.returncode, bad.stdout))
+        self.assertTrue(bad.stderr)
+
     def snapshot(self):
         return {p.name: hashlib.sha256(p.read_bytes()).digest()
                 for p in self.root.iterdir() if p.is_file()}

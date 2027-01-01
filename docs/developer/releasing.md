@@ -27,9 +27,13 @@ De VSIX-controle accepteert alleen twee metadatabestanden, manifest, README en `
 
 [demo.ps1](../../scripts/demo.ps1) weigert een bestaande doelmap. Zonder argument gebruikt het de korte hash van HEAD. Bij de eerste bouw kan pip het Robot Framework-wheel voor de lokale cache ophalen met de hash uit requirements.lock. De installatie zelf gebruikt alleen lokale wheels. De RobotCode-interpreter in `python` komt uit het vastgezette NuGet-archief. Het script richt de gecontroleerde extensieruntime apart in onder `data/User/globalStorage`. Het installeert de exacte VSIX, vergelijkt de bundel, test CLI en dry-run en schrijft Start.cmd. De [handmatige installatie](../user/installation.md) test de expliciete toestemming in een ander profiel.
 
-Bewaar de map `$p` buiten Git. Vergelijk `source.txt` en `SHA256SUMS.txt` met de gecontroleerde commit en pakketten. Noteer die gegevens samen met de resultaten in [het pakketverslag](../research/import-workflow.md). Een mislukte build blijft een proefversie. Laat eerdere combinaties intact.
+Bewaar de map `$p` buiten Git. Vergelijk `source.txt` en `SHA256SUMS.txt` met de gecontroleerde commit en pakketten. Noteer die gegevens samen met de resultaten in [het pakketverslag](../research/python-product.md). Een mislukte build blijft een proefversie. Laat eerdere combinaties intact.
 
-## Test van de geïnstalleerde 0.17.1
+## Start en herstart in 0.18.0
+
+Start $p\Start.cmd. Vertrouw alleen de bekende demo. Open een nieuwe PowerShell-terminal. Controleer met Get-Location en Get-Command robotclaude dat de werkmap demo is en het programma in $p\python\Scripts staat. Vergelijk robotclaude met robotclaude --help, controleer --version en voer robotclaude check imports . uit. Verwacht dezelfde hulp, de pakketversie, geen bevindingen en telkens exit 0. Sluit de terminal en het venster, start opnieuw en herhaal. De PATH-aanpassing geldt alleen in nieuwe terminals van dit profiel.
+
+## Test van de geïnstalleerde 0.18.0
 
 Sluit het testvenster en gebruik dezelfde PowerShell-sessie. Houd het testvenster tijdens de hostproeven op de voorgrond. De testhost opent een eigen kopie van de fixture naast de blijvende demo.
 
@@ -88,7 +92,7 @@ Gebruik voor de bovenstaande historische 0.5.1-proef de bronversie ade27e9 met d
 
 ## Bewaarde demo na herstart
 
-Sluit het demovenster en voer deze extra proef uitsluitend in het eigen, ongewijzigde testprofiel uit. Gebruik de testmap $p uit de bouwstappen. Laat de host op de voorgrond. De [proef](../../integration-tests/host/demo.cjs) gebruikt de vaste testhostinstellingen voor vertrouwde fixtures en wijzigt alleen het geheugen van de editor. Vergelijk de vier regels DEMO met Undo OK, de vier WORKSHOP-regels voor padherstel en aanvullen, afsluitcode 0 en de oorspronkelijke bestandsinhoud. Een normale start via Start.cmd behoudt Workspace Trust.
+Sluit het demovenster en voer deze extra proef uitsluitend in het eigen, ongewijzigde testprofiel uit. Gebruik de testmap $p uit de bouwstappen. Laat de host op de voorgrond. De [proef](../../integration-tests/host/demo.cjs) gebruikt de vaste testhostinstellingen voor vertrouwde fixtures en wijzigt alleen het geheugen van de editor. Controleer de regel TERMINAL. De [proef](../../integration-tests/host/terminal.ps1) draait in een nieuwe geïntegreerde PowerShell zonder opgelegde werkmap of PATH en controleert de executable, de twee hulpvormen, versie en importcontrole. Vergelijk de vier regels DEMO met Undo OK, de vier WORKSHOP-regels voor padherstel en aanvullen, afsluitcode 0 en de oorspronkelijke bestandsinhoud. Een normale start via Start.cmd behoudt Workspace Trust.
 
 ```powershell
 $env:RC_PROFILE = $p

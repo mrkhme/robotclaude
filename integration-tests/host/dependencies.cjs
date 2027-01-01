@@ -1,4 +1,5 @@
 const v = require("vscode");
+const { spawnSync } = require("node:child_process");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -35,6 +36,28 @@ suite("Suiteafhankelijkheden", () =>
     const output = path.join(folder.uri.fsPath, "dependency-graph.md");
     const custom = uri("docs/dependency-graph.md").fsPath;
     assert.ok(!fs.existsSync(output));
+    function saved(...flags) {
+      const python = v.workspace
+        .getConfiguration("robotcode", folder.uri)
+        .get("python");
+      const cli = path.resolve(
+        __dirname,
+        "../../.venv/Scripts/robotclaude.exe",
+      );
+      const result = spawnSync(
+        cli,
+        ["graph", folder.uri.fsPath, "--interpreter", python, ...flags],
+        {
+          encoding: "utf8",
+          windowsHide: true,
+        },
+      );
+      if (result.error) throw result.error;
+      // Other host fixtures may include deliberate gaps such as login.robot.md.
+      if (result.status === 2) assert.ok(result.stderr.trim());
+      else assert.equal(result.status, 0, result.stderr);
+      return result.stdout;
+    }
     async function diagram(file, ...names) {
       const selected = names.map(uri);
       const args = names.length ? [selected[0], selected] : [];
@@ -62,6 +85,7 @@ suite("Suiteafhankelijkheden", () =>
       // Let the watcher finish delivering creation events for this snapshot.
       await new Promise((resolve) => setTimeout(resolve, 650));
       const all = await diagram(output);
+      assert.equal(saved(), all);
       for (const term of ["Collections", "Loop", "cyclus"]) {
         assert.ok(all.includes(term), term);
       }
@@ -72,6 +96,7 @@ suite("Suiteafhankelijkheden", () =>
         await set(directory, path.basename(root) + "/docs");
         await new Promise((resolve) => setTimeout(resolve, 700));
         const on = await diagram(custom, "First.robot");
+        assert.equal(saved("--usage"), on);
         assert.match(on, /· (geen gebruik|onzeker)/);
         assert.equal(fs.readFileSync(output, "utf8"), all);
       } finally {
@@ -94,6 +119,7 @@ suite("Suiteafhankelijkheden", () =>
       const changed = await diagram(output, "Common.resource");
       assert.doesNotMatch(changed, /Beperking/);
       assert.notEqual(changed, all);
+      assert.equal(saved(), all);
       for (let i = 0; i < 200; i++) {
         const name = "extra" + i + ".resource";
         source[name] = "*** Settings ***\nResource    Common.resource\n";

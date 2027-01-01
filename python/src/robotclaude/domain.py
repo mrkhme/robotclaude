@@ -231,7 +231,10 @@ class Project:
         elif method == "graph":
             from .graph import graph
 
+            from .diagram import markdown
+
             result.update(graph(files, self.libs, errors, req))
+            result["markdown"] = markdown(result)
         elif method == "review":
             incomplete = errors[0]["message"] if errors else ""
             target = req.get("target")
@@ -255,12 +258,29 @@ class Project:
                 dependencies = sorted((p, digest) for p, (_, digest) in self.files.items() if p != target)
                 context = [self.config, self.environment, [(s.path, s.revision) for s in libs], dependencies]
                 proof["context"] = hashlib.sha256(json.dumps(context, sort_keys=True).encode()).hexdigest()
+                previous = req.get("prior") or {}
+                result["removals"] = [
+                    item for item in result["items"]
+                    if item["file"] == target and not item.get("reason") and not item.get("continued")
+                    and (not immediate or (previous.get("context") == proof["context"]
+                                          and item["text"] in previous.get("used", ())))
+                ]
                 result["proof"] = proof
         elif method != "status":
             result.update(self._editor(req))
-        evidence = [self.config, self.environment, [(s.path, s.revision) for s in self.installed], errors, sorted((p, digest) for p, (_, digest) in self.files.items())]
-        result["stamp"] = hashlib.sha256(json.dumps(evidence, sort_keys=True, default=str).encode()).hexdigest()
+        result["stamp"] = self.stamp(errors)
         return result
+
+    def stamp(self, errors, written=None):
+        digests = {p: digest for p, (_, digest) in self.files.items()}
+        # Compare to the initial input only for verified writes in this invocation.
+        for name, (before, after) in (written or {}).items():
+            if digests.get(name) != after:
+                raise ValueError("Eerder gewijzigd bestand opnieuw veranderd: " + name)
+            digests[name] = before
+        evidence = [self.config, self.environment, [(s.path, s.revision) for s in self.installed],
+                    errors, sorted(digests.items())]
+        return hashlib.sha256(json.dumps(evidence, sort_keys=True, default=str).encode()).hexdigest()
 
     def check(self):
         result = self.request({"method": "review"})

@@ -73,7 +73,7 @@ def repair(catalog, target, text, calls, req):
                 or match[2] not in target.resources or line in broken):
             return stop("Geen actuele padcel")
         old = posixpath.normpath(posixpath.join(posixpath.dirname(target.path), match[2]))
-        if key("Resource", old) in catalog.index or old.startswith(("/", "../")):
+        if key("Resource", old) in catalog.index or old.startswith(("/", "../")) or ":" in old or old == "..":
             return stop("Bron bestaat al of valt buiten de projectmap")
         broken[line] = match
         result["rows"].append({"line": line, "old": match[2]})
@@ -146,9 +146,9 @@ def repair(catalog, target, text, calls, req):
         if not selection:
             continue
         rows = []
-        for identity in selection:
-            if identity not in choices:
-                return stop("Keuze verlopen")
+        if any(identity not in choices for identity in selection):
+            return stop("Keuze verlopen")
+        for identity in sorted(selection, key=lambda i: choices[i][0]["kind"] == "Library"):
             option, ids, names = choices[identity]
             if names.keys() & used.keys() or ids & visible:
                 return stop("Dubbele zichtbaarheid in de gekozen combinatie")

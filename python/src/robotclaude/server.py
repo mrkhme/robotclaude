@@ -33,7 +33,7 @@ def main():
             if req["method"] == "graph":
                 send({"protocol": 1, "id": req["id"], "revision": req["revision"],
                       "result": {"origin": project.origin, "stamp": "", "nodes": [], "edges": [],
-                                 "suites": 0, "errors": [{"path": "", "message": str(exc)}]}})
+                                 "suites": 0, "markdown": "", "errors": [{"path": "", "message": str(exc)}]}})
                 continue
             if not req.get("target"):
                 raise

@@ -1,14 +1,18 @@
-# Imports controleren in de terminal
+# RobotClaude in de terminal
 
 Gebruik Windows x64 met Python 3.13. In de [testomgeving](getting-started.md) staat de CLI al klaar. Voor een afzonderlijke installatie open je PowerShell naast Start.cmd en maak je een nieuwe omgeving buiten de demo. Gebruik elders je eigen Python 3.13 in de eerste opdracht.
 
 ```powershell
 .\python\python.exe -I -m venv .cli
-.cli\Scripts\python.exe -I -m pip --isolated install --no-index --no-deps .\robotframework_robotclaude-0.9.0-py3-none-any.whl
+.cli\Scripts\python.exe -I -m pip --isolated install --no-index .\robotframework-7.5.1-py3-none-any.whl .\robotframework_robotclaude-0.18.0-py3-none-any.whl
 .cli\Scripts\robotclaude.exe --help
 .cli\Scripts\robotclaude.exe check imports .\demo --format json
 $LASTEXITCODE
 ```
+
+Typ robotclaude of robotclaude --help voor dezelfde voorbeelden op stdout. Met --version krijg je de pakketversie. Deze drie opdrachten geven exitcode 0 en lege stderr. Verkeerde argumenten geven uitleg op stderr en exitcode 2.
+
+## Importcontrole
 
 Met de omgeving op PATH gebruik je vanuit de projectmap `robotclaude check imports .` voor tekst met pad en regelnummer. Vanaf 0.11.0 gebruikt de CLI de standaardcatalogus en metadata bij zijn eigen interpreter. Gebruik dezelfde omgeving als RobotCode om te vergelijken. Expliciete [bronnen](configuration.md) komen uit pyproject.toml. De controle leest opgeslagen bestanden zonder projectcode te laden. Voor onbekende keywords, foutieve argumenten en dubbele imports gebruik je RobotCode.
 
@@ -28,6 +32,71 @@ Bij succes verschijnen de exacte doelbytes op stdout en is de exitcode 0. Bij ee
 
 ## Uitzondering per import
 
-De CLI leest alleen. De opslagkeuze van de editor heeft geen invloed op de CLI. Met `# robotclaude.unusedImports.autoRemove: off` direct boven een import vervalt de gebruiksmelding voor die regel in tekst en JSON. Als dit de enige bevinding was en de analyse volledig is, wordt de exitcode 0. Een ontbrekende bron blijft de analyse onvolledig maken.
+De importcontrole leest alleen. De opslagkeuze van de editor heeft geen invloed op de CLI. Met `# robotclaude.unusedImports.autoRemove: off` direct boven een import vervalt de gebruiksmelding voor die regel in tekst en JSON. Als dit de enige bevinding was en de analyse volledig is, wordt de exitcode 0. Een ontbrekende bron blijft de analyse onvolledig maken.
 
 Vanaf 0.15.0 maakt een ontbrekend statisch pad in een andere suite een geldig relatief pad niet onzeker. Als een aanroep via een bekende bron loopt en die bron zelf een import mist, controleer dan de melding op de kapotte import. Onzekerheid blijft automatische verwijdering blokkeren waar het gebruik onbekend is.
+
+## Bronnen en status
+
+Voer uit in de map van het [voorbeeld](../../examples/demo) met de geïnstalleerde CLI op PATH.
+
+```powershell
+robotclaude status
+robotclaude catalog tests/demo.robot
+robotclaude suggest tests/demo.robot 6 18
+robotclaude references "Open Brow"
+```
+
+- `status` toont de configuratiebron, beperkingen van de omgeving en de projectstempel `stamp`. Alleen de editor kan melden of de RobotCode-extensie actief is en al diagnoses gaf.
+- `catalog BESTAND` toont importeerbare keywords en bronpaden in `items`, redenen voor uitsluiting in `reasons` en aanvullende librarygegevens in `notes`. De demo bevat twee bronnen voor Reset Account.
+- `suggest BESTAND REGEL KOLOM` gebruikt de cursor direct na de keywordnaam, vanaf 1 in UTF-16-eenheden. Start Session is op regel 6 al zichtbaar. Daarom ontbreekt het in de voorstellen. Vervang in een kopie die regel door vier spaties en `Reset Acc`. Sla op en gebruik `robotclaude suggest tests/demo.robot 6 14` voor twee alternatieven. Elk `edit` bevat de invoegtekst en een UTF-16-offset vanaf 0. `call.start` en `call.end` zijn kolommen vanaf 0 met het einde exclusief.
+- `references [PREFIX]` zoekt in de meegeleverde offline keywordlijsten. Zonder prefix verschijnen alle namen. Open Brow levert Browser en SeleniumLibrary. `hits` vermeldt herkomst, pakket, versie en lokale beschikbaarheid. Een referentie bewijst geen installatie.
+
+Voeg desgewenst `--root MAP` toe voor een andere projectmap. BESTAND is relatief aan die map. Gebruik `--interpreter PAD` met een absoluut pad voor dezelfde omgevingsmetadata als in de editor. Zonder die optie geldt de Python-omgeving van de CLI. De gekozen interpreter start niet. De CLI gebruikt voor projectinstellingen `pyproject.toml`. Een overschrijving via VS Code geldt alleen in de editor.
+
+Alle vier geven JSON op stdout en wijzigen niets. Exitcode 0 geldt ook bij nul treffers. Bekijk `notes` en `reasons` voor beperkingen. Bij gedeeltelijke analyse staan de fouten in `errors` of `issues` en is de exitcode 2. Bij een onbruikbaar doel of foutieve argumenten verschijnt de fout op stderr met exitcode 2.
+
+## Projectgraaf en impact
+
+Voer vanuit de projectmap een van deze opdrachten uit.
+
+    robotclaude graph .
+    robotclaude graph . --usage
+    robotclaude graph . --format json --impact lib:Collections
+    robotclaude graph . --dependencies tests/demo.robot
+
+Vervang de punt door de gewenste projectmap. Kies Markdown (standaard) of JSON met --format. Gebruik --usage voor gebruiksmarkeringen, --impact voor gebruikers en --dependencies voor bronnen. Bij meerdere startpunten vermeld je de projectrelatieve paden of library-ID’s na dezelfde optie. Gebruik `--interpreter` met een absoluut pad voor aanvullende pakketmetadata. De opdracht start deze interpreter niet.
+
+Standaard verschijnt Markdown op stdout, bij onvolledige analyse met meldingen op stderr. JSON bevat `nodes`, `edges`, `suites` en `errors`. De regelnummers in JSON beginnen bij nul, in Mermaid bij één. Exitcode 0 betekent dat de graaf zonder analysefouten is opgebouwd. Een gemarkeerde cyclus is mogelijk. Exitcode 2 betekent onvolledige analyse of verkeerde invoer. Een ongeldige selectie geeft alleen een fout op stderr. Er wordt geen bestand aangemaakt of gewijzigd.
+
+## Importvoorstellen en schrijven
+
+Zie de [proef met RobotCode](../research/robotcode-overlap.md). Werk vanuit de hoofdmap. Geef één of meer projectrelatieve .robot- of .resource-paden op. De opdracht start geen analyzer die libraries kan laden. Voor een ontbrekende aanroep of een onbekend pad met andere bestandsnaam is een actuele publieke RobotCode-diagnose vereist. De CLI kan die niet zelf veilig verzamelen. Zonder die invoer blijven het verplaatsen van een aantoonbaar unieke gelijknamige resource en afzonderlijke verwijdering bruikbaar.
+
+Bij overdracht van publieke diagnoses gebruikt de aanroeper voor dezelfde opgeslagen toestand en interpreter de `stamp` van `robotclaude status`. Het onderstaande JSON-voorbeeld hoort bij het bestand `suite.robot` met achtereenvolgens de regels `*** Test Cases ***`, `Case` en vier spaties gevolgd door `First`. Een bereik bevat beginregel, beginkolom, eindregel en eindkolom, vanaf nul in UTF-16. Het einde valt buiten de selectie. Selecteer alleen de codes `KeywordNotFound` en `ResourceNotFound` uit bron `robotcode`. De aanroeper moet de herkomst en actualiteit bij het verzamelen zelf bewaken. Een stempel controleert latere wijzigingen, geen authenticiteit.
+
+```json
+{
+  "stamp": "<stamp uit status bij het verzamelen>",
+  "files": {
+    "suite.robot": [
+      {"source":"robotcode","code":"KeywordNotFound","range":[2,4,2,9]}
+    ]
+  }
+}
+```
+
+Gebruik voor dit voorbeeld een resource a.resource met de definitie First en de stap No Operation. Bewaar deze gegevens bijvoorbeeld als `diagnostics.json` in de projectmap. De [hostproef](../../integration-tests/host/repair.cjs) leest de openbare VS Code-diagnoses van RobotCode, gebruikt een tijdelijke kopie van de opgeslagen invoer en vergelijkt de CLI-uitvoer met de daadwerkelijke editorbewerking.
+
+```powershell
+robotclaude fix imports suite.robot --diagnostics diagnostics.json
+robotclaude fix imports suite.robot --diagnostics diagnostics.json --line 3 --choose "First=a.resource" --dry-run
+robotclaude fix imports suite.robot --diagnostics diagnostics.json --line 3 --choose "First=a.resource" --apply
+```
+
+- Zonder `--line` beoordeelt Python de ontbrekende aanroepen samen. Kies bij ambiguïteit per keyword een getoond projectpad of een librarynaam via `--choose`. Onopgeloste bronkeuzes blokkeren schrijven. Bij ontbrekende definities kan de batch onafhankelijke imports voorstellen. Controleer ook de redenen in `groups`.
+- Gebruik bij een kapot pad bijvoorbeeld `--replace "2=Resource:resources/authentication.resource"` met het getoonde `options[].id`. Herhaal deze optie voor meerdere bronnen of regels. Bij CLI-argumenten beginnen regelnummers bij één.
+- `robotclaude fix imports suite.robot --remove 2` gebruikt alleen de importcontrole. Een gebruikte, onzekere, uitgezonderde of voortgezette import blijft staan. Afzonderlijke verwijdering kan gevolgen hebben voor initialisatie en gebruikers buiten de projectmap.
+- `--interpreter` bepaalt de lokale metadata zoals bij `status`. Gebruik desgewenst `--stamp` met de eerder getoonde `proposal.stamp`, bijvoorbeeld voor verwijdering. Met `--diagnostics` is de stempelcontrole al verplicht.
+- Standaard en met `--dry-run` volgt alleen JSON op stdout. `files` bevat per doel `path`, `applied` en waar beschikbaar `proposal` of `error`. Exit 0 staat voor een voorstel of geslaagde toepassing per doel, 1 voor een ontbrekend veilig voorstel of vereiste keuze en 2 voor invoer-, actualiteits- of schrijffouten. Argumentfouten verschijnen op stderr.
+- Alleen `--apply` schrijft. Voor elk opgegeven doel volgt vóór de atomaire vervanging een nieuwe analyse van de huidige schijfinhoud. De stempelcontrole accepteert eerdere eigen bewerkingen binnen de opdracht uitsluitend als de geschreven bytes nog kloppen en het voorstel voor het volgende bestand gelijk blijft. Een fout draait eerdere successen niet terug. Tussen de laatste controle en de vervanging blijft een kort racevenster met externe schrijvers.

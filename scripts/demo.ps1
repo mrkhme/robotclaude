@@ -54,6 +54,11 @@ $settings = "$base/data/User/settings.json"
 $config = Get-Content $settings -Raw | ConvertFrom-Json
 $config.'python.defaultInterpreterPath' = $python
 $config.'robotcode.python' = $python
+$config | Add-Member -NotePropertyName 'terminal.integrated.env.windows' -NotePropertyValue @{
+    PATH = (Join-Path $base 'python\Scripts') + ';${env:PATH}'
+    PYTHONNOUSERSITE = '1'
+}
+$config | Add-Member -NotePropertyName 'terminal.integrated.cwd' -NotePropertyValue (Join-Path $base 'demo')
 $config | ConvertTo-Json | Set-Content $settings -Encoding utf8NoBOM
 $profileArgs = @("--user-data-dir=$base/data", "--extensions-dir=$base/extensions")
 code.cmd @profileArgs --install-extension "$base/$vsix" --do-not-include-pack-dependencies
