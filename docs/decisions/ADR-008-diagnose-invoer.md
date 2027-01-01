@@ -56,6 +56,8 @@ Heroverweeg automatische verzameling pas bij bewijs voor veilige analyse zonder 
 
 ## Toetsing bij uitvoering
 
+De [vervolgchange van stap 12a](../../openspec/changes/enforce-python-client-boundary/proposal.md) borgt na stap 12 het gebruik vanuit een project-venv en de vergelijking met de client.
+
 Volg de [open taken](../../openspec/changes/unify-import-fixes/tasks.md) vanaf 1.1. Controleer de RobotCode-afbakening opnieuw. Rond de Python- en CLI-proef van 3.5 af vóór integratie van de keuzelijst uit 2.2 en de opdrachten uit 4.1.
 
 - Test in `python/tests/` de vier resultaten op dezelfde fixture, ontbrekende en verouderde invoer, ambigue keuzes en onzeker gebruik. Draai het geïnstalleerde wheel buiten de checkout zonder editor. Vergelijk de standaardvoorstellen met `--apply` op kopieën.

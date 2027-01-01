@@ -34,6 +34,7 @@ Het stopbesluit voor 06 blijft gelden. Controleer bij hervatten [AGENTS.md](AGEN
 | 10 | ✅ | [`make-python-primary` · fase 2](openspec/changes/archive/2027-01-01-make-python-primary/proposal.md) | Maak de bestaande zelfstandige functies beschikbaar via de Python-CLI en test zonder editor. |
 | 11 | ✅ | [`make-python-primary` · fase 3](openspec/changes/archive/2027-01-01-make-python-primary/design.md) | Beperk VS Code tot clienttaken. Vergelijk beide routes en test `robotclaude` zonder pad in de lokale demoterminal vóór en na herstart. |
 | 12 | ☐ | [`unify-import-fixes`](openspec/changes/unify-import-fixes/proposal.md) | Vier Fix All-opdrachten, eerst via de CLI en daarna in de editor met één Undo. |
+| 12a | ☐ | [`enforce-python-client-boundary`](openspec/changes/enforce-python-client-boundary/proposal.md) | Test het lokale wheel in een project-venv en vergelijk alle vier de herstelvoorstellen met de minimale VS Code-client. |
 | 13 | ☐ | Nog te plannen · item 19 | Publiceer het geteste wheel op PyPI. |
 | 14 | ☐ | Nog te plannen · item 20 | Installeer vanaf PyPI in een schone testomgeving en vergelijk de CLI met de editor. |
 | 15 | ☐ | Nog te plannen · item 21 | Publiceer de extensie in de VS Code Marketplace en test de installatie. |
