@@ -11,4 +11,4 @@
 
 - [x] 3.1 Documenteer bewijs, beperkingen, herhaalstappen en advies voor de alpha. Controleer ook de normale verificatie en OpenSpec.
 
-[Resultaten, beperkingen en volgende proef](../../../docs/research/version-compatibility.md). Geen productwijziging of nieuwe distributie.
+[Resultaten, beperkingen en volgende proef](../../../../docs/research/version-compatibility.md). Geen productwijziging of nieuwe distributie.
