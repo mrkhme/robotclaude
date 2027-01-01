@@ -22,3 +22,24 @@ Verify slaagde met 57 Python-tests, 43 unittests en 45 hosttests. De geïnstalle
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | small | 7667 | 17 | 25.6 | 24.9 | 19.1 | 131 | 395 | 276 |
 | large | 8873 | 28.5 | 19.8 | 22.8 | 24.7 | 140 | 558.4 | 287 |
+
+## Pakketproef 0.17.1
+
+[Bug remove-unused-browser](../../openspec/bugs/remove-unused-browser/bug-report.md) en [oplossing](../../openspec/bugs/remove-unused-browser/fix.md). De vergelijking met RobotCode 2.9.0 voor editor, analyze en Robocop blijft gelden. Tijdens de nieuwe hostproef gaf RobotCode geen opslaacties. De [offline catalogus](external-keywords.md) levert alleen bij direct opruimen aanvullende namen. Een geïnstalleerde library zonder bruikbare metadata blijft onzeker. Bij wissen vóór de eerste stabiele analyse kan de import blijven staan.
+
+Windows x64, VS Code 1.151.1, Python 3.13.17 en Robot Framework 7.5.1. Broncommit `3e04a01b84ecd6a1a6b5f14b0d42bd66dcc78241`. Start via `C:\Users\Mark Henneman\RobotClaude-Test\0.17.1-3e04a01\Start.cmd`. SHA-256 van de drie pakketten in dat profiel.
+
+~~~
+0BAC2B95B282C975316DE141428230B54F921A6F13BFD409AC3C34422C6EA745  RobotClaude-0.17.1.vsix
+78D57E079E5C6C1A908EF3512304B3CDB8F58E675200884FD0D4C488775D8322  robotframework_robotclaude-0.17.1-py3-none-any.whl
+15C6DF960832101751E466FB862D7712B97AE9976B10BFD1F9E227BD2A5E3A6F  runtime-0.17.1.zip
+~~~
+
+`npm run verify` slaagde met 67 Python-tests, 43 unittests, de Robot-proef en 48 hosttests. De geïnstalleerde VSIX slaagde voor 47 tests met RobotCode en één zonder. Het aparte profiel zonder runtime gaf installatieadvies. Alle vijf dry-runtests slaagden, evenals de vier importproeven met Undo, de routes en de workshop. Start.cmd opende demo.robot tweemaal met normale afsluiting. Na herstart voegde aanvullen in demo.robot Browser toe. Delete verwijderde de aanroep en daarna verdween alleen de Browser-regel. Undo herstelde beide. CLI.cmd gaf voor en na de proef geen fouten of bevindingen.
+
+Alle [prestatiegrenzen](performance.md) zijn gehaald. Start en p95 in ms, geheugen voor host en kern samen.
+
+| Project | Start | Fix R | Fix L | Aanvullen R | Aanvullen L | Fix All | Controle | MiB |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Klein | 7255 | 21,5 | 27 | 17,2 | 18,1 | 23,9 | 387,6 | 288 |
+| Groot | 9056 | 17 | 21,2 | 23,9 | 17,4 | 135,5 | 540,4 | 301 |

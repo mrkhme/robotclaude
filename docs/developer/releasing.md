@@ -25,7 +25,7 @@ De VSIX-controle accepteert alleen twee metadatabestanden, manifest, README en `
 
 Bewaar de map `$p` buiten Git. Vergelijk `source.txt` en `SHA256SUMS.txt` met de gecontroleerde commit en pakketten. Noteer die gegevens samen met de resultaten in [het pakketverslag](../research/import-workflow.md). Een mislukte build blijft een proefversie. Laat eerdere combinaties intact.
 
-## Test van de geïnstalleerde 0.17.0
+## Test van de geïnstalleerde 0.17.1
 
 Sluit het testvenster en gebruik dezelfde PowerShell-sessie. Houd het testvenster tijdens de hostproeven op de voorgrond. De testhost opent een eigen kopie van de fixture naast de blijvende demo.
 
