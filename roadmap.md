@@ -38,6 +38,7 @@ Het stopbesluit voor 06 blijft gelden. Controleer bij hervatten [AGENTS.md](AGEN
 | 13 | ☐ | Nog te plannen · item 19 | Publiceer het geteste wheel op PyPI. |
 | 14 | ☐ | Nog te plannen · item 20 | Installeer vanaf PyPI in een schone testomgeving en vergelijk de CLI met de editor. |
 | 15 | ☐ | Nog te plannen · item 21 | Publiceer de extensie in de VS Code Marketplace en test de installatie. |
+| 16 | ☐ | [`add-keyword-explorer`](openspec/changes/add-keyword-explorer/proposal.md) · item 22 | Toon importeerbare keywords en redenen voor ontbrekende suggesties. Lever eerst de leesbare CLI en daarna een doorzoekbare VS Code-zijbalk. |
 
 Stappen 9–11 vormen samen één change. De itemnummers uit [Na de MVP](#na-de-mvp) blijven stabiel voor bestaande verwijzingen.
 
@@ -174,6 +175,7 @@ De nummers hieronder blijven staan voor bestaande verwijzingen. De nummers staan
 | 19 | ☐ | Publiceren op PyPI | Publiceer het geteste wheel van `robotframework-robotclaude` op PyPI en controleer de versie en SHA-256 van het gepubliceerde bestand. |
 | 20 | ☐ | CLI installeren in de testomgeving | Installeer de versie uit item 19 vanaf PyPI in een schone, geïsoleerde testomgeving. Voer `robotclaude check imports` uit op de demo en vergelijk de resultaten met die van de extensie. |
 | 21 | ☐ | Publiceren in de VS Code Marketplace | Publiceer na de geslaagde CLI-proef de geteste extensie in de Visual Studio Marketplace. Controleer de installatie vanuit de Marketplace met RobotCode en dezelfde demo in een schoon VS Code-profiel. |
+| 22 | ☐ | [Keyword Explorer](openspec/changes/add-keyword-explorer/proposal.md) | Zoek met `robotclaude keywords` of in de zijbalk op keyword. Bekijk bronnen, installatiestatus en problemen per bestand. Behoud JSON voor scripts. |
 
 Voor mogelijkheid 5 is de [importcontrole](openspec/changes/archive/2026-12-31-inspect-unused-imports/proposal.md) afgerond en [getest](docs/research/import-usage.md). Deze uitbreiding valt buiten de uitvoeringsreeks 00–06. De importcontrole in 0.6.0 staat standaard uit. Zie [configuratie](docs/user/configuration.md#importcontrole-vanaf-060). Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
 
