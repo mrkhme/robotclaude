@@ -178,6 +178,7 @@ De nummers hieronder blijven staan voor bestaande verwijzingen. De nummers staan
 | 22 | ☐ | [Keyword Explorer](openspec/changes/add-keyword-explorer/proposal.md) | Zoek met `robotclaude keywords` of in de zijbalk op keyword. Bekijk bronnen, installatiestatus en problemen per bestand. Behoud JSON voor scripts. |
 | 23 | ☐ | Interactieve afhankelijkheidsgraaf in HTML | Onderzoek een lokale HTML-export waarin je mappen en resources kunt tonen of verbergen en van detailniveau kunt wisselen. Bekijk onder meer Mermaid.js. Behoud de Markdown-export. |
 | 24 | ☐ | Call graph | Onderzoek welke keywords een testcase of keyword aanroept. Vergelijk met RobotCode en laat zien hoe je vanaf één testcase de aanroepen door resources tot aan librarykeywords kunt volgen. |
+| 25 | ☐ | Configuratie herstructureren | Groepeer de [instellingen](docs/user/configuration.md) per functie en maak namen, standaardwaarden en toelichtingen consistent. Onderzoek hoe bestaande gebruikers hun instellingen bij een herindeling behouden. |
 
 Voor mogelijkheid 5 is de [importcontrole](openspec/changes/archive/2026-12-31-inspect-unused-imports/proposal.md) afgerond en [getest](docs/research/import-usage.md). Deze uitbreiding valt buiten de uitvoeringsreeks 00–06. De importcontrole in 0.6.0 staat standaard uit. Zie [configuratie](docs/user/configuration.md#importcontrole-vanaf-060). Andere uitbreidingen krijgen een eigen change zodra gedrag en risico's voldoende duidelijk zijn.
 
