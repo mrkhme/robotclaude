@@ -29,6 +29,8 @@ De wachttijd was een proef. De importmanager gebruikt een timer van één second
 
 ## Hervatten
 
+Het [architectuurvoorstel voor diagnose-invoer](../decisions/ADR-008-diagnose-invoer.md) werkt dit advies uit voor de CLI en de minimale VS Code-client. De keuze ligt nog voor.
+
 Bespreek voor het architectuurvoorstel of publieke VS Code-diagnoses als editorinvoer zijn toegestaan. Bij een strikte CLI-grens blijven veilige analyse zonder projectcode, actuele invoer van alle buffers en responstijd open. Behoud tot die tijd de expliciete diagnose-invoer voor de zelfstandige CLI. Controleer de actuele stand van `unify-import-fixes` en bouw voort op de gedeelde importregels. Deze verkenning wijzigt de volgorde of implementatie niet.
 
 ## Proef herhalen
