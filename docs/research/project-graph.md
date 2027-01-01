@@ -12,6 +12,22 @@ Mermaid 11.17.2 in een geïsoleerd Edge-profiel renderde zes SVG’s met verbind
 
 De [hosttest](../../integration-tests/host/dependencies.cjs) vergeleek drie niveaus × vijf dieptes × twee formaten en de aparte suite met de CLI. Ook de twee standaardkeuzes met Enter, een gewijzigde bronbuffer en een onopgeslagen doel zijn gecontroleerd. De projectgraaf met 200 extra resources opende in 450 ms. De eerste volledige hostrun verloor focus vóór Undo in de conflicttest. De open buffer van tests/conflict.robot bevatte daardoor twee extra imports tegenover de CLI. De graafvergelijking en de aanvultest voor diepe imports slaagden op een verse fixture. Bij herhaling liep de conflicttest tegen een time-out aan. Na extra wachttijd voor annuleren en herstel van de editorfocus slaagden alle zeven Fix All-tests.
 
+## Eerste proefversie 0.20.0
+
+De pakketmatrix slaagde voor alle 30 combinaties. De projectgraaf met 200 extra resources opende in 577 ms. De conflicttest gaf bij de eerste herhaling na annuleren false terug (52/53 hosttests). Bij aparte herhaling slaagde de hele Fix All-reeks (7/7). Terminal, Undo, workshop, routes en beide grafen uit de snelstart slaagden, ook de vergelijking op de demo na herstart. De status zonder RobotCode is gecontroleerd.
+
+Fix All overschreed op de grote fixture de [grens](performance.md) van 250 ms met p95 287,0 en 376,7 ms. De andere grenzen zijn gehaald. De graafmodule wordt bij Fix All niet geladen. Bij profilering van de grote fixture nam het controleren en lezen van 210 paden circa 128 ms per inventarisatie in beslag. Na review of graph was de inventaris actueel maar de keywordcatalogus nog leeg. Daardoor las het eerste voorstel alle bestanden opnieuw, gevolgd door de verplichte actuele controle. De volgende bouw hergebruikt de inventaris voor het eerste voorstel. Bij een keuze, verversing, gewijzigde resource of eindcontrole blijft de volledige controle gelden. De [regressietest](../../python/tests/test_domain.py) verwijdert een bron tussen voorstel en verversing. Alle 112 Python-tests slaagden.
+
+Broncommit `a503ced88004ea571157e9e7a37aa6ab2dcc5746`. Windows x64, VS Code 1.151.1, RobotCode 2.9.0, Python 3.13.17 en Robot Framework 7.5.1. Start met `C:\Users\Mark Henneman\RobotClaude-Test\0.20.0-a503ced\Start.cmd` en volg de [snelstart](../user/getting-started.md#projectdiagram-en-conversie).
+
+De VSIX bevat vijf bestanden. Het demoscript controleerde de geïnstalleerde bundel, de CLI en vijf Robot-dry-runs. De CLI vond geen importproblemen. De drie bewaarde pakketten kwamen overeen met SHA256SUMS.txt.
+
+```text
+E47ABA6EB5DC5F4BCA83DB8BAD63E6C63346627AAB4249B28AF05226D3950BC9  RobotClaude-0.20.0.vsix
+B1AD4310F886A4877C6DB6D2E94D7100D23B0CC7ECCABC92C7B05BD4A778ACB0  robotframework_robotclaude-0.20.0-py3-none-any.whl
+052CCE0FB2F8A18308F1CF90AED435C5386BF4E9672050037458F3EF0F6092FB  runtime-0.20.0.zip
+```
+
 ## Projectgraaf in 0.16.0
 
 Op Windows met VS Code 1.151.1 heb ik de opdrachten in het geïsoleerde manifest van RobotCode 2.9.0 opnieuw gecontroleerd. De keywordboom, navigatie en documentatie blijven bij RobotCode. In de [proefomgeving](dependencies.md) bevestigden robotcode --version, robotcode analyze code --help en robocop list reports de beschikbare rapporten. De optionele analyzer rapporteert diagnoses in tekst, JSON, SARIF en CI-formaten. Robocop biedt onder meer JSON en SonarQube. Geen van deze ingangen exporteert alle directe projectimports als Mermaid in Markdown.

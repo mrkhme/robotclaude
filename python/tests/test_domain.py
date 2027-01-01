@@ -80,6 +80,25 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(self.p.check()["errors"][0]["code"], "config")
         self.assertFalse(marker.exists())
 
+    def test_proposal_reuses_inventory_but_refresh_rechecks_disk(self):
+        from unittest.mock import patch
+
+        request = dict(method="batch", target="tests/s.robot", ranges=[[2, 4, 2, 15]])
+        for method in ("review", "graph"):
+            self.suite.write_text("*** Test Cases ***\nExample\n    Leaf Action")
+            leaf = self.root / "leaf.resource"
+            leaf.write_text(LEAF)
+            self.p.request({"method": method})
+            with patch.object(self.p, "_walk", wraps=self.p._walk) as walk:
+                first = self.p.request(dict(request, changed=["tests/s.robot"]))
+                walk.assert_not_called()
+                self.assertIn("leaf.resource", first["edit"]["text"])
+                leaf.unlink()
+                latest = self.p.request(dict(request, refresh=True))
+                walk.assert_called()
+                self.assertNotEqual(first["stamp"], latest["stamp"])
+                self.assertNotIn("edit", latest)
+
     def test_unreadable_and_unsupported(self):
         self.suite.write_bytes(b"\xff")
         result = self.p.check()

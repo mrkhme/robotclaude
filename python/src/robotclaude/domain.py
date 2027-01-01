@@ -30,6 +30,7 @@ class Project:
         self.buffers = {}
         self.sources = {}
         self.environment = None
+        self.inventory_ready = False
         self.files = {}
         self.errors = []
         self.catalog = None
@@ -108,6 +109,7 @@ class Project:
             self.libs.extend(automatic(config, self.installed, self.root, self.environment[0]))
 
     def _load(self, req):
+        self.inventory_ready = False
         self.catalog = None
         self.override = req.get("libraries", ())
         self.errors = []
@@ -125,6 +127,10 @@ class Project:
                 self._read(name)
             except (OSError, ValueError):
                 self._error("unreadable", name, "Onleesbaar bestand " + name)
+
+        # Review and graph have a fresh inventory even before a keyword lookup
+        # builds the catalog. Reuse it for the initial proposal only.
+        self.inventory_ready = True
 
     def _editor(self, req):
         target = req["target"]
@@ -172,7 +178,7 @@ class Project:
             import base64
 
             # The next catalog request must still incorporate the buffer delta.
-            self.catalog = None
+            self.inventory_ready = False
             name = req["target"]
             try:
                 data, output = self.convert(name, req.get("options", {}))
@@ -191,10 +197,11 @@ class Project:
         if state != self.environment or method == "status" or req.get("refresh"):
             self.environment = state
             self.installed, self.notes = metadata(state)
-            self.catalog = None
+            self.inventory_ready = False
         changed = set(req.get("changed", ())) | updates.keys()
         # A file can disappear during Quick Pick before VS Code delivers the watcher event.
-        if (method in ("review", "status", "graph") or self.catalog is None
+        if (method in ("review", "status", "graph") or not self.inventory_ready
+                or (self.catalog is None and method != "batch")
                 or (method == "batch" and (req.get("choices") or req.get("selected") or req.get("variant") in ("all", "unused", "broken")))
                 or self.explicit_only != (method == "trial")
                 or req.get("libraries", ()) != self.override
