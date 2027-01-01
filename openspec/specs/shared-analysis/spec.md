@@ -79,7 +79,7 @@ RobotClaude MUST alle zelfstandige functionaliteit eerst via het Python-pakket e
 
 #### Scenario: Overzicht van mogelijkheden
 - **WHEN** de gebruiker de CLI-hulp raadpleegt
-- **THEN** vindt die de beschikbare opdrachten voor importcontrole en herstel, bronvoorstellen, conversie, catalogus, status, referenties, impact en projectdiagrammen met concrete gebruiksvoorbeelden
+- **THEN** vindt die de beschikbare opdrachten voor importcontrole en herstel, bronvoorstellen, conversie, catalogus, status, referenties en afhankelijkheidsdiagrammen met concrete gebruiksvoorbeelden
 
 #### Scenario: Gelijke resultaten
 - **WHEN** CLI en editor dezelfde opgeslagen demo, versie, diagnoses, configuratie en keuzes gebruiken
@@ -89,6 +89,15 @@ RobotClaude MUST alle zelfstandige functionaliteit eerst via het Python-pakket e
 #### Scenario: Ontbrekende diagnostiek
 - **WHEN** een actie invoer van RobotCode nodig heeft die in de terminal niet veilig beschikbaar is
 - **THEN** meldt de CLI de concrete beperking zonder betrokken bestanden te wijzigen of volledige dekking te claimen
+
+#### Scenario: Gerichte terminalopdracht
+- **WHEN** een gebruiker `robotclaude graph . --dependencies tests/Checkout.robot --level keywords --depth 2 --format mmd` uitvoert
+- **THEN** krijgt die zelfstandige Mermaid op stdout voor dezelfde selectie als de editor zonder bestand te schrijven
+- **AND** blijven Markdown, JSON, meerdere voorwaartse startpunten, projectrelatieve mappen en gebruiksmarkeringen beschikbaar
+
+#### Scenario: Ongeldige aanvraag
+- **WHEN** de gebruiker --impact, een onbekend niveau, een ongeldige diepte of een startpad buiten het project opgeeft
+- **THEN** stopt de CLI met een gebruiksfout zonder diagram en weigert ook het lokale protocol de overeenkomstige ongeldige aanvraag
 
 ### Requirement: Expliciet herstel via de terminal
 

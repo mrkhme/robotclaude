@@ -20,9 +20,9 @@
 ## 4. Documentatie en oplevering
 
 - [x] 4.1 Werk docs/user/dependencies.md, configuration.md, cli.md en getting-started.md bij. Controleer project via tweemaal Enter en één suite via Keywords met diepte 2, inclusief verwachte namen, uitsluitingen en migratie van oude opdrachten.
-- [ ] 4.2 Beschrijf in docs/developer/releasing.md hoe dezelfde fixture via CLI en editor wordt vergeleken. Controleer README, CHANGELOG, ADR’s, versies, roadmap, verwijzingen en verwijder bij synchronisatie de achterhaalde doeltekst van import-impact.
+- [x] 4.2 Beschrijf in docs/developer/releasing.md hoe dezelfde fixture via CLI en editor wordt vergeleken. Controleer README, CHANGELOG, ADR’s, versies, roadmap, verwijzingen en verwijder bij synchronisatie de achterhaalde doeltekst van import-impact.
 - [x] 4.3 Voer setup, doctor, wheel, runtime, build, test:python, verify, strikte OpenSpec-validatie en package uit volgens AGENTS.md. Bewaar VSIX, wheel en runtime met broncommit en SHA-256. Test scripts/demo.ps1, CLI, Stop en herstart via Start.cmd in het blijvende geïsoleerde profiel. Noteer pad, resultaten en risico’s in docs/research/project-graph.md.
 
 ## Overdracht
 
-De CLI-proef met tests/shopping en de isolatieproef met Mermaid zijn geslaagd. Zie [onderzoek](../../../docs/research/project-graph.md). De editor en CLI gaven gelijke diagrammen in de 30 combinaties. De [pakketproef](../../../docs/research/project-graph.md#pakketproef-0200) van 3c015a7 slaagde inclusief de herstart en twee prestatiereeksen. Gebruik deze versie. De eerdere proefversie a503ced overschreed de grens voor Fix All. Rond 4.2 af bij synchronisatie.
+De CLI-proef met tests/shopping en de isolatieproef met Mermaid zijn geslaagd. Zie [onderzoek](../../../../docs/research/project-graph.md). De editor en CLI gaven gelijke diagrammen in de 30 combinaties. De [pakketproef](../../../../docs/research/project-graph.md#pakketproef-0200) van 3c015a7 slaagde inclusief de herstart en twee prestatiereeksen. Gebruik deze versie. De eerdere proefversie a503ced overschreed de grens voor Fix All. De drie hoofdspecificaties zijn bijgewerkt. De vervallen eis en doeltekst van import-impact zijn verwijderd. Volg voor het vervolg de roadmap.

@@ -4,7 +4,7 @@
 
 Een klik op één suite levert nu de hele projectgraaf op. Een tester wil bij een grote webwinkel alleen de afhankelijkheden van Checkout volgen en op de pijlen zien welke keywords de suite gebruikt. Voor een architectuuroverzicht volstaan mappen.
 
-De [gedeelde kern](../../../docs/research/shared-core.md), [projectgraaf](../../../docs/research/project-graph.md) en [Python-distributie](../../../docs/research/python-product.md) zijn getest. De projectproef met RobotCode 2.9.0 vond navigatie, keywordboom en documentatie in de editor en diagnoserapporten via de optionele analyzer en Robocop. Geen daarvan leverde de gevraagde deelbare Mermaid-graaf. Laat navigatie en diagnoses bij RobotCode en controleer de overlap opnieuw vóór uitvoering.
+De [gedeelde kern](../../../../docs/research/shared-core.md), [projectgraaf](../../../../docs/research/project-graph.md) en [Python-distributie](../../../../docs/research/python-product.md) zijn getest. De projectproef met RobotCode 2.9.0 vond navigatie, keywordboom en documentatie in de editor en diagnoserapporten via de optionele analyzer en Robocop. Geen daarvan leverde de gevraagde deelbare Mermaid-graaf. Laat navigatie en diagnoses bij RobotCode en controleer de overlap opnieuw vóór uitvoering.
 
 ## What Changes
 
@@ -28,4 +28,4 @@ Geen.
 
 ## Impact
 
-Pas Python-analyse, export, protocol, VS Code-menu’s en instellingen aan. Werk CLI-hulp, gebruikersgids, ontwikkelaarsproeven en migratienotities bij. [Roadmap](../../../roadmap.md) 23–26 blijven apart. HTML, de call graph, algemene herindeling van instellingen en bestanden zoals SQL-scripts vallen buiten deze change.
+Pas Python-analyse, export, protocol, VS Code-menu’s en instellingen aan. Werk CLI-hulp, gebruikersgids, ontwikkelaarsproeven en migratienotities bij. [Roadmap](../../../../roadmap.md) 23–26 blijven apart. HTML, de call graph, algemene herindeling van instellingen en bestanden zoals SQL-scripts vallen buiten deze change.

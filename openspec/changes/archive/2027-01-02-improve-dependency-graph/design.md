@@ -2,7 +2,7 @@
 
 ## Context
 
-Zie [voorstel](proposal.md) en [ADR 007](../../../docs/decisions/ADR-007-python-product.md). Vandaag selecteert de editor alleen de workspacefolder. Python kent start-ID’s maar levert één Markdown-vorm. De gebruikscontrole verzamelt namen in verzamelingen en verliest daarbij het aantal aanroepplaatsen.
+Zie [voorstel](proposal.md) en [ADR 007](../../../../docs/decisions/ADR-007-python-product.md). Vandaag selecteert de editor alleen de workspacefolder. Python kent start-ID’s maar levert één Markdown-vorm. De gebruikscontrole verzamelt namen in verzamelingen en verliest daarbij het aantal aanroepplaatsen.
 
 ## Goals / Non-Goals
 
