@@ -17,6 +17,10 @@ Lever een zelfstandig wheel zonder Node of VS Code als gebruiksvereiste en een a
 5. Laat `fix imports <pad>` standaard een voorstel tonen. Alleen expliciet `--apply` mag na hercontrole bestanden vervangen. Ondersteun `--dry-run` voor automatisering. Verwerk onduidelijke keuzes alleen met expliciete bronkeuze. Geef bestandsresultaten en fouten afzonderlijk terug. De editor gebruikt het voorstel en past zelf één herstelbare bewerking toe.
 6. Voeg in het geïsoleerde testprofiel de eigen map `python\Scripts` vooraan toe aan het zoekpad van nieuwe terminals. Start in de demo. Controleer de gevonden executable ook na herstart. Behoud CLI.cmd voor bestaande proeven.
 
+## Testverdeling
+
+Migreer per scenario. Test bijvoorbeeld de Mermaid-inhoud uit `test/unit/dependencies.test.ts` in Python en behoud de controle van de VS Code-opdracht in de client. Test CLI-uitvoer en exitcodes vanuit Python, het procesprotocol aan beide kanten en de overeenstemming van CLI en editor met gedeelde fixtures. Vergelijk de gecontroleerde uitkomsten, ook bij fouten en grensgevallen. Het aantal tests alleen bewijst geen gelijkwaardige dekking.
+
 ## Risks / Trade-offs
 
 - Verplaatste bestanden kunnen installatie, tests en pakketinhoud breken. Vergelijk vóór en na elke fase manifesten, ingangen en versiecontroles.

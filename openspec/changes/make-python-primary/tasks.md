@@ -5,6 +5,7 @@
 - [ ] 1.1 Controleer de eerdere pakketproef en voer npm ci, npm run setup en npm run doctor uit. Vul docs/research/python-product.md met alle opdrachten, providers, CLI-routes en functies uit het ontwerp. Noteer per functie invoer, huidige eigenaar, beoogde CLI en verwachte uitvoer.
 - [ ] 1.2 Herhaal de RobotCode 2.9.0-proef voor editor en optionele CLI-onderdelen analyze en lint. Bewijs in docs/research/robotcode-overlap.md welke publieke invoer voor ontbrekende keywords en resources veilig beschikbaar is. Houd afhankelijke taken open bij onvoldoende dekking.
 - [ ] 1.3 Leg referentie-uitvoer, exitcodes, editorbewerkingen, pakketinhoud en timings van dezelfde fixtures vast in docs/research/python-product.md.
+- [ ] 1.4 Inventariseer per scenario in test/unit en test/host de functionele controles, clientcontroles en protocoltests. Leg in docs/research/python-product.md de oorspronkelijke test en de benodigde dekking vast.
 
 ## 2. Productmappen en bouw
 
@@ -14,17 +15,23 @@
 
 ## 3. CLI en kern per functie
 
+Voer 3.6 bij elke functie uit vóór verwijdering van bestaande controles.
+
 - [ ] 3.1 Test gelijke hulp en exitcode 0 zonder argumenten en met --help. Test --version, ongeldige invoer, bestaande check imports met tekst en JSON en conversie in beide richtingen op ongewijzigde bronnen.
 - [ ] 3.2 Ontsluit catalogus, status, suggesties en referenties. Test bronpaden, bereik, conflicten en onvolledige invoer zonder editor.
 - [ ] 3.3 Lever projectgraaf, impact, filters en Markdown met Mermaid vanuit Python. Vergelijk de uitvoer met de referentiedemo en controleer cycli en verborgen suites.
 - [ ] 3.4 Bied bestaande importvoorstellen, bronkeuze, padherstel en afzonderlijke verwijdering aan via de CLI. Test standaardvoorstel, --dry-run en --apply op geïsoleerde kopieën met onzekere en gewijzigde bronnen, schrijfproblemen, bestandgrenzen, Unicode en CRLF.
 - [ ] 3.5 Documenteer argumenten, voorbeelden, stdout, stderr, exitcodes en gevolgen per opdracht in docs/user/cli.md en fixtures en reproduceerbare proeven in docs/developer/testing.md.
 
+- [ ] 3.6 Migreer functionele controles naar python/tests en test CLI-uitvoer en exitcodes zonder VS Code. Koppel in docs/research/python-product.md elk oud scenario aan de vervangende test en het geslaagde resultaat voor dezelfde invoer, verwachte uitkomst, fouten en grensgevallen. Verwijder pas daarna de overeenkomstige TypeScript-controle.
+
 ## 4. Dunne editorclient
 
 - [ ] 4.1 Koppel elke geïnventariseerde functie aan dezelfde Python-implementatie via het lokale proces. Verwijder dubbele beslisregels en exportlogica. Controleer het protocol en foutgedrag bij een onjuiste runtime en een onvertrouwde map.
 - [ ] 4.2 Vergelijk alle resultaten uit stap 1 op gelijke opgeslagen invoer in integration-tests/. Test apart lokale buffers, gewijzigde diagnoses, annuleren, selecties, één Undo en herstel na procesuitval. Leg verschillen en prestatiegrenzen vast.
 - [ ] 4.3 Richt scripts/demo.ps1 en het geïsoleerde terminalprofiel in. Test Get-Command robotclaude, hulp, versie en check imports . in de geïntegreerde terminal vóór en na herstart. Beschrijf startpad en uitkomsten in docs/user/getting-started.md en docs/developer/releasing.md.
+
+- [ ] 4.4 Behoud in vscode/tests de controles voor menu’s, instellingen, Quick Picks, buffers, runtime en Undo. Test het procesprotocol aan beide kanten. Controleer de inventaris uit 1.4 op ontbrekende scenario’s en documenteer de verdeling en testcommando’s in docs/developer/testing.md.
 
 ## 5. Gezamenlijke acceptatie
 

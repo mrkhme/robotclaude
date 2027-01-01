@@ -27,6 +27,7 @@ Item 12 gaat vooraf aan 8 en 11. Controleer [het bewijs](docs/research/shared-co
 RobotClaude is een zelfstandig Python-product. Houd één repository met twee afzonderlijk te bouwen producten. De [migratie](openspec/changes/make-python-primary/proposal.md) brengt het wheel en de CLI onder in `python/` en de extensie in `vscode/`. Gebruik tot de verplaatsing de bestaande paden.
 
 - Implementeer elke zelfstandige functie eerst in `robotframework-robotclaude`. Lever en test de publieke `robotclaude`-opdracht zonder VS Code vóór de editorintegratie. Dit omvat ook beslisregels, wijzigingsvoorstellen en deelbare uitvoer.
+- Test functionele logica met Python-unittests en CLI-gedrag met Python-tests zonder editor. Beperk TypeScript-tests tot clientgedrag zoals menu’s, instellingen, bronkeuze in Quick Pick, buffers en Undo. Test het protocol aan beide kanten en behoud integratietests die CLI en editor op gelijke invoer vergelijken.
 - Laat CLI en lokaal proces per vertrouwde map dezelfde Python-functies gebruiken. Behoud `Project.check` voor alleen-lezen importcontrole en `Project.request` voor editorverzoeken. Schrijven vanuit de CLI vereist een expliciete schrijfopdracht en actuele validatie.
 - Beperk TypeScript tot editorintegratie, runtimebeheer, presentatie, buffers, publieke diagnoses, gebruikerskeuzes, diff, bewerkingen en Undo. Dupliceer geen functionele logica. Start geen projectcode, laad geen onderzochte libraries en installeer niets in de projectomgeving van de gebruiker. Bewaar de testversie 0.7.0 als geheel.
 
@@ -76,6 +77,8 @@ Controleer `git status -sb`, de staged diff, de huidige branch en de upstream. H
 3. Werk na verplaatsing de roadmaplinks en teruglinks bij. Controleer de gewijzigde hoofdstructuur, de archiefmap en alle verwijzingen. Voer `npx --no-install openspec validate --all --strict` opnieuw uit. Commit de bijgewerkte hoofdspecificaties, archiefverplaatsing en links samen als `chore(openspec): archiveer <naam>` en push volgens bovenstaande stappen. Meld de volgende stap in de roadmap.
 
 ## Definition of Done
+
+- [ ] Verwijder een functionele TypeScript-test pas nadat de vervangende Python-tests voor dezelfde invoer, verwachte uitkomsten, foutgevallen en grensgevallen zijn geslaagd. Leg per scenario de oude test, de vervanging en het testresultaat vast. Behoud bij gemengde tests de editorcontroles.
 
 - [ ] Elke zelfstandige functie heeft een gedocumenteerde CLI-aanroep en een geslaagde proef zonder VS Code. Vergelijk bij editorintegratie de resultaten op gelijke invoer. Motiveer uitsluitend editorspecifieke interacties. Ontbrekende CLI-dekking blijft open.
 
