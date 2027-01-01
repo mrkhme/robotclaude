@@ -179,21 +179,21 @@ suite("Padherstel", () => {
       if (line === undefined) {
         assert.ok(await run("robotclaude.fixAll"));
       } else {
-        const d = missing().find((d) => d.range.start.line === line);
-        const actions = await run(
-          "vscode.executeCodeActionProvider",
-          doc.uri,
-          d.range,
-        );
-        assert.ok(
-          await apply(
-            actions.find(
-              (a) =>
-                a.title.startsWith("Import ") &&
-                a.title.endsWith(" · " + edit.label),
-            ),
-          ),
-        );
+        const action = await waitFor(async () => {
+          const d = missing().find((d) => d.range.start.line === line);
+          if (!d) return;
+          const actions = await run(
+            "vscode.executeCodeActionProvider",
+            doc.uri,
+            d.range,
+          );
+          return actions.find(
+            (a) =>
+              a.title.startsWith("Import ") &&
+              a.title.endsWith(" · " + edit.label),
+          );
+        });
+        assert.ok(await apply(action));
       }
       assert.equal(
         doc.getText(),
@@ -201,6 +201,8 @@ suite("Padherstel", () => {
           edit.text +
           original.slice(edit.offset),
       );
+      // Observe reanalysis before Undo, so the next iteration cannot reuse stale diagnostics.
+      await waitFor(() => missing().length === (line === undefined ? 0 : 1));
       await run("undo");
       assert.equal(doc.getText(), original);
     }
