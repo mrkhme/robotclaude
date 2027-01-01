@@ -2,10 +2,10 @@
 
 ## 1. Inventaris en bewijs
 
-- [ ] 1.1 Controleer de eerdere pakketproef en voer npm ci, npm run setup en npm run doctor uit. Vul docs/research/python-product.md met alle opdrachten, providers, CLI-routes en functies uit het ontwerp. Noteer per functie invoer, huidige eigenaar, beoogde CLI en verwachte uitvoer.
-- [ ] 1.2 Herhaal de RobotCode 2.9.0-proef voor editor en optionele CLI-onderdelen analyze en lint. Bewijs in docs/research/robotcode-overlap.md welke publieke invoer voor ontbrekende keywords en resources veilig beschikbaar is. Houd afhankelijke taken open bij onvoldoende dekking.
-- [ ] 1.3 Leg referentie-uitvoer, exitcodes, editorbewerkingen, pakketinhoud en timings van dezelfde fixtures vast in docs/research/python-product.md.
-- [ ] 1.4 Inventariseer per scenario in test/unit en test/host de functionele controles, clientcontroles en protocoltests. Leg in docs/research/python-product.md de oorspronkelijke test en de benodigde dekking vast.
+- [x] 1.1 Controleer de eerdere pakketproef en voer npm ci, npm run setup en npm run doctor uit. Vul docs/research/python-product.md met alle opdrachten, providers, CLI-routes en functies uit het ontwerp. Noteer per functie invoer, huidige eigenaar, beoogde CLI en verwachte uitvoer.
+- [x] 1.2 Herhaal de RobotCode 2.9.0-proef voor editor en optionele CLI-onderdelen analyze en lint. Bewijs in docs/research/robotcode-overlap.md welke publieke invoer voor ontbrekende keywords en resources veilig beschikbaar is. Houd afhankelijke taken open bij onvoldoende dekking.
+- [x] 1.3 Leg referentie-uitvoer, exitcodes, editorbewerkingen, pakketinhoud en timings van dezelfde fixtures vast in docs/research/python-product.md.
+- [x] 1.4 Inventariseer per scenario in test/unit en test/host de functionele controles, clientcontroles en protocoltests. Leg in docs/research/python-product.md de oorspronkelijke test en de benodigde dekking vast.
 
 ## 2. Productmappen en bouw
 
@@ -41,4 +41,4 @@ Voer 3.6 bij elke functie uit vóór verwijdering van bestaande controles.
 
 ## Overdracht
 
-Alle uitvoertaken staan open. Begin bij 1.1. De beschikbaarheid van veilige RobotCode-invoer buiten VS Code is nog onbewezen. Publiceren valt buiten deze change.
+Zie [inventaris](../../../docs/research/python-product.md) en [diagnosegrens](../../../docs/research/robotcode-overlap.md). Vervolg met de productscheiding. Automatisch verzamelen van diagnoses via analyze is onveilig. Publiceren valt buiten deze change.

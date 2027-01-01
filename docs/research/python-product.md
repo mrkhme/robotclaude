@@ -1,0 +1,92 @@
+# Python-product · migratie vanaf 0.17.1
+
+## Referentie en functiegrenzen
+
+Op 1 januari 2027 zijn npm ci, npm run setup en npm run doctor geslaagd vanaf 96d84e5 op de versies uit [ADR 007](../decisions/ADR-007-python-product.md). De [vorige pakketproef](auto-remove.md#pakketproef-0171) blijft beschikbaar. Gebruik voor de nulmeting dezelfde voorbeelden en de daar gemeten kleine en grote fixture. Koude start 7255 en 9056 ms, Fix All p95 23,9 en 135,5 ms. VSIX bevat alleen metadata, README en dist/extension.js. Het wheel bevat de Python-modules en vijf referentiecatalogi. Runtimeversies staan in runtime.json.
+
+| Opdracht of provider | Invoer | Eigenaar vóór migratie → CLI | Referentieresultaat / vergelijking |
+| --- | --- | --- | --- |
+| status, installRuntime | map, interpreter | status.ts en Project → status | versie, herkomst en beperkingen. Installatie, vertrouwen en RobotCode-activering horen bij de host |
+| catalog, refreshCatalog | bestand, configuratie en interpreter | Project → catalog | actuele lokale bronnen en notities. Elk CLI-proces leest opnieuw |
+| CompletionItemProvider | bestand en positie | actions en completion.ts → suggest | naam, bron en import als gecombineerde bewerking |
+| Externe completion | prefix en omgeving | references → references | module, distributie, versie en beschikbaarheid |
+| CodeActionProvider voor keyword | actuele KeywordNotFound en bron | actions en fixes.ts → fix imports | Settings met één gekozen Resource of Library |
+| CodeActionProvider voor pad | ResourceNotFound, aanroepen en keuze | repair en repair.ts → fix imports | vervanging van bestaand pad met behoud van commentaar |
+| fixAll | diagnoses en keuzes | actions en fixAll.ts → fix imports | gezamenlijk voorstel, één Undo in de editor |
+| inspectImports en meldingen | project | Project.check en review → check imports | examples/demo geeft exit 0, complete true, schemaVersion 1 en lege findings en errors |
+| Verwijderactie en automatisch opruimen | regel en gebruik | usage, automatic en review.ts → fix imports --remove | uitsluitend gekozen regel. Opslagmoment, bufferhistorie en Undo zijn editorinteracties |
+| convert | suite en presentatieconfiguratie | Project.convert → convert | bytes op stdout, bron intact, omgekeerde conversie herstelt oorspronkelijke tekst |
+| createDependencyGraph | project, richting, selectie en gebruik | graph en diagram.ts → graph | dezelfde Mermaid, cycli, impact en bereik, inclusief verborgen suites voor de telling |
+| Experiment 06 | vast lokaal corpus | trial en baseline | ontwikkelproef buiten product en VSIX, stopbesluit blijft gelden |
+
+## Scenario’s vóór de verplaatsing
+
+De regelnummers horen bij 96d84e5. Een geparametriseerde registratie omvat alle varianten uit de lus. De client- en integratieproeven blijven behouden behalve waar een vervanging expliciet wordt verantwoord.
+
+| Bestand | Regel en scenario | Te behouden controle |
+| --- | --- | --- |
+| test/host/automatic.cjs | 23 · RobotCode opslaacties | Host, publiek gedrag en editorresultaat |
+| test/host/automatic.cjs | 60 · direct, resterend gebruik, intrekken en Undo | Host, publiek gedrag en editorresultaat |
+| test/host/automatic.cjs | 151 · offline Browser na de laatste aanroep en Undo | Host, publiek gedrag en editorresultaat |
+| test/host/automatic.cjs | 173 · handmatig, meerdere regels en uitzondering | Host, publiek gedrag en editorresultaat |
+| test/host/automatic.cjs | 193 · uitzonderingen volgen de actuele regel bij herhaald opslaan | Host, publiek gedrag en editorresultaat |
+| test/host/automatic.cjs | 220 · vertraging, handmatig overslaan en Auto Save na Undo | Host, publiek gedrag en editorresultaat |
+| test/host/automatic.cjs | 250 · focusverlies | Host, publiek gedrag en editorresultaat |
+| test/host/catalog.cjs | 7 · catalogus en buffers | Host, publiek gedrag en editorresultaat |
+| test/host/catalog.cjs | 72 · Collections zonder configuratie en vernieuwen | Host, publiek gedrag en editorresultaat |
+| test/host/catalog.cjs | 108 · offline aanvullen zonder installatie | Host, publiek gedrag en editorresultaat |
+| test/host/deep.cjs | 28 · file + " " + bad | Host, publiek gedrag en editorresultaat |
+| test/host/deep.cjs | 128 · Fix All herstelt een verplaatste resource in een resource | Host, publiek gedrag en editorresultaat |
+| test/host/dependencies.cjs | 9 · gedeelde bron, map, multiselectie, gewijzigde buffer en ontbrekend doel | Host, publiek gedrag en editorresultaat |
+| test/host/fixAll.cjs | 58 · Ctrl+. en opdrachtenpalet, volledige suite, direct toepassen en Undo | Host, publiek gedrag en editorresultaat |
+| test/host/fixAll.cjs | 77 · gedeeltelijk herstel zonder bevestiging | Host, publiek gedrag en editorresultaat |
+| test/host/fixAll.cjs | 82 · bronkeuze, submenu en resource | Host, publiek gedrag en editorresultaat |
+| test/host/fixAll.cjs | 105 · ongewijzigde demo bij opslaan en herstel met importcontrole aan | Host, publiek gedrag en editorresultaat |
+| test/host/fixAll.cjs | 134 · bron verdwijnt tijdens selectie | Host, publiek gedrag en editorresultaat |
+| test/host/fixes.cjs | 126 · file | Host, publiek gedrag en editorresultaat |
+| test/host/fixes.cjs | 215 · verouderde actie en onbekende naam | Host, publiek gedrag en editorresultaat |
+| test/host/markdown.cjs | 11 · bestandsproef | Host, publiek gedrag en editorresultaat |
+| test/host/markdown.cjs | 96 · preview, instellingen, afbreken en conflicten | Host, publiek gedrag en editorresultaat |
+| test/host/markdown.cjs | 162 · wisselen, terugwisselen en één Undo | Host, publiek gedrag en editorresultaat |
+| test/host/matrix.cjs | 30 · suggesties vóór diagnose en naast RobotCode | Host, publiek gedrag en editorresultaat |
+| test/host/matrix.cjs | 72 · automatische suggestie na typen | Host, publiek gedrag en editorresultaat |
+| test/host/matrix.cjs | 170 · gelijke namen tonen bronnen en verbergen zichtbare import | Host, publiek gedrag en editorresultaat |
+| test/host/matrix.cjs | 205 · wijzigingen sluiten een geopende suggestielijst | Host, publiek gedrag en editorresultaat |
+| test/host/matrix.cjs | 278 · onopgeslagen bronwijziging sluit een geopende suggestielijst | Host, publiek gedrag en editorresultaat |
+| test/host/matrix.cjs | 319 · verwijderde bron vóór het bestandsevent en Undo | Host, publiek gedrag en editorresultaat |
+| test/host/matrix.cjs | 361 · meet warme completion met en zonder RobotClaude | Host, publiek gedrag en editorresultaat |
+| test/host/matrix.cjs | 419 · file | Host, publiek gedrag en editorresultaat |
+| test/host/parity.cjs | 16 · projectinstelling, buffer, opslaan, CLI en herstel | Host, publiek gedrag en editorresultaat |
+| test/host/preview.cjs | 9 · annuleren, sluiten, wisselen, bevestigen en Undo | Host, publiek gedrag en editorresultaat |
+| test/host/probe.cjs | 31 · Proef | Host, publiek gedrag en editorresultaat |
+| test/host/repair.cjs | 51 · diagnose  | Host, publiek gedrag en editorresultaat |
+| test/host/repair.cjs | 102 · splitsing | Host, publiek gedrag en editorresultaat |
+| test/host/status.cjs | 4 · Status | Host, publiek gedrag en editorresultaat |
+| test/host/trial.cjs | 13 · expliciete opdracht, weigering, toestemming en aparte diff | Host, publiek gedrag en editorresultaat |
+| test/host/usage.cjs | 11 · schakelaar, overzicht, direct verwijderen, onzekerheid en Undo | Host, publiek gedrag en editorresultaat |
+| test/unit/automatic.test.ts | 31 · mapisolatie, timeout en intrekken tijdens opslag | Client, interactie en bewerking |
+| test/unit/baseline.test.ts | 21 · lokale rangschikking blijft begrensd en behoudt de kandidaatidentiteit | Experiment 06 |
+| test/unit/baseline.test.ts | 31 · vooraf gelabelde lokale vragen, inclusief de juiste bron | Experiment 06 |
+| test/unit/bridge.test.ts | 45 · vertrouwen, runtime, annulering en wijzigingen tijdens analyse | Protocol en buffers |
+| test/unit/completion-provider.test.ts | 45 · annulering, snel gewijzigde tekst en nieuwe catalogus verwerpen vertraagde resultaten | Client, interactie en bewerking |
+| test/unit/completion-provider.test.ts | 97 · verder typen sluit de nieuwe lijst niet, wijzigingen aan de invoegcontext wel | Client, interactie en bewerking |
+| test/unit/dependencies.test.ts | 69 · labels blijven data en markeringen behouden hun betekenis | Mermaid naar Python, opdracht in client |
+| test/unit/dependencies.test.ts | 77 · projectkeuze, actualiteit, links en bestaande uitvoer | Mermaid naar Python, opdracht in client |
+| test/unit/fixAll.test.ts | 34 · blokkeer gewijzigde diagnose, doel, alleen-lezen en ontbrekende RobotCode | Client, interactie en bewerking |
+| test/unit/fixes.test.ts | 36 · alleen lokale Robot-documenten, weigering zonder tweede edit | Client, interactie en bewerking |
+| test/unit/process.test.ts | 9 · versie, time-out en invoergrens | Procesprotocol |
+| test/unit/process.test.ts | 22 · twee mappen, bufferdelta, schijf, uitval, herstart en opruiming | Procesprotocol |
+| test/unit/process.test.ts | 98 · binaire conversie en graaf via de beheerde JSONL-kern | Procesprotocol |
+| test/unit/runtime.test.ts | 20 · alleen expliciete lokale inrichting, afwijzing, herstel en mislukte upgrade | Runtime-integriteit |
+| test/unit/selectImports.test.ts | 47 · geen keuze bij nul of volledige dekking | Client, interactie en bewerking |
+| test/unit/selectImports.test.ts | 52 · 18 van 20 zonder bevestiging | Client, interactie en bewerking |
+| test/unit/selectImports.test.ts | 56 · Escape en terug bij echte bronkeuzes zonder slotvraag | Client, interactie en bewerking |
+| test/unit/status.test.ts | 12 · alleen een actuele, exacte keywordcel | Client, interactie en bewerking |
+| test/unit/status.test.ts | 28 · status onderscheidt beschikbaarheid en waargenomen analyse | Client, interactie en bewerking |
+| test/unit/status.test.ts | 65 · herhaald activeren leest bestaande meldingen en luistert eenmaal per wijziging | Client, interactie en bewerking |
+| test/unit/trial.test.ts | 35 · lokale selectie, exacte minimale preview en aparte bevestiging van beide wijzigingen | Experiment 06 |
+| test/unit/trial.test.ts | 58 · test.each(["off", "untrusted", "empty", "refuse", "revoked"] as const)( | Experiment 06 |
+| test/unit/trial.test.ts | 76 · eenmalig akkoord en tijdelijke ID | Experiment 06 |
+| test/unit/trial.test.ts | 89 · test.each([ | Experiment 06 |
+| test/unit/trial.test.ts | 125 · test.each(["target", "source", "revision", "cancel", "selection"])( | Experiment 06 |
+| test/unit/trial.test.ts | 140 · namen zijn data, maximaal twintig kandidaten en vijf antwoorden | Experiment 06 |
