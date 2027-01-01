@@ -30,10 +30,10 @@
 
 ## 5. Integratie en pakketproef
 
-- [ ] 5.1 Controleer gelijke versies in de vier manifesten en bouw met npm run wheel, npm run runtime en npm run build. Draai npm run test:python en npm run verify. Leg metingen tegen docs/research/performance.md en resterende risico’s vast in docs/research/fix-all.md.
-- [ ] 5.2 Volg docs/developer/releasing.md vanaf een schone broncommit met npm run package en pwsh -NoProfile -File scripts/demo.ps1. Test de VSIX met RobotCode en de CLI op dezelfde demo, met schrijfproeven op kopieën. Controleer Stop en herstart via %USERPROFILE%\RobotClaude-Test\<versie>-<commit>\Start.cmd. Noteer startpad, broncommit, SHA-256 van VSIX, wheel en runtime en resultaten.
-- [ ] 5.3 Herhaal de gebruikersproef, toets alle scenario’s en draai npx --no-install openspec validate --all --strict. Noteer de bewijsplaatsen en eventueel nog open werk.
+- [x] 5.1 Controleer gelijke versies in de vier manifesten en bouw met npm run wheel, npm run runtime en npm run build. Draai npm run test:python en npm run verify. Leg metingen tegen docs/research/performance.md en resterende risico’s vast in docs/research/fix-all.md.
+- [x] 5.2 Volg docs/developer/releasing.md vanaf een schone broncommit met npm run package en pwsh -NoProfile -File scripts/demo.ps1. Test de VSIX met RobotCode en de CLI op dezelfde demo, met schrijfproeven op kopieën. Controleer Stop en herstart via %USERPROFILE%\RobotClaude-Test\<versie>-<commit>\Start.cmd. Noteer startpad, broncommit, SHA-256 van VSIX, wheel en runtime en resultaten.
+- [x] 5.3 Herhaal de gebruikersproef, toets alle scenario’s en draai npx --no-install openspec validate --all --strict. Noteer de bewijsplaatsen en eventueel nog open werk.
 
 ## Overdracht
 
-De implementatie en npm run verify zijn geslaagd. Vervolg met de pakketproef en prestatiemeting van 5.1–5.3. Controleer vooral de volledigheid van librarygegevens en veroudering tijdens bronkeuze. Synchroniseer en archiveer pas na volledige verificatie.
+Alle taken zijn gecontroleerd. Zie [uitgangssituatie en pakketproef](../../../docs/research/fix-all.md) en [RobotCode](../../../docs/research/robotcode-overlap.md). De demo vraagt bij eerste gebruik om mapvertrouwen. Vervolg met stap 12a.

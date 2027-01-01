@@ -55,3 +55,24 @@ In de eerste ontwikkelrun blokkeerde een ongerelateerde .robot.md-melding de toe
 In beide runs faalde de proef met een geopende suggestielijst na bronverwijdering. Een achtergrondcontrole kan de verdwijning voor het bestandsevent zien. De provider sluit daarom ook een eerder aangeboden lijst wanneer dezelfde positie geen eigen kandidaten meer oplevert. De regressieproeven voor opruimen behandelen een Unicode-regelscheiding in commentaar, mogelijke Setup- en BDD-aanroepen en een .robot-bron met afwijkend hoofdlettergebruik.
 
 De volgende run herstelde de completionproeven. De importcontrole vroeg een actie op voordat de nieuwe LibraryNotFound was verwerkt. De achtergebleven buffer verstoorde ook de diagramvergelijking. Na wachten op de melding en gegarandeerd sluiten van de fixture slaagde npm run verify met 98 Python-tests, 42 clienttests, vier Robot-proeven en 53 hosttests.
+
+## Pakketproef 0.19.0
+
+Broncommit 21c1ebd58f012d73278d4d14268186fdbd46ec7e. Start via `C:\Users\Mark Henneman\RobotClaude-Test\0.19.0-21c1ebd\Start.cmd`. Windows x64, VS Code 1.151.1, RobotCode 2.9.0, Python 3.13.17 en Robot Framework 7.5.1.
+
+SHA-256
+
+    8C9877E325351CCE75E57DBCF3618A6C6A090439BB51C57BF677DF9B71C5225E  RobotClaude-0.19.0.vsix
+    92F6793ACAB362DE64210EF1D19340D1609BF882276451D429441EF9A2E4916F  robotframework_robotclaude-0.19.0-py3-none-any.whl
+    4D96B905BEF7E8D7A9F1DB9E9E206ACF1D591F73BB63D99E1F02FA85244F2C3F  runtime-0.19.0.zip
+
+Het pakket bevat de gecontroleerde bundel. Vijf Robot-tests, 52 geïnstalleerde hostproeven met de vier MVP-combinaties, de afzonderlijke statusproef zonder RobotCode en PARITY slaagden. De meetgrenzen zijn gehaald zonder time-outs. Bij dynamische of onbekende aanroepen blijft verwijderen beperkt. De proef met verwijdering vóór het bestandsevent behoudt het risico uit ADR 002.
+
+Start.cmd opende tweemaal tests/demo.robot met een eigen profiel. Beide vensters zijn normaal gesloten. De map bleef in Restricted Mode. De editorproeven gebruikten de geïsoleerde testhost. De CLI draaide in PowerShell met de map en PATH uit de terminalinstellingen, buiten de geïntegreerde terminal. Beide hulpvormen waren gelijk en check imports . gaf complete true zonder bevindingen. Bij de schrijfproef op een kopie gaven alle vier varianten de verwachte tekst.
+
+[Prestatiegrenzen](performance.md) met 30 warme metingen per route, tijden in ms.
+
+| Project | Start | Quick Fix p95 per bron | Completion p95 per bron | Fix All p95 | Controle p95 | Host en kern (MiB) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| small | 4670 | 3.9 / 12.6 | 8.9 / 10.6 | 14.9 | 382.7 | 292 |
+| large | 5827 | 13.7 / 4 | 8.5 / 12.7 | 93.3 | 450.4 | 297 |
