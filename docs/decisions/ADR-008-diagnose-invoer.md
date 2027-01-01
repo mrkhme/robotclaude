@@ -1,6 +1,6 @@
 # ADR 008 · Diagnose-invoer en minimale VS Code-client
 
-**Voorstel van 1 januari 2027.** [ADR 007](ADR-007-python-product.md) blijft gelden. De [pakketproef van 0.18.0](../research/python-product.md#pakketproef-0180) toont dat de twee producten al afzonderlijk werken. De vier gecombineerde importopdrachten zijn nog gepland in [unify-import-fixes](../../openspec/changes/unify-import-fixes/proposal.md).
+**Voorstel van 1 januari 2027.** [ADR 007](ADR-007-python-product.md) blijft gelden. De [pakketproef van 0.18.0](../research/python-product.md#pakketproef-0180) toont dat de twee producten al afzonderlijk werken. De vier gecombineerde importopdrachten zijn nog gepland in [unify-import-fixes](../../openspec/changes/archive/2027-01-01-unify-import-fixes/proposal.md).
 
 ## Welke grens geldt voor de CLI?
 
@@ -31,7 +31,7 @@ Ontbreekt vereiste diagnostiek, meld dan in de CLI welke invoer ontbreekt en laa
 
 ## Toepassing bij stap 12
 
-De [bestaande change](../../openspec/changes/unify-import-fixes/design.md) blijft eigenaar van de vier varianten. Vervang daar de vroege terugkeer na padherstel en de aparte editorroute via `repairAll` door één berekening op tijdelijke Settings. Beoordeel na padherstel opnieuw welke gemelde aanroepen nog imports missen. Toets gebruik pas op de resulterende toestand. Voer geen tussenstappen uit in het document.
+De [bestaande change](../../openspec/changes/archive/2027-01-01-unify-import-fixes/design.md) blijft eigenaar van de vier varianten. Vervang daar de vroege terugkeer na padherstel en de aparte editorroute via `repairAll` door één berekening op tijdelijke Settings. Beoordeel na padherstel opnieuw welke gemelde aanroepen nog imports missen. Toets gebruik pas op de resulterende toestand. Voer geen tussenstappen uit in het document.
 
 | Gepland bij `robotclaude fix imports <pad>` | Editor | Toegestane wijziging |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Heroverweeg automatische verzameling pas bij bewijs voor veilige analyse zonder 
 
 De [vervolgchange van stap 12a](../../openspec/changes/enforce-python-client-boundary/proposal.md) borgt na stap 12 het gebruik vanuit een project-venv en de vergelijking met de client.
 
-Volg de [open taken](../../openspec/changes/unify-import-fixes/tasks.md) vanaf 1.1. Controleer de RobotCode-afbakening opnieuw. Rond de Python- en CLI-proef van 3.5 af vóór integratie van de keuzelijst uit 2.2 en de opdrachten uit 4.1.
+Volg de [open taken](../../openspec/changes/archive/2027-01-01-unify-import-fixes/tasks.md) vanaf 1.1. Controleer de RobotCode-afbakening opnieuw. Rond de Python- en CLI-proef van 3.5 af vóór integratie van de keuzelijst uit 2.2 en de opdrachten uit 4.1.
 
 - Test in `python/tests/` de vier resultaten op dezelfde fixture, ontbrekende en verouderde invoer, ambigue keuzes en onzeker gebruik. Draai het geïnstalleerde wheel buiten de checkout zonder editor. Vergelijk de standaardvoorstellen met `--apply` op kopieën.
 - Test het protocol aan beide kanten. Vergelijk in `integration-tests/` bij gelijke bestanden, interpreter, instellingen, diagnoses en keuzes ook de redenen, conflicten en uiteindelijke tekst. Vergelijk een gewijzigde resourcebuffer met een CLI-kopie waarin diezelfde tekst is opgeslagen.

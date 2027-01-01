@@ -8,7 +8,7 @@ In `python/src/robotclaude/actions.py` keert de batch direct terug na een geslaa
 
 Behoud `robotclaude.fixAll` als Missing en behoud de losse Ctrl+.-acties. Geen nieuwe configuratie, netwerkverkeer, installatie of uitvoering van projectcode. De analyse blijft binnen de vertrouwde werkmap. Bestandspaden in dit plan verwijzen naar de situatie vóór de migratie. Gebruik daarna de overeenkomstige productmappen.
 
-Gebruik het herstelcontract uit [make-python-primary](../archive/2027-01-01-make-python-primary/design.md). Laat `robotclaude fix imports <pad>` alle fasen plannen en beperk met `--missing`, `--broken` of `--unused` tot één variant. Hergebruik de gedeelde Python-functie voor de editor.
+Gebruik het herstelcontract uit [make-python-primary](../2027-01-01-make-python-primary/design.md). Laat `robotclaude fix imports <pad>` alle fasen plannen en beperk met `--missing`, `--broken` of `--unused` tot één variant. Hergebruik de gedeelde Python-functie voor de editor.
 
 ## Decisions
 

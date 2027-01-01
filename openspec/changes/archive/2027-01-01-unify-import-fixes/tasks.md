@@ -36,4 +36,4 @@
 
 ## Overdracht
 
-Alle taken zijn gecontroleerd. Zie [uitgangssituatie en pakketproef](../../../docs/research/fix-all.md) en [RobotCode](../../../docs/research/robotcode-overlap.md). De demo vraagt bij eerste gebruik om mapvertrouwen. Vervolg met stap 12a.
+Alle taken zijn gecontroleerd. Zie [uitgangssituatie en pakketproef](../../../../docs/research/fix-all.md) en [RobotCode](../../../../docs/research/robotcode-overlap.md). De demo vraagt bij eerste gebruik om mapvertrouwen. Vervolg met stap 12a.

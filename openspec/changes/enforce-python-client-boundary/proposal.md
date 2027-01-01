@@ -22,7 +22,7 @@ Geen.
 
 ## Impact
 
-Volgt op [make-python-primary](../archive/2027-01-01-make-python-primary/proposal.md) en de pakketproef van [unify-import-fixes](../unify-import-fixes/proposal.md). Stap 12 levert de vier varianten, bronkeuze en verwijderregels. Deze change toetst hun gezamenlijke contract vóór publicatie. [ADR 007](../../../docs/decisions/ADR-007-python-product.md) geldt. [ADR 008](../../../docs/decisions/ADR-008-diagnose-invoer.md) is het bijbehorende voorstel.
+Volgt op [make-python-primary](../archive/2027-01-01-make-python-primary/proposal.md) en de pakketproef van [unify-import-fixes](../archive/2027-01-01-unify-import-fixes/proposal.md). Stap 12 levert de vier varianten, bronkeuze en verwijderregels. Deze change toetst hun gezamenlijke contract vóór publicatie. [ADR 007](../../../docs/decisions/ADR-007-python-product.md) geldt. [ADR 008](../../../docs/decisions/ADR-008-diagnose-invoer.md) is het bijbehorende voorstel.
 
 [RobotCode 2.9.0](../../../docs/research/robotcode-overlap.md) levert editoracties en diagnoses. De optionele analyse en lint met Robocop dekken controles op onder meer definities en dubbelingen. De [interfaceproef](../../../docs/research/robotcode-interfaces.md) toont geen veilige automatische invoer van alle gewijzigde buffers. Hergebruik de publieke meldingen. Voeg geen analyzer, taalserver, pakketbeheer of publicatiestap toe.
 

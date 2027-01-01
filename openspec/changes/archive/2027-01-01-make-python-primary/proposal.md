@@ -10,7 +10,7 @@ De [refactor uit 0.8.0](../2026-12-31-share-python-core/proposal.md) deelde anal
 - Lever elke zelfstandige functie eerst via Python en de CLI. Ontsluit bestaande importacties, catalogus, status en diagrammen. Behoud importcontrole en conversie.
 - Laat VS Code dezelfde functies via het blijvende Python-proces gebruiken. Verplaats beslisregels en het genereren van deelbare uitvoer naar Python.
 - Laat `robotclaude` zonder argumenten dezelfde hulp tonen als `--help`. Maak de CLI direct bereikbaar in de geïntegreerde terminal van elke nieuwe testomgeving.
-- Beperk deze migratie tot bestaande functies. De [volgende change](../../unify-import-fixes/proposal.md) voegt de vier gecombineerde importopdrachten toe.
+- Beperk deze migratie tot bestaande functies. De [volgende change](../2027-01-01-unify-import-fixes/proposal.md) voegt de vier gecombineerde importopdrachten toe.
 
 ## Capabilities
 
