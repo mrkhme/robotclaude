@@ -1,8 +1,8 @@
 # RobotClaude testen op Windows
 
-Open in Verkenner `%USERPROFILE%\RobotClaude-Test`. Gebruik de map `0.17.1-3e04a01` uit [het pakketverslag](../research/auto-remove.md#pakketproef-0171). Laat de map op die plek staan. De instellingen verwijzen naar de eigen interpreter. Voor een losse VSIX volg je [installatie](installation.md).
+Open in Verkenner `%USERPROFILE%\RobotClaude-Test`. Gebruik de map `0.18.0-e2e82af` uit [het pakketverslag](../research/python-product.md#pakketproef-0180). Laat de map op die plek staan. De instellingen verwijzen naar de eigen interpreter. Voor een losse VSIX volg je [installatie](installation.md).
 
-Dubbelklik op **Start.cmd**. Dit opent de map `demo` en het bestand `tests/demo.robot` in VS Code Desktop met eigen profiel en extensies. Verschijnt **Restricted Mode**, kies dan in de blauwe balk **Manage** en vertrouw alleen de bekende map `C:\Users\Mark Henneman\RobotClaude-Test\0.17.1-3e04a01\demo` via **Trust**. Laat de bovenliggende map buiten de keuze. Zonder mapvertrouwen start de kern niet. Wacht op RobotCode 2.9.0. Controleer met Ctrl+Shift+P → **RobotClaude: Status** of RobotClaude 0.17.1 en de beheerde kern beschikbaar zijn.
+Dubbelklik op **Start.cmd**. Dit opent de map `demo` en het bestand `tests/demo.robot` in VS Code Desktop met eigen profiel en extensies. Verschijnt **Restricted Mode**, kies dan in de blauwe balk **Manage** en vertrouw alleen de bekende map `C:\Users\Mark Henneman\RobotClaude-Test\0.18.0-e2e82af\demo` via **Trust**. Laat de bovenliggende map buiten de keuze. Zonder mapvertrouwen start de kern niet. Wacht op RobotCode 2.9.0. Controleer met Ctrl+Shift+P → **RobotClaude: Status** of RobotClaude 0.18.0 en de beheerde kern beschikbaar zijn.
 
 Voor RobotCode en de terminal staat in de testmap `python\python.exe` met Python 3.13.17 en Robot Framework 7.5.1. De extensie gebruikt haar eigen kopie van de kern in de profielopslag. Voor Collections gebruiken de editor en de CLI de [standaardcatalogus](configuration.md). De demo heeft geen Collections.json of pyproject.toml nodig.
 
@@ -18,7 +18,7 @@ Open in de demo via Terminal → New Terminal een nieuwe PowerShell. Voer onders
     robotclaude check imports .
     $LASTEXITCODE
 
-De werkmap is demo. De opdracht verwijst naar python\Scripts\robotclaude.exe naast die map. Verwacht tweemaal dezelfde voorbeelden, versie 0.18.0, geen importmeldingen en exitcode 0. Sluit de terminal en het venster en herhaal na Start.cmd. CLI.cmd blijft beschikbaar voor de vaste importcontrole. Zie de [CLI-handleiding](cli.md) voor voorstellen en de vereiste RobotCode-invoer.
+De werkmap is demo. Get-Command wijst naar C:\Users\Mark Henneman\RobotClaude-Test\0.18.0-e2e82af\python\Scripts\robotclaude.exe. Verwacht tweemaal dezelfde voorbeelden, versie 0.18.0, geen importmeldingen en exitcode 0. Sluit de terminal en het venster en herhaal na Start.cmd. CLI.cmd blijft beschikbaar voor de vaste importcontrole. Zie de [CLI-handleiding](cli.md) voor voorstellen en de vereiste RobotCode-invoer.
 
 ## Uitgebreide demo
 
@@ -78,7 +78,7 @@ Kies in de editor **RobotClaude: Robot en Markdown wisselen**. In de diff staat 
 
 ## Eerdere testversies
 
-De vorige gedeelde kern staat in `%USERPROFILE%\RobotClaude-Test\0.8.0-d81b776`.
+De vorige importversie staat in %USERPROFILE%\RobotClaude-Test\0.17.1-3e04a01. De vorige gedeelde kern staat in `%USERPROFILE%\RobotClaude-Test\0.8.0-d81b776`.
 
 De MVP staat in `%USERPROFILE%\RobotClaude-Test\0.5.1-ade27e9`. Bewaar de proefversies 0.5.0 apart.
 

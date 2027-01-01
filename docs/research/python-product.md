@@ -109,3 +109,23 @@ De 85 Python-tests en 42 clienttests slaagden met de nieuwe mappen en het geïns
 De [volgende change](../../openspec/changes/unify-import-fixes/proposal.md) blijft apart. De huidige batch herstelt een unieke verplaatsing of verwerkt bestaande diagnosekeuzes. De vier gecombineerde opdrachten en standaardmarkering uit het vervolg zijn geen onderdeel van 0.18.0. Voor de terugweg komt de SHA-256 van de bewaarde 0.7.0-VSIX overeen met [het oorspronkelijke verslag](fix-all.md).
 
 npm run verify slaagde met 85 Python-tests, 42 clienttests, vier Robot Framework-controles en 49 hosttests. De conversie met één Undo slaagde bij de herhaling. De vergelijkingen bevestigden dezelfde Resource- en Library-bewerkingen, padvervanging en Mermaid op schijf. Een gewijzigde buffer verandert alleen het editorresultaat tot opslaan. De strikte OpenSpec-controle gaf 18 van 18. Pakket en prestatietoets volgen vanaf de broncommit.
+
+## Pakketproef 0.18.0
+
+Broncommit e2e82af70d064b41b31f117af17f4aa01dd2b5f0. Windows x64, VS Code 1.151.1, RobotCode 2.9.0, Python 3.13.17 en Robot Framework 7.5.1. Start via C:\Users\Mark Henneman\RobotClaude-Test\0.18.0-e2e82af\Start.cmd. De [gebruikersproef](../user/getting-started.md) werkt vanuit de bewaarde demo. De bouw gebruikte de vastgelegde bronnen. Drie reeds aanwezige niet-gevolgde paden vielen buiten de pakketten.
+
+SHA-256 na installatie en hercontrole
+
+    EBD6F508CD767BAED389C2DF5E6EA6FA5EF54898F93CA48F47F63BD8D7523707  RobotClaude-0.18.0.vsix
+    9B1DE069E6FEB73AAB874A5B3BB33858AAB9AF0071681BFDB7288B9C9C9BCC28  robotframework_robotclaude-0.18.0-py3-none-any.whl
+    3FDDF2FE3504EF4A7B06051FDF612B63AF4B891AFBBD73867B8A976FEF0405A5  runtime-0.18.0.zip
+    E6732F8C2CE3E31917A8F1DD06581C0A9BD3FDDA8987A3489D2471007D78E6E1  runtime.json
+    A46196098D92A30CB8B68C426D8D9A35B048D7936FC2CD9959B8C5C6F57524C8  robotframework-7.5.1-py3-none-any.whl
+
+De geïnstalleerde bundel is bytegelijk aan de productiebuild. De vijf Robot-tests in de demo en workshop slaagden in dry-run. CLI.cmd --format json gaf complete true, lege errors en findings en exit 0. De eerste geïntegreerde PowerShell opende in demo en vond de eigen python\Scripts\robotclaude.exe. Beide hulpvormen waren gelijk. Versie 0.18.0 en check imports . gaven exit 0.
+
+### Herhaling zonder lokaal Robot Framework-wheel
+
+De eerste bouw gebruikte de bestaande .tools-cache. Zonder wheel bleek pip de invoer -r - als bestandsnaam te lezen. De bouw schrijft daarom de vergrendelde regel naar een lokaal bestand en behoudt --require-hashes. De demobouw gebruikt het gecontroleerde exemplaar uit dist/runtime. In een aparte checkout met deze scriptwijziging, lege .venv en alleen de twee gecontroleerde CPython-archieven in .tools slaagden npm ci, Python-setup, runtime, build, package en demo.ps1 met vijf geslaagde dry-runtests. De interne pip-cache kon het opgegeven wheel leveren. Het bewaarde pakket bleef intact. De losse bouw had andere hashes. Vergelijking van de wheel-inhoud wees alleen verschillen in regeleinden en de bijbehorende RECORD-hashes uit.
+
+Bij het draaien van de volledige ontwikkeltests in de minimale wheelomgeving ontbrak de testparser markdown_it. Na toevoeging van de twee vergrendelde testafhankelijkheden markdown-it-py en mdurl slaagden alle 85 tests zonder Node en VS Code op PATH. De CLI-proeven, inclusief conversie, slaagden al zonder deze testafhankelijkheden.

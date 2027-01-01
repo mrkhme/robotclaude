@@ -3,7 +3,7 @@ Gebruik PowerShell 7, Git, curl.exe, tar.exe, VS Code 1.151.1 met code.cmd op PA
 
 Eerste installatie gebruikt npm, NuGet, PyPI, GitHub en zo nodig Marketplace. Setup kopieert beschikbare versies van RobotCode 2.9.0, Python 2026.14.0 en debugpy 2026.6.0 uit de lokale extensiemap. Testdata en profielen staan in .vscode-test. Houd die map privé. Zie [Python](python.md), [skills](ai-skills.md), [tests](testing.md), [debuggen](debugging.md) en [verpakken](releasing.md).
 
-Vanaf 0.8.0 bouwt setup ook [het Python-wheel](python.md). Controleer met `.venv\Scripts\robotclaude.exe --version` en `npm run test:python`. Doctor moet ook de kernversie tonen. Na aanpassing van de versie in package.json horen pyproject.toml en python/src/robotclaude/__init__.py dezelfde versie te hebben.
+Vanaf 0.8.0 bouwt setup ook [het Python-wheel](python.md). Controleer met `.venv\Scripts\robotclaude.exe --version` en `npm run test:python`. Doctor moet ook de kernversie tonen. Na aanpassing van de versie in package.json horen package-lock.json, vscode/package.json, python/pyproject.toml en python/src/robotclaude/__init__.py dezelfde versie te hebben.
 
 ## Minimumversie van VS Code
 

@@ -17,10 +17,7 @@ if ((Get-FileHash $archive).Hash -ne 'dce409744b088f94c6e37ba41f8100c384c27e029e
 }
 $lock = Get-Content requirements.lock | Where-Object { $_ -match '^robotframework==7\.5\.1 ' }
 if (-not $lock) { throw 'Robot Framework 7.5.1 ontbreekt in requirements.lock.' }
-if (-not (Test-Path ".tools/$framework")) {
-    $lock | .venv/Scripts/python.exe -I -m pip --isolated --disable-pip-version-check download --dest .tools --require-hashes --no-deps --only-binary=:all: -r -
-}
-if ($lock -ne "robotframework==7.5.1 --hash=sha256:$((Get-FileHash ".tools/$framework").Hash)") {
+if ($lock -ne "robotframework==7.5.1 --hash=sha256:$((Get-FileHash "dist/runtime/$framework").Hash)") {
     throw 'Ongeldige Robot Framework-wheel.'
 }
 $manifest = Get-Content dist/runtime.json -Raw | ConvertFrom-Json
@@ -32,7 +29,7 @@ if ($manifest.version -ne $version -or $manifest.files.$wheel -ne (Get-FileHash 
 New-Item -ItemType Directory -Path $base | Out-Null
 Copy-Item examples/routes -Destination "$base/routes" -Recurse
 Copy-Item dist/robotclaude.vsix "$base/$vsix"
-Copy-Item "dist/$wheel", ".tools/$framework", dist/runtime.json -Destination $base
+Copy-Item "dist/$wheel", "dist/runtime/$framework", dist/runtime.json -Destination $base
 Copy-Item dist/runtime -Destination $base -Recurse
 [IO.Compression.ZipFile]::CreateFromDirectory("$base/runtime", "$base/$zip")
 $storage = "$base/data/User/globalStorage/robotclaude.robotclaude"

@@ -27,7 +27,10 @@ const lock = fs
   .readFileSync("requirements.lock", "utf8")
   .split(/\r?\n/)
   .find((line) => line.startsWith("robotframework==7.5.1 "));
-if (!fs.existsSync(packageFile))
+if (!lock) throw Error("Robot Framework 7.5.1 ontbreekt in requirements.lock");
+if (!fs.existsSync(packageFile)) {
+  const requirement = path.resolve(".tools/robotframework-7.5.1.lock");
+  fs.writeFileSync(requirement, lock + "\n");
   execFileSync(
     ".venv/Scripts/python.exe",
     [
@@ -42,10 +45,11 @@ if (!fs.existsSync(packageFile))
       "--no-deps",
       "--only-binary=:all:",
       "-r",
-      "-",
+      requirement,
     ],
-    { input: lock },
+    { stdio: "inherit" },
   );
+}
 if (lock !== "robotframework==7.5.1 --hash=sha256:" + hash(packageFile))
   throw Error("Ongeldig Robot Framework-wheel");
 const stage = fs.mkdtempSync(path.join(dist, "embed-"));

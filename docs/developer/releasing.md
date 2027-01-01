@@ -1,6 +1,6 @@
 # Lokaal pakket
 
-Werk vanuit een schone broncommit op Windows x64. Houd de versie in package.json, package-lock.json, pyproject.toml en python/src/robotclaude/__init__.py gelijk. Controleer CHANGELOG. Publiceer niets.
+Werk vanuit een schone broncommit op Windows x64. Houd de versie in package.json, package-lock.json, vscode/package.json, python/pyproject.toml en python/src/robotclaude/__init__.py gelijk. Controleer CHANGELOG. Publiceer niets.
 
 ## Afzonderlijke bouw
 
@@ -25,13 +25,13 @@ pwsh -NoProfile -File scripts/demo.ps1 -Commit $commit
 
 De VSIX-controle accepteert alleen twee metadatabestanden, manifest, README en `dist/extension.js`. De VSIX bevat geen afzonderlijke diagramrenderer. De bundel bevat de SHA-256-waarden uit `dist/runtime.json`. De [runtimebouw](../../scripts/runtime.cjs) controleert het [Windows x64-archief van CPython 3.13.17](https://www.python.org/downloads/release/python-31317/). De map bevat de meegeleverde LICENSE.txt, het ISC-wheel uit dezelfde build en een aangepast `python313._pth` met alleen python313.zip, wheel, het gecontroleerde Robot Framework-wheel vanaf 0.10.0 en de eigen map. Controleer de wheel-inhoud met `tar.exe -tf (Get-Item dist/robotframework_robotclaude-*.whl).FullName` bij één wheel. Verwacht de kern en pakketmetadata. Houd testbestanden, skills en ontwikkelpakketten buiten de distributie.
 
-[demo.ps1](../../scripts/demo.ps1) weigert een bestaande doelmap. Zonder argument gebruikt het de korte hash van HEAD. Bij de eerste bouw kan pip het Robot Framework-wheel voor de lokale cache ophalen met de hash uit requirements.lock. De installatie zelf gebruikt alleen lokale wheels. De RobotCode-interpreter in `python` komt uit het vastgezette NuGet-archief. Het script richt de gecontroleerde extensieruntime apart in onder `data/User/globalStorage`. Het installeert de exacte VSIX, vergelijkt de bundel, test CLI en dry-run en schrijft Start.cmd. De [handmatige installatie](../user/installation.md) test de expliciete toestemming in een ander profiel.
+[demo.ps1](../../scripts/demo.ps1) weigert een bestaande doelmap. Zonder argument gebruikt het de korte hash van HEAD. Bij de eerste runtimebouw leest pip de Robot Framework-regel uit requirements.lock via .tools/robotframework-7.5.1.lock. De demo controleert en gebruikt het al verpakte wheel uit dist/runtime. De installatie zelf gebruikt alleen lokale wheels. De RobotCode-interpreter in `python` komt uit het vastgezette NuGet-archief. Het script richt de gecontroleerde extensieruntime apart in onder `data/User/globalStorage`. Het installeert de exacte VSIX, vergelijkt de bundel, test CLI en dry-run en schrijft Start.cmd. De [handmatige installatie](../user/installation.md) test de expliciete toestemming in een ander profiel.
 
 Bewaar de map `$p` buiten Git. Vergelijk `source.txt` en `SHA256SUMS.txt` met de gecontroleerde commit en pakketten. Noteer die gegevens samen met de resultaten in [het pakketverslag](../research/python-product.md). Een mislukte build blijft een proefversie. Laat eerdere combinaties intact.
 
 ## Start en herstart in 0.18.0
 
-Start $p\Start.cmd. Vertrouw alleen de bekende demo. Open een nieuwe PowerShell-terminal. Controleer met Get-Location en Get-Command robotclaude dat de werkmap demo is en het programma in $p\python\Scripts staat. Vergelijk robotclaude met robotclaude --help, controleer --version en voer robotclaude check imports . uit. Verwacht dezelfde hulp, de pakketversie, geen bevindingen en telkens exit 0. Sluit de terminal en het venster, start opnieuw en herhaal. De PATH-aanpassing geldt alleen in nieuwe terminals van dit profiel.
+De [pakketproef](../research/python-product.md#pakketproef-0180) gebruikt C:\Users\Mark Henneman\RobotClaude-Test\0.18.0-e2e82af\Start.cmd. Start voor een eigen bouw $p\Start.cmd. Vertrouw alleen de bekende demo. Open een nieuwe PowerShell-terminal. Controleer met Get-Location en Get-Command robotclaude dat de werkmap demo is en het programma in $p\python\Scripts staat. Vergelijk robotclaude met robotclaude --help, controleer --version en voer robotclaude check imports . uit. Verwacht dezelfde hulp, de pakketversie, geen bevindingen en telkens exit 0. Sluit de terminal en het venster, start opnieuw en herhaal. De PATH-aanpassing geldt alleen in nieuwe terminals van dit profiel.
 
 ## Test van de geïnstalleerde 0.18.0
 
