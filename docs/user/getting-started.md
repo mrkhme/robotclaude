@@ -143,6 +143,14 @@ Met **RobotClaude: Catalogus** controleer je de pakketnaam, referentieversie, he
 
 ## Automatisch opruimen
 
+### New Browser verwijderen in 0.17.1
+
+Zet in de werkruimte `robotclaude.unusedImports.enabled` aan en kies `immediate` voor `robotclaude.unusedImports.autoRemove`. Open `tests/demo.robot` en typ onder de laatste stap op een nieuwe regel vier spaties en `New Brow`. Kies met Ctrl+Space **New Browser** uit Browser. Onder Settings verschijnt `Library    Browser`. Het pakket ontbreekt in deze demo, dus RobotCode kan een fout melden.
+
+Wacht een seconde. Selecteer alleen de nieuwe aanroep en wis die met Delete. Na ongeveer een seconde verdwijnt alleen de Browser-import. Ctrl+Z herstelt de import en waar mogelijk de aanroep. Sluit zonder opslaan en herstel de instellingen.
+
+### Overige standen
+
 Open vanaf 0.14.0 met Start.cmd de geïsoleerde demo. Zet in de werkruimte Auto Save uit, schakel `robotclaude.unusedImports.enabled` in en zet `robotclaude.unusedImports.autoRemove` op `off`. Sla dit op als `tests/idle.robot`.
 
 ```robotframework

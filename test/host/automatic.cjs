@@ -148,6 +148,28 @@ suite("Automatisch opruimen", () => {
     assert.equal(doc.getText(), start);
     await set(setting, "off");
   });
+  test("offline Browser na de laatste aanroep en Undo", async () => {
+    await set("unusedImports.enabled", true);
+    await set(setting, "immediate");
+    const original = "*** Test Cases ***\r\nExample\r\n    New Brow";
+    const editor = await open("browser-cleanup", original);
+    const doc = editor.document;
+    const pos = doc.lineAt(2).range.end;
+    editor.selection = new v.Selection(pos, pos);
+    await run("editor.action.triggerSuggest");
+    await time();
+    await run("acceptSelectedSuggestion");
+    await time();
+    const used = head + "Library    Browser\r\n\r\n" + original + "ser";
+    assert.equal(doc.getText(), used);
+    editor.selection = new v.Selection(5, 4, 5, 15);
+    await run("deleteLeft");
+    await time(1700);
+    assert.equal(doc.getText(), head + "\r\n" + original.slice(0, -8));
+    await run("undo");
+    assert.equal(doc.getText(), used);
+    await set(setting, "off");
+  });
   test("handmatig, meerdere regels en uitzondering", async () => {
     await set("unusedImports.enabled", true);
     await set(setting, "onManualSave");

@@ -233,7 +233,14 @@ export function registerAutomatic(context: v.ExtensionContext, core: Bridge) {
       doc.version === version;
     if (!valid() || !(await writable(doc))) return;
     const read = () =>
-      core.query(folder, { method: "review", automatic: true }, doc);
+      core.query(
+        folder,
+        {
+          method: "review",
+          automatic: expected === "immediate" ? "immediate" : true,
+        },
+        doc,
+      );
     const snapshot = await read();
     const proof = snapshot?.proof;
     if (!valid() || !proof || !snapshot) return;

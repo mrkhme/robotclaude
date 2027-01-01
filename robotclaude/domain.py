@@ -10,7 +10,7 @@ from .actions import actions
 from .automatic import automatic, environment, metadata
 from .catalog import RESOURCE_TYPES, Catalog, resource_source
 from .sources import libraries
-from .usage import review
+from .usage import inspect, review
 
 EXCLUDED = {".git", ".venv", "node_modules", ".vscode-test", ".tools", ".work",
             "dist", "out", "build", "coverage"}
@@ -240,13 +240,20 @@ class Project:
                 errors.append({"code": code, "path": path, "message": message})
 
             proof = {} if req.get("automatic") else None
-            result["items"] = list(review(files, self.libs, incomplete, report,
+            libs = self.libs
+            immediate = req.get("automatic") == "immediate"
+            if immediate and target in files:
+                from .references import offline_sources
+
+                imports = {edge.source for edge in inspect(target, files[target]).imports}
+                libs = [*libs, *offline_sources(imports, self.environment, libs, self.root)]
+            result["items"] = list(review(files, libs, incomplete, report, immediate=immediate,
                                           proof=proof, target=target))
             # review already excludes load failures and uncertain consumers of target.
             # A separate suite's unsupported syntax need not block this edit.
             if proof is not None and proof.get("ready"):
                 dependencies = sorted((p, digest) for p, (_, digest) in self.files.items() if p != target)
-                context = [self.config, self.environment, [(s.path, s.revision) for s in self.libs], dependencies]
+                context = [self.config, self.environment, [(s.path, s.revision) for s in libs], dependencies]
                 proof["context"] = hashlib.sha256(json.dumps(context, sort_keys=True).encode()).hexdigest()
                 result["proof"] = proof
         elif method != "status":

@@ -42,6 +42,6 @@ Draai na verify in PowerShell `$env:PARITY='1'`, `npm run test:integration` en `
 
 ## Opslagproef
 
-Draai na de build `npm run test:integration -- --grep "Automatisch opruimen"`. De suite in test/host/automatic.cjs draait via usage.cjs vóór de fixtures met onvolledige importgrafen. Ze vergelijkt buffer en schijf bij handmatige opslag, vertraging en focusverlies, controleert CRLF, uitzondering en Undo en herstelt de werkruimte-instellingen. De unittests simuleren mapwissels en trage antwoorden. De Python-tests vergelijken CLI, diagram en editorbewijs.
+Draai na de build `npm run test:integration -- --grep "Automatisch opruimen"`. De suite in test/host/automatic.cjs draait via usage.cjs vóór de fixtures met onvolledige importgrafen. Ze vergelijkt buffer en schijf bij handmatige opslag, vertraging en focusverlies, controleert CRLF, uitzondering en Undo en herstelt de werkruimte-instellingen. De unittests simuleren mapwissels en trage antwoorden. De Python-tests vergelijken CLI, diagram en editorbewijs. De hostproef “offline Browser” accepteert New Browser met Ctrl+Space, wist de enige stap en controleert de volledige buffer na opruimen en Undo.
 
 Test in 0.15.0 met `npm run test:integration -- --grep "Referenties|Importcontrole|Automatisch opruimen|Fix All|splitsing"`. De geïnstalleerde demo controleert Collections zonder projectconfiguratie. Alleen de tijdelijke testfixtures en prestatieproef gebruiken de expliciete Libdoc. De normale completionproef accepteert New Browser en controleert de Library-regel en Undo zonder installatie.

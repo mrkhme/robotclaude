@@ -94,6 +94,8 @@ Vanaf 0.14.0 kies je per vertrouwde werkmap met RobotCode een waarde voor `robot
 | `onManualSave` | Ctrl+S verwijdert alle geschikte imports in het opgeslagen bestand. |
 | `onAutoSave` | Alleen bij automatische opslag door VS Code, bijvoorbeeld na vertraging of focusverlies. |
 
+Bij `immediate` telt vanaf 0.17.1 ook een aanroep uit de offline catalogus mee wanneer het pakket ontbreekt en er geen gelijknamige lokale bron is. Een lege testcase na het wissen van de laatste stap mag. Bij een half getypte aanroep of een geïnstalleerde library zonder betrouwbare keywordgegevens blijft de import staan. De offline lijst geeft geen toestemming voor opruimen bij opslaan.
+
 Automatisch verwijderen gebeurt zonder preview. Eén Ctrl+Z herstelt de verwijderde imports. Bij `immediate` kan dezelfde Ctrl+Z ook de zojuist gewiste aanroep herstellen. Heeft de editor de vorige bewerking al afgesloten, druk dan nogmaals Ctrl+Z. Bij twijfel over de analyse of als de opslagcontrole een seconde kost, blijven de regels staan. Controleer vooral initialisatie en gebruik buiten de map.
 
 Zet `# robotclaude.unusedImports.autoRemove: off` direct boven één import of achter die import met minstens twee spaties ertussen om die uit te zonderen van de gebruikscontrole, ook bij handmatig controleren, in de CLI en in het diagram. Witruimte rond de markering mag. Een lege regel of ander commentaar ertussen verbreekt de uitzondering. De verbinding in het diagram blijft bestaan. Zie de [proef](getting-started.md#automatisch-opruimen).

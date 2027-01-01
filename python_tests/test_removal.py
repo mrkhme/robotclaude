@@ -113,6 +113,25 @@ class Removal(TestCase):
         self.assertEqual(len(findings),3)
         self.assertTrue(all(i["kind"]=="unknown" for i in findings))
 
+    def test_immediate_offline_library(self):
+        line = "Library    Browser"
+        start = HEAD + line + "\n*** Test Cases ***\nExample\n"
+        self.suite.write_text(start)
+        def read(tail, mode="immediate"):
+            return self.project.request(dict(self.req, automatic=mode,
+                                             buffers={self.suite.name: start + tail}))
+        used = read("    New Browser\n")
+        self.assertEqual(used["proof"]["used"], [line])
+        self.assertFalse(read("    New Page\n")["items"])
+        for tail in ("", "    No Operation\n"):
+            after = read(tail)
+            self.assertEqual(after["proof"]["context"], used["proof"]["context"])
+            self.assertNotIn("reason", after["items"][0])
+        self.assertNotIn("proof", read("    New Br\n"))
+        self.assertNotIn("proof", read("    No Operation\n", True))
+        (self.root / "Browser.py").touch()
+        self.assertNotIn("proof", read("    New Browser\n"))
+
     def test_proof(self):
         self.suite.write_text(HEAD+IMPORT+BODY)
         def read(tail):

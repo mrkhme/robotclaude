@@ -4,7 +4,7 @@ from importlib.resources import files
 import json
 from pathlib import Path
 
-from .sources import normalize
+from .sources import Keyword, Source, normalize
 
 PINS = {
     "DatabaseLibrary": "c0a2463bf44fbec695cbc51b7f6760368a4152239cc664532dff5758794f02e6",
@@ -17,6 +17,21 @@ PINS = {
 
 def read(module):
     return files("robotclaude").joinpath(module + ".json").read_bytes().replace(b"\r\n", b"\n")
+
+
+def offline_sources(imports, environment, libs, root):
+    """Only for comparing direct use before and after an immediate edit."""
+    missing = {module for module in PINS if "lib:" + module in imports
+               and not (root / module).exists() and not (root / (module + ".py")).exists()}
+    if not missing:
+        return
+    names = {}
+    for hit in references("", environment, libs)["hits"]:
+        module = hit["module"]
+        if module in missing and hit["status"] == "afwezig":
+            names.setdefault(module, []).append(Keyword(hit["name"], -1))
+    for module, keywords in names.items():
+        yield Source(module, "Library", int(PINS[module][:13], 16), keywords)
 
 
 def references(prefix, environment, libs):

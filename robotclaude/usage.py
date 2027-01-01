@@ -104,7 +104,7 @@ def inspect(file, text):
     return unit
 
 
-def review(files, libs, incomplete, error, *, units=None, target=None, proof=None):
+def review(files, libs, incomplete, error, *, units=None, target=None, proof=None, immediate=False):
     if units is None:
         units = {file: inspect(file, text) for file, text in files.items()}
     from .edits import cells
@@ -163,7 +163,7 @@ def review(files, libs, incomplete, error, *, units=None, target=None, proof=Non
                     reason = reason or source + " · " + other.reason
                 calls.update(other.calls)
         if proof is not None and file == target and not reason:
-            evidence(file, files[file], units, closure, proof)
+            evidence(file, files[file], units, closure, proof, immediate)
         # A known call still needs its import when another branch is broken.
         # Use actual call cells, never arguments or a test name, as positive evidence.
         direct = set()
@@ -193,11 +193,11 @@ def review(files, libs, incomplete, error, *, units=None, target=None, proof=Non
                 yield item
 
 
-def evidence(file, text, units, closure, proof):
+def evidence(file, text, units, closure, proof, immediate):
     """Only complete, unambiguous, direct calls can trigger automatic removal."""
     import ast
     from io import StringIO
-    from robot.api.parsing import Error, KeywordCall, get_model, get_resource_model
+    from robot.api.parsing import Error, KeywordCall, TestCase, get_model, get_resource_model
     from .standard import STANDARD
 
     parser = get_resource_model if file.lower().endswith(".resource") else get_model
@@ -205,6 +205,10 @@ def evidence(file, text, units, closure, proof):
         model = parser(StringIO(text.removeprefix("\ufeff")))
         calls = set()
         for node in ast.walk(model):
+            # Removing the sole call leaves a named, empty test. Its children
+            # are still checked for parse errors and incomplete calls.
+            if immediate and isinstance(node, TestCase) and node.errors == ("Test cannot be empty.",):
+                continue
             if node.errors or isinstance(node, Error):
                 return
             if isinstance(node, KeywordCall):

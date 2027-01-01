@@ -47,7 +47,7 @@ export type Request = {
     | "convert"
     | "graph";
   prefix?: string;
-  automatic?: boolean;
+  automatic?: boolean | "immediate";
   usage?: boolean;
   starts?: string[];
   direction?: "impact" | "dependencies";

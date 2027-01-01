@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.17.1 · lokaal
+
+- Met importcontrole en `immediate` verdwijnt ook `Library    Browser` na de laatste aanroep uit de offline catalogus. Een lege testcase na het wissen blokkeert dit niet meer.
+
 ## 0.17.0 · lokaal
 
 - Fix All verwerkt gedeeltelijke resultaten zonder slotvraag en herstelt eenduidig verplaatste resources. Andere voorstellen blijven beschikbaar naast een ontbrekende import.
