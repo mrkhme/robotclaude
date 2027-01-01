@@ -29,7 +29,7 @@ module.exports = { args, code, workspace, base, ext };
 if (require.main === module) {
   const setup = process.argv[2] === "setup";
   const versions = [
-    "d-biehl.robotcode-2.9.0",
+    "d-biehl.robotcode-" + (process.env.RC_TEST_VERSION || "2.9.0"),
     "ms-python.debugpy-2026.6.0-win32-x64",
     "ms-python.python-2026.14.0-win32-x64",
   ];

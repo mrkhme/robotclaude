@@ -5,15 +5,21 @@ suite("Desktop", () =>
     const ext = v.extensions.getExtension("robotclaude.robotclaude");
     assert.ok(ext);
     console.log(v.version, process.version, ext.extensionPath);
+    if (process.env.RC_TEST_EDITOR)
+      assert.equal(v.version, process.env.RC_TEST_EDITOR);
+    const expected = process.env.RC_TEST_VERSION || "2.9.0";
     assert.equal(
       ext.extensionPath.toLowerCase() !==
-        require("node:path").resolve(__dirname, "../../vscode").toLowerCase(),
+        (
+          process.env.RC_TEST_EXTENSION ||
+          require("node:path").resolve(__dirname, "../../vscode")
+        ).toLowerCase(),
       Boolean(process.env.PACKAGED),
     );
     const missing = process.env.NO_RC === "1";
     assert.equal(
       v.extensions.getExtension("d-biehl.robotcode")?.packageJSON.version,
-      missing ? undefined : "2.9.0",
+      missing ? undefined : expected,
     );
     const message = await v.commands.executeCommand("robotclaude.status");
     console.log(message);
@@ -26,9 +32,11 @@ suite("Desktop", () =>
         "RobotClaude " + require("../../package.json").version + " geladen.",
       ),
     );
-    assert.match(
-      message,
-      missing ? /RobotCode ontbreekt/ : /RobotCode 2\.9\.0 (inactief|actief)/,
-    );
+    if (missing) assert.match(message, /RobotCode ontbreekt/);
+    else {
+      const label = expected === "2.9.0" ? "" : " (onbeproefd)";
+      assert.ok(message.includes(`RobotCode ${expected}${label} `));
+      assert.match(message, / (inactief|actief)[.,]/);
+    }
   }),
 );

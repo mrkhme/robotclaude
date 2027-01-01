@@ -45,7 +45,7 @@ export default {
           : process.env.NO_RC
             ? "integration-tests/host/status.cjs"
             : "integration-tests/host/{status,probe,matrix,catalog,fixes,usage,fixAll,markdown,dependencies,deep,repair}.cjs",
-  useInstallation: { fromPath: host.code },
+  useInstallation: { fromPath: process.env.RC_TEST_CODE || host.code },
   workspaceFolder: workspace,
   launchArgs: [
     ...host.args,
@@ -54,9 +54,12 @@ export default {
   extensionDevelopmentPath:
     process.env.PACKAGED || process.env.npm_lifecycle_event === "test:trial"
       ? "integration-tests/runner"
-      : "vscode",
+      : process.env.RC_TEST_EXTENSION || "vscode",
   mocha: { timeout: 120000 },
   env: {
+    RC_TEST_EDITOR: process.env.RC_TEST_EDITOR || "",
+    RC_TEST_VERSION: process.env.RC_TEST_VERSION || "",
+    RC_TEST_EXTENSION: process.env.RC_TEST_EXTENSION || "",
     NO_CORE: process.env.NO_CORE || "",
     PACKAGED: process.env.PACKAGED || "",
     NO_RC: process.env.NO_RC || "",
