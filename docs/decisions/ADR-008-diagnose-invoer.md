@@ -1,10 +1,10 @@
 # ADR 008 · Diagnose-invoer en minimale VS Code-client
 
-**Voorstel van 1 januari 2027.** [ADR 007](ADR-007-python-product.md) blijft gelden. De [pakketproef van 0.18.0](../research/python-product.md#pakketproef-0180) toont dat de twee producten al afzonderlijk werken. De vier gecombineerde importopdrachten zijn nog gepland in [unify-import-fixes](../../openspec/changes/archive/2027-01-01-unify-import-fixes/proposal.md).
+**Aanvaard op 1 januari 2027 bij uitvoering van stap 12a.** [ADR 007](ADR-007-python-product.md) blijft gelden. De [pakketproef van 0.18.0](../research/python-product.md#pakketproef-0180) toont dat de twee producten al afzonderlijk werken. De vier gecombineerde importopdrachten zijn geleverd in [unify-import-fixes](../../openspec/changes/archive/2027-01-01-unify-import-fixes/proposal.md).
 
 ## Welke grens geldt voor de CLI?
 
-**Voorgesteld besluit** Laat de VS Code-client publieke diagnoses van de bestaande RobotCode-extensie als invoer doorgeven. Maak elke zelfstandige RobotClaude-bewerking eerst beschikbaar via de eigen Python-CLI. Een terminalgebruiker levert vereiste RobotCode-meldingen expliciet aan. Beide routes gebruiken dezelfde Python-functies om te bepalen wat mag veranderen.
+**Besluit** Laat de VS Code-client publieke diagnoses van de bestaande RobotCode-extensie als invoer doorgeven. Maak elke zelfstandige RobotClaude-bewerking eerst beschikbaar via de eigen Python-CLI. Een terminalgebruiker levert vereiste RobotCode-meldingen expliciet aan. Beide routes gebruiken dezelfde Python-functies om te bepalen wat mag veranderen.
 
 Daarmee kan het wheel zonder VS Code een voorstel berekenen en toepassen. Het zelfstandig verzamelen van alle benodigde diagnoses blijft een beperking. Wie eist dat ook de editor uitsluitend via de RobotCode CLI diagnoses krijgt, kan met de onderzochte interfaces geen actueel herstel van onopgeslagen bestanden garanderen.
 
@@ -33,7 +33,7 @@ Ontbreekt vereiste diagnostiek, meld dan in de CLI welke invoer ontbreekt en laa
 
 De [bestaande change](../../openspec/changes/archive/2027-01-01-unify-import-fixes/design.md) blijft eigenaar van de vier varianten. Vervang daar de vroege terugkeer na padherstel en de aparte editorroute via `repairAll` door één berekening op tijdelijke Settings. Beoordeel na padherstel opnieuw welke gemelde aanroepen nog imports missen. Toets gebruik pas op de resulterende toestand. Voer geen tussenstappen uit in het document.
 
-| Gepland bij `robotclaude fix imports <pad>` | Editor | Toegestane wijziging |
+| Variant bij `robotclaude fix imports <pad>` | Editor | Toegestane wijziging |
 | --- | --- | --- |
 | `--missing` | Fix All Missing Imports (`robotclaude.fixAll`) | Herstel passende paden en vul ontbrekende imports aan. Verwijder niets. |
 | `--broken` | Fix All Broken Imports | Herstel kapotte regels en verwijder uitsluitend bewezen onvervangbare regels volgens de verwijdercriteria. |
@@ -58,10 +58,10 @@ Heroverweeg automatische verzameling pas bij bewijs voor veilige analyse zonder 
 
 De [vervolgchange van stap 12a](../../openspec/changes/enforce-python-client-boundary/proposal.md) borgt na stap 12 het gebruik vanuit een project-venv en de vergelijking met de client.
 
-Volg de [open taken](../../openspec/changes/archive/2027-01-01-unify-import-fixes/tasks.md) vanaf 1.1. Controleer de RobotCode-afbakening opnieuw. Rond de Python- en CLI-proef van 3.5 af vóór integratie van de keuzelijst uit 2.2 en de opdrachten uit 4.1.
+Zie de [afgeronde taken](../../openspec/changes/archive/2027-01-01-unify-import-fixes/tasks.md) vanaf 1.1. De [proeven met de Python-kern](../research/python-product.md) vullen de [pakketproef van stap 12](../research/fix-all.md#pakketproef-0190) aan.
 
 - Test in `python/tests/` de vier resultaten op dezelfde fixture, ontbrekende en verouderde invoer, ambigue keuzes en onzeker gebruik. Draai het geïnstalleerde wheel buiten de checkout zonder editor. Vergelijk de standaardvoorstellen met `--apply` op kopieën.
 - Test het protocol aan beide kanten. Vergelijk in `integration-tests/` bij gelijke bestanden, interpreter, instellingen, diagnoses en keuzes ook de redenen, conflicten en uiteindelijke tekst. Vergelijk een gewijzigde resourcebuffer met een CLI-kopie waarin diezelfde tekst is opgeslagen.
 - Test in de geïsoleerde host een late diagnose, een teruggekeerde bron tijdens Quick Pick, annuleren en één Undo naar de exacte onopgeslagen tekst. Controleer dat Auto Save geen tweede verwijdering veroorzaakt. Meet de [p95-grenzen](../research/performance.md) van 60 ms per bron en 250 ms voor Fix All.
 
-Dit voorstel verandert de roadmap, standaardinstellingen en gepubliceerde CLI niet. Het voegt geen tweede implementatietraject toe.
+De project-venv en de eigen editorruntime blijven onafhankelijk. Publicatie valt buiten dit besluit.

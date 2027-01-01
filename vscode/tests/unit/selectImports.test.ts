@@ -33,6 +33,7 @@ function run(count: number, conflicts = false) {
     async () => ({
       groups,
       skipped: [],
+      pending: conflicts ? names.slice(0, 2) : [],
       rows: [],
       options: [],
       reasons: [],

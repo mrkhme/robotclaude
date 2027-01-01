@@ -7,6 +7,7 @@ const run = v.commands.executeCommand;
 const pause = () => new Promise((resolve) => setTimeout(resolve, 750));
 const folder = v.workspace.workspaceFolders[0],
   root = folder.uri.fsPath;
+const { cliProposal } = require("./cliProposal.cjs");
 const id = "robotclaude.fixAll";
 const config = v.workspace.getConfiguration("robotclaude", folder.uri);
 const lib = "Library    Collections\n";
@@ -154,7 +155,19 @@ suite("Fix All", () => {
           text,
           before.startsWith(moved) ? 2 : 1,
         );
+        const options = {
+          "": ["--missing"],
+          Broken: ["--broken"],
+          Unused: ["--unused"],
+          Imports: [],
+        };
+        const { edit } = cliProposal(doc, ...options[suffix]);
+        const proposed =
+          text.slice(0, edit.offset) +
+          edit.text +
+          text.slice(edit.offset + (edit.length ?? 0));
         assert.equal(await run(id + suffix), true, suffix);
+        assert.equal(doc.getText(), proposed, suffix);
         assert.equal(doc.getText(), head + expected + body, suffix);
         await waitFor(
           () => missing(doc).length === (expected.includes(lib) ? 0 : 1),

@@ -139,7 +139,7 @@ def proposal(args, name, written=None):
         return result, replacement(text, result["edit"])
     if result["reasons"]:
         raise ValueError(" · ".join(result["reasons"]))
-    if any(str(row["line"]) not in selected for row in result["rows"]):
+    if result["rows"] and result["pending"] and not result["groups"]:
         result["skipped"].append("Kies per pad met --replace REGEL=ID of sla over met REGEL=.")
         return result, None
     if not stamp and not result.get("edit") and args.variant not in ("unused", "broken"):
@@ -158,7 +158,7 @@ def proposal(args, name, written=None):
         result = query(dict(req, choices=choices))
         if result["stamp"] != stamp:
             raise ValueError("Bronnen gewijzigd tijdens bronkeuze")
-    if any(len(g["items"]) > 1 and key not in choices for key, g in groups.items()):
+    if result["pending"]:
         result["skipped"].append("Meerdere bronnen. Gebruik --choose NAAM=PAD.")
     if result["skipped"] or not result.get("edit"):
         return result, None
@@ -205,7 +205,7 @@ def run(args):
                 raise ValueError("Bronnen gewijzigd sinds het eerdere voorstel")
             report["proposal"] = result
             if after is None:
-                report["error"] = "Geen veilig voorstel. Controleer bronnen en keuzes."
+                report["error"] = " · ".join(result.get("skipped", [])) or "Geen veilig voorstel. Controleer bronnen en keuzes."
                 code = max(1, code)
             elif args.apply:
                 pending.append((report, after))

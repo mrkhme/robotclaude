@@ -35,6 +35,7 @@ export type Group = {
   conflict?: boolean;
 };
 export type Batch = {
+  pending: string[];
   rows: { line: number; old: string }[];
   options: { id: string; path: string; kind: string; detail: string }[];
   reasons: string[];

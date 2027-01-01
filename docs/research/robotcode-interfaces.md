@@ -1,6 +1,6 @@
 # RobotCode 2.9.0 zonder tweede taalserver
 
-Onderzoek voor de opvolging van [ADR 007](../decisions/ADR-007-python-product.md) bij RobotClaude 0.18.0. Er is geen architectuurbesluit genomen.
+Onderzoek voor de opvolging van [ADR 007](../decisions/ADR-007-python-product.md) bij RobotClaude 0.18.0. Het latere besluit staat in [ADR 008](../decisions/ADR-008-diagnose-invoer.md).
 
 **Advies** Houd voorlopig de publieke diagnoses van de bestaande RobotCode-extensie als editorinvoer. Laat de RobotClaude-client die met de buffers doorgeven aan het lokale RobotClaude-proces. Python blijft verantwoordelijk voor de importkeuze en de wijziging. Hiervoor hoeft RobotClaude geen taalserver te starten. Een harde eis dat alle diagnoses via de RobotCode CLI komen, sluit deze editorroute uit.
 
@@ -27,11 +27,15 @@ Windows x64, [geïsoleerde omgeving](robotcode-overlap.md) met RobotCode 2.9.0 i
 
 De wachttijd was een proef. De importmanager gebruikt een timer van één seconde (`robotcode/robot/diagnostics/imports_manager.py`). Vast wachten garandeert geen actualiteit. De CLI maakte een lokale `.robotcode_cache` aan. Drie opeenvolgende CLI-processen kostten 1835, 677 en 745 ms. De eerste Python-run kostte 48 ms, de nieuwe analyzer met resourcebuffer 17 ms, exclusief interpreterstart, imports en constructie. Dit zijn losse metingen op een kleine fixture. De CLI per editorverzoek lijkt daarmee ongeschikt voor de [p95-doelen](performance.md) van 60 ms per bron en 250 ms voor Fix All.
 
-## Hervatten
+## Hercontrole bij stap 12a op 1 januari 2027
 
-Het [architectuurvoorstel voor diagnose-invoer](../decisions/ADR-008-diagnose-invoer.md) werkt dit advies uit voor de CLI en de minimale VS Code-client. De keuze ligt nog voor.
+**Editor.** De [pakketproef van 0.19.0](fix-all.md#pakketproef-0190) met broncommit `21c1ebd` leverde 52 geslaagde hosttests. In het log van [de padherstelproef](../../integration-tests/host/repair.cjs) stond voor zowel de suite als de resource `ResourceNotFound` op (1, 12) en `KeywordNotFound` voor Repair Alpha op (5, 4). De actieprovider bood bij dat keyword onder meer Create Keyword. De vier opdrachten, conflictkeuze en Undo zijn in diezelfde host getest. Van de 36 opdrachten in het manifest van de geïnstalleerde RobotCode 2.9.0 bood geen opdracht dit gecombineerde herstel. Voor deze hercontrole zijn het pakketlog en manifest gelezen zonder een tweede host te starten.
 
-Bespreek voor het architectuurvoorstel of publieke VS Code-diagnoses als editorinvoer zijn toegestaan. Bij een strikte CLI-grens blijven veilige analyse zonder projectcode, actuele invoer van alle buffers en responstijd open. Behoud tot die tijd de expliciete diagnose-invoer voor de zelfstandige CLI. Controleer de actuele stand van `unify-import-fixes` en bouw voort op de gedeelde importregels. Deze verkenning wijzigt de volgorde of implementatie niet.
+**Terminal.** Op de [geïsoleerde fixture](robotcode-overlap.md#herhaalbare-cli-proef-op-vertrouwde-invoer) gaf de basis-CLI opnieuw exit 2 voor `analyze`. Met de optionele analyzer gaf `analyze code --collect-unused tests resources` zeven bestanden, vier fouten, vier waarschuwingen en twee informatieberichten (exit 7). De waarschuwingen betroffen drie keyworddefinities en één variabele. Robocop 9.6.1 uit de lint-extra gaf 23 meldingen (exit 1), waaronder DUP04 en DUP05 bij dubbele imports. Bij idle.robot verschenen alleen DOC03, SPC03 en DOC02.
+
+**Buffers.** De onderstaande proef is herhaald met RobotCode 2.9.0. De eerste drie CLI-processen kostten 2219, 833 en 796 ms. De CLI bleef het ontbrekende keyword melden tot de gewijzigde resource was opgeslagen. Ook de bestaande CodeAnalyzer hield na alleen `apply_full_change` de oude melding vast. Na het wijzigingsevent en de wachttijd verdween die. De optie `analyze code --read-from-stdin` werd opnieuw geweigerd (exit 2).
+
+De grens uit [ADR 008](../decisions/ADR-008-diagnose-invoer.md) blijft passend. Laat de editor publieke meldingen met de buffers doorgeven en de terminal waar nodig expliciete diagnose-invoer gebruiken. Laat Python de actuele invoer toetsen en de importwijziging berekenen. Geen van de onderzochte alternatieven biedt veilige automatische diagnoseverzameling met alle gewijzigde buffers.
 
 ## Proef herhalen
 

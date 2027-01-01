@@ -9,64 +9,7 @@ const names = ["Repair Alpha", "Repair Beta", "Repair Gamma", "Repair Delta"];
 const code = (d) => d.code?.value ?? d.code;
 const diag = (doc) =>
   v.languages.getDiagnostics(doc.uri).filter((d) => d.source === "robotcode");
-function cliProposal(doc, ...options) {
-  const { execFileSync } = require("node:child_process");
-  const cli = path.resolve(__dirname, "../../.venv/Scripts/robotclaude.exe");
-  const cwd = fs.mkdtempSync(
-    path.join(require("node:os").tmpdir(), "rc-repair-"),
-  );
-  const invoke = (...args) =>
-    JSON.parse(
-      execFileSync(cli, args, { cwd, windowsHide: true, encoding: "utf8" }),
-    );
-  try {
-    const file = "tests/" + path.basename(doc.fileName);
-    fs.mkdirSync(path.join(cwd, "tests"));
-    fs.mkdirSync(path.join(cwd, "resources"));
-    for (const name of [
-      file,
-      "resources/auth.resource",
-      "resources/authentication.resource",
-      "resources/first.resource",
-      "resources/last.resource",
-    ])
-      fs.copyFileSync(path.join(root, name), path.join(cwd, name));
-    assert.equal(fs.readFileSync(path.join(cwd, file), "utf8"), doc.getText());
-    const rows = diag(doc)
-      .filter((d) => ["KeywordNotFound", "ResourceNotFound"].includes(code(d)))
-      .map((d) => ({
-        source: d.source,
-        code: code(d),
-        range: [
-          d.range.start.line,
-          d.range.start.character,
-          d.range.end.line,
-          d.range.end.character,
-        ],
-      }));
-    fs.writeFileSync(
-      path.join(cwd, "diagnostics.json"),
-      JSON.stringify({
-        stamp: invoke("status").stamp,
-        files: { [file]: rows },
-      }),
-    );
-    const result = invoke(
-      "fix",
-      "imports",
-      file,
-      "--diagnostics",
-      "diagnostics.json",
-      ...options,
-      "--dry-run",
-    ).files[0];
-    assert.equal(result.applied, false);
-    assert.equal(fs.readFileSync(path.join(cwd, file), "utf8"), doc.getText());
-    return result.proposal;
-  } finally {
-    fs.rmSync(cwd, { recursive: true, force: true });
-  }
-}
+const { cliProposal } = require("./cliProposal.cjs");
 async function open(file, extra = "", split = false) {
   const body = [
     "*** Settings ***",

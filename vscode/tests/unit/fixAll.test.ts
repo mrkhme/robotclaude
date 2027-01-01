@@ -37,6 +37,7 @@ test("blokkeer gewijzigde diagnose, doel, alleen-lezen en ontbrekende RobotCode"
     catalog,
     generation: 1,
     groups: [],
+    pending: [],
     skipped: [],
     rows: [],
     options: [],
@@ -74,5 +75,19 @@ test("blokkeer gewijzigde diagnose, doel, alleen-lezen en ontbrekende RobotCode"
     expect(await invoke()).toBe(false);
   }
   expect(lookup).toHaveBeenCalledTimes(8);
+  for (const [index, variant] of [
+    "missing",
+    "broken",
+    "unused",
+    "all",
+  ].entries()) {
+    lookup.mockResolvedValueOnce(response).mockResolvedValueOnce(undefined);
+    expect(await m.register.mock.calls[index][1]()).toBe(false);
+    expect(lookup.mock.calls.at(-1)?.[1]).toMatchObject({
+      method: "batch",
+      variant,
+      refresh: true,
+    });
+  }
   expect(m.edit).not.toHaveBeenCalled();
 });

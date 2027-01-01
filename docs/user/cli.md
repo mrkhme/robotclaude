@@ -4,13 +4,43 @@ Gebruik Windows x64 met Python 3.13. In de [testomgeving](getting-started.md) st
 
 ```powershell
 .\python\python.exe -I -m venv .cli
-.cli\Scripts\python.exe -I -m pip --isolated install --no-index .\robotframework-7.5.1-py3-none-any.whl .\robotframework_robotclaude-0.18.0-py3-none-any.whl
+.cli\Scripts\python.exe -I -m pip --isolated install --no-index .\robotframework-7.5.1-py3-none-any.whl .\robotframework_robotclaude-0.19.1-py3-none-any.whl
 .cli\Scripts\robotclaude.exe --help
 .cli\Scripts\robotclaude.exe check imports .\demo --format json
 $LASTEXITCODE
 ```
 
 Typ robotclaude of robotclaude --help voor dezelfde voorbeelden op stdout. Met --version krijg je de pakketversie. Deze drie opdrachten geven exitcode 0 en lege stderr. Verkeerde argumenten geven uitleg op stderr en exitcode 2.
+
+## In een project-venv
+
+Vanuit de projectmap kun je de lokale wheels met je eigen Python 3.13 installeren. Gebruik een nieuwe omgeving of een bestaande, compatibele testomgeving. Het wheel vereist Robot Framework 7.5.1. Controleer eerst je projectversie. Vervang de voorbeeldmap door de map van het [geteste pakket](getting-started.md).
+
+```powershell
+$p = 'C:\pad\naar\testpakket'
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --no-index "$p\robotframework-7.5.1-py3-none-any.whl" "$p\robotframework_robotclaude-0.19.1-py3-none-any.whl"
+.\.venv\Scripts\Activate.ps1
+Get-Command robotclaude
+robotclaude --version
+robotclaude status
+robotclaude check imports .
+```
+
+De opdracht komt uit .venv\Scripts. Activeer na het openen van een nieuwe terminal opnieuw of gebruik rechtstreeks `.\.venv\Scripts\robotclaude.exe`. VS Code blijft de eigen meegeleverde kern gebruiken. RobotClaude installeert niets in deze omgeving.
+
+Maak in een lege testmap een bestand suite.robot met de onderstaande tekst.
+
+```robotframework
+*** Settings ***
+Library    String
+
+*** Test Cases ***
+Example
+    No Operation
+```
+
+Met `robotclaude fix imports suite.robot --unused --dry-run` zie je de voorgestelde verwijdering. Vervang op een kopie `--dry-run` door `--apply`. Alleen de String-regel verdwijnt. Een actuele RobotCode-melding blijft nodig om een ontbrekende aanroep aan een bron te koppelen. Als een passende kandidaat zo’n melding mist, blokkeert de gezamenlijke opdracht ook de andere wijzigingen voor dat bestand. Kies een gerichte variant om alleen een zelfstandige bewerking te vragen.
 
 ## Importcontrole
 

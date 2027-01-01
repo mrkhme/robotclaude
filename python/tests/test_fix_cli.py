@@ -136,6 +136,105 @@ class ImportCLI(TestCase):
         self.cli("--unused", "--apply")
         self.assertEqual(self.suite.read_bytes(), (header + BODY).encode())
 
+    def test_required_input_per_target(self):
+        data = (HEADER + "Library    String\r\n" + BODY).encode()
+        self.suite.write_bytes(data)
+        second = self.root / "second.robot"
+        second.write_bytes(BODY.encode())
+        self.diagnostics(4)
+        path = self.root / DIAG[-1]
+        payload = json.loads(path.read_text())
+        row, = payload["files"][self.suite.name]
+        for rows in (None, [], [dict(row, source="other")], [dict(row, code="Other")],
+                     [dict(row, range=[4, 4, 4, 10])], [dict(row, range=[4, 4, 4, True])],
+                     [dict(row, code="ResourceNotFound")]):
+            payload["files"] = {} if rows is None else {self.suite.name: rows}
+            path.write_text(json.dumps(payload))
+            code = 1 if rows and rows[0]["range"][-1] == 10 else 2
+            report, = self.cli(*DIAG, "--apply", code=code)
+            self.assertFalse(report["applied"])
+            self.assertTrue(report["error"])
+            self.assertEqual(self.suite.read_bytes(), data)
+        report, = self.cli("--apply", code=2)
+        self.assertIn("KeywordNotFound", report["error"])
+        self.assertEqual(self.suite.read_bytes(), data)
+        payload["files"] = {second.name: [dict(row, range=[2, 4, 2, 9])]}
+        path.write_text(json.dumps(payload))
+        first, other = self.cli(second.name, *DIAG, "--apply", code=2)
+        self.assertFalse(first["applied"])
+        self.assertTrue(other["applied"])
+        self.assertEqual(self.suite.read_bytes(), data)
+
+    def test_utf16_and_no_project_execution(self):
+        code = "from pathlib import Path\nPath('executed').touch()\n"
+        for name in ("variables.py", "local.py", "robotcode.py"):
+            (self.root / name).write_text(code)
+        name = "First 😀"
+        self.source.write_text(SOURCE.replace("First", name), encoding="utf8")
+        text = HEADER + "Library    local.py\r\nVariables    variables.py\r\n" + BODY.replace("First", name)
+        self.suite.write_bytes(text.encode())
+        self.diagnostics(5)
+        path = self.root / DIAG[-1]
+        payload = json.loads(path.read_text())
+        row = payload["files"][self.suite.name][0]
+        for end, status in [(11, 1), (12, 0)]:
+            row["range"][-1] = end
+            path.write_text(json.dumps(payload))
+            self.cli(*DIAG, "--missing", "--apply", code=status)
+            self.assertFalse((self.root / "executed").exists())
+            if status:
+                self.assertEqual(self.suite.read_bytes(), text.encode())
+        self.assertIn(b"Resource    a.resource", self.suite.read_bytes())
+
+    def test_server_uses_cli_decisions_and_latest_buffer(self):
+        extra = self.root / "extra.resource"
+        extra.write_text(SOURCE + "Second\n    No Operation\n")
+        common = self.root / "common.resource"
+        common.write_text("*** Keywords ***\nShared\n    No Operation\n")
+        text = HEADER + "Resource    common.resource\r\nLibrary    String\r\n" + BODY + "    Second\r\n"
+        self.suite.write_bytes(text.encode())
+        ranges = [[5, 4, 5, 9], [6, 4, 6, 10]]
+        def diagnostics():
+            rows = [dict(source="robotcode", code="KeywordNotFound", range=span) for span in ranges]
+            stamp = Project(self.root).request({"method": "status"})["stamp"]
+            (self.root / DIAG[-1]).write_text(json.dumps({"stamp": stamp, "files": {self.suite.name: rows}}))
+
+        diagnostics()
+        requests, expected = [], []
+        base = dict(root=str(self.root), excluded=[], protocol=1, method="batch",
+                    target=self.suite.name, ranges=ranges, broken=[])
+        candidate = Project(self.root).request(base)["groups"][0]["items"][0]
+        for variant in ("all", "missing", "broken", "unused"):
+            options = [] if variant == "all" else ["--" + variant]
+            choices = {}
+            if variant in ("missing", "all"):
+                choices = {"first": candidate["id"]}
+                options.extend(["--choose", "First=a.resource"])
+            result, = self.cli(*DIAG, *options, code=int(variant == "broken"))
+            expected.append(result["proposal"])
+            requests.append(dict(base, variant=variant, choices=choices))
+        self.assertIn("a.resource", expected[0]["groups"][1]["reason"])
+        self.assertIn("2/2", expected[0]["groups"][0]["items"][1]["detail"])
+        # The public diagnostic still refers to First. A dirty dependency now provides it.
+        requests.append(dict(base, variant="missing", buffers={common.name: SOURCE}))
+        payload = b"".join(json.dumps(dict(req, id=i, revision=i)).encode() + b"\n"
+                           for i, req in enumerate(requests, 1))
+        process = subprocess.run([sys.executable, "-I", "-m", "robotclaude.server"],
+                                 input=payload, cwd=self.root, capture_output=True, check=True, timeout=15)
+        hello, *responses = map(json.loads, process.stdout.splitlines())
+        self.assertEqual(hello["protocol"], 1)
+        for i, proposal in enumerate(expected):
+            self.assertEqual(responses[i]["result"], proposal)
+        self.assertNotEqual(common.read_text(), SOURCE)
+        self.assertEqual(self.suite.read_bytes(), text.encode())
+        common.write_text(SOURCE)
+        diagnostics()
+        saved, = self.cli(*DIAG, "--missing", code=1)
+        buffered = responses[-1]["result"]
+        self.assertNotIn("edit", buffered)
+        self.assertFalse(buffered["groups"][0]["items"])
+        self.assertEqual(dict(buffered, stamp=saved["proposal"]["stamp"]), saved["proposal"])
+
     def test_remove_and_partial_results(self):
         row = "Resource    a.resource\r\n"
         for body in (BODY, BODY.replace("First", "Run Keyword    ${name}")):

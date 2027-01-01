@@ -55,3 +55,13 @@ Gebruik npm run runtime, npm run build en npm run test:unit voor de client en he
 ## Vier importopdrachten
 
 Voer na de wheel-, runtime- en clientbouw `npm run test:integration` uit. De suites Fix All, Padherstel en Automatisch opruimen testen de [vier uitkomsten](../user/getting-started.md#vier-importopdrachten-vanaf-0190), Escape, Auto Save, vervallen keuzes, teruggaan bij een conflict en Undo. De proef in fixAll.cjs schakelt achtergrondcontrole tijdelijk uit. Vergelijk de volledige tekst, inclusief ongewijzigde aanroepen.
+
+## Project-venv en procesprotocol
+
+Bouw wheel en runtime. Draai `pwsh -NoProfile -File integration-tests/project-venv.ps1`. De proef controleert de lokale archieven, installeert offline in een nieuwe .venv buiten de checkout en start een schone PowerShell. Verwacht versie en opdrachtpad uit die venv en vijf overeenkomsten tussen voorstel en toepassing. Een suite onder .venv telt niet mee voor status en controle.
+
+Voer `npm run test:python` uit. In test_fix_cli.py verandert een resource na het aanmaken van de diagnose-invoer. Verwacht exit 2 en onveranderde bytes. Ook ontbrekende doelen, verkeerde codes en verschoven UTF-16-bereiken mogen geen deelbewerking veroorzaken.
+
+Vergelijk in test_server_uses_cli_decisions_and_latest_buffer de volledige CLI-voorstellen met JSONL, inclusief dekkingscijfers en conflictredenen. Bij een late diagnose levert de onopgeslagen resource het keyword al. Alleen de stempel mag verschillen van een CLI-kopie met dezelfde opgeslagen inhoud.
+
+In de host geeft cliProposal.cjs de openbare RobotCode-bereiken door aan de CLI op een kopie. fixAll.cjs vergelijkt de vier teksten en Undo. Voer daarna in een aparte PowerShell `$env:PARITY='1'` en `npm run test:integration` uit. Deze proef maakt vóór het openen van de demokopie een lokale .venv met de gebouwde wheels. Controleer de actieve kern, versie, importcontrole en ongewijzigde CLI in die map. Sluit de shell om PARITY te wissen.

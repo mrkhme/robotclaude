@@ -39,7 +39,7 @@ def main():
                 raise
             reason = "Doel uitgesloten, verwijderd of niet leesbaar"
             result = {"origin": project.origin, "stamp": "", "items": [], "groups": [],
-                      "skipped": [reason], "reasons": [reason],
+                      "skipped": [reason], "reasons": [reason], "rows": [], "options": [], "pending": [],
                       "errors": [{"code": "target", "path": req["target"], "message": reason}]}
         send({"protocol": 1, "id": req["id"], "revision": req["revision"], "result": result})
 

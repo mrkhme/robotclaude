@@ -8,7 +8,9 @@ export async function selectImports(
 ) {
   const initial = await plan();
   if (!initial) return;
-  const conflicts = initial.groups.filter((g) => g.items.length > 1);
+  const conflicts = initial.groups.filter((g) =>
+    initial.pending.includes(g.normalized),
+  );
   if (!conflicts.length) return initial;
   let index = 0;
   while (true) {

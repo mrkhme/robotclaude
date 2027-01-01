@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## 0.19.1 · lokaal
+
+- De CLI weigert een gecombineerde wijziging als noodzakelijke diagnose-invoer ontbreekt of een bereik niet bij de aanroep past. Gebruik [de project-venv](docs/user/cli.md#in-een-project-venv) voor zelfstandig gebruik. De VS Code-client behoudt de eigen runtime.
+
 ## 0.19.0 · lokaal
 
 - Fix All Imports combineert padherstel, aanvullen en opruimen met één Undo. Missing, Broken en Unused voeren gerichte stappen uit. Quick Pick toont dekking en conflicten.

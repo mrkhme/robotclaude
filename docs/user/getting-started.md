@@ -29,6 +29,17 @@ Open `workshop/tests/shop/orders.robot`. Volg de import naar `resources/shop/ord
 - Typ op een nieuwe ingesprongen regel `Connect To Data` of `Open Conn`. Zoek in Ctrl+Space naar DatabaseLibrary of SSHLibrary. Controleer de installatie- en importstatus. Escape sluit de lijst. De demo installeert beide libraries niet.
 - In de oorspronkelijke demo gebruikt tests/demo.robot **Check Connection** via session.resource. De indirecte import blijft daarom nodig, ook als session.resource zelf alleen Log aanroept.
 
+## Een onopgeslagen resource testen
+
+Zet Auto Save uit. Voeg in `tests/demo.robot` onder Create List vier spaties en `Log In As Customer` toe. Wacht op de onderstreping van RobotCode. Voeg onderaan in de al geïmporteerde `resources/session.resource` dit keyword toe zonder op te slaan.
+
+```robotframework
+Log In As Customer
+    No Operation
+```
+
+Ga terug naar de suite en kies direct **Fix All Missing Imports**. Ook als de oude onderstreping nog zichtbaar is, mag er geen import van auth.resource bijkomen. De CLI leest alleen opgeslagen tekst. Sluit beide bestanden zonder opslaan en herstel de eerdere instelling voor Auto Save.
+
 ## Vier imports uitproberen
 
 1. Plak onder Create List een regel met vier spaties en `Log In As Customer`. Zet de cursor op de onderstreepte naam en druk Ctrl+. Kies **Import Resource · ../resources/auth.resource**. De aanroep blijft staan en de onderstreping verdwijnt. Bovenaan verwacht je

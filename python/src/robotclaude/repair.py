@@ -217,6 +217,8 @@ def repair_batch(catalog, target, text, calls, req, project):
             result["reasons"].append("Geen actuele padcel")
             return result
         diagnosed[line] = span
+    if req.get("variant") == "unused":
+        return result
 
     missing = {}
     for line, edge in edges.items():

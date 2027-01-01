@@ -148,3 +148,31 @@ De [prestatieproef](performance.md) gebruikt dertig warme metingen per route. Ti
 Alle grenzen gehaald. Een losse warme aanvulling voor een library duurde 115,3 ms in het grote project. De grens van 60 ms geldt voor p95.
 
 Start.cmd is tweemaal uitgevoerd met tussentijds sluiten en controle van het beëindigde proces. Beide keren verscheen tests/demo.robot met de eigen demo-, profiel- en extensiemappen en Restricted Mode. Vertrouw zelf alleen de bekende demo. De afzonderlijke vertrouwde testhost gebruikte vóór en na die herstart hetzelfde geïnstalleerde profiel. In beide nieuwe geïntegreerde terminals slaagden Get-Command, hulp met en zonder argumenten, versie en check imports . zonder activatie, expliciet CLI-pad of meegegeven werkmap. De vier Resource- en Library-acties met Undo, het padherstel in orders.robot en drie workshopaanvullingen slaagden beide keren. Na herstart gaf CLI.cmd opnieuw exit 0. De voorbeeldbestanden en de vijf controlesommen bleven gelijk. Er is niets gepubliceerd.
+
+## Uitgangssituatie van stap 12a
+
+De [pakketproef van 0.19.0](fix-all.md#pakketproef-0190) controleerde de vier varianten op schijf en in de editor. De eerste vergelijking miste een geïnstalleerde project-venv en een rechtstreekse vergelijking met het procesprotocol bij een late melding.
+
+| Variant | Beslissingen in Python | Dekking bij aanvang |
+| --- | --- | --- |
+| Missing | actions.batch berekent dekking, zichtbaarheid en conflicten. fix_cli.py beoordeelt nog of alle keuzes zijn gemaakt. | test_domain_batch.py en fixAll.cjs |
+| Broken | repair_batch controleert paden, buffers en bibliotheekmetadata. De CLI controleert de opgegeven regelnummers. | test_repair.py en repair.cjs |
+| Unused | usage.review bepaalt gebruik. Een foutief aangeleverd bereik kon buiten de gebruikscontrole vallen. | test_fix_cli.py en automatic.cjs |
+| All | combined berekent de volgorde en de volledige bewerking. Er ontbrak een proef met een ontbrekende melding én een onafhankelijke verwijdering. | test_fix_cli.py en fixAll.cjs |
+
+De client leest diagnoses, toont Python-voorstellen en bewaakt versies, rechten en Undo. De CLI vertaalt paden en keuzes naar identifiers. Losse Quick Fix en expliciete verwijdering blijven aparte ingangen. Er vervalt geen TypeScript-test.
+
+## Beslissingen en bewijs voor stap 12a
+
+Een lege lijst met meldingen liet bij All eerder een onafhankelijke verwijdering toe terwijl een aanroep nog een importkandidaat had. Python weigert nu het hele voorstel voor dat bestand bij ontbrekende vereiste invoer. De catalogus kan zo'n voorstel tegenhouden. Alleen een actuele diagnose kan een aanvulling toestaan. De kern levert ook de openstaande namen of regelnummers in `pending`.
+
+| Scenario | Controle |
+| --- | --- |
+| Lokale installatie en gebruik | project-venv.ps1 installeert offline buiten de checkout. Een tweede shell controleert opdrachtpad, versie, status, uitsluiting, vier varianten en een expliciete keuze op kopieën. |
+| Gescheiden omgevingen | parity.cjs controleert de eigen projectopdracht naast de actieve editor. bridge.test.ts en process.test.ts bewaken vertrouwen en procesgrenzen. |
+| Geldige, ontbrekende en ongeldige invoer | test_fix_cli.py controleert per doel de stempel, bron, code, UTF-16 en ongewijzigde bytes. Testbestanden met uitvoerbare code laten geen marker achter. |
+| Zelfstandig herstel | test_repair.py en test_fix_cli.py controleren uniek padherstel en ongebruik zonder analyzer. |
+| Gelijke invoer en late diagnose | test_server_uses_cli_decisions_and_latest_buffer vergelijkt de CLI met JSONL voor vier varianten en een gewijzigde resource. fixAll.cjs controleert de uiteindelijke tekst en Undo met echte meldingen. |
+| Veroudering of uitval | fixAll.test.ts, selectImports.test.ts, repair.cjs en automatic.cjs controleren uitval, annuleren, teruggekeerde paden en Auto Save. |
+
+De functionele TypeScript-tests zijn behouden. De procesproef simuleert de late melding reproduceerbaar. De duur van een onderstreping in de editor blijft afhankelijk van RobotCode.

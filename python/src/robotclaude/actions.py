@@ -160,20 +160,36 @@ def combined(catalog, target, text, calls, req, project):
     variant = req.get("variant", "missing")
     if variant not in ("missing", "broken", "unused", "all"):
         raise ValueError("Onbekende herstelopdracht")
-    result = dict(groups=[], skipped=[], rows=[], options=[], reasons=[])
+    result = dict(groups=[], skipped=[], rows=[], options=[], reasons=[], pending=[])
+    _, invalid = missing_calls(calls, req["ranges"])
+    if invalid:
+        result["skipped"] = invalid
+        return result
     after = text
-    if variant != "unused" and (target.resources or target.libraries or req.get("broken")):
+    if req.get("broken") or (variant != "unused" and (target.resources or target.libraries)):
         result.update(repair_batch(catalog, target, text, calls, req, project))
         after = result.pop("after")
-        if result["reasons"] or any(str(row["line"]) not in req.get("selected", {}) for row in result["rows"]):
+        result["pending"] = [str(row["line"]) for row in result["rows"]
+                             if str(row["line"]) not in req.get("selected", {})]
+        if result["reasons"] or result["pending"]:
             return result
-    if variant in ("missing", "all") and req["ranges"]:
+    if variant in ("missing", "all"):
         # Diagnostics still address the original document. Only Settings have changed.
         masked = mask_dynamic(after)
         temporary = parse(target.path, masked)
-        additions = batch(catalog, temporary, insertion(masked, temporary), calls,
-                          req["ranges"], req.get("choices", {}))
+        choices = req.get("choices", {})
+        additions = batch(catalog, temporary, insertion(masked, temporary), calls, req["ranges"], choices)
         result.update(additions)
+        result["pending"] = [g["normalized"] for g in result["groups"]
+                             if len(g["items"]) > 1 and g["normalized"] not in choices]
+        # Only RobotCode can confirm a missing call. An unreported catalog match
+        # cannot authorize a fix or an unrelated deletion in the same proposal.
+        reported = {g["normalized"] for g in result["groups"]}
+        unreported = {normalize(c["name"]) for c in calls.values()} - reported
+        if unreported and catalog.search(temporary, requested=unreported)[0]:
+            result["reasons"].append("Actuele RobotCode KeywordNotFound ontbreekt. Gebruik --diagnostics.")
+            result.pop("edit", None)
+            return result
         if "edit" in additions:
             after = replacement(after, additions["edit"])
     if variant in ("unused", "all") and project and not project.errors:

@@ -17,3 +17,5 @@ Lever zelfstandige functies eerst via Python en de CLI. Gebruik dezelfde Python-
 Twee repositories maken afzonderlijke releaseprocessen eenvoudiger, maar vragen nu extra afstemming bij protocolwijzigingen en gezamenlijke tests. Zonder productmappen blijven bouwgrenzen onduidelijk. Een los CLI-proces per editoractie herhaalt de opstartkosten en bemoeilijkt bufferbeheer.
 
 De CLI moet buiten de checkout zonder editor werken. Test dezelfde invoer en keuzes via beide routes en verklaar afwijkende editorcontext. Controle blijft alleen-lezen. Alleen expliciete schrijfopdrachten mogen na hercontrole bestanden wijzigen. De server schrijft nooit zelfstandig naar suites. Nieuwe functies zonder CLI-proef blijven open.
+
+[ADR 008](ADR-008-diagnose-invoer.md) werkt de grens voor publieke diagnose-invoer, de project-venv en de minimale editorclient uit.

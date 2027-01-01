@@ -63,7 +63,9 @@ De ongewijzigde demo geeft `"complete": true`, een lege lijst `findings` en exit
 
 ### Installeer de CLI in een eigen omgeving
 
-Gebruik Python 3.13 en het wheel uit dezelfde ZIP. Voer deze opdrachten uit in dezelfde map.
+Voor de lokale versie volg je [installeren in een project-venv](docs/user/cli.md#in-een-project-venv). De editor gebruikt een eigen runtime.
+
+Voor de publieke versie gebruik je Python 3.13 en het wheel uit dezelfde ZIP. Voer deze opdrachten uit in dezelfde map.
 
 ```powershell
 python -m venv .cli

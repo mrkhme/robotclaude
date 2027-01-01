@@ -2,7 +2,7 @@ const v = require("vscode");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const { spawnSync } = require("node:child_process");
+const { execFileSync, spawnSync } = require("node:child_process");
 async function waitFor(read) {
   for (let i = 0; i < 80; i++) {
     const value = await read();
@@ -159,6 +159,26 @@ suite("Gedeelde kern", () =>
         /Fixture\.Collections/,
       );
       await compareSources();
+      const local = path.join(root, ".venv/Scripts/robotclaude.exe");
+      assert.notEqual(local, cli);
+      assert.match(await inspect(), /Kern actief/);
+      const run = (args) =>
+        execFileSync(local, args, {
+          cwd: root,
+          encoding: "utf8",
+          windowsHide: true,
+        });
+      assert.ok(
+        run(["--version"]).includes(require("../../package.json").version),
+      );
+      assert.deepEqual(
+        JSON.parse(run(["check", "imports", ".", "--format", "json"])).findings,
+        [],
+      );
+      assert.deepEqual(
+        fs.readFileSync(local),
+        fs.readFileSync(path.join(root, "before.bin")),
+      );
       await cfg.update(control, true, v.ConfigurationTarget.Workspace);
       assert.ok(
         await ed.edit((b) =>

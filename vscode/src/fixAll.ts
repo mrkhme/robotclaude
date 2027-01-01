@@ -71,6 +71,7 @@ async function fixAll(
   const selection = await selectImports(plan, choices);
   if (!valid()) return stale();
   if (!selection) return false;
+  if (selection.pending.length) return stale();
   if (!selection.edit)
     return selection.reasons.length
       ? stop(selection.reasons.join(" · "))
@@ -89,6 +90,7 @@ async function fixAll(
     return stale();
   if (
     latest.stamp !== base.stamp ||
+    latest.pending.length ||
     JSON.stringify(latest.reasons) !== JSON.stringify(selection.reasons) ||
     JSON.stringify(latest.edit) !== JSON.stringify(selection.edit)
   )

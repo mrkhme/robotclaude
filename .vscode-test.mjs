@@ -1,4 +1,5 @@
 import host from "./scripts/host.cjs";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 const workspace = fs.mkdtempSync(path.join(host.base, "run-"));
@@ -7,6 +8,31 @@ fs.copyFileSync(
   "integration-tests/fixtures/Collections.json",
   path.join(workspace, "Collections.json"),
 );
+if (process.env.PARITY) {
+  const environment = path.join(workspace, ".venv");
+  const version = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
+  execFileSync(".tools/python-3.13.17/tools/python.exe", [
+    "-I",
+    "-m",
+    "venv",
+    environment,
+  ]);
+  execFileSync(path.join(environment, "Scripts/python.exe"), [
+    "-I",
+    "-m",
+    "pip",
+    "--isolated",
+    "--disable-pip-version-check",
+    "install",
+    "--no-index",
+    "dist/runtime/robotframework-7.5.1-py3-none-any.whl",
+    `dist/robotframework_robotclaude-${version}-py3-none-any.whl`,
+  ]);
+  fs.copyFileSync(
+    path.join(environment, "Scripts/robotclaude.exe"),
+    path.join(workspace, "before.bin"),
+  );
+}
 export default {
   files: process.env.PARITY
     ? "integration-tests/host/parity.cjs"
