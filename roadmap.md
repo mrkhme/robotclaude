@@ -2,7 +2,7 @@
 
 **Nu verkennen we het [projectmodel van Insights](docs/roadmap/insights.md#projectmodel).** De eerste vraag is of één model van de broncode zowel importherstel als het volledige verloop van een testcase kan verklaren. Begin met [Normalize Order](docs/roadmap/insights.md#eerste-proef).
 
-[Zes diagrammen](docs/roadmap/insights.md#zes-weergaven) · [Viewer](docs/roadmap/insights.md#een-webinterface) · [AI en Copilot](docs/roadmap/insights.md#ai-en-copilot) · [Alpha](docs/roadmap/alpha.md) · [Overige ideeën](docs/roadmap/ideeen.md) · [Historie](docs/roadmap/mijlpalen.md)
+[Diagrammen](docs/roadmap/insights.md#weergaven) · [Viewer](docs/roadmap/insights.md#een-webinterface) · [AI en Copilot](docs/roadmap/insights.md#ai-en-copilot) · [Alpha](docs/roadmap/alpha.md) · [Overige ideeën](docs/roadmap/ideeen.md) · [Historie](docs/roadmap/mijlpalen.md)
 
 RobotClaude is een zelfstandig Python-product voor Robot Framework. De CLI en VS Code delen de lokale analyse. Importherstel blijft beschikbaar in beide. De kern werkt zonder model, API-sleutel of account en vult RobotCode aan.
 

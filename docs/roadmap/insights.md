@@ -1,6 +1,6 @@
 # Insights | Subroadmap
 
-[Hoofdroadmap](../../roadmap.md) · [Projectmodel](#projectmodel) · [Zes weergaven](#zes-weergaven) · [Viewer](#een-webinterface) · [AI en Copilot](#ai-en-copilot)
+[Hoofdroadmap](../../roadmap.md) · [Projectmodel](#projectmodel) · [Libraries](#libraries-en-catalogus) · [SQLite](#sqlite-en-excel) · [Diagrammen](#weergaven) · [Viewer](#een-webinterface) · [AI en Copilot](#ai-en-copilot)
 
 **Nu in verkenning.** Kan één Python-model een test verklaren van bronregel tot libraryaanroep, zonder het project uit te voeren? Gebruik eerst de [workshop](#eerste-proef). De bestaande [importgraaf](../user/dependencies.md) is getest in 0.20.0. De overige weergaven en de nieuwe viewer zijn plannen.
 
@@ -11,12 +11,12 @@ Lees de eerste kolom van boven naar beneden. De laatste kolom verwijst naar de o
 | Volgorde | Onderdeel | Hoe toetsen we dit? | Items |
 | --- | --- | --- | --- |
 | 1 | [Projectmodel](#projectmodel) en gerichte tests | Reconstrueer bronnen en verklaar aanroepen, variabelen en importkeuzes uit dezelfde gegevens. | 28, 29 |
-| 2 | Actualiteit en CLI | Vergelijk een gerichte update met een volledige analyse. Controleer de CLI en de editor op dezelfde invoer. | 28a, 28b, 13 |
+| 2 | Actualiteit, CLI en [SQLite-proef](#sqlite-en-excel) | Vergelijk een gerichte update met een volledige analyse. Controleer de CLI, editor en export op dezelfde invoer. | 28a–28d, 13 |
 | 3 | Dependencies en Call Graph | Verklaar het verschil tussen een geïmporteerde bron en een aangeroepen keyword. | 11a, 24 |
 | 4 | Test Flow | Volg één testcase in volgorde, met uitklapbare stappen en mogelijke paden. | 10 |
 | 5 | [Eén webinterface](#een-webinterface) | Open dezelfde analyse in de browser en naast een Robot-bestand in VS Code. | 23, 23a–23f |
-| 6 | Execution Flow | Koppel een bestaande uitvoering aan de juiste bronversie en toon afwijkingen. | 10, 13 |
-| 7 | Data Flow en Application Landscape | Volg gegevens en onderscheid beoogde systeemaanroepen van aangetoonde contacten. | 15, 26, 27 |
+| 6 | Data Flow | Volg argumenten, toewijzingen, retourwaarden en testdata. | 15, 26 |
+| 7 | Application Landscape | Toon vanuit de bron welke systemen een test kan benaderen en wat onzeker blijft. | 27 |
 | 8 | [Aanvullende bevindingen](#aanvullende-bevindingen) | Koppel bestaande meldingen en duplicaten aan de betreffende stappen. | 14, 18 |
 | 9 | [Copilot via MCP](#ai-en-copilot) | Laat Copilot op verzoek projectgegevens en voorbeelden opvragen. | 30, 30a |
 | 10 | Language Model API | Onderzoek een expliciete Quick Fix voor naamgevingsadvies. | 30a |
@@ -29,12 +29,30 @@ Begin met de [bestaande Python-kern](../decisions/ADR-007-python-product.md). Ve
 | --- | --- |
 | Bestand, revisie, syntax, commentaar, opmaak, BOM en regeleinden | Reconstrueer de bron byte voor byte en navigeer naar de juiste regel en kolom. |
 | Suites, testcases, resources, libraries, imports en keyworddefinities | Onderscheid gelijknamige bronnen en verklaar waar een definitie bereikbaar is. |
-| Elke aanroep met eigen locatie, volgorde, argumenten, toewijzingen en mogelijke doelen | Een keyword kan op twee plaatsen staan en in een lus vaker draaien. Houd definitie, aanroepplaats en uitvoering uit elkaar. |
+| Elke aanroep met eigen locatie, volgorde, argumenten, toewijzingen en mogelijke doelen | Een keyword kan op twee plaatsen staan. Bewaar een aanroep in een lus één keer, ook als de lus duizenden waarden kan verwerken. |
 | Setup, teardown, blokken, voorwaarden, lussen en terugkeer uit een keyword | Behoud volgorde en vertakkingen bij uitklappen. Markeer recursie zonder eindeloos uit te klappen. |
 | Variabelen, bereik, herkomst, gebruik en verwijzingen naar testdata | Volg gegevens zonder grote bestanden of gevoelige waarden standaard in te lezen. |
-| Afzonderlijke uitvoeringen en bevindingen met herkomst en revisie | Laat zien wat uit code volgt, wat in een run is waargenomen en wat onzeker of verouderd is. |
+| Bevindingen met herkomst en revisie | Laat zien wat uit de bron volgt en wat onzeker of verouderd is. |
 
 **Open ontwerpvraag.** Welke informatie moet per bestand bewaard blijven en welke relaties kunnen we op verzoek berekenen? Indexeer eerst definities en gebruik. Bereken bij een wijziging alleen de getroffen delen opnieuw. Meet koude start, geheugen en vertraging bij typen voordat we opslag kiezen. Voer geen projectcode uit en laad geen onderzochte libraries.
+
+### Libraries en catalogus
+
+**Item 28c.** Neem de publieke Robot-interface van een library mee, ongeacht of die lokaal is geschreven of via pip of uv uit een publieke of private bron is geïnstalleerd. Werk met de gekozen lokale omgeving. Contact met een pakketregister en toegang tot een private repository zijn hiervoor niet nodig.
+
+- Onderscheid pakketnaam en versie, Python-module of bestand, Robot-import en eventuele alias. Bewaar per import de bronlocatie en koppel aan de beschikbare keyworddefinities. Eén module kan met verschillende aliassen of argumenten worden gebruikt.
+- Hergebruik de [catalogus](../user/configuration.md#gedeelde-catalogus-vanaf-080). De [huidige detectie](../../python/src/robotclaude/automatic.py) leest onder Windows onder meer passende `*.libdoc.json` in `.dist-info`. Een expliciete lokale Libdoc kan de interface ook beschrijven. Een geïnstalleerd pakket bewijst op zichzelf niet welke keywords het aanbiedt.
+- Maak een import zonder bruikbare metadata zichtbaar met de reden. Onderscheid een bekend keyword, een bereikbare import en een veilig importvoorstel. Test ook verplichte constructorargumenten, een gewijzigde pakketversie en een dynamische library.
+
+**Later te onderzoeken.** Begin voor eigen Python-bronnen eventueel met statisch herkenbare keywordnamen, argumenten en locaties. Houd analyse van aanroepen binnen Python, overerving en dynamisch gegenereerde keywords buiten de eerste proef. Meet eerst hoeveel aanroepen met de catalogus onverklaard blijven.
+
+### SQLite en Excel
+
+**Item 28d · open ontwerpkeuze.** Beproef eerst een expliciete SQLite-export van één opgeslagen projectrevisie. Vergelijk de uitkomsten met de CLI. Meet apart of een blijvende lokale index ook de opstarttijd en verwerking van wijzigingen verbetert. De bronbestanden blijven leidend.
+
+- Neem de effectieve catalogus met herkomst en versie op in hetzelfde gegevensmodel. Koppel imports en aanroepplaatsen via verwijzingen aan definities. Houd ook onbekende doelen opvraagbaar. Behoud de bestaande JSON-uitvoer.
+- Geef de export een schemaversie en stabiele SQL-views voor analyse. Probeer in Excel per testcase de gebruikte librarykeywords en hun vindplaatsen te tonen, ook via geneste user keywords. Vergelijk Power Query via een SQLite-ODBC-stuurprogramma met een CSV-export van dezelfde views.
+- Scheid een eventueel lokaal, volledig reconstrueerbaar bronmodel van een deelbare export. Laat bronkopieën, argumentwaarden, geheime gegevens, privé-URL’s en onopgeslagen buffers standaard buiten die export.
 
 ### Eerste proef
 
@@ -71,16 +89,21 @@ Importherstel blijft in CLI en extensie. Leg vanaf het eerste model per wijzigin
 
 Vergelijk de selectie bij afronding met de volledige verificatie. Behoud volledige controles vóór vrijgave. Beslis later over automatische testselectie.
 
-## Zes weergaven
+<a name="zes-weergaven"></a>
+
+## Weergaven
 
 | Weergave | Startpunt en vraag | Wat betekenen de verbindingen? |
 | --- | --- | --- |
 | **Dependencies** | Project, map, suite of resource. Wat importeert dit bestand? | Directe imports tussen bestanden of gegroepeerde mappen. Optionele keywordlabels, importdiepte, cycli en ontbrekende bronnen. |
 | **Call Graph** | Testcase of keyword. Wie roept wie aan? | Aanroepen tussen tests en keyworddefinities tot aan BuiltIn en andere libraries. Gedeelde definities blijven herkenbaar. Volg ook terug naar betrokken tests. |
 | **Test Flow** | Eén testcase. Welke paden zijn mogelijk? | Volgorde van stappen, setup, teardown, vertakkingen en lussen. Klap een user keyword ter plekke uit. Toon herhaalde aanroepen op hun eigen plek in de flow. |
-| **Execution Flow** | Eén testcase in een gekozen `output.xml`. Wat gebeurde er? | Werkelijk uitgevoerde stappen, gekozen takken, iteraties, status en duur voor zover vastgelegd. Markeer ontbrekende gegevens of een onzekere koppeling aan de actuele bron. |
 | **Data Flow** | Variabele, argument, retourwaarde of testbestand. Waar komt een waarde vandaan en waar wordt ze gebruikt? | Volg toewijzingen en doorgifte tussen scopes. Onderscheid SQL, CSV, JSON, XML en andere bestanden van imports. Markeer ontbrekende en dynamische paden. |
 | **Application Landscape** | Suite, testcase of omgeving. Welke systemen komen in beeld? | Koppel teststappen aan websites, API’s en databases. Twee bezochte systemen bewijzen geen onderlinge koppeling. Markeer aannames en dynamische adressen. Benader geen systemen en toon geen geheimen of verbindingsgegevens. |
+
+Bij een `FOR`-lus bewaren we de iteratievariabele, de invoer en de stappen in het blok. Toon de teruggaande pijl en de uitgang zonder de teksten ‘Volgende bestelling’ en ‘Gereed’. De richting van de pijlen en de positie van de stappen tonen het verloop.
+
+**Geparkeerd · Execution Flow.** Het uitvoeringsmodel, het inlezen van `output.xml` en rapportage over feitelijke iteraties, status en duur vallen buiten de huidige scope. Laat dit voorlopig aan de bestaande rapportagetooling.
 
 ## Een webinterface
 
