@@ -25,7 +25,7 @@ Lees de eerste kolom van boven naar beneden. De laatste kolom verwijst naar de o
 
 Begin met de [bestaande Python-kern](../decisions/ADR-007-python-product.md). Vergelijk vooraf met de publieke editorfuncties en optionele CLI-onderdelen van RobotCode. Onderzoek eerst welke gegevens al beschikbaar zijn.
 
-**Stand van de verkenning.** De [eerste inventarisatie van constructies, entiteiten en relaties](../research/projectmodel.md) is beschikbaar. Werk vervolgens in het ER-diagram uit hoe één aanroepplaats afhankelijk van de suite verschillende doelen kan hebben.
+**Stand van de verkenning.** Het [logische ERD](../research/projectmodel-erd.md) werkt de [inventarisatie](../research/projectmodel.md) uit in acht deelmodellen. Beoordeel eerst de doelkeuze per suite, het bewaren van revisies en de grenzen tussen broncode, analyse en uitvoering. De fysieke tabellen en migratie staan nog open.
 
 | Wat bewaren we? | Waarom? |
 | --- | --- |
@@ -72,6 +72,7 @@ Begin met de [bestaande Python-kern](../decisions/ADR-007-python-product.md). Ve
 | 33 | [Keywords vergelijken tussen projecten](#keywords-vergelijken-tussen-projecten) | Vind kandidaten voor standaardisatie binnen een organisatie. Lever de vergelijking eerst via de Python-CLI en daarna in de Insights Viewer van VS Code. |
 | 34 | [Librarygebruik en versies](#organisatiebrede-grafen) | Toon voor geselecteerde projecten welke libraryversies voorkomen, waar versies uiteenlopen en hoeveel projecten, importregels en statische aanroepplaatsen erbij horen. |
 | 35 | [RobotCode-bevindingen per project](#organisatiebrede-grafen) | Lees aangeleverde analyserapporten in SQLite in. Vergelijk onder meer mogelijk ongebruikte keywords en toon de dekking van de analyse. |
+| 36 | [Optionele testresultaten](../research/projectmodel-erd.md#8-testresultaten) | Onderzoek later hoe uitvoeringen uit `output.xml` aan een bronrevisie gekoppeld kunnen worden. Bewaar herhalingen apart en laat bij onvoldoende bewijs de bronkoppeling leeg. |
 
 #### Organisatiebrede grafen
 
@@ -143,7 +144,7 @@ Vergelijk de selectie bij afronding met de volledige verificatie. Behoud volledi
 
 Bij een `FOR`-lus bewaren we de iteratievariabele, de invoer en de stappen in het blok. Toon de teruggaande pijl en de uitgang zonder de teksten ‘Volgende bestelling’ en ‘Gereed’. De richting van de pijlen en de positie van de stappen tonen het verloop.
 
-**Geparkeerd · Execution Flow.** Het uitvoeringsmodel, het inlezen van `output.xml` en rapportage over feitelijke iteraties, status en duur vallen buiten de huidige scope. Laat dit voorlopig aan de bestaande rapportagetooling.
+**Geparkeerd · Execution Flow.** Het ERD voorziet een optionele koppeling met testresultaten. Inlezen van `output.xml`, visualisatie van uitvoeringen en rapportage blijven buiten de eerste implementatie.
 
 ## Een webinterface
 

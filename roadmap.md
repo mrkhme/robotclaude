@@ -1,6 +1,6 @@
 # RobotClaude | Roadmap
 
-**Nu verkennen we het [projectmodel van Insights](docs/roadmap/insights.md#projectmodel).** De eerste vraag is of één model van de broncode zowel importherstel als het volledige verloop van een testcase kan verklaren. Begin met [Normalize Order](docs/roadmap/insights.md#eerste-proef).
+**Nu verkennen we het [projectmodel van Insights](docs/roadmap/insights.md#projectmodel).** Beoordeel het [ERD](docs/research/projectmodel-erd.md) aan de hand van [Normalize Order](docs/roadmap/insights.md#eerste-proef). Testresultaten zijn een optionele uitbreiding.
 
 [Diagrammen](docs/roadmap/insights.md#weergaven) · [Viewer](docs/roadmap/insights.md#een-webinterface) · [AI en Copilot](docs/roadmap/insights.md#ai-en-copilot) · [Alpha](docs/roadmap/alpha.md) · [Overige ideeën](docs/roadmap/ideeen.md) · [Historie](docs/roadmap/mijlpalen.md)
 

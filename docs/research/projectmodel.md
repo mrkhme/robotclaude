@@ -88,4 +88,4 @@ Hergebruik de bevindingen van RobotCode. Begin met expliciet aangeleverde rappor
 
 De bestaande [RobotCode-vergelijking](project-graph.md) betreft importgrafen. Controleer vóór implementatie ook publieke verwijzingen, aanroephiërarchie en optionele CLI-onderdelen voor de nieuwe vragen. Respecteer de [grens voor uitvoering van projectcode](robotcode-interfaces.md).
 
-**Volgende ontwerpvraag.** Twee suites kunnen dezelfde resource via verschillende importpaden bereiken. Werk in het ER-diagram uit hoe bronplaats, aanroepcontext en doelkeuze gescheiden blijven. Toets dit met aliassen, een onbekende bron en een naamconflict.
+**Vervolg.** Het [ERD](projectmodel-erd.md#5-doelkeuze) scheidt bronplaats, suitecontext en doelkeuze. De [eerste proeven](projectmodel-erd.md#toetsing) gebruiken handmatig gekozen kandidaten. Toets automatische resolutie later met aliassen, een onbekende bron en een naamconflict.
