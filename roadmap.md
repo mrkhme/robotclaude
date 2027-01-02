@@ -80,17 +80,34 @@ Bij een keyword met `[Arguments]    &{gegevens}` kan statische analyse van bijvo
 
 Onderzoek ook dictionary-operaties zoals `Get From Dictionary`, dictionary unpacking en keys die aan onderliggende keywords worden doorgegeven. Bepaal of verplichte en optionele keys, standaardwaarden, datatypes en documentatie betrouwbaar kunnen worden afgeleid of via een optioneel expliciet dictionary-schema kunnen worden opgegeven. Onderzoek argumentvalidatie en waarschuwingen voor onbekende keys alleen waar die betrouwbaar vast te stellen zijn.
 
+### Projectmodel en regressietests
+
+**Verkenningsrichting voor Insights.** Begin bij het projectmodel. Gebruik de bestaande importfuncties en een stroomdiagram van één testcase om te toetsen of dezelfde gegevens voor beide voldoen. Dit verandert de genummerde [uitvoeringsvolgorde](#uitvoeringsvolgorde) niet.
+
+| Item | Onderwerp | Wat staat nog open? |
+| --- | --- | --- |
+| 28 | Gedeeld projectmodel in Python | Leg per bestand de Robot-syntax, opmaak en bronlocaties vast. Verbind suites, testcases, keywords, argumenten, variabelen, imports, aanroepen en besturingsstructuren over bestanden heen. Onderzoek of de oorspronkelijke Robot-bestanden byte voor byte te reconstrueren zijn, inclusief commentaar, BOM en regeleinden. |
+| 28a | Snel bijwerken | Indexeer definities en gebruik. Bewaar van grote gegevensbronnen eerst herkomst en verwijzingen. Bereken na een wijziging alleen de getroffen delen opnieuw en vergelijk met een volledige analyse. Meet starttijd, geheugen en vertraging bij typen voordat we permanente opslag kiezen. |
+| 28b | Gedeelde analyse voor CLI en viewer | Lever per selectie gestructureerde resultaten met bronlocaties, gevolgde paden, revisie en onzekerheden. Vergelijk CLI en editor op dezelfde invoer. Houd de actuele bron, uitvoeringen uit `output.xml` en afgeleide inzichten apart. Zie [item 13](#inzicht-in-code-keywords-en-testcases). |
+| 29 | Gerichte tests en regressietests | Breng bij de start van item 28 per onderdeel in kaart welke tests het gedrag en de afhankelijke functies afdekken. Test tijdens ontwikkeling gericht. Vergelijk die selectie met de volledige verificatie en beslis later over automatisering. Behoud de volledige verificatie bij afronding en vóór vrijgave. |
+
+**Eerste proef met Robot Framework 7.5.1.** De parser en `model.save()` gaven in het geheugen 11 van de 18 Robot-bestanden uit `examples/` byte voor byte terug. Bij zeven veranderden de regeleinden. Met apart bewaarde regeleinden en BOM kwamen alle 18 overeen. Herhaal dit als regressietest en breid de voorbeelden uit voordat we volledige reconstructie beloven.
+
+Importherstel blijft voorlopig onderdeel van de CLI en de extensie. Test een zuiver visuele wijziging in de viewer gericht. Controleer bij wijzigingen in de gedeelde keywordherkenning ook importvoorstellen, bronkeuze en Undo.
+
 ### Grafen en testverloop
 
 | Item | Onderwerp | Wat staat nog open? |
 | --- | --- | --- |
 | 24 | Call graph | Onderzoek welke keywords een testcase of keyword aanroept. Vergelijk met RobotCode en laat zien hoe je vanaf één testcase de aanroepen door resources tot aan librarykeywords kunt volgen. |
-| 10 | Mermaid-stroomdiagram per testcase | Toon elke stap in volgorde en werk geneste user keywords uit tot de concrete aanroepen van BuiltIn en andere libraries. Onderzoek hoe setup, teardown, vertakkingen en lussen zichtbaar blijven. Onderscheid mogelijke paden uit de broncode van werkelijk uitgevoerde stappen uit `output.xml`. |
+| 10 | Stroomdiagram per testcase | Toon elke stap in volgorde en klap geneste user keywords ter plekke uit tot de concrete aanroepen van BuiltIn en andere libraries. Houd setup, teardown, vertakkingen en lussen zichtbaar. Onderscheid mogelijke paden uit de broncode van werkelijk uitgevoerde stappen uit `output.xml`. |
 | 23 | Geanimeerd Mermaid-rapport in HTML | Exporteer de afhankelijkheidsgraaf als zelfstandig, interactief HTML-rapport met animaties. Laat gebruikers mappen en resources tonen of verbergen en van detailniveau wisselen. Behoud de Markdown- en MMD-export. |
-| 23a | Live viewer in VS Code | Werk het diagram bij als de broncode verandert. Markeer welke bestanden in VS Code openstaan en welk bestand actief is. |
+| 23a | Live Insights Viewer in VS Code | Open een zelfstandig tabblad naast een suite of resource. Laat de gebruiker diagram, scope en detailniveau kiezen. Verwerk ook onopgeslagen wijzigingen. Behoud scope, uitgeklapte stappen en zoom bij verversen. Markeer open bestanden en het actieve bestand zonder de scope te veranderen. |
 | 23b | Vanuit het diagram naar de bron | Klik in de viewer op een bestand, keyword, testcase of import om het juiste bestand op de bijbehorende regel en kolom te openen. |
 | 23c | Fouten en waarschuwingen in het diagram | Toon actuele fouten en waarschuwingen bij suites, testcases, keywords en imports. Laat de gebruiker vanuit een melding naar de exacte bronlocatie springen. |
 | 23d | Standaarduitvoermap voor grafen | Wijzig de standaardmap van `.graphs` naar `.rfinsights`. Behoud expliciet ingestelde uitvoermappen. |
+| 23e | React Flow en Mermaid | Laad React Flow pas bij het openen van de interactieve viewer. Behoud Mermaid als MMD- en Markdown-export uit dezelfde analyse. Meet de laadtijd, het geheugen en de reactiesnelheid bij grote diagrammen en controleer dat importacties de viewer niet laden. |
+| 23f | Eén viewer voor browser en VS Code | Onderzoek een lokale Python-opdracht zoals `robotclaude serve-insights` voor de browser. Vergelijk in VS Code het openen van die lokale pagina met dezelfde webinterface via een Webview en het bestaande Python-proces. Toets navigatie naar de bron, buffers, diagnoses, lokale toegang, afsluiten en pakketgrootte. Houd de zelfstandige HTML-export uit item 23 bruikbaar zonder server. |
 | 27 | Applicatielandschap uit tests verkennen | Onderzoek hoe API-aanroepen, databaseverbindingen en websitebezoeken in suites en keywords een diagram van de geteste applicaties en diensten kunnen opleveren. Onderscheid aantoonbare testrelaties van vermoedelijke systeemkoppelingen. Verken herkenning van dynamische adressen en groepering per omgeving zonder systemen te benaderen of geheimen en verbindingsgegevens te tonen. |
 
 De [huidige graaf](docs/user/dependencies.md) telt aanroepplaatsen per import. Item 24 onderzoekt welke keywords elkaar aanroepen. Item 10 voegt volgorde en vertakkingen toe. Gebruik dezelfde analyse voor [item 13](#inzicht-in-code-keywords-en-testcases).
@@ -100,7 +117,7 @@ De [huidige graaf](docs/user/dependencies.md) telt aanroepplaatsen per import. I
 | Item | Onderwerp | Wat staat nog open? |
 | --- | --- | --- |
 | 13 | [Inzicht in code, keywords en testcases](#inzicht-in-code-keywords-en-testcases) | Maak herkomst, gebruik en gevolgen van wijzigingen controleerbaar voor ontwikkelaars en als basis voor toekomstige AI-besluiten. |
-| 14 | Dubbele code vinden | Onderzoek identieke en bijna gelijke reeksen stappen in keywords en testcases, ook over bestanden heen. Toon de vindplaatsen naast elkaar en maak verschillen in argumenten zichtbaar. Vergelijk eerst met RobotCode en Robocop. |
+| 14 | Dubbele code vinden | Gebruik [jscpd](https://jscpd.dev/) voor duplicaatdetectie. Controleer met Robot-voorbeelden hoe identieke stappen en variaties in argumenten worden gerapporteerd. Koppel de vindplaatsen aan testcases en keywords. Hergebruik voor codekwaliteit bestaande controles van RobotCode en Robocop. |
 | 15 en 26 | SQL en testdata | Toon welke keywords en testcases SQL, CSV, JSON, XML en andere bestanden gebruiken. Onderscheid bestandspaden van imports in de graaf. Markeer ontbrekende en dynamische paden zonder projectcode uit te voeren. |
 | 16 | Onveilig opgeslagen inloggegevens herkennen | Onderzoek lokale controles op bijvoorbeeld wachtwoorden, tokens en sleutels in broncode, configuratie en testdata. Meld locatie en risico zonder geheime waarden in uitvoer, logs of AI-context op te nemen. |
 | 17 | Ongebruikte libraries in `pyproject.toml` | Vergelijk gedeclareerde pakketten en libraryconfiguratie met directe en indirecte imports. Houd rekening met afwijkende importnamen, dynamisch gebruik en ontwikkelhulpmiddelen. Meld vermoedens met onderbouwing en laat het manifest intact. Vergelijk met [robotframework-find-unused](https://github.com/Lakitna/robotframework-find-unused). |
@@ -109,13 +126,23 @@ De [huidige graaf](docs/user/dependencies.md) telt aanroepplaatsen per import. I
 
 #### Inzicht in code, keywords en testcases
 
-**Item 13** · Onderzoek welke informatie een ontwikkelaar of AI nodig heeft om een wijziging te beoordelen, bijvoorbeeld welke tests na een aanpassing aan een gedeeld keyword opnieuw moeten draaien.
+**Item 13** · Onderzoek welke stappen een testcase doorloopt, waar dezelfde keywords terugkomen en welke tests na een aanpassing aan een gedeeld keyword opnieuw moeten draaien.
 
 - Verbind definities met aanroepen, argumenten, geneste keywords, setup, teardown en betrokken testcases. Geef bij elk inzicht de bronlocatie en het gevolgde pad.
 - Onderscheid statisch mogelijke paden van werkelijk uitgevoerde stappen en resultaten uit een beschikbaar `output.xml`. Markeer ontbrekende gegevens, ambiguïteit en verouderde resultaten.
 - Onderzoek een gestructureerde lokale uitvoer waarmee een AI een besluit kan onderbouwen. Maak zichtbaar welke feiten het besluit ondersteunen, wat onzeker blijft en wanneer een menselijke keuze nodig is.
 
 Hergebruik RobotCode en de gedeelde kern. Beoordeel met voorbeeldprojecten of de onderbouwing klopt. Beslis apart over gegevensdeling, modelgebruik en de bevoegdheid om wijzigingen toe te passen.
+
+### AI na het projectmodel en de viewer
+
+| Item | Onderwerp | Wat staat nog open? |
+| --- | --- | --- |
+| 30 | Projectconventies en advies | Laat AI uit lokale voorbeelden mogelijke conventies afleiden. Toon voorbeelden en uitzonderingen en laat de gebruiker de conventies bevestigen. Onderzoek advies over keywordnamen, testtitels, het opsplitsen van lange testcases en het herstructureren van code. |
+| 30a | Copilot in VS Code | Vergelijk alleen-lezen Python-tools via MCP met extensietools voor actuele editorgegevens en de Language Model API voor een expliciete adviesopdracht. Toets hergebruik buiten VS Code, benodigde configuratie en welke gegevens gedeeld worden. Houd het projectmodel zelfstandig bruikbaar zonder AI. |
+| 30b | Semantisch zoeken | Meet of vectoren betere voorbeelden voor naamgeving en hergebruik vinden dan zoeken op tekst en relaties. Beoordeel pas daarna of een vectordatabase nodig is. |
+
+Deze verkenning staat los van [06](openspec/changes/suggest-keywords-with-ai/proposal.md), dat alleen bestaande keywordkandidaten rangschikt. Er is geen toestemming voor modelaanvragen of gegevensoverdracht.
 
 ## Afgeronde mijlpalen
 
