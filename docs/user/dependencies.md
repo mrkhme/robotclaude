@@ -13,7 +13,7 @@ Gebruik Ctrl+Shift+V voor een Markdown-voorbeeld. De weergave hangt af van de Me
 | Niveau | Wat je ziet |
 | --- | --- |
 | Folders | Eén pijl per richting tussen mappen, met libraries apart. Imports binnen één map vormen geen lus. |
-| Files | Blauwe suites, groene resources en paarse afgeronde libraries met hun type en naam. De mapkaders helpen gelijknamige bestanden uit elkaar te houden. |
+| Files | Knopen tonen de naam zonder typevoorvoegsel. Suites zijn blauw met een dubbele zijrand, resources groen met een enkele rand en libraries paars met afgeronde hoeken. De mapkaders helpen gelijknamige bestanden uit elkaar te houden. |
 | Keywords | Dezelfde bestanden met de meest gebruikte keywords op de pijlen. |
 
 De diepte telt vanaf het dichtstbijzijnde startbestand. **0 Within selection** houdt alleen verbindingen binnen de selectie en is bij één bestand uitgeschakeld. **1 Direct dependencies** voegt directe bronnen toe. **2 Up to 2 steps** en **3 Up to 3 steps** volgen respectievelijk twee en drie importstappen. **-1 All dependencies** volgt alle bereikbare bronnen, ook bij cycli. Groeperen en [uitsluiten](configuration.md#projectdiagram) gebeuren daarna. Als je een tussenbestand verbergt, blijft een verder gelegen bron op dezelfde afstand staan zonder vervangende pijl.

@@ -79,8 +79,13 @@ def _nodes(nodes, grouped):
             opened += (part,)
             yield f'subgraph g{_id("/".join(opened))}["{_label(part)}"]'
         kind = node["kind"]
-        label = " · ".join([kind, _label(name), *node.get("warnings", [])])
-        shape = f'("{label}")' if kind == "library" else f'["{label}"]'
+        label = " · ".join([_label(name), *node.get("warnings", [])])
+        if kind in ("suite", "init"):
+            shape = f'[["{label}"]]'
+        elif kind == "library":
+            shape = f'("{label}")'
+        else:
+            shape = f'["{label}"]'
         yield f"{_id(key)}{shape}:::{kind}"
         if node.get("reach") == "unknown":
             yield f"style {_id(key)} stroke-dasharray:2 2"

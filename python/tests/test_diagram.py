@@ -50,9 +50,9 @@ class DiagramTest(unittest.TestCase):
         data = dict(graph(files, [], [], {}), identity="b" * 64)
         output = markdown(data)
         self.assertRegex(output, r'subgraph \w+\["a"\]\n  subgraph \w+\["b"\]')
-        self.assertIn('["suite · Login"]:::suite', output)
-        self.assertEqual(output.count('["resource · Login"]:::resource'), 2)
-        self.assertIn('("library · Collections"):::library', output)
+        self.assertIn('[["Login"]]:::suite', output)
+        self.assertEqual(output.count('["Login"]:::resource'), 2)
+        self.assertIn('("Collections"):::library', output)
         self.assertNotRegex(output, r"\.robot|\.resource|\|\s*\"\d+")
         flat = markdown(data, {"groupByFolder": False})
         self.assertNotIn("subgraph", flat)
@@ -89,7 +89,7 @@ class DiagramTest(unittest.TestCase):
                                     "--format", "markdown").stdout
                 self.assertEqual(output, explicit)
                 if project == "routes":
-                    self.assertEqual(output.decode().count("resource · Common"), 1)
+                    self.assertEqual(output.decode().count('["Common"]:::resource'), 1)
                     self.assertEqual(output.decode().count("cyclus"), 2)
 
     def test_filtered_reachability(self):
@@ -99,7 +99,7 @@ class DiagramTest(unittest.TestCase):
         self.assertEqual(len(report["edges"]), 5)
         self.assertFalse(any(e["cycle"] for e in report["edges"]))
         output = self.cli(root, "--dependencies", "links\\Steps.resource").stdout.decode()
-        self.assertIn("resource · Common", output)
+        self.assertIn('["Common"]:::resource', output)
         self.assertNotRegex(output, r"First|Second|stroke-dasharray")
         cycle = self.cli(root, "--usage", "--dependencies", "los/A.resource").stdout.decode()
         self.assertEqual(cycle.count("cyclus · onzeker"), 2)
@@ -128,7 +128,7 @@ class DiagramTest(unittest.TestCase):
             original = b"*** Settings ***\r\nResource    missing.resource\r\nLibrary    Collections\r\n"
             suite.write_bytes(original)
             partial = self.cli(folder, code=2)
-            self.assertIn("suite · é", partial.stdout.decode())
+            self.assertIn('[["é"]]:::suite', partial.stdout.decode())
             self.assertIn(b"Collections", partial.stdout)
             self.assertIn(b"Regel 2", partial.stderr)
             report = self.cli(folder, "--format", "json", code=2)

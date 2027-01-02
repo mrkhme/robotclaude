@@ -1,5 +1,9 @@
 # Wijzigingen
 
+## Nog niet uitgebracht
+
+- Diagrammen tonen namen zoals `demo` en `indirect` zonder typevoorvoegsel. Suites krijgen een dubbele zijrand.
+
 ## 0.20.0 · lokaal
 
 - Kies voor een project, map of bestand [Folders, Files of Keywords](docs/user/dependencies.md) en bepaal hoeveel importstappen je wilt volgen. Exporteer Mermaid in Markdown of als zelfstandig MMD-bestand. De [CLI](docs/user/cli.md) biedt ook JSON.
