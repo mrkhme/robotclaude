@@ -11,7 +11,7 @@ Lees de eerste kolom van boven naar beneden. De laatste kolom verwijst naar de o
 | Volgorde | Onderdeel | Hoe toetsen we dit? | Items |
 | --- | --- | --- | --- |
 | 1 | [Projectmodel](#projectmodel) en gerichte tests | Reconstrueer bronnen en verklaar aanroepen, variabelen en importkeuzes uit dezelfde gegevens. | 28, 29 |
-| 2 | Actualiteit, CLI en [SQLite](#sqlite-en-excel) | Vergelijk een gerichte update met een volledige analyse. Controleer de CLI, editor en catalogusview op dezelfde invoer. | 28a–28d, 13 |
+| 2 | Actualiteit, CLI en [SQLite](#sqlite-en-excel) | Vergelijk een gerichte update met een volledige analyse. Controleer de CLI, editor en catalogusview op dezelfde invoer en toets de scheiding tussen projecten. | 28a–28e, 13 |
 | 3 | Dependencies en Call Graph | Verklaar het verschil tussen een geïmporteerde bron en een aangeroepen keyword. | 11a, 24 |
 | 4 | Test Flow | Volg één testcase in volgorde, met uitklapbare stappen en mogelijke paden. | 10 |
 | 5 | [Eén webinterface](#een-webinterface) | Open dezelfde analyse in de browser en naast een Robot-bestand in VS Code. | 23, 23a–23f |
@@ -57,12 +57,25 @@ Begin met de [bestaande Python-kern](../decisions/ADR-007-python-product.md). Ve
     exports/
 ```
 
-**Later, nog zonder volgnummer**
+**Item 28e · meerdere projecten in één database.** Neem projectidentiteit vanaf het eerste schema mee. Indexeer twee lokale projecten met hetzelfde resourcepad en dezelfde keywordnaam. Controleer dat beide definities apart vindbaar zijn, importvoorstellen binnen het actieve project blijven en een herindexering van één project het andere intact laat.
+
+### Latere uitbreidingen
 
 | Item | Onderwerp | Eerste proef |
 | --- | --- | --- |
 | 31 | CSV- en Excel-export | Exporteer een gekozen SQL-view naar CSV of XLSX. Vergelijk de rijen met SQLite. Toon per testcase de gebruikte librarykeywords en vindplaatsen, ook via geneste user keywords. Onderzoek ook vernieuwen vanuit Excel via Power Query en ODBC. |
 | 32 | Eén of meer Git-repositories analyseren | Onderzoek analyse op verzoek vanaf een Git-URL en gekozen revisie. Vergelijk projecten op keywordgebruik en libraryversies. Behoud repository, commit en bronpad per resultaat. Houd gelijknamige definities uit verschillende projecten uit elkaar. Voer geen opgehaalde projectcode uit. |
+| 33 | [Keywords vergelijken tussen projecten](#keywords-vergelijken-tussen-projecten) | Vind kandidaten voor standaardisatie binnen een organisatie. Lever de vergelijking eerst via de Python-CLI en daarna in de Insights Viewer van VS Code. |
+
+#### Keywords vergelijken tussen projecten
+
+Kies twee of meer geïndexeerde projecten. Begin met lokale projecten zodat de vergelijking onafhankelijk van Git-toegang werkt. Onderscheid drie gevallen.
+
+- **Zelfde naam, andere stappen.** Toon verschillen die bij standaardisatie tot ander gedrag kunnen leiden.
+- **Andere naam, vergelijkbare stappen.** Toon kandidaten voor een gemeenschappelijk keyword. Hergebruik de duplicaatdetectie uit item 14.
+- **Gedeelde definitie.** Toon hergebruik van dezelfde library of resource apart van gekopieerde code.
+
+Toon in VS Code de definities naast elkaar met project, revisie, bronlocatie, argumenten en aanroepende tests. Laat gebruikers naar de bron springen en zelf beoordelen of samenvoegen zinvol is. Vergelijk op dezelfde projectselectie de uitkomsten met de CLI.
 
 ### Eerste proef
 

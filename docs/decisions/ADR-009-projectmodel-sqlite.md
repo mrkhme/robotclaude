@@ -8,7 +8,11 @@ Hoe kan een ontwikkelaar het volledige statische projectmodel na het sluiten van
 
 ## Keuze
 
-Bewaar per project het volledige model van de laatst geïndexeerde, opgeslagen bronnen in `.rfinsights/insights.db`. De Python-kern beheert de database. De Robot-bestanden blijven leidend. De database moet opnieuw op te bouwen zijn. Bewaar de schemaversie, bronrevisies en de herkomst van librarygegevens zodat een lezer de actualiteit kan beoordelen.
+Eén SQLite-database kan vanaf het eerste schema meerdere projecten bevatten. Voor één project blijft `.rfinsights/insights.db` de standaard. Voor een vergelijking binnen een organisatie kan de gebruiker meerdere projecten in één gekozen database laten indexeren. De Python-kern beheert de database. De Robot-bestanden blijven leidend.
+
+Geef elk project een stabiele `project_id` in `projects`. Bewaar per project het volledige model van de laatst geïndexeerde, opgeslagen bronnen, de revisie en de herkomst van librarygegevens. Identificeer bestanden binnen hun project met het relatieve pad. Een gelijke naam, een gelijk pad of dezelfde Git-repository volstaat niet om twee projecten samen te voegen. Een project moet afzonderlijk te vernieuwen of te verwijderen zijn. Houd de schemaversie bij voor de hele database.
+
+Neem `project_id` op in `v_keyword_catalog` en in de relaties tussen projectgebonden gegevens. Beperk importvoorstellen en navigatie standaard tot het actieve project. Vergelijk alleen expliciet gekozen projecten. Een overeenkomst tussen keywords is een bevinding en creëert geen import of aanroep tussen de projecten.
 
 Verbind tabellen met [foreign keys](https://www.sqlite.org/foreignkeys.html). Schakel handhaving op elke schrijfverbinding vóór de eerste transactie in met `PRAGMA foreign_keys = ON`. Leg een onopgeloste aanroep vast met de reden en zonder verzonnen doel. Houd bij meerdere mogelijke doelen de kandidaten apart.
 
@@ -25,3 +29,5 @@ Toets bij implementatie herbouw, gelijktijdig lezen, een onderbroken update en s
 ## Eerste proef
 
 Op 2 januari 2027 slaagde dezelfde proef in `.venv` en `dist/runtime` met Python 3.13.17 en SQLite 3.50.4. In een lege geheugendatabase verwees een keyword naar een bron. De view toonde de gewijzigde naam direct, een verwijzing naar een ontbrekende bron gaf `SQLITE_CONSTRAINT_FOREIGNKEY` en `PRAGMA foreign_key_check` gaf geen rijen. Opslag op schijf en externe analysetools zijn hiermee nog niet getest.
+
+Een tweede geheugenproef met SQLite 3.50.4 vond `Log In` in twee projecten met hetzelfde pad `common.resource`. Een samengestelde foreign key op project en keyword weigerde een aanroep naar een doel dat alleen in het andere project bestond. Na verwijdering van de aanroepen en keywords van het eerste project bleven beide keywords van het tweede intact.
