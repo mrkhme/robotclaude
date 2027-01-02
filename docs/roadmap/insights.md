@@ -1,0 +1,106 @@
+# Insights | Subroadmap
+
+[Hoofdroadmap](../../roadmap.md) · [Projectmodel](#projectmodel) · [Zes weergaven](#zes-weergaven) · [Viewer](#een-webinterface) · [AI en Copilot](#ai-en-copilot)
+
+**Nu in verkenning.** Kan één Python-model een test verklaren van bronregel tot libraryaanroep, zonder het project uit te voeren? Gebruik eerst de [workshop](#eerste-proef). De bestaande [importgraaf](../user/dependencies.md) is getest in 0.20.0. De overige weergaven en de nieuwe viewer zijn plannen.
+
+## Volgorde
+
+Lees de eerste kolom van boven naar beneden. De laatste kolom verwijst naar de oorspronkelijke ideeën. De volgorde na de eerste proef is een voorstel.
+
+| Volgorde | Onderdeel | Hoe toetsen we dit? | Items |
+| --- | --- | --- | --- |
+| 1 | [Projectmodel](#projectmodel) en gerichte tests | Reconstrueer bronnen en verklaar aanroepen, variabelen en importkeuzes uit dezelfde gegevens. | 28, 29 |
+| 2 | Actualiteit en CLI | Vergelijk een gerichte update met een volledige analyse. Controleer de CLI en de editor op dezelfde invoer. | 28a, 28b, 13 |
+| 3 | Dependencies en Call Graph | Verklaar het verschil tussen een geïmporteerde bron en een aangeroepen keyword. | 11a, 24 |
+| 4 | Test Flow | Volg één testcase in volgorde, met uitklapbare stappen en mogelijke paden. | 10 |
+| 5 | [Eén webinterface](#een-webinterface) | Open dezelfde analyse in de browser en naast een Robot-bestand in VS Code. | 23, 23a–23f |
+| 6 | Execution Flow | Koppel een bestaande uitvoering aan de juiste bronversie en toon afwijkingen. | 10, 13 |
+| 7 | Data Flow en Application Landscape | Volg gegevens en onderscheid beoogde systeemaanroepen van aangetoonde contacten. | 15, 26, 27 |
+| 8 | [Aanvullende bevindingen](#aanvullende-bevindingen) | Koppel bestaande meldingen en duplicaten aan de betreffende stappen. | 14, 18 |
+| 9 | [Copilot via MCP](#ai-en-copilot) | Laat Copilot op verzoek projectgegevens en voorbeelden opvragen. | 30, 30a |
+| 10 | Language Model API | Onderzoek een expliciete Quick Fix voor naamgevingsadvies. | 30a |
+
+## Projectmodel
+
+Begin met de [bestaande Python-kern](../decisions/ADR-007-python-product.md). Vergelijk vooraf met de publieke editorfuncties en optionele CLI-onderdelen van RobotCode. Onderzoek eerst welke gegevens al beschikbaar zijn.
+
+| Wat bewaren we? | Waarom? |
+| --- | --- |
+| Bestand, revisie, syntax, commentaar, opmaak, BOM en regeleinden | Reconstrueer de bron byte voor byte en navigeer naar de juiste regel en kolom. |
+| Suites, testcases, resources, libraries, imports en keyworddefinities | Onderscheid gelijknamige bronnen en verklaar waar een definitie bereikbaar is. |
+| Elke aanroep met eigen locatie, volgorde, argumenten, toewijzingen en mogelijke doelen | Een keyword kan op twee plaatsen staan en in een lus vaker draaien. Houd definitie, aanroepplaats en uitvoering uit elkaar. |
+| Setup, teardown, blokken, voorwaarden, lussen en terugkeer uit een keyword | Behoud volgorde en vertakkingen bij uitklappen. Markeer recursie zonder eindeloos uit te klappen. |
+| Variabelen, bereik, herkomst, gebruik en verwijzingen naar testdata | Volg gegevens zonder grote bestanden of gevoelige waarden standaard in te lezen. |
+| Afzonderlijke uitvoeringen en bevindingen met herkomst en revisie | Laat zien wat uit code volgt, wat in een run is waargenomen en wat onzeker of verouderd is. |
+
+**Open ontwerpvraag.** Welke informatie moet per bestand bewaard blijven en welke relaties kunnen we op verzoek berekenen? Indexeer eerst definities en gebruik. Bereken bij een wijziging alleen de getroffen delen opnieuw. Meet koude start, geheugen en vertraging bij typen voordat we opslag kiezen. Voer geen projectcode uit en laad geen onderzochte libraries.
+
+### Eerste proef
+
+Volg [Normalize Order](../../examples/workshop/tests/shop/orders.robot) via [Place Order](../../examples/workshop/resources/shop/orders.resource) naar [Check Order Number](../../examples/workshop/resources/common/checks.resource). Hieronder staat het verwachte normale pad, afgeleid uit de bron.
+
+```mermaid
+flowchart TD
+    A([Normalize Order]) --> B
+    subgraph place["Place Order"]
+        B["String.Convert To Upper Case"] --> C["Check Order Number"]
+        C --> D["BuiltIn.Should Start With"]
+        D --> E["RETURN"]
+    end
+    E --> F["BuiltIn.Should Be Equal"]
+```
+
+- **Gecontroleerd met de parser van Robot Framework 7.5.1.** `Check Order Number` staat in `checks.resource` op regel 2. De aanroepen staan in `orders.resource` op regel 9 en in `orders.robot` op regel 10. De parser geeft ook de precieze kolom van elk keyword. Er is geen test uitgevoerd.
+- **Aanroepen.** Koppel beide aanroepplaatsen aan dezelfde definitie. Alleen de route via `Place Order` hoort bij `Normalize Order`. De andere aanroep hoort bij `Check Existing Order`.
+- **Gegevens.** Volg `ord-101` naar `${code}`, de lokale `${number}`, de retourwaarde en de gelijknamige variabele van de testcase. Houd de bereiken apart. `ORD-101` is de verwachte waarde in de test. Een geslaagde vergelijking vereist uitvoeringsbewijs.
+- **Vervolgproef.** Voeg afzonderlijke voorbeelden toe voor een vertakking, herhaalde aanroepen, setup, teardown en een dynamisch doel. Behoud bekende stappen en verklaar waar de analyse stopt.
+
+**Eerste reconstructieproef.** Robot Framework 7.5.1 gaf met de parser en `model.save()` in het geheugen 11 van 18 Robot-bestanden uit `examples/` byte voor byte terug. Bij zeven veranderden de regeleinden. Met apart bewaarde regeleinden en BOM kwamen alle 18 overeen. Maak hiervan een herhaalbare regressietest en breid de voorbeelden uit.
+
+### Gerichte regressietests
+
+Importherstel blijft in CLI en extensie. Leg vanaf het eerste model per wijziging vast welke tests ook afhankelijke functies afdekken.
+
+| Wijziging | Gerichte controle tijdens ontwikkeling |
+| --- | --- |
+| Opmaak en parser | Reconstructie, bronlocaties en ongewijzigde tekst buiten een bewerking. |
+| Keywordherkenning of importregels | Call Graph, importvoorstellen, bronkeuze en Undo. |
+| Gewijzigde resource of editorbuffer | Vergelijk gerichte en volledige analyse. Verwerp verouderde antwoorden en vergelijk CLI en editor bij gelijke invoer. |
+| Alleen weergave | Test bediening, navigatie en behoud van scope en zoom. |
+
+Vergelijk de selectie bij afronding met de volledige verificatie. Behoud volledige controles vóór vrijgave. Beslis later over automatische testselectie.
+
+## Zes weergaven
+
+| Weergave | Startpunt en vraag | Wat betekenen de verbindingen? |
+| --- | --- | --- |
+| **Dependencies** | Project, map, suite of resource. Wat importeert dit bestand? | Directe imports tussen bestanden of gegroepeerde mappen. Optionele keywordlabels, importdiepte, cycli en ontbrekende bronnen. |
+| **Call Graph** | Testcase of keyword. Wie roept wie aan? | Aanroepen tussen tests en keyworddefinities tot aan BuiltIn en andere libraries. Gedeelde definities blijven herkenbaar. Volg ook terug naar betrokken tests. |
+| **Test Flow** | Eén testcase. Welke paden zijn mogelijk? | Volgorde van stappen, setup, teardown, vertakkingen en lussen. Klap een user keyword ter plekke uit. Toon herhaalde aanroepen op hun eigen plek in de flow. |
+| **Execution Flow** | Eén testcase in een gekozen `output.xml`. Wat gebeurde er? | Werkelijk uitgevoerde stappen, gekozen takken, iteraties, status en duur voor zover vastgelegd. Markeer ontbrekende gegevens of een onzekere koppeling aan de actuele bron. |
+| **Data Flow** | Variabele, argument, retourwaarde of testbestand. Waar komt een waarde vandaan en waar wordt ze gebruikt? | Volg toewijzingen en doorgifte tussen scopes. Onderscheid SQL, CSV, JSON, XML en andere bestanden van imports. Markeer ontbrekende en dynamische paden. |
+| **Application Landscape** | Suite, testcase of omgeving. Welke systemen komen in beeld? | Koppel teststappen aan websites, API’s en databases. Twee bezochte systemen bewijzen geen onderlinge koppeling. Markeer aannames en dynamische adressen. Benader geen systemen en toon geen geheimen of verbindingsgegevens. |
+
+## Een webinterface
+
+**Gekozen richting.** Eén gedeelde webinterface voor browser en VS Code. Laad React Flow pas bij het openen van de viewer. Behoud Mermaid als MMD- en Markdown-export uit dezelfde Python-analyse. Meet pakketgrootte, laadtijd, geheugen en interactie bij grote diagrammen. Importacties mogen de viewer niet laden.
+
+- **Browser (23f).** Onderzoek een lokale opdracht zoals `robotclaude serve-insights`. Toets lokale toegang en het stoppen van de server. Onderzoek daarnaast een zelfstandig interactief HTML-rapport zonder server (23), met animaties, filters voor mappen en resources en instelbaar detailniveau.
+- **VS Code.** Open een zelfstandig tabblad naast de bron. Vergelijk het openen van de lokale pagina met een Webview die dezelfde interface via het bestaande Python-proces voedt. Controleer onopgeslagen buffers, open bestanden, actief bestand en publieke diagnoses.
+- **Bediening.** Kies weergave, scope en diepte. Behoud zoom, positie en uitgeklapte stappen bij live updates. Een editorwissel verandert de gekozen scope niet. Klik op een bestand, testcase, import, keyword of meldingsicoon om naar de juiste bronlocatie te gaan.
+- **Export.** Onderzoek de overgang van `.graphs` naar `.rfinsights` als standaardmap. Respecteer expliciet ingestelde uitvoermappen.
+
+## Aanvullende bevindingen
+
+Hergebruik controles van RobotCode en Robocop. Gebruik [jscpd](https://jscpd.dev/) voor duplicaten en vergelijk vindplaatsen en argumenten over bestanden heen. Onderzoek filters, bronlocaties en actualiteit van bevindingen uit items 13–17. Houd gevoelige waarden buiten beeld. Zie ook de [overige ideeën](ideeen.md#beveiliging-en-afhankelijkheden).
+
+**Overview (18a) blijft geparkeerd.** De eerste viewer richt zich op projectstructuur en testverloop. Een aparte startpagina, aantallen en testrapportage vallen daarbuiten.
+
+## AI en Copilot
+
+1. **Eerst MCP.** Onderzoek alleen-lezen toegang vanuit Copilot tot afgebakende Python-resultaten. Laat AI mogelijke conventies afleiden uit voorbeelden en uitzonderingen. Laat de gebruiker die bevestigen voordat ze dienen als basis voor advies over namen, testtitels, kortere tests en herstructurering.
+2. **Daarna de Language Model API.** Onderzoek een [Quick Fix](https://code.visualstudio.com/api/references/vscode-api#CodeAction) bij een afwijkende naam. Toon de actie lokaal. Vraag pas na expliciete keuze en toestemming een [modelvoorstel](https://code.visualstudio.com/api/extension-guides/ai/language-model) op. Toon het verschil en laat de gebruiker beslissen. Houd rekening met geweigerde toegang of een ontbrekend model.
+3. **Optioneel semantisch zoeken (30b).** Vergelijk de kwaliteit van voorbeelden voor naamgeving en hergebruik met zoeken op tekst en relaties. Beoordeel pas daarna of een vectordatabase nodig is.
+
+Houd Python zelfstandig bruikbaar zonder AI. Dit staat los van [proef 06](../../openspec/changes/suggest-keywords-with-ai/proposal.md) voor het rangschikken van bestaande keywords. Modelgebruik, kosten, gegevensdeling en bevoegdheid om wijzigingen toe te passen vragen aparte besluiten.
