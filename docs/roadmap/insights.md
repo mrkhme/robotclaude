@@ -10,7 +10,7 @@ Lees de eerste kolom van boven naar beneden. De laatste kolom verwijst naar de o
 
 | Volgorde | Onderdeel | Hoe toetsen we dit? | Items |
 | --- | --- | --- | --- |
-| 1 | [Projectmodel](#projectmodel) en gerichte tests | Reconstrueer bronnen, verklaar aanroepen en importkeuzes en leid een extra graaf af uit bestaande relaties. | 28, 28f, 29 |
+| 1 | [Projectmodel](#projectmodel) en gerichte tests | Reconstrueer bronnen, verklaar aanroepen en importkeuzes en leid een extra graaf af uit bestaande relaties. Leg vast hoe versiegegevens en bevindingen bij de juiste projectrevisie horen. | 28, 28f, 28g, 29 |
 | 2 | Actualiteit, CLI en [SQLite](#sqlite-en-excel) | Vergelijk een gerichte update met een volledige analyse. Controleer de CLI, editor en catalogusview op dezelfde invoer en toets de scheiding tussen projecten. | 28a–28e, 13 |
 | 3 | Dependencies en Call Graph | Verklaar het verschil tussen een geïmporteerde bron en een aangeroepen keyword. | 11a, 24 |
 | 4 | Test Flow | Volg één testcase in volgorde, met uitklapbare stappen en mogelijke paden. | 10 |
@@ -61,6 +61,8 @@ Begin met de [bestaande Python-kern](../decisions/ADR-007-python-product.md). Ve
 
 **Item 28e · meerdere projecten in één database.** Neem projectidentiteit vanaf het eerste schema mee. Indexeer twee lokale projecten met hetzelfde resourcepad en dezelfde keywordnaam. Controleer dat beide definities apart vindbaar zijn, importvoorstellen binnen het actieve project blijven en een herindexering van één project het andere intact laat.
 
+**Item 28g · voorbereid op organisatiebrede analyse.** Neem in het ER-diagram de relaties op tussen project, revisie, Python-omgeving, pakketversie, library-import en aanroepplaats. Leg vast hoe een extern analyserapport en zijn bevindingen aan dezelfde revisie gekoppeld kunnen worden. Zie de [ontwerpkeuzes en proef met RobotCode](../research/projectmodel.md#organisatiebrede-analyse). De invoer van rapporten en de viewer volgen later.
+
 ### Latere uitbreidingen
 
 | Item | Onderwerp | Eerste proef |
@@ -68,6 +70,17 @@ Begin met de [bestaande Python-kern](../decisions/ADR-007-python-product.md). Ve
 | 31 | CSV- en Excel-export | Exporteer een gekozen SQL-view naar CSV of XLSX. Vergelijk de rijen met SQLite. Toon per testcase de gebruikte librarykeywords en vindplaatsen, ook via geneste user keywords. Onderzoek ook vernieuwen vanuit Excel via Power Query en ODBC. |
 | 32 | Eén of meer Git-repositories analyseren | Onderzoek analyse op verzoek vanaf een Git-URL en gekozen revisie. Vergelijk projecten op keywordgebruik en libraryversies. Behoud repository, commit en bronpad per resultaat. Houd gelijknamige definities uit verschillende projecten uit elkaar. Voer geen opgehaalde projectcode uit. |
 | 33 | [Keywords vergelijken tussen projecten](#keywords-vergelijken-tussen-projecten) | Vind kandidaten voor standaardisatie binnen een organisatie. Lever de vergelijking eerst via de Python-CLI en daarna in de Insights Viewer van VS Code. |
+| 34 | [Librarygebruik en versies](#organisatiebrede-grafen) | Toon voor geselecteerde projecten welke libraryversies voorkomen, waar versies uiteenlopen en hoeveel projecten, importregels en statische aanroepplaatsen erbij horen. |
+| 35 | [RobotCode-bevindingen per project](#organisatiebrede-grafen) | Lees aangeleverde analyserapporten in SQLite in. Vergelijk onder meer mogelijk ongebruikte keywords en toon de dekking van de analyse. |
+
+#### Organisatiebrede grafen
+
+Begin met een selectie van lokale projecten uit één database. Maak de resultaten eerst opvraagbaar via de Python-CLI en daarna in de gedeelde viewer. De analyse vereist geen toegang tot Git-repositories.
+
+- **Librarygebruik.** Toon projecten, libraries en versies als knopen. Kies wat de verbindingen tellen. Groepeer op library om versieverschillen te zien en klik door naar de import of aanroep. Toon onbekende versies apart. Houd geïnstalleerd, geïmporteerd en aangeroepen uit elkaar.
+- **Codekwaliteit.** Groepeer bevindingen per project en regelcode. Toon bijvoorbeeld hoeveel van de onderzochte keyworddefinities RobotCode als mogelijk ongebruikt meldt. Toon alleen een percentage bij een bekende, vergelijkbare noemer. Laat vanuit een melding de definitie zien. Markeer ontbrekende, gedeeltelijke en verouderde analyses afzonderlijk.
+
+Deze statische vergelijkingen staan los van een algemeen rapportagedashboard en van testuitvoeringen. Overview en Execution Flow blijven geparkeerd.
 
 #### Keywords vergelijken tussen projecten
 

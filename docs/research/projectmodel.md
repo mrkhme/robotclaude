@@ -17,7 +17,8 @@ De tweede kolom beschrijft wat we willen vastleggen. De derde kolom noemt de rel
 | Keywordresolutie | Suitecontext, aanroepplaats, kandidaten, status en reden | Per context heeft een aanroep nul, één of meer mogelijke doelen. Een dynamische naam of dubbelzinnige verwijzing blijft zichtbaar. Houd kandidaten apart van bevestigde relaties. |
 | `GROUP`, `FOR`, `WHILE`, `IF` en inline `IF`, `TRY` | Blok, bovenliggend blok, tak, voorwaarde, volgorde, iteratievariabelen en invoer | Bewaar vertakkingen, foutafhandeling en `FINALLY`. Leid mogelijke volgende stappen af met aandacht voor `BREAK`, `CONTINUE` en `RETURN`. Een lus heeft één bronblok. |
 | Variabelen, `VAR`, parameters, retourwaarden en testdata | Declaratie, bereik, schrijfplaats, leesplaats en bestandsverwijzing | Onderscheid gelijknamige variabelen per bereik. Verbind invoer en resultaat via de aanroepplaats. Houd onbekende waarden en dynamische paden expliciet. |
-| Websites, API’s, databases en bevindingen | Mogelijk doel, soort, bewijs, bronlocatie en onzekerheid | Een stap kan naar een systeem verwijzen. Twee doelen in één test bewijzen geen onderlinge verbinding. Een bevinding kan meerdere bronlocaties betreffen. |
+| Websites, API’s en databases | Mogelijk doel, soort, bewijs, bronlocatie en onzekerheid | Een stap kan naar een systeem verwijzen. Twee doelen in één test bewijzen geen onderlinge verbinding. |
+| Externe analyse en bevindingen | Projectrevisie, omgeving, analysetool, versie, instellingen, bereik, tijdstip en volledigheid | Een rapport bevat nul of meer bevindingen. Een bevinding kan meerdere bronlocaties betreffen. Zie [organisatiebrede analyse](#organisatiebrede-analyse). |
 
 ## Wat de parser levert
 
@@ -52,6 +53,34 @@ Dit toetst de afleiding op een kleine selectie. Automatische doelkeuze, meerdere
 - **Bestaande gegevens.** Voeg in Python een selectie of query toe. Geef per weergave een vaste naam, geldige startpunten, filters en beschikbare detailniveaus door. Lever knopen en relaties met identiteit, betekenis, bronverwijzingen en onzekerheid. De viewer kiest de vormgeving. Hergebruik bestaande bediening en export waar passend.
 - **Nieuwe gegevens.** Een graaf van wijzigingen per Git-commit vereist historie die het huidige projectmodel niet bewaart. Voeg dan gericht gegevens, een migratie en tests toe. Een nieuwe visuele vorm kan ook eigen presentatiecode vragen.
 - **Regressie.** Controleer op dezelfde projectrevisie dat een extra weergave bestaande analyses, catalogus en importkeuzes ongemoeid laat. Gebruik alleen bij een expliciete projectvergelijking gegevens uit verschillende projecten.
+
+## Organisatiebrede analyse
+
+**Nu ontwerpen, later implementeren.** Leg voor [items 28g, 34 en 35](../roadmap/insights.md#organisatiebrede-grafen) de volgende relaties vast. De namen van de tabellen zijn nog open.
+
+| Relatie | Betekenis voor de vergelijking |
+| --- | --- |
+| Project → bronrevisie en gekozen omgeving → pakket met versie | Houd een versie-eis uit een manifest, een vergrendelde versie en een lokaal aangetroffen versie uit elkaar. Leg de herkomst vast. Een wijziging in de omgeving kan de analyse veranderen zonder wijziging in Git. |
+| Pakket → librarymodule → import → opgeloste keywordaanroep | Eén pakket kan meerdere modules leveren. Een alias verandert de identiteit van de library niet. Behoud onbekende koppelingen als onzeker. |
+| Projectrevisie en omgeving → analyserapport → bevinding → bronlocatie | Bewaar per rapport de tool en versie, relevante opties zoals `--collect-unused`, bereik en status. Bewaar per bevinding bron, regelcode, ernst, tekst en bereik in het bestand. Koppel waar mogelijk aan de definitie in die revisie. |
+
+**Hoe vaak?** Tel per library en versie afzonderlijk de unieke projecten, importplaatsen en aanroepplaatsen. Een gedeelde resource met één aanroep in een lus telt als één aanroepplaats binnen dat project, ook wanneer tien tests haar bereiken. Een onbekend doel draagt niet bij aan een bevestigde telling. Werkelijke uitvoeringsfrequentie vereist andere gegevens.
+
+**Welke analyse telt?** Gebruik per project en tool één passende analyse voor de gekozen revisie, omgeving, opties en bestandsselectie. Een tweede import van hetzelfde rapport mag geen dubbeltelling geven. Zonder passende analyse is het aantal onbekend. Houd ook een geldig rapport zonder meldingen bij. Tel voor `KeywordNotUsed` verschillende gekoppelde definities. Het aantal onderzochte definities moet uit dezelfde bestandsselectie en regels volgen. De samenvatting met alleen bestandsaantallen is daarvoor onvoldoende.
+
+### Proef met twee projecten
+
+Op 2 januari 2027 is RobotCode 2.9.0 met de optionele analyzer op twee geïsoleerde, synthetische projecten beproefd. Elk bevatte één `sample.robot` met de keywords `First` en `Second`, beide met `No Operation`. De testcase in Shop riep alleen `First` aan, die in Finance beide keywords. Gebruik in elk proefproject `robotcode --root . --format json analyze code --collect-unused sample.robot`.
+
+| Project | Waarneming | Resultaat na tweemaal inlezen |
+| --- | --- | --- |
+| Shop | Exit 2, één waarschuwing `KeywordNotUsed` voor `Second` | 1 |
+| Finance | Exit 0, lege `diagnostics` en één onderzocht bestand | 0 |
+| Controle zonder rapport | Geen invoer | Onbekend |
+
+De geheugenproef in SQLite koppelde JSON aan handmatig toegekende project- en revisie-ID’s. Na verhoging van de revisie van Shop viel het oude resultaat buiten de selectie. Het rapport bevatte geen bewijs van de bronrevisie. Toets bij implementatie de herkomst en dekking apart. De proef telde meldingen en testte geen productie-import, percentages of viewer.
+
+Hergebruik de bevindingen van RobotCode. Begin met expliciet aangeleverde rapporten omdat de [analyzer projectcode kan laden](robotcode-interfaces.md). Behandel actuele editormeldingen uit [ADR 008](../decisions/ADR-008-diagnose-invoer.md) als afzonderlijke invoer met eigen bereik. Een lege lijst in de editor bewijst geen volledige projectanalyse.
 
 ## Hergebruik en vervolg
 
