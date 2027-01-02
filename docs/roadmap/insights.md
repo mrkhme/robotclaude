@@ -10,7 +10,7 @@ Lees de eerste kolom van boven naar beneden. De laatste kolom verwijst naar de o
 
 | Volgorde | Onderdeel | Hoe toetsen we dit? | Items |
 | --- | --- | --- | --- |
-| 1 | [Projectmodel](#projectmodel) en gerichte tests | Reconstrueer bronnen en verklaar aanroepen, variabelen en importkeuzes uit dezelfde gegevens. | 28, 29 |
+| 1 | [Projectmodel](#projectmodel) en gerichte tests | Reconstrueer bronnen, verklaar aanroepen en importkeuzes en leid een extra graaf af uit bestaande relaties. | 28, 28f, 29 |
 | 2 | Actualiteit, CLI en [SQLite](#sqlite-en-excel) | Vergelijk een gerichte update met een volledige analyse. Controleer de CLI, editor en catalogusview op dezelfde invoer en toets de scheiding tussen projecten. | 28a–28e, 13 |
 | 3 | Dependencies en Call Graph | Verklaar het verschil tussen een geïmporteerde bron en een aangeroepen keyword. | 11a, 24 |
 | 4 | Test Flow | Volg één testcase in volgorde, met uitklapbare stappen en mogelijke paden. | 10 |
@@ -24,6 +24,8 @@ Lees de eerste kolom van boven naar beneden. De laatste kolom verwijst naar de o
 ## Projectmodel
 
 Begin met de [bestaande Python-kern](../decisions/ADR-007-python-product.md). Vergelijk vooraf met de publieke editorfuncties en optionele CLI-onderdelen van RobotCode. Onderzoek eerst welke gegevens al beschikbaar zijn.
+
+**Stand van de verkenning.** De [eerste inventarisatie van constructies, entiteiten en relaties](../research/projectmodel.md) is beschikbaar. Werk vervolgens in het ER-diagram uit hoe één aanroepplaats afhankelijk van de suite verschillende doelen kan hebben.
 
 | Wat bewaren we? | Waarom? |
 | --- | --- |
@@ -115,6 +117,8 @@ Vergelijk de selectie bij afronding met de volledige verificatie. Behoud volledi
 <a name="zes-weergaven"></a>
 
 ## Weergaven
+
+**Item 28f · uitbreidbare grafen.** De vijf weergaven hieronder zijn het vertrekpunt. Bewaar de onderliggende feiten en bronlocaties één keer. Laat Python de beschikbare weergaven en hun opties beschrijven voor CLI en viewer. Toets met [gedeelde keywords tussen tests](../research/projectmodel.md#proef-met-een-extra-graaf) dat een extra graaf op bestaande gegevens geen nieuwe parser of databasemigratie vereist. Nieuwe brongegevens kunnen wel een uitbreiding van het schema vragen.
 
 | Weergave | Startpunt en vraag | Wat betekenen de verbindingen? |
 | --- | --- | --- |
