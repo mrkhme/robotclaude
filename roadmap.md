@@ -105,6 +105,7 @@ De [huidige graaf](docs/user/dependencies.md) telt aanroepplaatsen per import. I
 | 16 | Onveilig opgeslagen inloggegevens herkennen | Onderzoek lokale controles op bijvoorbeeld wachtwoorden, tokens en sleutels in broncode, configuratie en testdata. Meld locatie en risico zonder geheime waarden in uitvoer, logs of AI-context op te nemen. |
 | 17 | Ongebruikte libraries in `pyproject.toml` | Vergelijk gedeclareerde pakketten en libraryconfiguratie met directe en indirecte imports. Houd rekening met afwijkende importnamen, dynamisch gebruik en ontwikkelhulpmiddelen. Meld vermoedens met onderbouwing en laat het manifest intact. Vergelijk met [robotframework-find-unused](https://github.com/Lakitna/robotframework-find-unused). |
 | 18 | Insights-overzicht in de VS Code-extensie | Bundel de inzichten uit items 13–17 in één overzicht. Onderzoek filters per type bevinding, doorklikken naar de bron en zichtbaarheid van de laatste analyse en eventuele beperkingen. Houd gevoelige waarden buiten beeld. |
+| 18a | Overview (geparkeerd) | Onderzoek later of een aparte startpagina helpt om de opbouw van een Robot Framework-project te begrijpen. De eerste versie van de viewer richt zich op interactieve diagrammen. Aantallen en testrapportage vallen daarbuiten. |
 
 #### Inzicht in code, keywords en testcases
 
