@@ -12,5 +12,6 @@ De bestaande editorafspraken uit 001–004 blijven van kracht. Besluit 005 besch
 | [006 · Robot en Markdown](robot-markdown.md) | Conversie van suites in de editor |
 | [007 · Zelfstandig Python-product](ADR-007-python-product.md) | Python en publieke CLI eerst, VS Code als client in dezelfde repository |
 | [008 · Diagnose-invoer en minimale VS Code-client](ADR-008-diagnose-invoer.md) | Publieke RobotCode-meldingen, gedeelde importbeslissingen en veilig toepassen |
+| [009 · Projectmodel in SQLite](ADR-009-projectmodel-sqlite.md) | Permanente lokale opslag, relaties en de keywordcatalogus als view |
 
 Geef een volgend besluit een oplopend nummer. Beschrijf status, datum, vraag, alternatieven, keuze en gevolgen. Verwijs naar meetbewijs en leg bij herziening de koppeling tussen voorganger en opvolger in beide richtingen.

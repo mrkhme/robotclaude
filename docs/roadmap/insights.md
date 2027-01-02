@@ -11,7 +11,7 @@ Lees de eerste kolom van boven naar beneden. De laatste kolom verwijst naar de o
 | Volgorde | Onderdeel | Hoe toetsen we dit? | Items |
 | --- | --- | --- | --- |
 | 1 | [Projectmodel](#projectmodel) en gerichte tests | Reconstrueer bronnen en verklaar aanroepen, variabelen en importkeuzes uit dezelfde gegevens. | 28, 29 |
-| 2 | Actualiteit, CLI en [SQLite-proef](#sqlite-en-excel) | Vergelijk een gerichte update met een volledige analyse. Controleer de CLI, editor en export op dezelfde invoer. | 28a–28d, 13 |
+| 2 | Actualiteit, CLI en [SQLite](#sqlite-en-excel) | Vergelijk een gerichte update met een volledige analyse. Controleer de CLI, editor en catalogusview op dezelfde invoer. | 28a–28d, 13 |
 | 3 | Dependencies en Call Graph | Verklaar het verschil tussen een geïmporteerde bron en een aangeroepen keyword. | 11a, 24 |
 | 4 | Test Flow | Volg één testcase in volgorde, met uitklapbare stappen en mogelijke paden. | 10 |
 | 5 | [Eén webinterface](#een-webinterface) | Open dezelfde analyse in de browser en naast een Robot-bestand in VS Code. | 23, 23a–23f |
@@ -34,7 +34,7 @@ Begin met de [bestaande Python-kern](../decisions/ADR-007-python-product.md). Ve
 | Variabelen, bereik, herkomst, gebruik en verwijzingen naar testdata | Volg gegevens zonder grote bestanden of gevoelige waarden standaard in te lezen. |
 | Bevindingen met herkomst en revisie | Laat zien wat uit de bron volgt en wat onzeker of verouderd is. |
 
-**Open ontwerpvraag.** Welke informatie moet per bestand bewaard blijven en welke relaties kunnen we op verzoek berekenen? Indexeer eerst definities en gebruik. Bereken bij een wijziging alleen de getroffen delen opnieuw. Meet koude start, geheugen en vertraging bij typen voordat we opslag kiezen. Voer geen projectcode uit en laad geen onderzochte libraries.
+**Open ontwerpvraag.** Welke gegevens houden we naast SQLite in het geheugen voor de live viewer? Indexeer eerst definities en gebruik. Bereken bij een wijziging alleen de getroffen delen opnieuw. Meet koude start, geheugen en vertraging bij typen. Voer geen projectcode uit en laad geen onderzochte libraries.
 
 ### Libraries en catalogus
 
@@ -44,15 +44,25 @@ Begin met de [bestaande Python-kern](../decisions/ADR-007-python-product.md). Ve
 - Hergebruik de [catalogus](../user/configuration.md#gedeelde-catalogus-vanaf-080). De [huidige detectie](../../python/src/robotclaude/automatic.py) leest onder Windows onder meer passende `*.libdoc.json` in `.dist-info`. Een expliciete lokale Libdoc kan de interface ook beschrijven. Een geïnstalleerd pakket bewijst op zichzelf niet welke keywords het aanbiedt.
 - Maak een import zonder bruikbare metadata zichtbaar met de reden. Onderscheid een bekend keyword, een bereikbare import en een veilig importvoorstel. Test ook verplichte constructorargumenten, een gewijzigde pakketversie en een dynamische library.
 
-**Later te onderzoeken.** Begin voor eigen Python-bronnen eventueel met statisch herkenbare keywordnamen, argumenten en locaties. Houd analyse van aanroepen binnen Python, overerving en dynamisch gegenereerde keywords buiten de eerste proef. Meet eerst hoeveel aanroepen met de catalogus onverklaard blijven.
+**Grens van de analyse.** Stop bij de publieke Robot-interface van de library. Onderzoek bij onvoldoende metadata later of statisch leesbare Python-definities keywordnamen, argumenten en locaties kunnen aanvullen. Het volgen van interne Python-aanroepen naar bijvoorbeeld databases of API’s valt buiten scope.
 
 ### SQLite en Excel
 
-**Item 28d · open ontwerpkeuze.** Beproef eerst een expliciete SQLite-export van één opgeslagen projectrevisie. Vergelijk de uitkomsten met de CLI. Meet apart of een blijvende lokale index ook de opstarttijd en verwerking van wijzigingen verbetert. De bronbestanden blijven leidend.
+**Item 28d · [besluit over SQLite](../decisions/ADR-009-projectmodel-sqlite.md).** Bewaar het volledige statische projectmodel permanent in SQLite. Koppel tabellen met foreign keys. Maak de bestaande catalogus beschikbaar als `v_keyword_catalog`. Controleer in DB Browser for SQLite of je na het sluiten van Insights vanuit een keyword de bron, aanroepplaatsen en betrokken testcases kunt vinden.
 
-- Neem de effectieve catalogus met herkomst en versie op in hetzelfde gegevensmodel. Koppel imports en aanroepplaatsen via verwijzingen aan definities. Houd ook onbekende doelen opvraagbaar. Behoud de bestaande JSON-uitvoer.
-- Geef de export een schemaversie en stabiele SQL-views voor analyse. Probeer in Excel per testcase de gebruikte librarykeywords en hun vindplaatsen te tonen, ook via geneste user keywords. Vergelijk Power Query via een SQLite-ODBC-stuurprogramma met een CSV-export van dezelfde views.
-- Scheid een eventueel lokaal, volledig reconstrueerbaar bronmodel van een deelbare export. Laat bronkopieën, argumentwaarden, geheime gegevens, privé-URL’s en onopgeslagen buffers standaard buiten die export.
+```text
+.rfinsights/
+    insights.db
+    graphs/
+    exports/
+```
+
+**Later, nog zonder volgnummer**
+
+| Item | Onderwerp | Eerste proef |
+| --- | --- | --- |
+| 31 | CSV- en Excel-export | Exporteer een gekozen SQL-view naar CSV of XLSX. Vergelijk de rijen met SQLite. Toon per testcase de gebruikte librarykeywords en vindplaatsen, ook via geneste user keywords. Onderzoek ook vernieuwen vanuit Excel via Power Query en ODBC. |
+| 32 | Eén of meer Git-repositories analyseren | Onderzoek analyse op verzoek vanaf een Git-URL en gekozen revisie. Vergelijk projecten op keywordgebruik en libraryversies. Behoud repository, commit en bronpad per resultaat. Houd gelijknamige definities uit verschillende projecten uit elkaar. Voer geen opgehaalde projectcode uit. |
 
 ### Eerste proef
 
@@ -112,7 +122,7 @@ Bij een `FOR`-lus bewaren we de iteratievariabele, de invoer en de stappen in he
 - **Browser (23f).** Onderzoek een lokale opdracht zoals `robotclaude serve-insights`. Toets lokale toegang en het stoppen van de server. Onderzoek daarnaast een zelfstandig interactief HTML-rapport zonder server (23), met animaties, filters voor mappen en resources en instelbaar detailniveau.
 - **VS Code.** Open een zelfstandig tabblad naast de bron. Vergelijk het openen van de lokale pagina met een Webview die dezelfde interface via het bestaande Python-proces voedt. Controleer onopgeslagen buffers, open bestanden, actief bestand en publieke diagnoses.
 - **Bediening.** Kies weergave, scope en diepte. Behoud zoom, positie en uitgeklapte stappen bij live updates. Een editorwissel verandert de gekozen scope niet. Klik op een bestand, testcase, import, keyword of meldingsicoon om naar de juiste bronlocatie te gaan.
-- **Export.** Onderzoek de overgang van `.graphs` naar `.rfinsights` als standaardmap. Respecteer expliciet ingestelde uitvoermappen.
+- **Export.** Plan de overgang van `.graphs` naar `.rfinsights/graphs/` voor diagrammen en gebruik `.rfinsights/exports/` voor tabellen. Respecteer expliciet ingestelde uitvoermappen.
 
 ## Aanvullende bevindingen
 
